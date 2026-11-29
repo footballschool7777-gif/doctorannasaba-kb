@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Чёрная пятница · Анна Саба</title>
+<meta name="theme-color" content="#0e0c09">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Опора: «Новая реальность» (тёмная тема). 2 шрифта, 6 размеров текста: --t1..--t6 */
+:root{--ft:'Unbounded',sans-serif;--fb:'Manrope',-apple-system,BlinkMacSystemFont,sans-serif;
+--t1:13px;--t2:15px;--t3:17px;--t4:clamp(19px,1.9vw,23px);--t5:clamp(27px,4vw,44px);--t6:clamp(31px,8.4vw,56px);
+--bg:#0e0c09;--bg2:#15120d;--card:#1b1711;--card2:#221d15;--line:rgba(231,194,122,.16);--line2:rgba(231,194,122,.34);
+--ink:#f4ede1;--muted:#a99f8e;--gold:#e8c27a;--gold2:#c9953f;--goldt:#ecc67f;--btnink:#241a08;--glow:rgba(232,194,122,.35);
+--r:22px;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:500 var(--t3)/1.55 var(--fb);overflow-x:clip}
+body.has-cart{padding-bottom:var(--barh,130px)}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+body{text-wrap:balance}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+section{position:relative;padding:88px 0}
+h1,h2,h3{font-family:var(--ft);font-weight:600;letter-spacing:-.01em;line-height:1.14}
+h2{font-size:var(--t5);margin-bottom:14px}
+h3{font-size:var(--t4)}
+.lead{font-size:var(--t3);color:var(--muted);max-width:640px}
+.gold{color:var(--goldt)}
+.center{text-align:center}.center .lead{margin:0 auto}
+.sec-head{margin-bottom:40px}
+/* кнопки как у опоры */
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;border:0;cursor:pointer;border-radius:60px;padding:8px 8px 8px 28px;min-height:60px;
+ font:700 var(--t3)/1.2 var(--fb);color:var(--btnink);text-decoration:none;background:linear-gradient(180deg,#f6dc9e,var(--gold) 55%,var(--gold2));
+ box-shadow:0 18px 40px -16px var(--glow),inset 0 1px 0 rgba(255,255,255,.55);position:relative;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s}
+.btn i{width:44px;height:44px;border-radius:50%;background:var(--btnink);color:var(--gold);display:grid;place-items:center;flex:0 0 44px}
+.btn i svg{width:20px;transition:transform .3s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn:hover i svg{transform:translateX(3px)}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%);animation:shine 4.5s 2s infinite;pointer-events:none}
+@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btn-p{width:100%}
+/* ценник: старая гаснет, новая загорается */
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.price .old{font-size:var(--t2);font-weight:600;color:var(--ink);text-decoration:none;position:relative;transition:opacity 1s .2s,color 1s .2s}
+.price .old:after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.price .new{font:600 var(--t5)/1 var(--ft);color:var(--ink);white-space:nowrap;transition:color .8s .7s,text-shadow .8s .7s}
+.tag.lit .price .old{opacity:.5;color:var(--muted)}
+.tag.lit .price .old:after{transform:scaleX(1)}
+.tag.lit .price .new{color:var(--goldt);text-shadow:0 0 24px rgba(232,194,122,.45)}
+.pct{font:700 var(--t1)/1 var(--fb);font-style:normal;color:var(--btnink);background:linear-gradient(180deg,#f6dc9e,var(--gold));padding:7px 10px;border-radius:30px;white-space:nowrap;flex:0 0 auto}
+
+/* ПЕРВЫЙ ЭКРАН */
+.hx{padding:0;overflow:clip;background:radial-gradient(120% 70% at 80% 0%,rgba(232,194,122,.13),transparent 60%),var(--bg)}
+.hx-in{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 20px 16px;max-width:1160px;margin:0 auto}
+.hx-kick{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;font:700 var(--t1)/1.2 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--btnink);background:linear-gradient(180deg,#f6dc9e,var(--gold));padding:8px 14px;border-radius:40px}
+.hx-kick:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--btnink);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hx h1{font-size:var(--t6);line-height:1.06;letter-spacing:-.02em;margin:16px 0 12px}
+.hx-sub{font-size:var(--t3);color:var(--ink);opacity:.86;max-width:520px}
+.hx-show{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:14px 0;position:relative}
+.hx-act{display:flex;flex-direction:column;gap:14px}
+.hx-act .btn{width:100%}
+/* витрина */
+.vit{position:relative;width:min(100%,360px);transform-origin:center;}
+.vit-card{position:relative;border-radius:20px;padding:20px 22px 22px;background:linear-gradient(160deg,#211b12,#0f0d0a 70%);border:1px solid var(--line2);box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 6px rgba(232,194,122,.04)}
+.vit-card:before{content:"";position:absolute;top:-26px;left:50%;width:2px;height:26px;background:linear-gradient(var(--gold),transparent);opacity:.6}
+.vit-card:after{content:"";position:absolute;top:-30px;left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;border:2px solid var(--gold);opacity:.7}
+.vit-hole{position:absolute;top:12px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--line2)}
+.vit-n{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font:600 var(--t4)/1.2 var(--ft)}
+.vit .price{margin-top:14px}
+.vit .price .new{font-size:var(--t5)}
+.vit-dots{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.vit-dots i{width:6px;height:6px;border-radius:50%;background:var(--line2);transition:.4s}
+.vit-dots i.on{background:var(--gold);width:18px;border-radius:4px}
+.vit-glow{position:absolute;inset:-30% 0;background:radial-gradient(closest-side,rgba(232,194,122,.16),transparent);pointer-events:none}
+/* таймер */
+.tm{display:flex;flex-direction:column;gap:6px}
+.tm-l{font:700 var(--t1)/1.2 var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tm-row{display:flex;align-items:flex-start;gap:6px}
+.tm-c{flex:1 1 0;max-width:86px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 4px 7px;text-align:center}
+.tm-c b{display:block;font:600 var(--t5)/1 var(--ft);color:var(--goldt);font-variant-numeric:tabular-nums}
+.tm-c span{display:block;font-size:var(--t1);color:var(--muted);margin-top:4px}
+.tm-row s{text-decoration:none;font:600 var(--t4)/1 var(--ft);color:var(--line2);padding-top:12px}
+.tm-end{display:none;font:600 var(--t4)/1.2 var(--ft);color:var(--goldt)}
+.tm.over .tm-row,.tm.over .tm-l{display:none}.tm.over .tm-end{display:block}
+/* двери */
+.doors{max-width:1160px;margin:0 auto;padding:8px 20px 0;display:grid;gap:10px}
+.door{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:border-color .3s,transform .3s var(--ease)}
+.door:hover{border-color:var(--gold);transform:translateY(-2px)}
+.dn{font:600 var(--t2)/1 var(--ft);color:var(--goldt);opacity:.8}
+.dt b{display:block;font:600 var(--t3)/1.25 var(--ft)}
+.dt small{display:block;font-size:var(--t2);color:var(--muted);line-height:1.4;margin-top:3px}
+.da{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(232,194,122,.1);color:var(--goldt);font-size:var(--t3)}
+
+/* ЛОТЫ */
+.lots{display:grid;gap:22px;align-items:start}
+.lot{position:relative;border-radius:28px;padding:28px 22px 24px;background:linear-gradient(170deg,#1b1711,#100e0b);border:1px solid var(--line)}
+.lot-h{display:flex;align-items:center;gap:14px}
+.lot-h .gem{width:40px;flex:0 0 40px}
+.lot.sap .gem{color:#5b7fd6}
+.lot-h h3{font-size:var(--t4)}
+.lot-meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:14px 0 18px;font-size:var(--t2);color:var(--muted)}
+.seats{display:inline-flex;align-items:center;gap:8px;color:var(--goldt);font-weight:700;border:1px solid var(--line2);border-radius:30px;padding:5px 12px 5px 9px}
+.seats i{display:flex;gap:3px}.seats i:before,.seats i:after,.seats i b{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);display:block}
+.lot-cap{font:700 var(--t1)/1.2 var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--goldt);margin-bottom:10px}
+.lot ul{list-style:none;display:grid;gap:0}
+.lot li{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line);font-size:var(--t2);line-height:1.4}
+.lot li .ck{width:18px;color:var(--gold);margin-top:1px}
+.lot li s{color:var(--muted);white-space:nowrap;text-decoration-color:rgba(169,159,142,.7)}
+.lot-sum{margin-top:20px;padding-top:4px}
+.lot-sum .price .old{font-size:var(--t3)}
+.lot-save{margin-top:8px;font-weight:700;color:var(--goldt)}
+.lot-note{margin:14px 0 18px;font-size:var(--t2);color:var(--muted)}
+.lot.bri{border:0;background:linear-gradient(170deg,#262016,#120f0b);box-shadow:0 40px 80px -40px rgba(232,194,122,.35)}
+.lot.bri:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(135deg,#fff3cf,var(--gold) 30%,#7a5a22 55%,var(--gold) 80%,#fff3cf);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.lot.bri .gem{color:#f3ead6;filter:drop-shadow(0 0 10px rgba(255,243,207,.6))}
+.lot.bri .lot-h h3{color:var(--goldt)}
+.bri-spark{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.bri-spark:after{content:"";position:absolute;top:-40%;left:-60%;width:40%;height:180%;background:linear-gradient(90deg,transparent,rgba(255,243,207,.08),transparent);transform:rotate(18deg);animation:spark 7s 1s infinite}
+@keyframes spark{0%,60%{left:-60%}100%{left:130%}}
+.lot.bri li.plus span b{color:var(--goldt)}
+.cmp{margin-top:22px;display:grid;gap:4px;padding:20px 22px;border-radius:20px;border:1px dashed var(--line2);background:rgba(232,194,122,.04)}
+.cmp p:first-child{color:var(--muted);font-size:var(--t2)}
+.cmp p:last-child{font-weight:700;color:var(--goldt)}
+
+/* КАТАЛОГ + ЛЕСТНИЦА */
+.lad{margin:0 0 36px;padding:22px 18px 18px;border-radius:24px;background:var(--bg2);border:1px solid var(--line)}
+.lad ol{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end;height:200px}
+.st{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.st-bar{height:var(--h);border-radius:12px 12px 4px 4px;background:rgba(232,194,122,.07);border:1px solid var(--line);position:relative;overflow:hidden;margin-bottom:10px;transition:box-shadow .5s}
+.st-bar i{position:absolute;inset:auto 0 0 0;height:0;background:linear-gradient(180deg,#f6dc9e,var(--gold) 50%,var(--gold2));transition:height .7s var(--ease)}
+.st.done .st-bar i{height:100%}
+.st.cur .st-bar{box-shadow:0 0 0 2px var(--gold),0 0 30px rgba(232,194,122,.5)}
+.st b{display:block;font-size:var(--t1);line-height:1.25;color:var(--muted)}
+.st span{display:block;font:600 var(--t2)/1.2 var(--fb);color:var(--ink);margin-top:2px;min-height:2.4em}
+.st.cur b,.st.cur span{color:var(--goldt)}
+@media (max-width:359px){.lad{padding:18px 10px 14px}.lad ol{gap:4px}.b-sums{gap:10px}.bar .btn{padding-left:14px;gap:8px}.bar-in{padding:10px 12px;gap:4px 8px}}
+.combo-act{margin-top:28px}
+.lad-note{margin-top:14px;font-size:var(--t2);color:var(--muted);text-align:center}
+.grid,.lots,.gift,.who{grid-template-columns:minmax(0,1fr)}
+.grid{display:grid;gap:16px}
+.cc,.bp{display:flex;flex-direction:column;gap:12px;padding:22px 20px 20px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:border-color .3s,box-shadow .3s}
+.cc.in-cart{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 20px 40px -24px rgba(232,194,122,.5)}
+.cc-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 12px}
+.cc-top h3{font-size:var(--t4)}
+h3 .ln{display:block}
+@media (max-width:699px){.cc .cc-top h3{font-size:var(--t3)}.lot.bri li{grid-template-columns:20px 1fr}.lot.bri li s{grid-column:2}}
+.cc-line{font-size:var(--t2);color:var(--muted);line-height:1.5}
+.cc-note{font-size:var(--t1);color:var(--goldt);line-height:1.45}
+.more summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-size:var(--t2);font-weight:700;color:var(--goldt)}
+.more summary::-webkit-details-marker{display:none}
+.more summary:after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .3s}
+.more[open] summary:after{transform:rotate(-135deg) translateY(-1px)}
+.more p{margin-top:10px;font-size:var(--t2);line-height:1.55;color:var(--ink);opacity:.9;padding-left:14px;border-left:2px solid var(--line2)}
+.cc-buy{margin-top:auto;display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.add{min-height:52px;border-radius:40px;font-weight:700;font-size:var(--t3);border:1.5px solid var(--gold);color:var(--goldt);transition:background .3s,color .3s}
+.add:hover{background:rgba(232,194,122,.1)}
+.add .a-on{display:none}
+.in-cart .add{background:linear-gradient(180deg,#f6dc9e,var(--gold) 55%,var(--gold2));color:var(--btnink);border-color:transparent}
+.in-cart .add .a-on{display:inline}.in-cart .add .a-off{display:none}
+.bridge{display:none;margin-top:22px;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:20px;text-decoration:none;
+ background:linear-gradient(120deg,rgba(232,194,122,.16),rgba(232,194,122,.04));border:1px solid var(--gold);font-weight:700}
+.bridge.on{display:flex}
+.bridge b{color:var(--goldt);white-space:nowrap}
+.bridge .da{flex:0 0 36px}
+
+/* БОЛЬШИЕ ПРОГРАММЫ */
+.bp .btn{margin-top:auto;padding-left:22px}
+.bp .btn .price{flex:1 1 auto;min-width:0;gap:2px 10px}
+.bp .btn .price .old{color:var(--btnink);opacity:.6;font-size:var(--t2)}
+.bp .btn .price .old:after{transform:scaleX(1)}
+.bp .btn .price .new{color:var(--btnink);font-size:var(--t4);text-shadow:none}
+.bp-meta{font-size:var(--t2);font-weight:700;color:var(--goldt)}
+
+/* ПОДАРОЧНАЯ КАРТА */
+.gift{display:grid;gap:30px;align-items:center}
+.gcard{position:relative;aspect-ratio:1.586;width:100%;max-width:440px;margin:0 auto;border-radius:20px;padding:7% 7.5%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#2a1c06;
+ background:linear-gradient(125deg,#b8873a 0%,#f6dc9e 28%,#e8c27a 45%,#c9953f 62%,#f3d899 82%,#a8792f 100%);box-shadow:0 40px 70px -30px rgba(232,194,122,.45),inset 0 1px 0 rgba(255,255,255,.6);transform:perspective(900px) rotateY(-8deg) rotateX(4deg);transition:transform .6s var(--ease)}
+.gcard:hover{transform:none}
+.gcard:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.0) 0 14px,rgba(255,255,255,.07) 14px 15px);pointer-events:none}
+.gcard:after{content:"";position:absolute;top:-50%;left:-70%;width:45%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:rotate(20deg);animation:spark 6s 1s infinite}
+.gc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:relative}
+.gc-t{font:600 var(--t2)/1.3 var(--ft);letter-spacing:.02em}
+.gc-chip{width:44px;height:34px;border-radius:7px;background:linear-gradient(135deg,#fff3cf,#b8873a);box-shadow:inset 0 0 0 1px rgba(42,28,6,.3);flex:0 0 44px}
+.gc-sum{position:relative;font:600 var(--t5)/1 var(--ft);letter-spacing:-.01em}
+.noms{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 14px}
+.nom{min-height:48px;padding:0 20px;border-radius:40px;border:1.5px solid var(--line2);font-weight:700;font-size:var(--t3);color:var(--ink);transition:.3s}
+.nom.on{background:var(--gold);color:var(--btnink);border-color:var(--gold)}
+.own{display:none;align-items:center;gap:10px;margin-bottom:14px}
+.own.on{display:flex}
+.own input{width:180px;min-height:48px;border-radius:14px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);font:700 var(--t3) var(--fb);padding:0 14px}
+.own span{font-weight:700;color:var(--muted)}
+.g-line{font-size:var(--t2);color:var(--muted);margin-bottom:20px}
+
+/* ЧТО С ЧЕМ */
+.combo{list-style:none;display:grid;gap:10px;max-width:760px;margin:0 auto}
+.combo li{display:grid;grid-template-columns:40px 1fr;gap:4px 14px;align-items:center;padding:16px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.cm-i{grid-row:span 2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:var(--t3)}
+.combo li.y .cm-i{background:rgba(232,194,122,.14);color:var(--goldt)}
+.combo li.n .cm-i{background:rgba(255,120,100,.1);color:#e9907c}
+.combo b{font:600 var(--t3)/1.3 var(--ft)}
+.cm-t{font-size:var(--t2);color:var(--muted)}
+
+/* КТО ВЕДЁТ */
+.who{display:grid;gap:26px;align-items:center}
+.who-ph{border-radius:26px;overflow:hidden;position:relative;aspect-ratio:16/10;background:#07060a}
+.who-ph img{width:100%;height:100%;object-fit:cover;object-position:68% 30%}
+.who-ph:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:inherit}
+.who h2{margin-bottom:6px}
+.who-role{display:block;margin-top:10px;font-size:var(--t4);font-family:var(--ft);font-weight:500;color:var(--goldt);line-height:1.3}
+.who-edu{margin:16px 0 20px;color:var(--ink);opacity:.86}
+.stats{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.stats .stat{display:flex;align-items:center;gap:16px}.stats .stat span{margin-top:0}
+.stat{padding:16px 12px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.stat b{display:block;font:600 var(--t4)/1.1 var(--ft);color:var(--goldt);white-space:nowrap}
+.stat span{display:block;font-size:var(--t1);color:var(--muted);line-height:1.35;margin-top:6px}
+
+/* ФИНАЛ */
+.fin{background:radial-gradient(70% 80% at 50% 100%,rgba(232,194,122,.16),transparent 70%),var(--bg2);border-top:1px solid var(--line)}
+.fin .tm{align-items:center;margin:26px 0 24px}
+.fin .tm-row{justify-content:center;width:100%;max-width:420px}
+.fin .btn{min-width:min(100%,340px)}
+
+/* ЛИПКАЯ КОРЗИНА */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:60;transform:translateY(110%);transition:transform .45s var(--ease);
+ background:color-mix(in srgb,#15120d 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line2);padding-bottom:env(safe-area-inset-bottom)}
+.bar.on{transform:none}
+.bar-in{max-width:1160px;margin:0 auto;padding:10px 16px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cnt sums" "hint hint" "step btn";gap:4px 12px;align-items:center}
+.b-cnt{grid-area:cnt;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:var(--t2);justify-self:start}
+.b-cnt:after{content:"";width:7px;height:7px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-135deg) translateY(-2px);transition:transform .3s}
+.bar.open .b-cnt:after{transform:rotate(45deg) translateY(-3px)}
+.b-sums{grid-area:sums;display:flex;gap:14px;align-items:flex-end;justify-self:end}
+.b-sums div{display:flex;flex-direction:column;line-height:1.15;text-align:right}
+.b-sums small{font-size:var(--t1);color:var(--muted)}
+.b-sums s{font-size:var(--t2);color:var(--muted);font-weight:600}
+.b-sums b{font:600 var(--t3)/1.15 var(--ft);color:var(--goldt);white-space:nowrap}
+.b-hint{grid-area:hint;min-width:0;font-size:var(--t1);color:var(--ink);opacity:.85;line-height:1.3}
+.b-step{grid-area:step;justify-self:start;font:700 var(--t1)/1 var(--fb);color:var(--btnink);background:var(--gold);padding:7px 11px;border-radius:30px;white-space:nowrap}
+.bar .btn{grid-area:btn;min-height:44px;padding:4px 4px 4px 18px;font-size:var(--t2);gap:10px}
+.bar .btn i{width:36px;height:36px;flex:0 0 36px}
+.b-list{display:none;max-height:min(46vh,380px);overflow:auto;border-bottom:1px solid var(--line)}
+.bar.open .b-list{display:block}
+.b-list ul{list-style:none;max-width:1160px;margin:0 auto;padding:8px 16px}
+.b-list li{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--t2)}
+.b-list li span{flex:1}
+.b-list li b{white-space:nowrap;color:var(--muted);font-weight:600}
+.b-list li button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line2);color:var(--muted);flex:0 0 34px}
+.b-list .bridge{margin:6px 0 4px}
+
+/* ОКНО ОПЛАТЫ */
+.md{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,4,3,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.md.on{display:flex}
+.md-box{position:relative;width:100%;max-width:460px;max-height:calc(100svh - 32px);overflow:auto;border-radius:24px;padding:26px 22px 22px;background:var(--card);border:1px solid var(--line2)}
+.md-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;color:var(--muted);font-size:var(--t4)}
+.md-order{list-style:none;margin:0 30px 10px 0}
+.md-order li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:var(--t2)}
+.md-order li b{white-space:nowrap;font-weight:600}
+.md-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:6px 0 18px}
+.md-total span{font-size:var(--t2);color:var(--muted)}
+.md-total b{font:600 var(--t4)/1.2 var(--ft);color:var(--goldt)}
+.md label.f{display:block;margin-bottom:10px}
+.md label.f span{display:block;font-size:var(--t1);color:var(--muted);margin-bottom:4px}
+.md input[type=text],.md input[type=email],.md input[type=tel]{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line2);background:var(--bg2);color:var(--ink);font:600 var(--t3) var(--fb);padding:0 14px}
+.md label.c{display:flex;gap:10px;align-items:flex-start;font-size:var(--t2);margin:10px 0;cursor:pointer}
+.md label.c input{width:20px;height:20px;accent-color:var(--gold);flex:0 0 20px;margin-top:1px}
+.md .btn{width:100%;margin-top:10px}
+
+@media (min-width:700px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .doors{grid-template-columns:repeat(2,1fr)}
+ .lots{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lad{padding:28px 30px 22px}
+ .lad ol{gap:14px;height:220px}
+}
+@media (min-width:1000px){
+ section{padding:104px 0}
+ .hx{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-bottom:28px}
+ .hx-in{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto auto auto 1fr;column-gap:56px;padding:56px 40px 30px;width:100%;align-content:center}
+ .hx-in>*{grid-column:1}
+ .hx-kick{justify-self:start}
+ .hx-show{grid-column:2;grid-row:1/5;padding:0}
+ .hx-act{margin-top:26px;flex-direction:row;align-items:flex-end;gap:28px}
+ .hx-act .btn{width:auto;flex:0 0 auto;min-width:290px}
+ .vit{width:min(400px,100%)}
+ .doors{grid-template-columns:repeat(4,1fr);padding:0 40px;width:100%}
+ .door{grid-template-columns:auto 1fr;padding:18px 20px}
+ .door .da{display:none}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .lot{padding:34px 32px 30px}
+ .gift{grid-template-columns:1fr 1fr;gap:60px}
+ .who{grid-template-columns:1.05fr .95fr;gap:56px}
+ .who-ph{aspect-ratio:4/3.3}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats .stat{display:block}.stats .stat span{margin-top:6px}
+ .bar-in{grid-template-columns:auto auto 1fr auto auto;grid-template-areas:"cnt step hint sums btn";gap:18px;padding:12px 20px}
+ .bar .btn{min-height:52px;font-size:var(--t3)}
+ .b-hint{font-size:var(--t2)}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+html.p-end *,html.p-end *:before,html.p-end *:after{transition:none!important}
+</style>
+</head>
+<body>
+
+<section class="hx" id="top">
+ <div class="hx-in">
+  <div class="hx-kick">Чёрная пятница · до 5 декабря</div>
+  <h1>Курсы Анны Саба со скидкой <span class="gold">до 90%</span></h1>
+  <p class="hx-sub">Чем больше курсов вы берёте, тем дешевле каждый. Третий курс – в подарок.</p>
+  <div class="hx-show" aria-hidden="true">
+   <div class="vit" id="vit">
+    <div class="vit-glow"></div>
+    <div class="vit-card tag" id="vitCard">
+     <span class="vit-hole"></span>
+     <div class="vit-n"><span id="vitName"></span><em class="pct" id="vitPct"></em></div>
+     <div class="price"><s class="old" id="vitOld"></s><b class="new" id="vitNew"></b></div>
+     <div class="vit-dots" id="vitDots"></div>
+    </div>
+   </div>
+  </div>
+  <div class="hx-act">
+   <div class="tm" data-timer id="tm1">
+  <div class="tm-l">До конца акции:</div>
+  <div class="tm-row">
+   <div class="tm-c"><b data-u="d">00</b><span>дни</span></div><s aria-hidden="true">:</s>
+   <div class="tm-c"><b data-u="h">00</b><span>часы</span></div><s aria-hidden="true">:</s>
+   <div class="tm-c"><b data-u="m">00</b><span>минуты</span></div><s aria-hidden="true">:</s>
+   <div class="tm-c"><b data-u="s">00</b><span>секунды</span></div>
+  </div>
+  <div class="tm-end">Акция завершена</div>
+ </div>
+   <a class="btn" id="heroBtn" href="#catalog">Выбрать курсы<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  </div>
+ </div>
+ <nav class="doors"><a class="door" href="#lots"><span class="dn">01</span><span class="dt"><b>Всё на год</b><small>Сапфировый и Бриллиантовый лоты, по 3 места</small></span><span class="da" aria-hidden="true">→</span></a><a class="door" href="#catalog"><span class="dn">02</span><span class="dt"><b>1–5 курсов</b><small>доступ на 3 месяца, третий в подарок</small></span><span class="da" aria-hidden="true">→</span></a><a class="door" href="#big"><span class="dn">03</span><span class="dt"><b>Большие программы</b><small>Перерождение, ДПДГ для жизни, Автомагически</small></span><span class="da" aria-hidden="true">→</span></a><a class="door" href="#gift"><span class="dn">04</span><span class="dt"><b>Подарить</b><small>подарочная карта, себе или близкому</small></span><span class="da" aria-hidden="true">→</span></a></nav>
+</section>
+
+<section id="lots">
+ <div class="wrap">
+  <div class="sec-head"><h2>Все курсы на год – дешевле, чем по одному</h2><p class="lead">Это самое выгодное предложение акции. По 3 места на каждый лот.</p></div>
+  <div class="lots">
+   <article class="lot sap tag">
+    <div class="lot-h"><svg class="gem" viewBox="0 0 40 34" aria-hidden="true"><path d="M8 1h24l8 10-20 22L0 11z" fill="currentColor" opacity=".9"/><path d="M0 11h40M8 1l6 10 6 22 6-22 6-10M14 11l6-10 6 10" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/></svg><h3>Сапфировый лот</h3></div>
+    <div class="lot-meta"><span>доступ на&nbsp;1&nbsp;год</span><span class="seats"><i><b></b></i>осталось 3&nbsp;места</span></div>
+    <div class="lot-cap">12 курсов</div>
+    <ul><li><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Волшебная женщина</span><s>14 990 ₽</s></li><li><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Автомагически (5 ключей)</span><s>199 990 ₽</s></li><li><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>2 оффлайн родовые расстановки (зимняя и летняя)</span><s>49 980 ₽</s></li><li><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Про это</span><s>49 990 ₽</s></li><li><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Половое воспитание для родителей и детей</span><s>29 990 ₽</s></li><li><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Деньги 2.0</span><s>99 990 ₽</s></li><li><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Законы системы</span><s>49 990 ₽</s></li><li><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Время чудес</span><s>49 990 ₽</s></li><li><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ассертивность: тренинг по личным границам (путь к себе)</span><s>29 990 ₽</s></li><li><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Интенсив «Энергия»</span><s>9 990 ₽</s></li><li><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Результат</span><s>49 990 ₽</s></li><li><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Психосоматика</span><s>119 990 ₽</s></li></ul>
+    <div class="lot-sum">
+     <div class="price"><s class="old">754&nbsp;870&nbsp;₽</s><b class="new">179&nbsp;990&nbsp;₽</b><em class="pct">−76%</em></div>
+     <p class="lot-save">Экономия 574&nbsp;880&nbsp;₽</p>
+    </div>
+    <p class="lot-note">Ассертивность и&nbsp;Энергия есть только в&nbsp;лотах.</p>
+    <a href="#" class="btn btn-p" data-pay="sapfir">Забрать Сапфировый лот<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+   </article>
+   <article class="lot bri tag">
+    <span class="bri-spark"></span>
+    <div class="lot-h"><svg class="gem" viewBox="0 0 40 34" aria-hidden="true"><path d="M8 1h24l8 10-20 22L0 11z" fill="currentColor" opacity=".9"/><path d="M0 11h40M8 1l6 10 6 22 6-22 6-10M14 11l6-10 6 10" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/></svg><h3>Бриллиантовый лот</h3></div>
+    <div class="lot-meta"><span>доступ на&nbsp;1&nbsp;год</span><span class="seats"><i><b></b></i>осталось 3&nbsp;места</span></div>
+    <ul>
+     <li><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Всё из&nbsp;Сапфирового&nbsp;лота</span><s>754&nbsp;870&nbsp;₽</s></li>
+     <li class="plus"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>+ ПКТ</b> – психолог краткосрочной терапии</span><s>450&nbsp;000&nbsp;₽</s></li>
+    </ul>
+    <div class="lot-sum">
+     <div class="price"><s class="old">1&nbsp;204&nbsp;870&nbsp;₽</s><b class="new">479&nbsp;990&nbsp;₽</b><em class="pct">−60%</em></div>
+     <p class="lot-save">Экономия 724&nbsp;880&nbsp;₽</p>
+    </div>
+    <p class="lot-note">ПКТ в&nbsp;составе лота – за&nbsp;300&nbsp;000&nbsp;₽ вместо 450&nbsp;000&nbsp;₽.</p>
+    <a href="#" class="btn btn-p" data-pay="brilliant">Забрать Бриллиантовый лот<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+   </article>
+  </div>
+  <div class="cmp"><p>Купить те же курсы по одному со всеми скидками – от 186 930 ₽ и только на 3 месяца.</p><p>Лот – 179 990 ₽ и на целый год.</p></div>
+ </div>
+</section>
+
+<section id="catalog" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+ <div class="wrap">
+  <div class="sec-head"><h2>Соберите свои курсы</h2><p class="lead">Доступ на 3 месяца по цене Чёрной пятницы. Чем больше курсов в корзине, тем больше скидка.</p></div>
+  <div class="lad" id="ladder" style="background:var(--bg)">
+   <ol><li class="st" data-step="1" style="--h:30.0%"><div class="st-bar"><i></i></div><b>1 курс</b><span>цена акции</span></li><li class="st" data-step="2" style="--h:47.5%"><div class="st-bar"><i></i></div><b>2 курса</b><span>−10 %</span></li><li class="st" data-step="3" style="--h:65.0%"><div class="st-bar"><i></i></div><b>3 курса</b><span>третий в подарок</span></li><li class="st" data-step="4" style="--h:82.5%"><div class="st-bar"><i></i></div><b>4 курса</b><span>−35 %</span></li><li class="st" data-step="5" style="--h:100.0%"><div class="st-bar"><i></i></div><b>5 и больше</b><span>−40 %</span></li></ol>
+   <p class="lad-note">В подарок идёт самый недорогой из трёх курсов.</p>
+  </div>
+  <div class="grid" id="cards"><article class="cc tag" data-id="vzh" data-price="9990" data-old="14990" data-name="Волшебная женщина">
+  <div class="cc-top"><h3>Волшебная женщина</h3><em class="pct">−33%</em></div>
+  <p class="cc-line">Сессия, вебинар и закрытый канал. Уходит напряжение «я должна», появляется спокойное разрешение получать подарки, внимание и заботу.</p>
+  
+  
+  <div class="cc-buy">
+   <div class="price"><s class="old">14 990 ₽</s><b class="new">9 990 ₽</b></div>
+   <button type="button" class="add" data-add="vzh"><span class="a-off">В корзину</span><span class="a-on">В корзине ✓</span></button>
+  </div>
+ </article><article class="cc tag" data-id="auto1" data-price="24990" data-old="24990" data-name="Автомагически, 1 ключ" data-max1="1">
+  <div class="cc-top"><h3><span class="ln">Автомагически,</span> <span class="ln">1 ключ</span></h3></div>
+  <p class="cc-line">Аудиопрактики для работы с бессознательным. Один ключ – одна тема на выбор: деньги, здоровье, психика, отношения или ваша лучшая реальность.</p>
+  <p class="cc-note">В корзину – не больше одного ключа. Все 5 ключей – в блоке «Большие программы».</p>
+  <details class="more"><summary>Подробнее</summary><p>Курс аудиопрактик для работы с бессознательным на любой запрос – деньги, отношения, здоровье, реализация, новая ветка реальности.</p></details>
+  <div class="cc-buy">
+   <div class="price"><b class="new">24 990 ₽</b></div>
+   <button type="button" class="add" data-add="auto1"><span class="a-off">В корзину</span><span class="a-on">В корзине ✓</span></button>
+  </div>
+ </article><article class="cc tag" data-id="rod" data-price="19990" data-old="24990" data-name="Оффлайн родовая расстановка">
+  <div class="cc-top"><h3>Оффлайн родовая расстановка</h3><em class="pct">−20%</em></div>
+  <p class="cc-line">Расстановка, которая возвращает силу рода: растёт доход, улучшается здоровье, создаются семьи, рождаются дети.</p>
+  
+  <details class="more"><summary>Подробнее</summary><p>Расстановки, которые позволяют активировать всю силу рода и вернуть течение энергии по родовой системе: увеличивается доход, улучшается здоровье, создаются семьи, рождаются дети.</p></details>
+  <div class="cc-buy">
+   <div class="price"><s class="old">24 990 ₽</s><b class="new">19 990 ₽</b></div>
+   <button type="button" class="add" data-add="rod"><span class="a-off">В корзину</span><span class="a-on">В корзине ✓</span></button>
+  </div>
+ </article><article class="cc tag" data-id="proeto" data-price="9990" data-old="49990" data-name="Про это">
+  <div class="cc-top"><h3>Про это</h3><em class="pct">−80%</em></div>
+  <p class="cc-line">Курс о вашей интимной жизни с заданиями от ведущих врачей-сексологов.</p>
+  
+  <details class="more"><summary>Подробнее</summary><p>Курс для работы со своей интимной сферой с экспертными заданиями от ведущих врачей-сексологов, для исцеления вопросов сексуальной жизни.</p></details>
+  <div class="cc-buy">
+   <div class="price"><s class="old">49 990 ₽</s><b class="new">9 990 ₽</b></div>
+   <button type="button" class="add" data-add="proeto"><span class="a-off">В корзину</span><span class="a-on">В корзине ✓</span></button>
+  </div>
+ </article><article class="cc tag" data-id="pol" data-price="9990" data-old="29990" data-name="Половое воспитание для родителей и детей">
+  <div class="cc-top"><h3><span class="ln">Половое воспитание</span> <span class="ln">для родителей и детей</span></h3><em class="pct">−67%</em></div>
+  <p class="cc-line">Вы узнаёте, какими словами говорить с ребёнком о теле в его возрасте. Это вклад в его безопасность.</p>
+  
+  <details class="more"><summary>Подробнее</summary><p>Курс о половом воспитании, который проходят родители. В зависимости от возраста ребёнка вы знаете, как и какими словами с ним разговаривать, чтобы он был грамотен в вопросах полового просвещения. Такие дети неинтересны преступникам – это вклад в базовую безопасность вашего ребёнка.</p></details>
+  <div class="cc-buy">
+   <div class="price"><s class="old">29 990 ₽</s><b class="new">9 990 ₽</b></div>
+   <button type="button" class="add" data-add="pol"><span class="a-off">В корзину</span><span class="a-on">В корзине ✓</span></button>
+  </div>
+ </article><article class="cc tag" data-id="den" data-price="9990" data-old="99990" data-name="Деньги 2.0">
+  <div class="cc-top"><h3>Деньги 2.0</h3><em class="pct">−90%</em></div>
+  <p class="cc-line">Прорабатываете денежные блоки, чтобы деньги не пугали. Задания КПТ, сессии ДПДГ, расстановки и аудиопрактики.</p>
+  
+  <details class="more"><summary>Подробнее</summary><p>Курс по расширению финансовой ёмкости. Работа с психикой, чтобы деньги не пугали, а воспринимались положительно и естественно. Прорабатываются все денежные блоки. Курс построен из заданий когнитивно-поведенческой терапии, в нём есть сессии ДПДГ, расстановочные сессии и аудиопрактики. Из отзывов: поездки на Мальдивы после курса, рост дохода, расслабление в сфере финансов, уходит фоновая тревога на тему денег.</p></details>
+  <div class="cc-buy">
+   <div class="price"><s class="old">99 990 ₽</s><b class="new">9 990 ₽</b></div>
+   <button type="button" class="add" data-add="den"><span class="a-off">В корзину</span><span class="a-on">В корзине ✓</span></button>
+  </div>
+ </article><article class="cc tag" data-id="zak" data-price="9990" data-old="49990" data-name="Законы системы">
+  <div class="cc-top"><h3>Законы системы</h3><em class="pct">−80%</em></div>
+  <p class="cc-line">Законы, которые люди нарушают по незнанию и получают проблемы с деньгами, отношениями и здоровьем. И как жить по ним.</p>
+  
+  <details class="more"><summary>Подробнее</summary><p>Курс показывает базовые законы мироздания. Нарушая их по незнанию, люди очень много страдают: большие проблемы с деньгами, с отношениями, со здоровьем. В курсе описаны сами законы и то, как они проявляются в отношениях между мужчиной и женщиной, с родителями, с детьми, с деньгами и большими системами – чтобы жить полноценную классную жизнь.</p></details>
+  <div class="cc-buy">
+   <div class="price"><s class="old">49 990 ₽</s><b class="new">9 990 ₽</b></div>
+   <button type="button" class="add" data-add="zak"><span class="a-off">В корзину</span><span class="a-on">В корзине ✓</span></button>
+  </div>
+ </article><article class="cc tag" data-id="vch" data-price="9990" data-old="49990" data-name="Время чудес">
+  <div class="cc-top"><h3>Время чудес</h3><em class="pct">−80%</em></div>
+  <p class="cc-line">Прорабатываете каждую цель и намерение на Новый год, чтобы путь к ним был лёгким. Курс выходит 3-й год подряд.</p>
+  
+  <details class="more"><summary>Подробнее</summary><p>Курс, благодаря которому можно проработать каждую свою цель и намерение на Новый год. Когда цели проработаны и есть чёткое понимание, чего вы хотите, это приходит в жизнь легко и быстро. Уже 3-й год подряд мы создаём этот предновогодний курс: чтобы было настроение, понимание, куда я хочу прийти в Новом году, и чтобы этот путь был лёгким, кайфовым и волшебным.</p></details>
+  <div class="cc-buy">
+   <div class="price"><s class="old">49 990 ₽</s><b class="new">9 990 ₽</b></div>
+   <button type="button" class="add" data-add="vch"><span class="a-off">В корзину</span><span class="a-on">В корзине ✓</span></button>
+  </div>
+ </article><article class="cc tag" data-id="rez" data-price="24990" data-old="49990" data-name="Результат">
+  <div class="cc-top"><h3>Результат</h3><em class="pct">−50%</em></div>
+  <p class="cc-line">Программа на 8 недель: свобода от прошлого, энергия, путь к своей цели и жизнь без откатов. В каждой неделе задания КПТ, аудиопрактика и сессия ДПДГ 3.0, рядом куратор.</p>
+  
+  
+  <div class="cc-buy">
+   <div class="price"><s class="old">49 990 ₽</s><b class="new">24 990 ₽</b></div>
+   <button type="button" class="add" data-add="rez"><span class="a-off">В корзину</span><span class="a-on">В корзине ✓</span></button>
+  </div>
+ </article><article class="cc tag" data-id="psy" data-price="19990" data-old="119990" data-name="Психосоматика">
+  <div class="cc-top"><h3>Психосоматика</h3><em class="pct">−83%</em></div>
+  <p class="cc-line">Откуда берутся болезни: какие эмоциональные состояния к каким заболеваниям ведут. Вебинар, 4 лекции и групповая терапевтическая сессия.</p>
+  
+  
+  <div class="cc-buy">
+   <div class="price"><s class="old">119 990 ₽</s><b class="new">19 990 ₽</b></div>
+   <button type="button" class="add" data-add="psy"><span class="a-off">В корзину</span><span class="a-on">В корзине ✓</span></button>
+  </div>
+ </article></div>
+  <a class="bridge" id="bridge" href="#lots"><span>Ещё <b data-bridge-n>0&nbsp;₽</b> – и&nbsp;все 12&nbsp;курсов Сапфирового лота ваши на&nbsp;год</span><span class="da" aria-hidden="true">→</span></a>
+ </div>
+</section>
+
+<section id="big" class="big">
+ <div class="wrap">
+  <div class="sec-head"><h2>Большие программы</h2><p class="lead">У них своя цена Чёрной пятницы, в корзину они не входят.</p></div>
+  <div class="grid"><article class="bp tag">
+   <div class="cc-top"><h3>Автомагически, все 5 ключей</h3><em class="pct">−50%</em></div>
+   <p class="cc-line">Курс аудиопрактик для работы с бессознательным на любой запрос: деньги, отношения, здоровье, реализация, новая ветка реальности.</p>
+   <a href="#" class="btn btn-p" data-pay="auto5"><span class="price"><s class="old">199 990 ₽</s><b class="new">99 990 ₽</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  </article><article class="bp tag">
+   <div class="cc-top"><h3>ДПДГ для жизни</h3><em class="pct">−38%</em></div>
+   <p class="cc-line">Осваиваете метод ДПДГ и делаете протоколы себе и близким: супругу, ребёнку, родителю. 6 модулей, куратор рядом, первый протокол на 1-й неделе.</p>
+   <a href="#" class="btn btn-p" data-pay="dpdg"><span class="price"><s class="old">129 990 ₽</s><b class="new">79 990 ₽</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  </article><article class="bp tag">
+   <div class="cc-top"><h3>Оффлайн-тренинг «Перерождение»</h3><em class="pct">−33%</em></div>
+   <p class="cc-line">Полноценное перерождение, работа с тонким планом по выходу из программ (родовых, реинкарнационных, инопланетных, непроявленных) и соединение со своей истинной природной сексуальностью и энергией.</p><p class="bp-meta">Москва, 9 января 2027, 11:00–18:00 МСК.</p>
+   <a href="#" class="btn btn-p" data-pay="pererozhdenie"><span class="price"><s class="old">300 000 ₽</s><b class="new">200 000 ₽</b></span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  </article></div>
+ </div>
+</section>
+
+<section id="gift" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+ <div class="wrap gift">
+  <div class="gcard" aria-hidden="true">
+   <div class="gc-top"><span class="gc-t">Подарочная карта · Анна&nbsp;Саба</span><span class="gc-chip"></span></div>
+   <div class="gc-sum" id="gcSum">9&nbsp;990&nbsp;₽</div>
+  </div>
+  <div>
+   <h2>Подарочная карта</h2>
+   <p class="lead">Купите себе или близкому. Активировать любой курс можно в течение 6 месяцев – по ценам Чёрной пятницы.</p>
+   <div class="noms" id="noms">
+    <button type="button" class="nom on" data-nom="9990">9&nbsp;990</button>
+    <button type="button" class="nom" data-nom="19990">19&nbsp;990</button>
+    <button type="button" class="nom" data-nom="29990">29&nbsp;990</button>
+    <button type="button" class="nom" data-nom="own">Своя сумма</button>
+   </div>
+   <label class="own" id="own"><input type="number" inputmode="numeric" min="1000" step="10" value="" id="ownIn" aria-label="Своя сумма"><span>₽</span></label>
+   <p class="g-line">Картой можно оплатить любой курс и лот.</p>
+   <a href="#" class="btn" data-pay="gift-9990" id="giftBtn">Купить карту<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  </div>
+ </div>
+</section>
+
+<section id="combo">
+ <div class="wrap">
+  <div class="sec-head center"><h2>Что с&nbsp;чем складывается</h2></div>
+  <ul class="combo"><li class="n"><span class="cm-i" aria-hidden="true">✕</span><b>Лот + корзина</b><span class="cm-t">нет, в лоте уже всё</span></li><li class="y"><span class="cm-i" aria-hidden="true">✓</span><b>Лот + большая программа</b><span class="cm-t">да, можно купить отдельно</span></li><li class="y"><span class="cm-i" aria-hidden="true">✓</span><b>Корзина + большая программа</b><span class="cm-t">да, но программа в корзину не входит</span></li><li class="y"><span class="cm-i" aria-hidden="true">✓</span><b>Подарочная карта</b><span class="cm-t">оплачивает всё, как деньги</span></li></ul>
+  <div class="center combo-act"><a class="btn" href="#catalog">Выбрать курсы<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+ </div>
+</section>
+
+<section id="who" style="padding-top:0">
+ <div class="wrap who">
+  <div class="who-ph"><img src="img/anna.webp" alt="Анна Саба" width="1200" height="675"></div>
+  <div>
+   <h2>Анна Таскалиевна&nbsp;Саба <span class="who-role">–&nbsp;врач-психиатр, психотерапевт и сексолог.</span></h2>
+   <p class="who-edu">Медицинское образование и 10+ лет практики.</p>
+   <div class="stats">
+    <div class="stat"><b>7&nbsp;000+</b><span>сессий ДПДГ</span></div>
+    <div class="stat"><b>150+</b><span>обученных специалистов по&nbsp;всей России</span></div>
+    <div class="stat"><b>200&nbsp;000+</b><span>подписчиков</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="fin center" id="final">
+ <div class="wrap">
+  <h2>Цены Чёрной пятницы действуют до 5 декабря</h2>
+  <div class="tm" data-timer id="tm2">
+  <div class="tm-l">До конца акции:</div>
+  <div class="tm-row">
+   <div class="tm-c"><b data-u="d">00</b><span>дни</span></div><s aria-hidden="true">:</s>
+   <div class="tm-c"><b data-u="h">00</b><span>часы</span></div><s aria-hidden="true">:</s>
+   <div class="tm-c"><b data-u="m">00</b><span>минуты</span></div><s aria-hidden="true">:</s>
+   <div class="tm-c"><b data-u="s">00</b><span>секунды</span></div>
+  </div>
+  <div class="tm-end">Акция завершена</div>
+ </div>
+  <a class="btn" href="#catalog">Выбрать курсы<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ </div>
+</section>
+
+<div class="bar" id="bar" aria-live="polite">
+ <div class="b-list" id="bList"><ul id="bItems"></ul></div>
+ <div class="bar-in">
+  <button type="button" class="b-cnt" id="bCnt" aria-expanded="false">В корзине: <span id="bN">0</span></button>
+  <div class="b-sums"><div><small>Сумма</small><s id="bSum"></s></div><div><small>К оплате</small><b id="bPay"></b></div></div>
+  <p class="b-hint" id="bHint"></p>
+  <span class="b-step" id="bStep"></span>
+  <a href="#" class="btn" data-pay="cart">Оформить заказ<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+ </div>
+</div>
+
+<div class="md" id="md" role="dialog" aria-modal="true">
+ <div class="md-box">
+  <button type="button" class="md-x" id="mdX" aria-label="Закрыть">✕</button>
+  <ul class="md-order" id="mdOrder"></ul>
+  <div class="md-total"><span>К оплате</span><b id="mdTotal"></b></div>
+  <form action="" method="post" data-todo="gc-offer" id="mdForm">
+   <input type="hidden" name="order" id="mdKey">
+   <label class="f"><span>Имя</span><input type="text" name="OrderForm[full_name]" autocomplete="name" required></label>
+   <label class="f"><span>Email</span><input type="email" name="OrderForm[email]" autocomplete="email" required></label>
+   <label class="f"><span>Телефон</span><input type="tel" name="OrderForm[phone]" autocomplete="tel" required></label>
+   <label class="c"><input type="checkbox" required><span>Оферта</span></label>
+   <label class="c"><input type="checkbox" required><span>Согласие на&nbsp;обработку персональных данных</span></label>
+   <label class="c"><input type="checkbox"><span>Согласие на&nbsp;рассылки</span></label>
+   <button type="submit" class="btn">Перейти к&nbsp;оплате<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
+  </form>
+ </div>
+</div>
+
+<script>
+(function(){
+var Q=new URLSearchParams(location.search), END=Q.get('p')==='end';
+if(END)document.documentElement.classList.add('p-end');
+var NB=' ';
+function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,NB)+NB+'₽'}
+var HINTS=["Добавьте ещё 1 курс – скидка 10 %", "Добавьте ещё 1 курс – и он будет в подарок", "Добавьте ещё 1 курс – скидка 35 % на все", "Добавьте ещё 1 курс – скидка 40 % на все", "У вас максимальная скидка 40 %"], STEPS=["цена акции", "−10%", "третий в подарок", "−35%", "−40%"], PAY={"sapfir": ["Сапфировый лот", 179990], "brilliant": ["Бриллиантовый лот", 479990], "auto5": ["Автомагически, все 5 ключей", 99990], "dpdg": ["ДПДГ для жизни", 79990], "pererozhdenie": ["Оффлайн-тренинг «Перерождение»", 200000]};
+
+/* ---------- корзина ---------- */
+var cards=[].slice.call(document.querySelectorAll('.cc'));
+var CAT={};cards.forEach(function(c){CAT[c.dataset.id]={id:c.dataset.id,name:c.dataset.name,price:+c.dataset.price,old:+c.dataset.old,el:c}});
+var ORDER=cards.map(function(c){return c.dataset.id});
+function r90(x){x=Math.round(x*100)/100;return Math.floor((x-90)/100)*100+90}
+function calc(ids){var p=ids.map(function(i){return CAT[i].price}),n=p.length,sum=p.reduce(function(a,b){return a+b},0),pay=sum;
+ if(n===2)pay=r90(sum*.9);else if(n===3)pay=sum-Math.min.apply(null,p);else if(n===4)pay=r90(sum*.65);else if(n>=5)pay=r90(sum*.6);
+ return {n:n,sum:sum,pay:pay,step:Math.min(n,5)}}
+window.BFcart={calc:calc,r90:r90};
+var cart=[];
+try{var s=JSON.parse(localStorage.getItem('bf-cart')||'[]');if(Array.isArray(s))cart=s.filter(function(i,k){return CAT[i]&&s.indexOf(i)===k})}catch(e){cart=[]}
+var qc=+Q.get('cart');
+if(qc){cart=ORDER.filter(function(i){return CAT[i].price===9990}).slice(0,qc)}
+function save(){try{localStorage.setItem('bf-cart',JSON.stringify(cart))}catch(e){}}
+function toggle(id){var k=cart.indexOf(id);if(k>=0)cart.splice(k,1);else cart.push(id);save();render()}
+document.querySelectorAll('[data-add]').forEach(function(b){b.addEventListener('click',function(){toggle(b.dataset.add)})});
+var bar=document.getElementById('bar');
+function render(){var r=calc(cart);
+ cards.forEach(function(c){var on=cart.indexOf(c.dataset.id)>=0;c.classList.toggle('in-cart',on);c.querySelector('.add').setAttribute('aria-pressed',on)});
+ document.querySelectorAll('.st').forEach(function(s){var k=+s.dataset.step;s.classList.toggle('done',k<=r.step);s.classList.toggle('cur',k===r.step)});
+ bar.classList.toggle('on',r.n>0);document.body.classList.toggle('has-cart',r.n>0);
+ if(!r.n)bar.classList.remove('open');
+ document.getElementById('bN').textContent=r.n;
+ var sumEl=document.getElementById('bSum');sumEl.textContent=fmt(r.sum);sumEl.parentNode.style.display=r.pay<r.sum?'':'none';
+ document.getElementById('bPay').textContent=fmt(r.pay);
+ if(r.n){document.getElementById('bHint').textContent=HINTS[r.step-1];document.getElementById('bStep').textContent=STEPS[r.step-1]}
+ var bi=document.getElementById('bItems');bi.innerHTML='';
+ cart.forEach(function(id){var li=document.createElement('li');li.innerHTML='<span></span><b></b><button type="button" aria-label="Убрать">✕</button>';
+  li.children[0].textContent=CAT[id].name;li.children[1].textContent=fmt(CAT[id].price);li.children[2].onclick=function(){toggle(id)};bi.appendChild(li)});
+ var N=179990-r.pay, br=document.getElementById('bridge');
+ br.classList.toggle('on',r.n>=4&&N>0);
+ document.querySelectorAll('[data-bridge-n]').forEach(function(e){e.textContent=fmt(N)});
+ var old=bi.parentNode.querySelector('.bridge');if(old)old.remove();
+ if(r.n>=4&&N>0){var c=br.cloneNode(true);c.removeAttribute('id');c.addEventListener('click',function(){bar.classList.remove('open')});var li2=document.createElement('li');li2.style.border='0';li2.appendChild(c);bi.appendChild(li2)}
+ requestAnimationFrame(function(){document.body.style.setProperty('--barh',(bar.querySelector('.bar-in').offsetHeight+12)+'px')});
+}
+document.getElementById('bCnt').addEventListener('click',function(){var o=bar.classList.toggle('open');this.setAttribute('aria-expanded',o)});
+render();
+
+/* ---------- подарочная карта ---------- */
+var gift=9990, giftBtn=document.getElementById('giftBtn'), own=document.getElementById('own'), ownIn=document.getElementById('ownIn');
+function setGift(v,isOwn){gift=v;document.getElementById('gcSum').textContent=fmt(v);giftBtn.dataset.pay=isOwn?'gift-custom':'gift-'+v}
+document.querySelectorAll('.nom').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.nom').forEach(function(x){x.classList.toggle('on',x===b)});
+ var o=b.dataset.nom==='own';own.classList.toggle('on',o);if(!o||+ownIn.value)setGift(o?+ownIn.value:+b.dataset.nom,o);else giftBtn.dataset.pay='gift-custom';if(o)ownIn.focus()})});
+ownIn.addEventListener('input',function(){if(+ownIn.value)setGift(+ownIn.value,true)});
+
+/* ---------- окно оплаты ---------- */
+var md=document.getElementById('md');
+function openPay(key){var items=[],total=0;
+ if(key==='cart'){var r=calc(cart);if(!r.n){location.hash='#catalog';return}cart.forEach(function(id){items.push([CAT[id].name,CAT[id].price])});total=r.pay}
+ else if(key.indexOf('gift')===0){items.push(['Подарочная карта',gift]);total=gift}
+ else if(PAY[key]){items.push(PAY[key]);total=PAY[key][1]}
+ var ul=document.getElementById('mdOrder');ul.innerHTML='';
+ items.forEach(function(it){var li=document.createElement('li');li.innerHTML='<span></span><b></b>';li.children[0].textContent=it[0];li.children[1].textContent=fmt(it[1]);ul.appendChild(li)});
+ document.getElementById('mdTotal').textContent=fmt(total);document.getElementById('mdKey').value=key;
+ md.classList.add('on');document.body.style.overflow='hidden'}
+function closePay(){md.classList.remove('on');document.body.style.overflow=''}
+document.addEventListener('click',function(e){var a=e.target.closest('[data-pay]');if(a){e.preventDefault();openPay(a.dataset.pay)}});
+document.getElementById('mdX').onclick=closePay;md.addEventListener('click',function(e){if(e.target===md)closePay()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePay()});
+document.getElementById('mdForm').addEventListener('submit',function(e){e.preventDefault()});
+if(Q.get('modal'))openPay(Q.get('modal'));
+if(Q.get('open')){document.querySelectorAll('details').forEach(function(d){d.open=true});if(cart.length)bar.classList.add('open')}
+
+/* ---------- таймер: 05.12.2026 23:59:59 МСК (UTC+3) ---------- */
+var DEAD=Date.UTC(2026,11,5,20,59,59);
+function pad(n){return (n<10?'0':'')+n}
+function tick(){var t=Math.max(0,Math.floor((DEAD-Date.now())/1000));
+ document.querySelectorAll('[data-timer]').forEach(function(el){el.classList.toggle('over',t<=0);
+  var d=Math.floor(t/86400),h=Math.floor(t%86400/3600),m=Math.floor(t%3600/60),s=t%60;
+  el.querySelector('[data-u=d]').textContent=pad(d);el.querySelector('[data-u=h]').textContent=pad(h);
+  el.querySelector('[data-u=m]').textContent=pad(m);el.querySelector('[data-u=s]').textContent=pad(s)})}
+tick();setInterval(tick,1000);
+
+/* ---------- витрина первого экрана ---------- */
+var TAGS=[{"n": "Деньги 2.0", "o": "99 990 ₽", "p": "9 990 ₽", "d": "−90%"}, {"n": "Психосоматика", "o": "119 990 ₽", "p": "19 990 ₽", "d": "−83%"}, {"n": "Про это", "o": "49 990 ₽", "p": "9 990 ₽", "d": "−80%"}], vc=document.getElementById('vitCard'), vi=0, dots=document.getElementById('vitDots');
+TAGS.forEach(function(){dots.appendChild(document.createElement('i'))});
+function showTag(i,lit){var t=TAGS[i];vc.classList.remove('lit');
+ document.getElementById('vitName').textContent=t.n;document.getElementById('vitPct').textContent=t.d;
+ document.getElementById('vitOld').textContent=t.o;document.getElementById('vitNew').textContent=t.p;
+ [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)});
+ if(lit)vc.classList.add('lit');else setTimeout(function(){vc.classList.add('lit')},500)}
+showTag(0,END);
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!END&&!reduce)setInterval(function(){vi=(vi+1)%TAGS.length;showTag(vi)},4200);
+vc.parentNode.parentNode.addEventListener('click',function(){vi=(vi+1)%TAGS.length;showTag(vi)});
+/* масштаб витрины под свободное место на телефоне */
+var show=document.querySelector('.hx-show'), vit=document.getElementById('vit'), W0=innerWidth;
+function fit(){vit.style.transform='';var avail=show.clientHeight-28,h=vit.offsetHeight+30;
+ if(innerWidth>=1000){vit.style.visibility='';return}
+ if(avail<90){vit.style.visibility='hidden';return}vit.style.visibility='';
+ if(h>avail)vit.style.transform='scale('+Math.max(.5,avail/h)+')'}
+fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(scrollY<10)fit()});
+addEventListener('resize',function(){if(innerWidth!==W0){W0=innerWidth;fit()}});
+
+/* ---------- ценники загораются при появлении ---------- */
+var tags=[].slice.call(document.querySelectorAll('.tag')).filter(function(t){return t!==vc});
+if(END||reduce||!('IntersectionObserver' in window))tags.forEach(function(t){t.classList.add('lit')});
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('lit');io.unobserve(e.target)}})},{threshold:.35});tags.forEach(function(t){io.observe(t)});
+ setTimeout(function(){tags.forEach(function(t){t.classList.add('lit')})},6000)}
+})();
+</script>
+</body></html>
