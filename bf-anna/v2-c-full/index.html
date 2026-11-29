@@ -616,7 +616,7 @@ html.solo main *{visibility:hidden}
     <p class="eb rv">Чёрная пятница · до&nbsp;5&nbsp;декабря</p>
     <div class="stage" id="stage" aria-hidden="true"><div class="halo"></div><img class="fb" src="img/casket.png" alt=""></div>
     <h1 class="rv">Курсы Анны&nbsp;Саба со&nbsp;скидкой <span class="pct">до&nbsp;90%</span></h1>
-    <p class="sub rv">Чем больше курсов вы&nbsp;берёте, тем дешевле каждый. Третий курс&nbsp;– в&nbsp;подарок.</p>
+    <p class="sub rv">Чем больше курсов вы&nbsp;берёте, тем дешевле&nbsp;каждый.</p>
     <div class="hx-row rv">
       <div class="tm" id="tm" role="timer" aria-live="off">
         <span class="tm-l">До конца акции:</span>
@@ -640,7 +640,7 @@ html.solo main *{visibility:hidden}
     </a>
     <a class="door" href="#courses" data-gem="emerald">
       <span class="slot" aria-hidden="true"><img class="fb" src="img/gem-emerald.png" alt=""></span>
-      <span class="dtx"><span class="dt">Свои курсы на&nbsp;3&nbsp;месяца</span><span class="vh"> – </span><span class="dd">от&nbsp;<b class="new">9&nbsp;990&nbsp;₽</b> за&nbsp;курс, третий в&nbsp;подарок.</span></span>
+      <span class="dtx"><span class="dt">Свои курсы на&nbsp;3&nbsp;месяца</span><span class="vh"> – </span><span class="dd">от&nbsp;<b class="new">9&nbsp;990&nbsp;₽</b> за&nbsp;курс, чем больше курсов, тем больше&nbsp;скидка.</span></span>
       <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
     <a class="door" href="#big" data-gem="ruby">
@@ -666,7 +666,7 @@ html.solo main *{visibility:hidden}
       <ol class="cells" id="cells">
         <li class="cell"><span class="slot2" aria-hidden="true"><img class="fb" src="img/gem-sapphire.png" alt=""></span><span class="cn">1 курс</span><span class="vh"> – </span><span class="cv">цена акции</span></li>
         <li class="cell"><span class="slot2" aria-hidden="true"><img class="fb" src="img/gem-emerald.png" alt=""></span><span class="cn">2 курса</span><span class="vh"> – </span><span class="cv">−10%</span></li>
-        <li class="cell"><span class="slot2" aria-hidden="true"><img class="fb" src="img/gem-ruby.png" alt=""></span><span class="cn">3 курса</span><span class="vh"> – </span><span class="cv">третий в&nbsp;подарок</span></li>
+        <li class="cell"><span class="slot2" aria-hidden="true"><img class="fb" src="img/gem-ruby.png" alt=""></span><span class="cn">3 курса</span><span class="vh"> – </span><span class="cv">−30%</span></li>
         <li class="cell"><span class="slot2" aria-hidden="true"><img class="fb" src="img/gem-topaz.png" alt=""></span><span class="cn">4 курса</span><span class="vh"> – </span><span class="cv">−35%</span></li>
         <li class="cell"><span class="slot2" aria-hidden="true"><img class="fb" src="img/gem-diamond.png" alt=""></span><span class="cn">5 и&nbsp;больше</span><span class="vh"> – </span><span class="cv">−40%</span></li>
       </ol>
@@ -681,7 +681,6 @@ html.solo main *{visibility:hidden}
     </div>
     <canvas id="spark" aria-hidden="true"></canvas>
   </div>
-  <p class="note rv">В подарок идёт самый недорогой из&nbsp;трёх&nbsp;курсов.</p>
   <a class="btn rv" href="#courses">Собрать свои курсы<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </section>
 
@@ -1222,7 +1221,7 @@ window.SND = (function(){
 
 /* ===================== блок «Как растёт скидка» ===================== */
 (function(){
-  const STEPS = [[0,0],[9990,9990],[19980,17890],[29970,19980],[39960,25890],[49950,29890]];
+  const STEPS = [[0,0],[9990,9990],[19980,17890],[29970,20890],[39960,25890],[49950,29890]];
   const cells = [...document.querySelectorAll('.cell')];
   const box = document.getElementById('box');
   const sFull = document.getElementById('sFull'), sPay = document.getElementById('sPay');
@@ -1309,8 +1308,8 @@ var Q=new URLSearchParams(location.search), END=BF.END, RM=BF.RM;
 var NB=' ';
 function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,NB)+NB+'₽'}
 /* тексты и логика – из v1 без изменений (неразрывные пробелы по закону вёрстки) */
-var HINTS=["Добавьте ещё 1 курс – скидка 10 %","Добавьте ещё 1 курс – и он будет в подарок","Добавьте ещё 1 курс – скидка 35 % на все","Добавьте ещё 1 курс – скидка 40 % на все","У вас максимальная скидка 40 %"],
-    STEPS=["цена акции","−10%","третий в подарок","−35%","−40%"],
+var HINTS=["Добавьте ещё 1 курс – скидка 10 %","Добавьте ещё 1 курс – скидка 30 % на все","Добавьте ещё 1 курс – скидка 35 % на все","Добавьте ещё 1 курс – скидка 40 % на все","У вас максимальная скидка 40 %"],
+    STEPS=["цена акции","−10%","−30%","−35%","−40%"],
     PAY={"sapfir":["Сапфировый лот",179990],"brilliant":["Бриллиантовый лот",479990],"auto5":["Автомагически, все 5 ключей",99990],"dpdg":["ДПДГ для жизни",79990],"pererozhdenie":["Оффлайн-тренинг «Перерождение»",200000]};
 
 /* ---------- корзина ---------- */
@@ -1319,7 +1318,7 @@ var CAT={};cards.forEach(function(c){CAT[c.dataset.id]={id:c.dataset.id,name:c.d
 var ORDER=cards.map(function(c){return c.dataset.id});
 function r90(x){x=Math.round(x*100)/100;return Math.floor((x-90)/100)*100+90}
 function calc(ids){var p=ids.map(function(i){return CAT[i].price}),n=p.length,sum=p.reduce(function(a,b){return a+b},0),pay=sum;
- if(n===2)pay=r90(sum*.9);else if(n===3)pay=sum-Math.min.apply(null,p);else if(n===4)pay=r90(sum*.65);else if(n>=5)pay=r90(sum*.6);
+ if(n===2)pay=r90(sum*.9);else if(n===3)pay=r90(sum*.7);else if(n===4)pay=r90(sum*.65);else if(n>=5)pay=r90(sum*.6);
  return {n:n,sum:sum,pay:pay,step:Math.min(n,5)}}
 window.BFcart={calc:calc,r90:r90};
 var cart=[];

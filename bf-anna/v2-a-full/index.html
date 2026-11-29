@@ -601,7 +601,7 @@ body.has-cart main{padding-bottom:var(--barh,140px)}
   <div class="hx-in">
     <p class="kick rise"><i></i><span><span class="nw">Чёрная пятница&nbsp;·</span> <span class="nw">до&nbsp;5&nbsp;декабря</span></span></p>
     <h1 class="rise d1"><span class="l">Курсы Анны&nbsp;Саба</span> <span class="l">со&nbsp;скидкой</span> <span class="l pct">до&nbsp;90%</span></h1>
-    <p class="sub rise d2">Чем больше курсов вы&nbsp;берёте, тем дешевле каждый. Третий курс&nbsp;– в&nbsp;подарок.</p>
+    <p class="sub rise d2">Чем больше курсов вы&nbsp;берёте, тем дешевле&nbsp;каждый.</p>
     <div class="hx-gem rise d3" data-gem="sapphire" data-view="hero" aria-hidden="true"><img class="gem-fallback" src="img/gem-sapphire.png" alt=""></div>
     <div class="timer rise d4" data-end="2026-12-05T23:59:59+03:00">
       <p class="tl">До&nbsp;конца акции:</p>
@@ -629,7 +629,7 @@ body.has-cart main{padding-bottom:var(--barh,140px)}
         <li><a class="door" href="#courses" style="--glow:rgba(30,200,120,.45)" data-snd="gem" data-tone="1">
           <span class="door-gem" data-gem="emerald" data-view="door" aria-hidden="true"><img class="gem-fallback" src="img/gem-emerald.png" alt=""></span>
           <span class="door-t"><h3>Свои курсы на&nbsp;3&nbsp;месяца</h3><span class="dash"> –</span>
-          <p>от&nbsp;9&nbsp;990&nbsp;₽ за&nbsp;курс, третий в&nbsp;подарок.</p></span>
+          <p>от&nbsp;9&nbsp;990&nbsp;₽ за&nbsp;курс, чем больше курсов, тем больше&nbsp;скидка.</p></span>
           <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
         <li><a class="door" href="#big" style="--glow:rgba(230,40,80,.45)" data-snd="gem" data-tone="2">
           <span class="door-gem" data-gem="ruby" data-view="door" aria-hidden="true"><img class="gem-fallback" src="img/gem-ruby.png" alt=""></span>
@@ -670,7 +670,7 @@ body.has-cart main{padding-bottom:var(--barh,140px)}
         <ol class="steps">
           <li data-o="9 990" data-p="9 990"><b>1&nbsp;курс</b><span>цена акции</span></li>
           <li data-o="19 980" data-p="17 890"><b>2&nbsp;курса</b><span>−10%</span></li>
-          <li data-o="29 970" data-p="19 980"><b>3&nbsp;курса</b><span>третий в&nbsp;подарок</span></li>
+          <li data-o="29 970" data-p="20 890"><b>3&nbsp;курса</b><span>−30%</span></li>
           <li data-o="39 960" data-p="25 890"><b>4&nbsp;курса</b><span>−35%</span></li>
           <li data-o="49 950" data-p="29 890"><b>5&nbsp;и&nbsp;больше</b><span>−40%</span></li>
         </ol>
@@ -680,7 +680,6 @@ body.has-cart main{padding-bottom:var(--barh,140px)}
           <div class="t-old x"><small>Без скидки</small><b id="t-old">49&nbsp;950&nbsp;₽</b></div>
           <div class="t-new"><small>К&nbsp;оплате</small><b id="t-new">29&nbsp;890&nbsp;₽</b></div>
         </div>
-        <p class="note">В&nbsp;подарок идёт самый недорогой из&nbsp;трёх&nbsp;курсов.</p>
         <div class="disc-acts">
           <a class="btn" href="#courses" data-snd="gem">Собрать свои курсы</a>
           <a class="btn ghost again" href="#discount" role="button" data-snd="soft">Ещё раз</a>
@@ -1424,8 +1423,8 @@ document.dispatchEvent(new Event('glready'));
 var D=document.documentElement,Q=new URLSearchParams(location.search),PEND=D.classList.contains('pend'),RM=D.classList.contains('rm'),STILLM=PEND||RM;
 var NB=' ';
 function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,NB)+NB+'₽'}
-var HINTS=["Добавьте ещё 1 курс – скидка 10 %","Добавьте ещё 1 курс – и он будет в подарок","Добавьте ещё 1 курс – скидка 35 % на все","Добавьте ещё 1 курс – скидка 40 % на все","У вас максимальная скидка 40 %"].map(function(h){return h.replace(/ (\d) /g,' $1'+NB).replace(/ – /g,NB+'– ').replace(/ %/g,NB+'%').replace(/ (и|на|в) /g,' $1'+NB)}),
- STEPS=["цена акции","−10%","третий в подарок","−35%","−40%"].map(function(s){return s.replace(/ в /,' в'+NB)}),
+var HINTS=["Добавьте ещё 1 курс – скидка 10 %","Добавьте ещё 1 курс – скидка 30 % на все","Добавьте ещё 1 курс – скидка 35 % на все","Добавьте ещё 1 курс – скидка 40 % на все","У вас максимальная скидка 40 %"].map(function(h){return h.replace(/ (\d) /g,' $1'+NB).replace(/ – /g,NB+'– ').replace(/ %/g,NB+'%').replace(/ (и|на|в) /g,' $1'+NB)}),
+ STEPS=["цена акции","−10%","−30%","−35%","−40%"].map(function(s){return s.replace(/ в /,' в'+NB)}),
  PAY={"sapfir":["Сапфировый лот",179990],"brilliant":["Бриллиантовый лот",479990],"auto5":["Автомагически, все 5 ключей",99990],"dpdg":["ДПДГ для жизни",79990],"pererozhdenie":["Оффлайн-тренинг «Перерождение»",200000]};
 function snd(f,a){try{window.Snd&&Snd[f](a)}catch(e){}}
 
@@ -1440,7 +1439,7 @@ var CAT={};cards.forEach(function(c){CAT[c.dataset.id]={id:c.dataset.id,name:c.d
 var ORDER=cards.map(function(c){return c.dataset.id});
 function r90(x){x=Math.round(x*100)/100;return Math.floor((x-90)/100)*100+90}
 function calc(ids){var p=ids.map(function(i){return CAT[i].price}),n=p.length,sum=p.reduce(function(a,b){return a+b},0),pay=sum;
- if(n===2)pay=r90(sum*.9);else if(n===3)pay=sum-Math.min.apply(null,p);else if(n===4)pay=r90(sum*.65);else if(n>=5)pay=r90(sum*.6);
+ if(n===2)pay=r90(sum*.9);else if(n===3)pay=r90(sum*.7);else if(n===4)pay=r90(sum*.65);else if(n>=5)pay=r90(sum*.6);
  return {n:n,sum:sum,pay:pay,step:Math.min(n,5)}}
 window.BFcart={calc:calc,r90:r90};
 var cart=[];

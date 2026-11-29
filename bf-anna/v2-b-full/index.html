@@ -556,7 +556,7 @@ h1 .ac{display:inline-block;padding:0 .06em .08em;margin:0 -.06em;
     <div class="hx-in">
       <p class="over"><span class="dot"></span>Чёрная пятница · до&nbsp;5&nbsp;декабря</p>
       <h1>Курсы Анны&nbsp;Саба <span class="ac">со&nbsp;скидкой до&nbsp;90%</span></h1>
-      <p class="sub">Чем больше курсов вы&nbsp;берёте, тем дешевле каждый. Третий курс&nbsp;– в&nbsp;подарок.</p>
+      <p class="sub">Чем больше курсов вы&nbsp;берёте, тем дешевле&nbsp;каждый.</p>
       <div class="hx-stage" id="heroStage">
         <i class="anc a-em" data-gem="emerald" data-thread="top" data-main="1"></i>
         <i class="anc a-sap" data-gem="sapphire" data-thread="top"></i>
@@ -586,7 +586,7 @@ h1 .ac{display:inline-block;padding:0 .06em .08em;margin:0 -.06em;
       <a class="door" href="#lots" data-k="sap"><span class="slot"><i class="anc" data-gem="sapphire" data-thread="slot"></i></span>
         <span><h3 class="d-t">Всё на&nbsp;год одним&nbsp;пакетом</h3><span class="d-p">12&nbsp;курсов на&nbsp;целый&nbsp;год.</span><span class="d-pr"><span class="nw">От&nbsp;179&nbsp;990&nbsp;₽</span> вместо&nbsp;<s>754&nbsp;870&nbsp;₽</s>.</span></span></a>
       <a class="door" href="#courses" data-k="em"><span class="slot"><i class="anc" data-gem="emerald" data-thread="slot"></i></span>
-        <span><h3 class="d-t">Свои курсы на&nbsp;3&nbsp;месяца</h3><span class="d-p">от&nbsp;9&nbsp;990&nbsp;₽ за&nbsp;курс, третий в&nbsp;подарок.</span></span></a>
+        <span><h3 class="d-t">Свои курсы на&nbsp;3&nbsp;месяца</h3><span class="d-p">от&nbsp;9&nbsp;990&nbsp;₽ за&nbsp;курс, чем больше курсов, тем больше&nbsp;скидка.</span></span></a>
       <a class="door" href="#big" data-k="ruby"><span class="slot"><i class="anc" data-gem="ruby" data-thread="slot"></i></span>
         <span><h3 class="d-t">Большие программы</h3><span class="d-p">обучение методу ДПДГ, тренинг «Перерождение», Автомагически&nbsp;целиком.</span></span></a>
       <a class="door" href="#gift" data-k="top"><span class="slot"><i class="anc" data-gem="topaz" data-thread="slot"></i></span>
@@ -605,7 +605,7 @@ h1 .ac{display:inline-block;padding:0 .06em .08em;margin:0 -.06em;
       <ol class="steps" id="steps">
         <li class="st"><i class="anc" data-gem="emerald" data-thread="garland"></i><b>1&nbsp;курс</b><span>цена акции</span></li>
         <li class="st"><i class="anc" data-gem="sapphire" data-thread="garland"></i><b>2&nbsp;курса</b><span>−10%</span></li>
-        <li class="st"><i class="anc" data-gem="ruby" data-thread="garland"></i><b>3&nbsp;курса</b><span>третий в&nbsp;подарок</span></li>
+        <li class="st"><i class="anc" data-gem="ruby" data-thread="garland"></i><b>3&nbsp;курса</b><span>−30%</span></li>
         <li class="st"><i class="anc" data-gem="topaz" data-thread="garland"></i><b>4&nbsp;курса</b><span>−35%</span></li>
         <li class="st"><i class="anc" data-gem="diamond" data-thread="garland"></i><b>5&nbsp;и&nbsp;больше</b><span>−40%</span></li>
       </ol>
@@ -615,7 +615,6 @@ h1 .ac{display:inline-block;padding:0 .06em .08em;margin:0 -.06em;
       </div>
       <div class="ctrl"><button class="ghost" id="bAdd" type="button">Добавить курс</button><button class="ghost" id="bAgain" type="button" hidden>Ещё раз</button></div>
     </div>
-    <p class="note">В подарок идёт самый недорогой из&nbsp;трёх&nbsp;курсов.</p>
     <div class="cta"><a class="btn" href="#courses">Собрать свои курсы</a></div>
   </div>
 </section>
@@ -1020,7 +1019,7 @@ window.Snd=(function(){
 <script>
 /* ================= блок скидки: логика (работает и без WebGL) ================= */
 window.Disc=(function(){
-  var SUMS=[[9990,9990],[19980,17890],[29970,19980],[39960,25890],[49950,29890]];
+  var SUMS=[[9990,9990],[19980,17890],[29970,20890],[39960,25890],[49950,29890]];
   var END=document.documentElement.classList.contains('p-end'),RM=document.documentElement.classList.contains('rm');
   var panel=document.getElementById('panel'),lis=[].slice.call(document.querySelectorAll('#steps .st')),vOld=document.getElementById('vOld'),vNew=document.getElementById('vNew'),
       sOld=document.getElementById('sumOld'),bAdd=document.getElementById('bAdd'),bAgain=document.getElementById('bAgain');
@@ -1056,7 +1055,7 @@ window.Disc=(function(){
 var Q=new URLSearchParams(location.search), D=document.documentElement, END=Q.get('p')==='end', RM=D.classList.contains('rm'), STILL=END||RM;
 var NB=' ';
 function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,NB)+NB+'₽'}
-var HINTS=["Добавьте ещё 1 курс – скидка 10 %", "Добавьте ещё 1 курс – и он будет в подарок", "Добавьте ещё 1 курс – скидка 35 % на все", "Добавьте ещё 1 курс – скидка 40 % на все", "У вас максимальная скидка 40 %"], STEPS=["цена акции", "−10%", "третий в подарок", "−35%", "−40%"], PAY={"sapfir": ["Сапфировый лот", 179990], "brilliant": ["Бриллиантовый лот", 479990], "auto5": ["Автомагически, все 5 ключей", 99990], "dpdg": ["ДПДГ для жизни", 79990], "pererozhdenie": ["Оффлайн-тренинг «Перерождение»", 200000]};
+var HINTS=["Добавьте ещё 1 курс – скидка 10 %", "Добавьте ещё 1 курс – скидка 30 % на все", "Добавьте ещё 1 курс – скидка 35 % на все", "Добавьте ещё 1 курс – скидка 40 % на все", "У вас максимальная скидка 40 %"], STEPS=["цена акции", "−10%", "−30%", "−35%", "−40%"], PAY={"sapfir": ["Сапфировый лот", 179990], "brilliant": ["Бриллиантовый лот", 479990], "auto5": ["Автомагически, все 5 ключей", 99990], "dpdg": ["ДПДГ для жизни", 79990], "pererozhdenie": ["Оффлайн-тренинг «Перерождение»", 200000]};
 
 /* ---------- корзина ---------- */
 var cards=[].slice.call(document.querySelectorAll('.cc'));
@@ -1064,7 +1063,7 @@ var CAT={};cards.forEach(function(c){CAT[c.dataset.id]={id:c.dataset.id,name:c.d
 var ORDER=cards.map(function(c){return c.dataset.id});
 function r90(x){x=Math.round(x*100)/100;return Math.floor((x-90)/100)*100+90}
 function calc(ids){var p=ids.map(function(i){return CAT[i].price}),n=p.length,sum=p.reduce(function(a,b){return a+b},0),pay=sum;
- if(n===2)pay=r90(sum*.9);else if(n===3)pay=sum-Math.min.apply(null,p);else if(n===4)pay=r90(sum*.65);else if(n>=5)pay=r90(sum*.6);
+ if(n===2)pay=r90(sum*.9);else if(n===3)pay=r90(sum*.7);else if(n===4)pay=r90(sum*.65);else if(n>=5)pay=r90(sum*.6);
  return {n:n,sum:sum,pay:pay,step:Math.min(n,5)}}
 window.BFcart={calc:calc,r90:r90};
 var cart=[];
