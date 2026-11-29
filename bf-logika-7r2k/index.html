@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Чёрная пятница · логика оффера</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap">
+<style>
+:root{--ink:#141414;--grey:#62605e;--line:#dedad5;--mist:#f4f1eb;--coral:#f08f7a;--sun:#f5a623;--ok:#2f8a57;--no:#c0392b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Montserrat',sans-serif;color:var(--ink);background:#fff;line-height:1.5;font-size:16px}
+.wrap{max-width:960px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:28px;line-height:1.2;font-weight:800;margin:8px 0 12px}
+h2{font-size:21px;line-height:1.25;font-weight:800;margin:40px 0 12px;padding-top:16px;border-top:2px solid var(--ink)}
+h3{font-size:17px;font-weight:700;margin:20px 0 8px}
+h1,h2,h3,td,th,.step,.card>b{text-wrap:balance}
+p,li,.note,.q,.warn{text-wrap:pretty}
+@media(min-width:700px){p,li,.note,.q,.warn{text-wrap:balance}}
+p{margin:8px 0}
+.lead{color:var(--grey)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;padding:4px 10px;border-radius:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}
+.card.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.card.mist{background:var(--mist);border-color:var(--mist)}
+.big{font-size:30px;font-weight:800;line-height:1.1}
+s{color:var(--grey)}
+.card.dark s{color:#aaa}
+.pct{display:inline-block;background:var(--coral);color:#fff;font-weight:800;border-radius:4px;padding:1px 7px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+th{font-weight:700;background:var(--mist)}
+td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-items:end;margin:12px 0}
+.step{background:var(--mist);border-radius:8px 8px 0 0;padding:8px 6px;text-align:center;font-size:13px}
+.step b,.step span{display:block}.step b{font-size:18px}
+.step.s1{height:70px}.step.s2{height:95px}.step.s3{height:125px;background:#fbd9d1}.step.s4{height:150px;background:#f7b9aa}.step.s5{height:175px;background:var(--coral);color:#fff}
+.q{border-left:4px solid var(--sun);background:#fff8ea;padding:12px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+.warn{border-left:4px solid var(--no);background:#fdf0ee;padding:12px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+ol.blocks{padding-left:0;list-style:none;counter-reset:b}
+ol.blocks>li{counter-increment:b;position:relative;padding:12px 12px 12px 52px;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+ol.blocks>li::before{content:counter(b);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+ul{padding-left:20px}li{margin:4px 0}
+.note{font-size:13px;color:var(--grey)}
+@media(max-width:520px){h1{font-size:23px}.big{font-size:25px}.step{font-size:11px}.step b{font-size:15px}}
+</style>
+</head>
+<body><div class="wrap">
+
+<span class="tag">Этап 1 · для Евгения</span>
+<h1>Чёрная пятница Анны&nbsp;Саба: логика оффера и&nbsp;лендинга</h1>
+<p class="lead">Всё посчитано по вашим ценам из сообщений 21369–21371. Описания курсов и&nbsp;вёрстка – этап&nbsp;2, после вашего&nbsp;«да».</p>
+
+<h2>1. Итог одной картинкой: четыре двери</h2>
+<p>Человек приходит на лендинг и&nbsp;выбирает одну из четырёх дверей. <b>Двери не&nbsp;складываются между собой</b>, кроме подарочной карты: она работает как&nbsp;деньги.</p>
+<div class="grid">
+ <div class="card dark"><b>Дверь 1. «Хочу всё на&nbsp;год»</b><p>Бриллиантовый или Сапфировый лот. По&nbsp;3&nbsp;места. Самое выгодное в&nbsp;рублях на&nbsp;курс.</p></div>
+ <div class="card"><b>Дверь 2. «Хочу 1–5 курсов»</b><p>Доступ на&nbsp;3&nbsp;месяца по&nbsp;цене Чёрной пятницы. Корзина: чем больше курсов, тем больше скидка, на&nbsp;третьем курсе – «третий в&nbsp;подарок».</p></div>
+ <div class="card"><b>Дверь 3. «Большая программа»</b><p>Перерождение и&nbsp;ДПДГ для жизни. Своя цена, в&nbsp;корзину не&nbsp;входят.</p></div>
+ <div class="card mist"><b>Дверь 4. «Подарить или&nbsp;отложить»</b><p>Подарочная карта. Себе или&nbsp;другому, активация в&nbsp;течение 6&nbsp;месяцев.</p></div>
+</div>
+
+<h2>2. Лоты: суммы и&nbsp;скидка</h2>
+<div class="grid">
+ <div class="card dark">
+  <b>Бриллиантовый лот · год · 3&nbsp;места</b>
+  <p>13 позиций, включая&nbsp;ПКТ</p>
+  <p><s>1&nbsp;204&nbsp;870&nbsp;₽</s> <span class="pct">−51%</span></p>
+  <div class="big">590&nbsp;000&nbsp;₽</div>
+  <p>Экономия <b>614&nbsp;870&nbsp;₽</b></p>
+ </div>
+ <div class="card">
+  <b>Сапфировый лот · год · 3&nbsp;места</b>
+  <p>12 позиций, без&nbsp;ПКТ</p>
+  <p><s>754&nbsp;870&nbsp;₽</s> <span class="pct">−62%</span></p>
+  <div class="big">290&nbsp;000&nbsp;₽</div>
+  <p>Экономия <b>464&nbsp;870&nbsp;₽</b></p>
+ </div>
+</div>
+<div class="scroll"><table>
+<tr><th>Позиция</th><th class="n">Цена</th><th>Бриллиант</th><th>Сапфир</th></tr>
+<tr><td>ПКТ – психолог краткосрочной терапии</td><td class="n">450&nbsp;000</td><td class="ok">да</td><td class="no">нет</td></tr>
+<tr><td>Волшебная женщина</td><td class="n">14&nbsp;990</td><td class="ok">да</td><td class="ok">да</td></tr>
+<tr><td>Автомагически (5 ключей)</td><td class="n">199&nbsp;990</td><td class="ok">да</td><td class="ok">да</td></tr>
+<tr><td>2 оффлайн родовые расстановки</td><td class="n">49&nbsp;980</td><td class="ok">да</td><td class="ok">да</td></tr>
+<tr><td>Про это</td><td class="n">49&nbsp;990</td><td class="ok">да</td><td class="ok">да</td></tr>
+<tr><td>Половое воспитание</td><td class="n">29&nbsp;990</td><td class="ok">да</td><td class="ok">да</td></tr>
+<tr><td>Деньги 2.0</td><td class="n">99&nbsp;990</td><td class="ok">да</td><td class="ok">да</td></tr>
+<tr><td>Законы системы</td><td class="n">49&nbsp;990</td><td class="ok">да</td><td class="ok">да</td></tr>
+<tr><td>Время чудес</td><td class="n">49&nbsp;990</td><td class="ok">да</td><td class="ok">да</td></tr>
+<tr><td>Ассертивность (путь к&nbsp;себе)</td><td class="n">29&nbsp;990</td><td class="ok">да</td><td class="ok">да</td></tr>
+<tr><td>Интенсив Энергия</td><td class="n">9&nbsp;990</td><td class="ok">да</td><td class="ok">да</td></tr>
+<tr><td>Результат</td><td class="n">49&nbsp;990</td><td class="ok">да</td><td class="ok">да</td></tr>
+<tr><td>Психосоматика</td><td class="n">119&nbsp;990</td><td class="ok">да</td><td class="ok">да</td></tr>
+</table></div>
+<p>Разница между лотами <b>300&nbsp;000&nbsp;₽</b>. На&nbsp;лендинге Бриллиант подаётся так: «всё из&nbsp;Сапфира и&nbsp;ПКТ за&nbsp;300&nbsp;000 вместо 450&nbsp;000».</p>
+
+<h2>3. Доступ на 3&nbsp;месяца: цены и&nbsp;скидки</h2>
+<div class="scroll"><table>
+<tr><th>Курс</th><th class="n">Без ЧП</th><th class="n">Цена ЧП</th><th class="n">Скидка</th></tr>
+<tr><td>Волшебная женщина</td><td class="n"><s>14&nbsp;990</s></td><td class="n">9&nbsp;990</td><td class="n">−33%</td></tr>
+<tr><td>Автомагически (5 ключей)</td><td class="n"><s>199&nbsp;990</s></td><td class="n">99&nbsp;990</td><td class="n">−50%</td></tr>
+<tr><td>Автомагически (1 ключ)</td><td class="n">–</td><td class="n">19&nbsp;990</td><td class="n">–</td></tr>
+<tr><td>Оффлайн родовая расстановка&nbsp;(одна)</td><td class="n"><s>24&nbsp;990</s></td><td class="n">19&nbsp;990</td><td class="n">−20%</td></tr>
+<tr><td>Про это</td><td class="n"><s>49&nbsp;990</s></td><td class="n">9&nbsp;990</td><td class="n">−80%</td></tr>
+<tr><td>Половое воспитание</td><td class="n"><s>29&nbsp;990</s></td><td class="n">9&nbsp;990</td><td class="n">−67%</td></tr>
+<tr><td>Деньги 2.0</td><td class="n"><s>99&nbsp;990</s></td><td class="n">9&nbsp;990</td><td class="n">−90%</td></tr>
+<tr><td>Законы системы</td><td class="n"><s>49&nbsp;990</s></td><td class="n">9&nbsp;990</td><td class="n">−80%</td></tr>
+<tr><td>Время чудес</td><td class="n"><s>49&nbsp;990</s></td><td class="n">9&nbsp;990</td><td class="n">−80%</td></tr>
+<tr><td>Результат</td><td class="n"><s>49&nbsp;990</s></td><td class="n">24&nbsp;990</td><td class="n">−50%</td></tr>
+<tr><td>Психосоматика</td><td class="n"><s>119&nbsp;990</s></td><td class="n">19&nbsp;990</td><td class="n">−83%</td></tr>
+<tr><th colspan="4">Дверь 3, вне корзины</th></tr>
+<tr><td>Оффлайн Перерождение</td><td class="n"><s>300&nbsp;000</s></td><td class="n">200&nbsp;000</td><td class="n">−33%</td></tr>
+<tr><td>ДПДГ для жизни</td><td class="n"><s>129&nbsp;990</s></td><td class="n">79&nbsp;990</td><td class="n">−38%</td></tr>
+</table></div>
+
+<h2>4. Корзина и «третий в&nbsp;подарок» – одна лестница</h2>
+<p>Если сделать «2+1» и&nbsp;корзину двумя отдельными акциями, человек спросит: «а&nbsp;можно и&nbsp;то, и&nbsp;другое?». Поэтому <b>«третий в&nbsp;подарок» – это третья ступенька той же корзины</b>. Конфликт исчезает сам.</p>
+<div class="ladder">
+ <div class="step s1"><b>1</b><span>цена&nbsp;ЧП</span></div>
+ <div class="step s2"><b>2</b><span>−10%</span></div>
+ <div class="step s3"><b>3</b><span>подарок</span></div>
+ <div class="step s4"><b>4</b><span>−35%</span></div>
+ <div class="step s5"><b>5+</b><span>−40%</span></div>
+</div>
+<ul>
+<li><b>В подарок идёт самый дешёвый из&nbsp;трёх.</b> Так ваше условие про цену подарка выполняется всегда. Скидка на&nbsp;третьей ступеньке при этом до&nbsp;33%.</li>
+<li>Поэтому четвёртая ступенька ставится −35%, пятая −40%: скидка растёт на&nbsp;каждом шаге при любых ценах. Я&nbsp;проверил это на&nbsp;смешанных корзинах: подарки-«бесплатно» на&nbsp;4 и&nbsp;5 курсах дают провал, проценты – нет.</li>
+<li>Скидка корзины считается от&nbsp;цен Чёрной пятницы.</li>
+</ul>
+<h3>Примеры на настоящих ценах</h3>
+<div class="scroll"><table>
+<tr><th>Корзина</th><th class="n">Сумма ЧП</th><th class="n">К оплате</th></tr>
+<tr><td>Деньги 2.0 + Законы системы</td><td class="n">19&nbsp;980</td><td class="n">17&nbsp;982 (−10%)</td></tr>
+<tr><td>+ Время чудес</td><td class="n">29&nbsp;970</td><td class="n">19&nbsp;980 (третий в&nbsp;подарок)</td></tr>
+<tr><td>Результат + Психосоматика + Про это</td><td class="n">54&nbsp;970</td><td class="n">44&nbsp;980 (Про&nbsp;это в&nbsp;подарок)</td></tr>
+<tr><td>Деньги 2.0 + Законы + Время чудес + Психосоматика</td><td class="n">49&nbsp;960</td><td class="n">32&nbsp;474 (−35%)</td></tr>
+<tr><td>+ Результат</td><td class="n">74&nbsp;950</td><td class="n">44&nbsp;970 (−40%)</td></tr>
+</table></div>
+<p class="note">Копейки округлим до&nbsp;красивых цифр на&nbsp;этапе&nbsp;2, например 17&nbsp;990.</p>
+
+<h2>5. Почему лоты остаются самыми выгодными</h2>
+<div class="warn"><b>Честно о&nbsp;конфликте.</b> По&nbsp;процентам лоты проигрывают: у&nbsp;Сапфира −62%, у&nbsp;Денег&nbsp;2.0 на&nbsp;3&nbsp;месяца −90%. Все курсы Сапфира по&nbsp;одному на&nbsp;3&nbsp;месяца стоят 244&nbsp;890&nbsp;₽, это меньше 290&nbsp;000. Если на&nbsp;лендинге показать лоты процентом, человек решит, что&nbsp;лот хуже.</div>
+<p>Решение, которое я&nbsp;предлагаю: <b>лоты продаются экономией в&nbsp;рублях и&nbsp;годом доступа</b>. Процент у&nbsp;лотов мелким шрифтом.</p>
+<div class="grid">
+ <div class="card"><b>Год против 3&nbsp;месяцев</b><p>Лот даёт доступ на&nbsp;12&nbsp;месяцев, курсы по&nbsp;одному – на&nbsp;3. За&nbsp;3&nbsp;месяца 12&nbsp;курсов не&nbsp;пройти, за&nbsp;год можно.</p></div>
+ <div class="card"><b>Цена за курс</b><p>Сапфир: 290&nbsp;000 / 12&nbsp;позиций = <b>24&nbsp;167&nbsp;₽ за&nbsp;курс на&nbsp;год</b>. В&nbsp;лоте есть Ассертивность и&nbsp;Энергия, которых нет среди доступов на&nbsp;3&nbsp;месяца.</p></div>
+ <div class="card"><b>Мост из корзины</b><p>Когда в&nbsp;корзине от&nbsp;4&nbsp;курсов, под&nbsp;ней строка: «Ещё N&nbsp;₽ – и&nbsp;все 12&nbsp;курсов ваши на&nbsp;год». N считается автоматически.</p></div>
+</div>
+
+<h2>6. Подарочная карта</h2>
+<ul>
+<li>Продаётся по&nbsp;номиналу, <b>своей скидки нет</b>: номиналы 9&nbsp;990, 19&nbsp;990, 29&nbsp;990 и&nbsp;«любая сумма».</li>
+<li>Карта – это деньги. Ею можно оплатить любую дверь, в&nbsp;том числе корзину со&nbsp;скидкой.</li>
+<li>Активация в&nbsp;течение 6&nbsp;месяцев. Предлагаю: <b>карта, купленная в&nbsp;Чёрную пятницу, сохраняет цены Чёрной пятницы</b> все 6&nbsp;месяцев. Это главная причина купить её сейчас.</li>
+</ul>
+
+<h2>7. Что с чем складывается</h2>
+<div class="scroll"><table>
+<tr><th></th><th>Лоты</th><th>Корзина</th><th>Перерождение, ДПДГ</th><th>Карта</th></tr>
+<tr><th>Лоты</th><td>–</td><td class="no">нет, в&nbsp;лоте уже всё</td><td class="ok">можно купить отдельно</td><td class="ok">можно оплатить картой</td></tr>
+<tr><th>Корзина</th><td class="no">нет</td><td>–</td><td class="no">в корзину не&nbsp;входят</td><td class="ok">можно оплатить картой</td></tr>
+<tr><th>Перерождение, ДПДГ</th><td class="ok">да</td><td class="no">нет</td><td>–</td><td class="ok">можно оплатить картой</td></tr>
+</table></div>
+
+<h2>8. Логика лендинга: порядок блоков</h2>
+<ol class="blocks">
+<li><b>Первый экран.</b> Заголовок «Чёрная пятница в&nbsp;школе Анны&nbsp;Саба», таймер до&nbsp;конца акции, кнопка «Выбрать своё». Под ней четыре двери из&nbsp;пункта&nbsp;1 карточками: человек сразу видит, что&nbsp;путей четыре, и&nbsp;тапает свой.</li>
+<li><b>Лоты.</b> Две колонки рядом: Бриллиант и&nbsp;Сапфир. Список курсов галочками, зачёркнутая сумма, экономия рублями, счётчик «осталось мест: 3».</li>
+<li><b>Каталог курсов на 3&nbsp;месяца.</b> Карточка: название, одна строка простыми словами, зачёркнутая цена, цена ЧП, процент, кнопка «В&nbsp;корзину».</li>
+<li><b>Лестница корзины.</b> Липкая панель снизу экрана: сколько курсов, какая ступенька, «добавьте ещё 1&nbsp;курс – и&nbsp;третий в&nbsp;подарок». Человек видит, как&nbsp;растёт скидка, пока кладёт курсы.</li>
+<li><b>Мост к лоту.</b> От 4&nbsp;курсов в&nbsp;корзине: «ещё N&nbsp;₽ – и&nbsp;всё на&nbsp;год».</li>
+<li><b>Большие программы.</b> Перерождение и&nbsp;ДПДГ для жизни отдельным блоком: своя цена, в&nbsp;корзину не&nbsp;входят.</li>
+<li><b>Подарочная карта.</b> Картинка карты, номиналы, «себе или&nbsp;близкому, цены ЧП сохраняются 6&nbsp;месяцев».</li>
+<li><b>Таблица «что с чем складывается».</b> Простая, из&nbsp;пункта&nbsp;7, чтобы не&nbsp;было вопросов в&nbsp;директ.</li>
+<li><b>Отзывы, вопросы и&nbsp;финальная кнопка</b> с&nbsp;таймером.</li>
+</ol>
+
+<h2>9. Вопросы к вам ❓</h2>
+<div class="q"><b>1. Лоты продаём рублями и&nbsp;годом.</b> Согласны продавать лоты экономией в&nbsp;рублях и&nbsp;«годом против 3&nbsp;месяцев»? Альтернатива – менять цены, тогда скажите какие.</div>
+<div class="q"><b>2. Лестница −10% / подарок / −35% / −40%.</b> Подходит? Самый дешёвый из&nbsp;трёх в&nbsp;подарок – так?</div>
+<div class="q"><b>3. Автомагически 5&nbsp;ключей в&nbsp;корзине.</b> Он уже −50% и&nbsp;стоит 99&nbsp;990. Предлагаю не&nbsp;пускать его в&nbsp;корзину, 1&nbsp;ключ пускать.</div>
+<div class="q"><b>4. Ассертивность и&nbsp;Энергия</b> есть только в&nbsp;лотах, в&nbsp;списке на&nbsp;3&nbsp;месяца их&nbsp;нет. Так и&nbsp;задумано?</div>
+<div class="q"><b>5. Подарочная карта сохраняет цены ЧП</b> 6&nbsp;месяцев – да?</div>
+<div class="q"><b>6. Сроки акции:</b> даты начала и&nbsp;конца для&nbsp;таймера.</div>
+<p class="note">Что оплата корзины со&nbsp;ступенчатой скидкой заводится в&nbsp;GetCourse, я&nbsp;ещё не&nbsp;проверял. Проверю на&nbsp;этапе&nbsp;2; если GetCourse так не&nbsp;умеет, корзину посчитает сам лендинг и&nbsp;создаст заказ с&nbsp;готовой ценой.</p>
+
+<script>
+// glue the last 2-3 words of every text block with nbsp so no line ends as a 1-2 word stub
+document.querySelectorAll('p,li,td,th,.q,.warn,.card>b,h1,h2,h3').forEach(function(el){
+ var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,last=null;
+ while(n=w.nextNode()){if(n.nodeValue.trim())last=n}
+ if(!last)return;
+ var t=last.nodeValue.replace(/\s+$/,''),parts=t.split(' ');
+ if(parts.length>=3){var tail=parts.splice(-3).join('\u00a0');parts.push(tail);last.nodeValue=parts.join(' ')}
+ else if(parts.length===2){last.nodeValue=parts.join('\u00a0')}
+});
+</script>
+</div></body></html>
