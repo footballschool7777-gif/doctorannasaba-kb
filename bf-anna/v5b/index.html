@@ -630,8 +630,8 @@ h1 .ac{background:none;color:var(--gold);-webkit-text-fill-color:currentColor;an
 /* каталог: картинки в одном стиле */
 .cc{background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 60%);border-color:rgba(236,201,120,.16)}
 .cc::before{display:none}
-.cc-img{position:relative;margin:-18px -18px 6px;aspect-ratio:16/9;overflow:hidden;background:#05101a}
-.cc-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.cc-img{position:relative;margin:-18px -18px 6px;aspect-ratio:1/1;overflow:hidden;background:#05101a}
+.cc-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .cc-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,11,20,0) 55%,rgba(5,14,22,.85) 100%)}
 @media (hover:hover){.cc:hover .cc-img img{transform:scale(1.035)}}
 .cc[data-id=vzh] .add::after{display:none}
