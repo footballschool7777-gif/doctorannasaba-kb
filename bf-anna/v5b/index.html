@@ -225,6 +225,10 @@ h1 .ac{display:inline-block;padding:0 .06em .08em;margin:0 -.06em;
 .more summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .3s}
 .more[open] summary::after{transform:rotate(-135deg) translate(-2px,0)}
 .more p{color:var(--mute);margin-top:8px;font-size:var(--f5);line-height:1.5}
+.more .sost{margin:10px 0 0;padding:0;list-style:none;font-size:var(--f5);line-height:1.45;color:var(--ink,#f3ece0)}
+.more .sost li{position:relative;padding-left:16px;margin-top:5px;text-wrap:balance}
+.more .sost li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.more .sost-m{color:var(--gold);font-weight:600;margin-top:10px;text-wrap:balance}
 .cc-buy{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
 .cc .price{display:flex;flex-direction:column;line-height:1}
 .cc .price s{font-size:var(--f5);margin-bottom:4px}
@@ -884,7 +888,7 @@ html.js:not(.p-end) img[data-src].ok{opacity:1}
   <div class="cc-img"><img data-src="img/c-vzh.webp" alt="" width="960" height="960" loading="lazy" decoding="async"></div>
   <div class="cc-top"><h3 data-e="6">Волшебная&nbsp;женщина</h3><em class="pct">−33%</em></div>
   <p class="cc-line" data-e="7">Сессия, вебинар и&nbsp;закрытый канал: уходит напряжение «я&nbsp;должна», приходит разрешение получать подарки и&nbsp;заботу.</p>
-  <details class="more"><summary>Подробнее</summary><p data-e="8">Сессия, вебинар и&nbsp;закрытый канал. Уходит напряжение «я&nbsp;должна», появляется спокойное разрешение получать подарки, внимание и&nbsp;заботу.</p></details>
+  <details class="more"><summary>Подробнее</summary><p data-e="8">Сессия, вебинар и&nbsp;закрытый канал. Уходит напряжение «я&nbsp;должна», появляется спокойное разрешение получать подарки, внимание и&nbsp;заботу.</p><ul class="sost"><li>Вебинар «Благодарность, подарки, отношения» в&nbsp;записи</li><li>Групповая расстановочная сессия «Подарки, женственность и&nbsp;магнетизм» в&nbsp;записи</li><li>Закрытый канал&nbsp;курса</li></ul><p class="sost-m">2&nbsp;урока в&nbsp;записи · смотреть в&nbsp;своём&nbsp;темпе</p></details>
   <div class="cc-buy">
    <div class="price"><s>14&nbsp;990&nbsp;₽</s><b>9&nbsp;990&nbsp;₽</b></div>
    <button type="button" class="add" data-add="vzh" aria-pressed="false"><span class="a-off">В&nbsp;корзину</span><span class="a-on">В&nbsp;корзине ✓</span></button>
@@ -907,7 +911,7 @@ html.js:not(.p-end) img[data-src].ok{opacity:1}
    <button type="button" class="key" data-key="Лучшая реальность" role="radio" aria-checked="false">Лучшая реальность</button>
   </div>
   <p class="cc-note a-one" data-e="12">Ключ&nbsp;– одна тема на&nbsp;ваш выбор. Все 5&nbsp;ключей есть в&nbsp;Сапфировом&nbsp;лоте.</p>
-  <details class="more"><summary>Подробнее</summary><p data-e="13">Курс аудиопрактик для&nbsp;работы с&nbsp;бессознательным на&nbsp;любой запрос&nbsp;– деньги, отношения, здоровье, реализация, новая ветка&nbsp;реальности.</p></details>
+  <details class="more"><summary>Подробнее</summary><p data-e="13">Курс аудиопрактик для&nbsp;работы с&nbsp;бессознательным на&nbsp;любой запрос&nbsp;– деньги, отношения, здоровье, реализация, новая ветка&nbsp;реальности.</p><ul class="sost"><li>Ключ 1.&nbsp;Деньги&nbsp;–&nbsp;5&nbsp;практик</li><li>Ключ 2.&nbsp;Здоровье&nbsp;–&nbsp;9&nbsp;практик</li><li>Ключ 3.&nbsp;Психика&nbsp;–&nbsp;5&nbsp;практик</li><li>Ключ 4.&nbsp;Отношения&nbsp;–&nbsp;5&nbsp;практик</li><li>Ключ 5.&nbsp;Ваша лучшая реальность&nbsp;–&nbsp;5&nbsp;практик</li></ul><p class="sost-m">5&nbsp;ключей · 29&nbsp;аудиопрактик · слушать днём и&nbsp;на&nbsp;ночь, в&nbsp;своём&nbsp;темпе</p></details>
   <div class="cc-buy">
    <div class="price"><s id="aOld">40&nbsp;000&nbsp;₽</s><b id="aNew">24&nbsp;990&nbsp;₽</b><span class="per a-all">≈&nbsp;20&nbsp;000&nbsp;₽ за&nbsp;ключ</span></div><p class="ins" id="aIns">или 2&nbsp;083&nbsp;₽ в&nbsp;месяц в&nbsp;рассрочку на&nbsp;год</p>
    <button type="button" class="add" data-add="auto1" aria-pressed="false"><span class="a-off">В&nbsp;корзину</span><span class="a-on">В&nbsp;корзине ✓</span></button>
@@ -917,7 +921,7 @@ html.js:not(.p-end) img[data-src].ok{opacity:1}
   <div class="cc-img"><img data-src="img/c-rod.webp" alt="" width="960" height="960" loading="lazy" decoding="async"></div>
   <div class="cc-top"><h3 data-e="14">Оффлайн родовая&nbsp;расстановка</h3><em class="pct">−20%</em></div>
   <p class="cc-line" data-e="15">Расстановка, которая возвращает силу рода: растёт доход, улучшается здоровье, создаются семьи, рождаются&nbsp;дети.</p>
-  <details class="more"><summary>Подробнее</summary><p data-e="16">Расстановки, которые позволяют активировать всю силу рода и&nbsp;вернуть течение энергии по&nbsp;родовой системе: увеличивается доход, улучшается здоровье, создаются семьи, рождаются&nbsp;дети.</p></details>
+  <details class="more"><summary>Подробнее</summary><p data-e="16">Расстановки, которые позволяют активировать всю силу рода и&nbsp;вернуть течение энергии по&nbsp;родовой системе: увеличивается доход, улучшается здоровье, создаются семьи, рождаются&nbsp;дети.</p><ul class="sost"><li>Групповая расстановка с&nbsp;Анной&nbsp;Саба</li><li>Как&nbsp;семейная история влияет на&nbsp;отношения, деньги, здоровье и&nbsp;самооценку</li></ul><p class="sost-m">1&nbsp;день, 20&nbsp;декабря · Москва,&nbsp;офлайн</p></details>
   <div class="cc-buy">
    <div class="price"><s>24&nbsp;990&nbsp;₽</s><b>19&nbsp;990&nbsp;₽</b></div>
    <button type="button" class="add" data-add="rod" aria-pressed="false"><span class="a-off">В&nbsp;корзину</span><span class="a-on">В&nbsp;корзине ✓</span></button>
@@ -927,7 +931,7 @@ html.js:not(.p-end) img[data-src].ok{opacity:1}
   <div class="cc-img"><img data-src="img/c-proeto.webp" alt="" width="960" height="960" loading="lazy" decoding="async"></div>
   <div class="cc-top"><h3 data-e="17">Про&nbsp;это</h3><em class="pct">−80%</em></div>
   <p class="cc-line" data-e="18">Курс о&nbsp;вашей интимной жизни с&nbsp;заданиями от&nbsp;ведущих врачей-сексологов.</p>
-  <details class="more"><summary>Подробнее</summary><p data-e="19">Курс для&nbsp;работы со&nbsp;своей интимной сферой с&nbsp;экспертными заданиями от&nbsp;ведущих врачей-сексологов, для&nbsp;исцеления вопросов сексуальной&nbsp;жизни.</p></details>
+  <details class="more"><summary>Подробнее</summary><p data-e="19">Курс для&nbsp;работы со&nbsp;своей интимной сферой с&nbsp;экспертными заданиями от&nbsp;ведущих врачей-сексологов, для&nbsp;исцеления вопросов сексуальной&nbsp;жизни.</p><ul class="sost"><li>Вебинар «PRO&nbsp;ЭТО»</li><li>Сессия ДПДГ&nbsp;3.0</li><li>Сессия в&nbsp;методе легализации&nbsp;правды</li><li>Гипнотерапия для&nbsp;мужчины и&nbsp;для&nbsp;женщины</li></ul><p class="sost-m">5&nbsp;уроков в&nbsp;записи · смотреть в&nbsp;своём&nbsp;темпе</p></details>
   <div class="cc-buy">
    <div class="price"><s>49&nbsp;990&nbsp;₽</s><b>9&nbsp;990&nbsp;₽</b></div>
    <button type="button" class="add" data-add="proeto" aria-pressed="false"><span class="a-off">В&nbsp;корзину</span><span class="a-on">В&nbsp;корзине ✓</span></button>
@@ -937,7 +941,7 @@ html.js:not(.p-end) img[data-src].ok{opacity:1}
   <div class="cc-img"><img data-src="img/c-pol.webp" alt="" width="960" height="960" loading="lazy" decoding="async"></div>
   <div class="cc-top"><h3 data-e="20">Половое воспитание для&nbsp;родителей и&nbsp;детей</h3><em class="pct">−67%</em></div>
   <p class="cc-line" data-e="21">Курс для&nbsp;родителей: какими словами говорить с&nbsp;ребёнком о&nbsp;теле в&nbsp;его возрасте. Это вклад в&nbsp;его&nbsp;безопасность.</p>
-  <details class="more"><summary>Подробнее</summary><p data-e="22">Курс о&nbsp;половом воспитании, который проходят родители. В&nbsp;зависимости от&nbsp;возраста ребёнка вы&nbsp;знаете, как&nbsp;и&nbsp;какими словами с&nbsp;ним разговаривать, чтобы он&nbsp;был грамотен в&nbsp;вопросах полового просвещения. Такие дети неинтересны преступникам&nbsp;– это вклад в&nbsp;базовую безопасность вашего&nbsp;ребёнка.</p></details>
+  <details class="more"><summary>Подробнее</summary><p data-e="22">Курс о&nbsp;половом воспитании, который проходят родители. В&nbsp;зависимости от&nbsp;возраста ребёнка вы&nbsp;знаете, как&nbsp;и&nbsp;какими словами с&nbsp;ним разговаривать, чтобы он&nbsp;был грамотен в&nbsp;вопросах полового просвещения. Такие дети неинтересны преступникам&nbsp;– это вклад в&nbsp;базовую безопасность вашего&nbsp;ребёнка.</p><ul class="sost"><li>Вступление&nbsp;–&nbsp;3&nbsp;урока</li><li>Ребёнок 0–3&nbsp;года&nbsp;–&nbsp;3&nbsp;урока</li><li>Ребёнок 3–7&nbsp;лет&nbsp;–&nbsp;7&nbsp;уроков</li><li>Ребёнок 7–13&nbsp;лет&nbsp;–&nbsp;7&nbsp;уроков</li><li>Подросток 13–18&nbsp;лет&nbsp;–&nbsp;10&nbsp;уроков</li><li>Взгляд отца&nbsp;–&nbsp;5&nbsp;уроков</li></ul><p class="sost-m">6&nbsp;модулей · 35&nbsp;уроков · методички «Что&nbsp;делать, если…» и&nbsp;бонусы</p></details>
   <div class="cc-buy">
    <div class="price"><s>29&nbsp;990&nbsp;₽</s><b>9&nbsp;990&nbsp;₽</b></div>
    <button type="button" class="add" data-add="pol" aria-pressed="false"><span class="a-off">В&nbsp;корзину</span><span class="a-on">В&nbsp;корзине ✓</span></button>
@@ -947,7 +951,7 @@ html.js:not(.p-end) img[data-src].ok{opacity:1}
   <div class="cc-img"><img data-src="img/c-den.webp" alt="" width="960" height="960" loading="lazy" decoding="async"></div>
   <div class="cc-top"><h3 data-e="23">Деньги&nbsp;2.0</h3><em class="pct">−90%</em></div>
   <p class="cc-line" data-e="24">Курс по&nbsp;расширению финансовой ёмкости: прорабатываете денежные блоки, и&nbsp;деньги перестают&nbsp;пугать.</p>
-  <details class="more"><summary>Подробнее</summary><p data-e="25">Курс по&nbsp;расширению финансовой ёмкости. Работа с&nbsp;психикой, чтобы деньги не&nbsp;пугали, а&nbsp;воспринимались положительно и&nbsp;естественно. Прорабатываются все&nbsp;денежные блоки. Курс построен из&nbsp;заданий когнитивно-поведенческой терапии, в&nbsp;нём есть сессии ДПДГ, расстановочные сессии и&nbsp;аудиопрактики. Из&nbsp;отзывов: поездки на&nbsp;Мальдивы после курса, рост дохода, расслабление в&nbsp;сфере финансов, уходит фоновая тревога на&nbsp;тему&nbsp;денег.</p></details>
+  <details class="more"><summary>Подробнее</summary><p data-e="25">Курс по&nbsp;расширению финансовой ёмкости. Работа с&nbsp;психикой, чтобы деньги не&nbsp;пугали, а&nbsp;воспринимались положительно и&nbsp;естественно. Прорабатываются все&nbsp;денежные блоки. Курс построен из&nbsp;заданий когнитивно-поведенческой терапии, в&nbsp;нём есть сессии ДПДГ, расстановочные сессии и&nbsp;аудиопрактики. Из&nbsp;отзывов: поездки на&nbsp;Мальдивы после курса, рост дохода, расслабление в&nbsp;сфере финансов, уходит фоновая тревога на&nbsp;тему&nbsp;денег.</p><ul class="sost"><li>Вебинар «Деньги 2.0» с&nbsp;заданием</li><li>Сессия ДПДГ 3.0&nbsp;«Деньги&nbsp;2.0»</li><li>Сессия по&nbsp;методу легализации&nbsp;правды</li><li>Сессия «Про&nbsp;деньги»</li><li>Гипнотерапия</li></ul><p class="sost-m">7&nbsp;уроков в&nbsp;записи · закрытый чат&nbsp;курса</p></details>
   <div class="cc-buy">
    <div class="price"><s>99&nbsp;990&nbsp;₽</s><b>9&nbsp;990&nbsp;₽</b></div>
    <button type="button" class="add" data-add="den" aria-pressed="false"><span class="a-off">В&nbsp;корзину</span><span class="a-on">В&nbsp;корзине ✓</span></button>
@@ -957,7 +961,7 @@ html.js:not(.p-end) img[data-src].ok{opacity:1}
   <div class="cc-img"><img data-src="img/c-zak.webp" alt="" width="960" height="960" loading="lazy" decoding="async"></div>
   <div class="cc-top"><h3 data-e="26">Законы&nbsp;системы</h3><em class="pct">−80%</em></div>
   <p class="cc-line" data-e="27">Базовые законы мироздания, которые люди нарушают по&nbsp;незнанию, и&nbsp;как&nbsp;жить по&nbsp;ним в&nbsp;отношениях и&nbsp;с&nbsp;деньгами.</p>
-  <details class="more"><summary>Подробнее</summary><p data-e="28">Курс показывает базовые законы мироздания. Нарушая их&nbsp;по&nbsp;незнанию, люди очень много страдают: большие проблемы с&nbsp;деньгами, с&nbsp;отношениями, со&nbsp;здоровьем. В&nbsp;курсе описаны сами законы и&nbsp;то, как&nbsp;они проявляются в&nbsp;отношениях между мужчиной и&nbsp;женщиной, с&nbsp;родителями, с&nbsp;детьми, с&nbsp;деньгами и&nbsp;большими системами&nbsp;– чтобы жить полноценную классную&nbsp;жизнь.</p></details>
+  <details class="more"><summary>Подробнее</summary><p data-e="28">Курс показывает базовые законы мироздания. Нарушая их&nbsp;по&nbsp;незнанию, люди очень много страдают: большие проблемы с&nbsp;деньгами, с&nbsp;отношениями, со&nbsp;здоровьем. В&nbsp;курсе описаны сами законы и&nbsp;то, как&nbsp;они проявляются в&nbsp;отношениях между мужчиной и&nbsp;женщиной, с&nbsp;родителями, с&nbsp;детьми, с&nbsp;деньгами и&nbsp;большими системами&nbsp;– чтобы жить полноценную классную&nbsp;жизнь.</p><ul class="sost"><li>Модуль 1.&nbsp;Отношения с&nbsp;родителями, детьми и&nbsp;партнёрами&nbsp;–&nbsp;5&nbsp;уроков</li><li>Модуль 2.&nbsp;Как&nbsp;система запускает болезнь и&nbsp;как&nbsp;её остановить&nbsp;–&nbsp;4&nbsp;урока</li><li>Модуль 3.&nbsp;Деньги, долги, наследство и&nbsp;большие системы&nbsp;–&nbsp;5&nbsp;уроков</li><li>Гипнотерапия&nbsp;–&nbsp;6&nbsp;практик</li><li>Терапевтическая сессия и&nbsp;2&nbsp;практики</li><li>Пробный блок&nbsp;–&nbsp;5&nbsp;уроков</li></ul><p class="sost-m">3&nbsp;модуля · 28&nbsp;уроков в&nbsp;записи · в&nbsp;своём&nbsp;темпе</p></details>
   <div class="cc-buy">
    <div class="price"><s>49&nbsp;990&nbsp;₽</s><b>9&nbsp;990&nbsp;₽</b></div>
    <button type="button" class="add" data-add="zak" aria-pressed="false"><span class="a-off">В&nbsp;корзину</span><span class="a-on">В&nbsp;корзине ✓</span></button>
@@ -967,7 +971,7 @@ html.js:not(.p-end) img[data-src].ok{opacity:1}
   <div class="cc-img"><img data-src="img/c-vch.webp" alt="" width="960" height="960" loading="lazy" decoding="async"></div>
   <div class="cc-top"><h3 data-e="29">Время&nbsp;чудес</h3><em class="pct">−80%</em></div>
   <p class="cc-line" data-e="30">Предновогодний курс: прорабатываете каждую цель на&nbsp;Новый год, чтобы путь к&nbsp;ней был&nbsp;лёгким.</p>
-  <details class="more"><summary>Подробнее</summary><p data-e="31">Курс, благодаря которому можно проработать каждую свою цель и&nbsp;намерение на&nbsp;Новый год. Когда цели проработаны и&nbsp;есть чёткое понимание, чего вы&nbsp;хотите, это приходит в&nbsp;жизнь легко и&nbsp;быстро. Уже <span class="nw">3-й</span> год подряд мы&nbsp;создаём этот предновогодний курс: чтобы было настроение, понимание, куда я&nbsp;хочу прийти в&nbsp;Новом году, и&nbsp;чтобы этот путь был лёгким, кайфовым и&nbsp;волшебным.</p></details>
+  <details class="more"><summary>Подробнее</summary><p data-e="31">Курс, благодаря которому можно проработать каждую свою цель и&nbsp;намерение на&nbsp;Новый год. Когда цели проработаны и&nbsp;есть чёткое понимание, чего вы&nbsp;хотите, это приходит в&nbsp;жизнь легко и&nbsp;быстро. Уже <span class="nw">3-й</span> год подряд мы&nbsp;создаём этот предновогодний курс: чтобы было настроение, понимание, куда я&nbsp;хочу прийти в&nbsp;Новом году, и&nbsp;чтобы этот путь был лёгким, кайфовым и&nbsp;волшебным.</p><ul class="sost"><li>Сессия ДПДГ&nbsp;3.0</li><li>Расстановочная сессия «Мечты&nbsp;сбываются»</li><li>Гипнотерапия «Мечты&nbsp;сбываются»</li></ul><p class="sost-m">4&nbsp;урока в&nbsp;записи · смотреть в&nbsp;своём&nbsp;темпе</p></details>
   <div class="cc-buy">
    <div class="price"><s>49&nbsp;990&nbsp;₽</s><b>9&nbsp;990&nbsp;₽</b></div>
    <button type="button" class="add" data-add="vch" aria-pressed="false"><span class="a-off">В&nbsp;корзину</span><span class="a-on">В&nbsp;корзине ✓</span></button>
@@ -977,7 +981,7 @@ html.js:not(.p-end) img[data-src].ok{opacity:1}
   <div class="cc-img"><img data-src="img/c-rez.webp" alt="" width="960" height="960" loading="lazy" decoding="async"></div>
   <div class="cc-top"><h3 data-e="32">Результат</h3><em class="pct">−50%</em></div>
   <p class="cc-line" data-e="33">Программа на&nbsp;8&nbsp;недель: свобода от&nbsp;прошлого, энергия и&nbsp;путь к&nbsp;своей цели без&nbsp;откатов, рядом&nbsp;куратор.</p>
-  <details class="more"><summary>Подробнее</summary><p data-e="34">Программа на&nbsp;8&nbsp;недель: свобода от&nbsp;прошлого, энергия, путь к&nbsp;своей цели и&nbsp;жизнь без&nbsp;откатов. В&nbsp;каждой неделе задания КПТ, аудиопрактика и&nbsp;сессия ДПДГ 3.0, рядом&nbsp;куратор.</p></details>
+  <details class="more"><summary>Подробнее</summary><p data-e="34">Программа на&nbsp;8&nbsp;недель: свобода от&nbsp;прошлого, энергия, путь к&nbsp;своей цели и&nbsp;жизнь без&nbsp;откатов. В&nbsp;каждой неделе задания КПТ, аудиопрактика и&nbsp;сессия ДПДГ 3.0, рядом&nbsp;куратор.</p><ul class="sost"><li>Модуль 0.&nbsp;Как&nbsp;проходить, вводная встреча и&nbsp;бонус: расстановка на&nbsp;ваш&nbsp;запрос</li><li>Модуль 1.&nbsp;Свобода от&nbsp;прошлого</li><li>Модуль 2.&nbsp;Энергия и&nbsp;счастье</li><li>Модуль 3.&nbsp;Как&nbsp;получать&nbsp;желаемое</li><li>Модуль 4.&nbsp;Жизнь без&nbsp;откатов</li></ul><p class="sost-m">8&nbsp;недель · 5&nbsp;модулей по&nbsp;4&nbsp;урока · в&nbsp;каждом задания КПТ, аудиопрактика и&nbsp;сессия ДПДГ&nbsp;3.0</p></details>
   <div class="cc-buy">
    <div class="price"><s>49&nbsp;990&nbsp;₽</s><b>24&nbsp;990&nbsp;₽</b></div><p class="ins">или 2&nbsp;083&nbsp;₽ в&nbsp;месяц в&nbsp;рассрочку на&nbsp;год</p>
    <button type="button" class="add" data-add="rez" aria-pressed="false"><span class="a-off">В&nbsp;корзину</span><span class="a-on">В&nbsp;корзине ✓</span></button>
@@ -987,7 +991,7 @@ html.js:not(.p-end) img[data-src].ok{opacity:1}
   <div class="cc-img"><img data-src="img/c-psy.webp" alt="" width="960" height="960" loading="lazy" decoding="async"></div>
   <div class="cc-top"><h3 data-e="35">Психосоматика</h3><em class="pct">−83%</em></div>
   <p class="cc-line" data-e="36">Какие эмоциональные состояния ведут к&nbsp;каким болезням. Вебинар, 4&nbsp;лекции и&nbsp;групповая терапевтическая&nbsp;сессия.</p>
-  <details class="more"><summary>Подробнее</summary><p data-e="37">Откуда берутся болезни: какие эмоциональные состояния к&nbsp;каким заболеваниям ведут. Вебинар, 4&nbsp;лекции и&nbsp;групповая терапевтическая&nbsp;сессия.</p></details>
+  <details class="more"><summary>Подробнее</summary><p data-e="37">Откуда берутся болезни: какие эмоциональные состояния к&nbsp;каким заболеваниям ведут. Вебинар, 4&nbsp;лекции и&nbsp;групповая терапевтическая&nbsp;сессия.</p><ul class="sost"><li>Лекция 1.&nbsp;Конфликт&nbsp;территории</li><li>Лекция 2.&nbsp;Конфликт&nbsp;«куска»</li><li>Лекция 3.&nbsp;Конфликт&nbsp;обесценивания</li><li>Лекция 4.&nbsp;Итоговая&nbsp;встреча</li><li>Групповая терапевтическая&nbsp;сессия</li><li>Материалы к&nbsp;лекциям</li></ul><p class="sost-m">4&nbsp;лекции и&nbsp;сессия в&nbsp;записи · в&nbsp;своём&nbsp;темпе</p></details>
   <div class="cc-buy">
    <div class="price"><s>119&nbsp;990&nbsp;₽</s><b>19&nbsp;990&nbsp;₽</b></div>
    <button type="button" class="add" data-add="psy" aria-pressed="false"><span class="a-off">В&nbsp;корзину</span><span class="a-on">В&nbsp;корзине ✓</span></button>
@@ -997,7 +1001,7 @@ html.js:not(.p-end) img[data-src].ok{opacity:1}
   <div class="cc-img"><img data-src="img/c-dpdg.webp" alt="" width="960" height="960" loading="lazy" decoding="async"></div>
   <div class="cc-top"><h3 data-e="38">ДПДГ для&nbsp;жизни</h3><em class="pct">−38%</em></div>
   <p class="cc-line" data-e="39">Осваиваете метод ДПДГ и&nbsp;делаете протоколы себе и&nbsp;близким. 6&nbsp;модулей, первый протокол на&nbsp;<span class="nw">1-й</span>&nbsp;неделе.</p>
-  <details class="more"><summary>Подробнее</summary><p data-e="40">Осваиваете метод ДПДГ и&nbsp;делаете протоколы себе и&nbsp;близким: супругу, ребёнку, родителю. 6&nbsp;модулей, куратор рядом, первый протокол на&nbsp;<span class="nw">1-й</span>&nbsp;неделе.</p></details>
+  <details class="more"><summary>Подробнее</summary><p data-e="40">Осваиваете метод ДПДГ и&nbsp;делаете протоколы себе и&nbsp;близким: супругу, ребёнку, родителю. 6&nbsp;модулей, куратор рядом, первый протокол на&nbsp;<span class="nw">1-й</span>&nbsp;неделе.</p><ul class="sost"><li>Бонус-лекция: основы&nbsp;метода</li><li>Модули 1–2.&nbsp;Как&nbsp;снять стресс себе и&nbsp;близким</li><li>Модуль 3.&nbsp;8-фазный&nbsp;протокол</li><li>Модуль 4.&nbsp;Слепой&nbsp;протокол</li><li>Модуль 5.&nbsp;Острое&nbsp;горе</li><li>Модуль 6.&nbsp;Работа с&nbsp;детьми</li></ul><p class="sost-m">6&nbsp;модулей в&nbsp;записи · 1&nbsp;месяц, 3–4&nbsp;часа в&nbsp;неделю · практика с&nbsp;куратором</p></details>
   <div class="cc-buy">
    <div class="price"><s>129&nbsp;990&nbsp;₽</s><b>79&nbsp;990&nbsp;₽</b></div><p class="ins">или 6&nbsp;666&nbsp;₽ в&nbsp;месяц в&nbsp;рассрочку на&nbsp;год</p>
    <button type="button" class="add" data-add="dpdg" aria-pressed="false"><span class="a-off">В&nbsp;корзину</span><span class="a-on">В&nbsp;корзине ✓</span></button>
@@ -1008,7 +1012,7 @@ html.js:not(.p-end) img[data-src].ok{opacity:1}
   <div class="cc-top"><h3 data-e="41">Оффлайн-тренинг «Перерождение»</h3><em class="pct">−33%</em></div>
   <p class="cc-line" data-e="42">Выход из&nbsp;родовых и&nbsp;других программ и&nbsp;соединение со&nbsp;своей природной сексуальностью и&nbsp;энергией.</p>
   <p class="cc-note" data-e="43">Москва, 9&nbsp;января 2027, 11:00–18:00&nbsp;МСК.</p>
-  <details class="more"><summary>Подробнее</summary><p data-e="44">Полноценное перерождение, работа с&nbsp;тонким планом по&nbsp;выходу из&nbsp;программ (родовых, реинкарнационных, инопланетных, непроявленных) и&nbsp;соединение со&nbsp;своей истинной природной сексуальностью и&nbsp;энергией.</p></details>
+  <details class="more"><summary>Подробнее</summary><p data-e="44">Полноценное перерождение, работа с&nbsp;тонким планом по&nbsp;выходу из&nbsp;программ (родовых, реинкарнационных, инопланетных, непроявленных) и&nbsp;соединение со&nbsp;своей истинной природной сексуальностью и&nbsp;энергией.</p><ul class="sost"><li>Оффлайн-тренинг с&nbsp;Анной&nbsp;Саба</li><li>Москва, 9&nbsp;января&nbsp;2027</li></ul><p class="sost-m">1&nbsp;день, 11:00–18:00 МСК ·&nbsp;офлайн</p></details>
   <div class="cc-buy">
    <div class="price"><s>300&nbsp;000&nbsp;₽</s><b>200&nbsp;000&nbsp;₽</b></div><p class="ins">или 16&nbsp;667&nbsp;₽ в&nbsp;месяц в&nbsp;рассрочку на&nbsp;год</p>
    <button type="button" class="add" data-add="pererozhdenie" aria-pressed="false"><span class="a-off">В&nbsp;корзину</span><span class="a-on">В&nbsp;корзине ✓</span></button>
