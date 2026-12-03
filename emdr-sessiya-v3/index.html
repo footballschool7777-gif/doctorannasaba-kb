@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Онлайн-сессия EMDR · Анна Саба</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<style>
+/* =====================================================================
+   EMDR ONLINE SESSION · base style (efir practicum 1-4)
+   One base sheet. Every format below is marked "FORMAT f-…".
+   Rules: text ≥26px, text ≥120px from the edges, accents teal / yellow,
+   loops start only on .slide.active, static frame is complete.
+   ===================================================================== */
+
+/* ---------- TOKENS (efir4 palette) ---------- */
+:root {
+    --white: #fff; --mist: #f3f6f5; --teal: #0d5c58; --teal-2: #3d8580; --teal-3: #a9c7c4;
+    --ink: #16211f; --grey: #5b6866; --line: #d9e2e0; --sun: #f3c64d; --coral: #f08f7a;
+    --coral-ink: #c4553d; --dk: #0b3f3c;
+    --pad-x: 128px; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --fb: 'Manrope', sans-serif;
+    --stage-bg: #0b1514; --slide-bg: #ffffff;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---------- DECK STAGE + ENGINE UI (ported from efir4) ---------- */
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--stage-bg); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--slide-bg); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg); }
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+.progress { position: fixed; left: 0; top: 0; height: 3px; background: var(--teal); z-index: 1000; transition: width 0.4s var(--ease); }
+.deck-controls { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 1000; display: flex; align-items: center; gap: 14px; padding: 10px 18px; border-radius: 999px; background: rgba(13, 92, 88, 0.85); color: #fff; font-family: var(--fb); font-weight: 600; font-size: 14px; opacity: 0; transition: opacity 0.3s; }
+.deck-viewport:hover ~ .deck-controls, .deck-controls:hover { opacity: 1; }
+.edit-hotzone { position: fixed; top: 0; left: 0; width: 80px; height: 80px; z-index: 10000; cursor: pointer; }
+.edit-toggle { position: fixed; top: 16px; left: 16px; z-index: 10001; width: 48px; height: 48px; border-radius: 50%; border: none; background: var(--teal); color: #fff; font-size: 20px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+#ebar { position: fixed; right: 16px; top: 16px; z-index: 10002; display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 14px; background: rgba(22, 33, 31, 0.85); font-family: var(--fb); font-weight: 600; font-size: 14px; color: #fff; }
+#ebar button { padding: 10px 16px; border: 0; border-radius: 10px; background: var(--teal); color: #fff; font-family: var(--fb); font-weight: 700; font-size: 14px; cursor: pointer; }
+html.viewer .edit-hotzone, html.viewer .edit-toggle, html.viewer #ebar { display: none !important; }
+[contenteditable="true"] .t:hover { outline: 2px dashed var(--teal-3); outline-offset: 4px; }
+/* ?all: slides stacked for checks */
+body.all, html.all { overflow: auto; height: auto; }
+body.all .deck-viewport { position: static; overflow: visible; }
+body.all .deck-stage { position: relative; height: auto; overflow: visible; }
+body.all .slide { position: relative; visibility: visible; opacity: 1; }
+body.all .deck-controls, body.all .edit-hotzone, body.all .edit-toggle { display: none; }
+body.all * { transition: none !important; animation: none !important; }
+@media print { .deck-controls { display: none !important; } }
+
+/* ---------- TYPOGRAPHY ---------- */
+.slide { font-family: var(--fb); color: var(--ink); }
+.t { text-wrap: balance; }
+.h { font-weight: 800; font-size: 72px; line-height: 1.08; letter-spacing: -0.025em; color: var(--ink); }
+.lc { display: block; text-transform: lowercase; }          /* JSON caps → sentence case */
+.lc::first-letter { text-transform: uppercase; }
+.lead { font-weight: 500; font-size: 40px; line-height: 1.38; color: var(--grey); }
+.sub { font-weight: 700; font-size: 38px; line-height: 1.3; color: var(--teal); }
+.ac { color: var(--teal); }                                  /* teal accent */
+.mk { color: var(--ink); font-weight: 700; background: linear-gradient(transparent 58%, rgba(243, 198, 77, 0.65) 58%, rgba(243, 198, 77, 0.65) 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.co { color: var(--coral-ink); font-weight: 700; }           /* coral: what goes wrong */
+.col { position: relative; z-index: 2; }
+.nw { white-space: nowrap; }
+
+/* ---------- REVEAL (efir .r + .d1…d6) ---------- */
+.r { opacity: 0; transform: translateY(18px); transition: opacity 0.45s var(--ease), transform 0.5s var(--ease); }
+.slide.visible .r { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.05s; } .d2 { transition-delay: 0.15s; } .d3 { transition-delay: 0.25s; }
+.d4 { transition-delay: 0.35s; } .d5 { transition-delay: 0.45s; } .d6 { transition-delay: 0.55s; }
+
+/* =====================================================================
+   FORMAT f-cover · cover: kicker pill + result heading left, step scheme right
+   (efir: t-cover / s-nothing staircase)
+   ===================================================================== */
+.f-cover .cv-l { position: absolute; left: var(--pad-x); top: 0; bottom: 0; width: 980px; display: flex; flex-direction: column; justify-content: center; gap: 44px; z-index: 2; }
+.pill { align-self: flex-start; padding: 14px 30px; border-radius: 999px; background: var(--teal); color: #fff; font-weight: 800; font-size: 26px; letter-spacing: 0.16em; text-transform: uppercase; }
+.f-cover .cv-h { font-weight: 800; font-size: 64px; line-height: 1.12; letter-spacing: -0.025em; }
+.f-cover .cv-r { position: absolute; right: 0; top: 0; width: 760px; height: 1080px; background: var(--mist); display: flex; align-items: center; justify-content: center; }
+.f-cover .cv-r::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 6px; background: linear-gradient(var(--teal), var(--teal-3)); }
+.stairs { width: 640px; height: 620px; overflow: visible; }
+.stairs .sn { font-family: var(--fb); font-weight: 800; font-size: 28px; text-anchor: middle; }
+.stairs .man { transform-box: view-box; }
+.slide.active .stairs .man { animation: climb 7s var(--ease) infinite; }
+.slide.active .stairs .fl { transform-box: fill-box; transform-origin: left center; animation: wave 2.4s ease-in-out infinite; }
+@keyframes climb {
+    0%, 12% { transform: translate(0, 0); opacity: 1; }
+    18%, 26% { transform: translate(96px, -82px); }
+    32%, 40% { transform: translate(192px, -164px); }
+    46%, 54% { transform: translate(288px, -246px); }
+    60%, 68% { transform: translate(384px, -328px); }
+    74%, 90% { transform: translate(480px, -410px); opacity: 1; }
+    96% { transform: translate(480px, -410px); opacity: 0; }
+    100% { transform: translate(0, 0); opacity: 0; }
+}
+@keyframes wave { 50% { transform: scaleX(0.82) skewY(4deg); } }
+
+/* =====================================================================
+   FORMAT f-orbit · result: heading + lead left, "you in the centre" orbit right
+   (efir: s-wheel / ring with figures around the result circle)
+   ===================================================================== */
+.f-orbit { display: grid; grid-template-columns: 1fr 620px; gap: 80px; align-items: center; padding: 120px var(--pad-x); }
+.f-orbit .h { margin-bottom: 40px; }
+.orbit { position: relative; width: 620px; height: 620px; }
+.orbit::before { content: ""; position: absolute; inset: 70px; border-radius: 50%; border: 3px dashed var(--teal-3); }
+.orbit::after { content: ""; position: absolute; inset: 210px; border-radius: 50%; background: rgba(243, 198, 77, 0.25); }
+.orb { position: absolute; inset: 0; }
+.sat { position: absolute; width: 136px; height: 136px; margin: -68px 0 0 -68px; border-radius: 50%; background: var(--mist); border: 3px solid var(--teal-3); display: flex; align-items: center; justify-content: center; }
+.sat svg { width: 76px; height: 76px; fill: var(--teal); }
+.sat.s0 { left: 50%; top: 70px; } .sat.s1 { left: 550px; top: 50%; } .sat.s2 { left: 50%; top: 550px; } .sat.s3 { left: 70px; top: 50%; }
+.core { position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: var(--sun); display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 50px rgba(243, 198, 77, 0.45); z-index: 2; }
+.core svg { width: 110px; height: 110px; fill: var(--ink); }
+.slide.active .orb { animation: spin 48s linear infinite; }
+.slide.active .sat { animation: spin 48s linear infinite reverse; }
+.slide.active .orbit::after { animation: breathe 4s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes breathe { 50% { transform: scale(1.14); opacity: 0.6; } }
+
+/* =====================================================================
+   FORMAT f-loop · "before": numbered list left, closed loop scheme right
+   (efir: e3-cy2 cycle / grid.dots numbering)
+   ===================================================================== */
+.f-loop { display: grid; grid-template-columns: 1fr 560px; gap: 80px; align-items: center; padding: 120px var(--pad-x); }
+.f-loop .h { margin-bottom: 48px; }
+.nl { list-style: none; }
+.nl li { display: grid; grid-template-columns: 92px 1fr; align-items: baseline; padding: 26px 0; border-top: 2px solid var(--line); }
+.nl li:last-child { border-bottom: 2px solid var(--line); }
+.nl .no { font-weight: 800; font-size: 30px; color: var(--teal); letter-spacing: 0.02em; }
+.nl li.hot .no { color: var(--coral-ink); }
+.nl p { font-weight: 600; font-size: 38px; line-height: 1.3; }
+.loop { width: 560px; height: 560px; overflow: visible; }
+.loop .ring { fill: none; stroke: var(--teal-3); stroke-width: 6; }
+.loop .ar { fill: none; stroke: var(--teal-2); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.loop .nd circle { fill: var(--teal); }
+.loop .nd.hot circle { fill: var(--coral); }
+.loop .nd text { font-family: var(--fb); font-weight: 800; font-size: 30px; fill: #fff; text-anchor: middle; }
+.loop .runner circle { fill: var(--sun); stroke: #fff; stroke-width: 4; }
+.loop .runner { transform-origin: 280px 280px; }
+.loop .back, .loop .backh { fill: none; stroke: var(--coral); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.loop .back, .loop .backh { transform-origin: 280px 280px; transform: scale(1.5); }
+.slide.active .loop .runner { animation: spin 6s linear infinite; }
+
+/* =====================================================================
+   FORMAT f-sp · photo split, half the slide is a photo (efir: e3-sp / s-stpic)
+   .flip puts the photo on the right
+   ===================================================================== */
+.f-sp .ph { position: absolute; top: 0; left: 0; width: 820px; height: 1080px; overflow: hidden; }
+.f-sp.flip .ph { left: auto; right: 0; width: 860px; }
+.f-sp .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.f-sp .col { position: absolute; top: 0; bottom: 0; left: 948px; right: var(--pad-x); display: flex; flex-direction: column; justify-content: center; gap: 48px; }
+.f-sp.flip .col { left: var(--pad-x); right: 980px; }
+.slide.active.f-sp .ph img { animation: zoom 14s ease-in-out infinite alternate; }
+@keyframes zoom { to { transform: scale(1.07); } }
+/* slide 4: key photo */
+.f-sp.flip .ph img { object-position: 42% 50%; }
+.f-sp.flip .h { font-size: 74px; }
+/* slide 5: breath photo + dark plate */
+.f-sp:not(.flip) .ph img { object-position: 50% 30%; }
+.plate { position: relative; overflow: hidden; padding: 52px 56px; border-radius: 32px; background: radial-gradient(120% 140% at 100% 0%, var(--teal-2), var(--teal) 55%, var(--dk)); color: #fff; }
+.plate p { position: relative; font-weight: 600; font-size: 40px; line-height: 1.38; }
+.plate .mk { color: var(--sun); background: none; }
+.breath { position: absolute; right: -90px; top: -90px; width: 300px; height: 300px; border-radius: 50%; border: 2px solid rgba(243, 198, 77, 0.55); box-shadow: 0 0 0 40px rgba(255, 255, 255, 0.05), 0 0 0 80px rgba(255, 255, 255, 0.04); }
+.slide.active .breath { animation: breathe 5s ease-in-out infinite; }
+
+/* =====================================================================
+   FORMAT f-cards · numbered cards 01/02 + rounded photo card
+   (efir: e3-cards / e3-card .hot, big translucent numbers)
+   ===================================================================== */
+.f-cards .col { position: absolute; left: var(--pad-x); top: 0; bottom: 0; width: 880px; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+.f-cards .h { margin-bottom: 12px; }
+.card { position: relative; overflow: hidden; padding: 44px 200px 44px 48px; border-radius: 32px; background: var(--mist); }
+.card p { position: relative; font-weight: 600; font-size: 38px; line-height: 1.32; }
+.card .cn { position: absolute; right: 36px; top: 10px; font-weight: 800; font-size: 120px; line-height: 1; color: rgba(13, 92, 88, 0.12); letter-spacing: -0.04em; }
+.card.hot { background: var(--teal); color: #fff; padding-right: 300px; }
+.card.hot .cn { color: rgba(255, 255, 255, 0.14); right: 250px; }
+.card.hot .mk { color: var(--sun); background: none; }
+.card .bars { position: absolute; right: 48px; bottom: 34px; width: 170px; height: 120px; }
+.card .bars rect { fill: var(--sun); transform-box: fill-box; transform-origin: bottom; }
+.slide.active .card .bars rect { animation: grow 3.2s var(--ease) infinite; animation-delay: calc(var(--i) * 0.18s); }
+@keyframes grow { 0% { transform: scaleY(0.2); } 40%, 80% { transform: scaleY(1); } 100% { transform: scaleY(0.2); } }
+.phc { position: absolute; right: var(--pad-x); top: 120px; bottom: 120px; width: 700px; border-radius: 40px; overflow: hidden; box-shadow: 0 30px 80px rgba(13, 92, 88, 0.18); }
+.phc img { width: 100%; height: 100%; object-fit: cover; object-position: 68% 40%; display: block; }
+.slide.active .phc img { animation: zoom 14s ease-in-out infinite alternate; }
+
+/* =====================================================================
+   FORMAT f-dk · dark teal statement + round seal with a turning ring
+   (efir: e3-dk pulsing rings / x-dark / №1 seal)
+   ===================================================================== */
+.f-dk, .f-div { background: radial-gradient(90% 120% at 80% 50%, #13706b 0%, var(--teal) 45%, var(--dk) 100%); color: #fff; }
+.f-dk .col { position: absolute; left: var(--pad-x); top: 0; bottom: 0; width: 1000px; display: flex; flex-direction: column; justify-content: center; gap: 48px; }
+.f-dk .h { color: #fff; }
+.f-dk .lead { color: rgba(255, 255, 255, 0.88); font-weight: 600; font-size: 44px; }
+.f-dk .mk, .f-div .mk { color: var(--sun); background: none; }
+.seal { position: absolute; right: 150px; top: 50%; width: 600px; height: 600px; margin-top: -300px; }
+.seal .ring { position: absolute; inset: 0; border-radius: 50%; border: 3px dashed rgba(243, 198, 77, 0.75); }
+.seal .ring::before, .seal .ring::after { content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%; background: var(--sun); left: 50%; top: -12px; margin-left: -11px; }
+.seal .ring::after { top: auto; bottom: -12px; }
+.seal .disc { position: absolute; inset: 44px; border-radius: 50%; overflow: hidden; background: #fbf6ec; box-shadow: 0 0 0 14px rgba(255, 255, 255, 0.08), 0 40px 90px rgba(0, 0, 0, 0.3); }
+.seal img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.12); }
+.slide.active .seal .ring { animation: spin 40s linear infinite; }
+.f-dk::before, .f-div::before, .f-div::after { content: ""; position: absolute; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.08); pointer-events: none; }
+.f-dk::before { right: 0; top: 50%; width: 900px; height: 900px; margin: -450px -0px 0 0; transform: translateX(150px); }
+
+/* =====================================================================
+   FORMAT f-author · author: photo half + name, role, count-up stats, plates on photo
+   (efir: s-author / big-num count-up)
+   ===================================================================== */
+.f-author { background: var(--white); }
+.f-author .ph { position: absolute; left: 0; top: 0; width: 820px; height: 1080px; overflow: hidden; }
+.f-author .ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; display: block; }
+.f-author .ph::after { content: ""; position: absolute; inset: 55% 0 0 0; background: linear-gradient(transparent, rgba(11, 63, 60, 0.55)); }
+.f-author .tags { position: absolute; left: var(--pad-x); bottom: 120px; display: flex; flex-direction: column; gap: 18px; z-index: 3; }
+.tag { display: flex; align-items: center; gap: 18px; padding: 16px 28px 16px 16px; border-radius: 20px; background: rgba(255, 255, 255, 0.95); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18); align-self: flex-start; }
+.tag i { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--teal); display: flex; align-items: center; justify-content: center; }
+.tag svg { width: 30px; height: 30px; fill: var(--sun); }
+.tag p { font-weight: 700; font-size: 28px; line-height: 1.2; }
+.f-author .col { position: absolute; left: 920px; right: var(--pad-x); top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+.f-author .nm { display: flex; gap: 30px; }
+.f-author .nm .t { display: inline-block; font-weight: 800; font-size: 96px; line-height: 1; letter-spacing: -0.03em; }
+.f-author .role { margin-top: 24px; font-weight: 700; font-size: 34px; line-height: 1.3; color: var(--teal); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 56px 0; padding: 40px 0; border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); }
+.stats .num { display: block; font-weight: 800; font-size: 88px; line-height: 1.1; letter-spacing: -0.03em; color: var(--teal); }
+.stats p { margin-top: 18px; font-weight: 600; font-size: 28px; line-height: 1.25; color: var(--grey); }
+.f-author .found { font-weight: 600; font-size: 32px; line-height: 1.35; }
+
+/* =====================================================================
+   FORMAT f-div · section divider: dark teal, centred, pulsing rings
+   (efir: "Переходим / Практика" divider, e3-dk rings)
+   ===================================================================== */
+.f-div { display: flex; align-items: center; justify-content: center; text-align: center; }
+.f-div .ctr { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; max-width: 1500px; }
+.f-div .h { color: #fff; font-size: 64px; }
+.f-div .big { display: block; margin-top: 30px; font-weight: 800; font-size: 112px; line-height: 1.04; letter-spacing: -0.03em; color: var(--sun); text-transform: lowercase; }
+.f-div .pl { margin-top: 64px; padding: 18px 44px; border-radius: 999px; border: 2px solid rgba(255, 255, 255, 0.45); font-weight: 600; font-size: 34px; }
+.f-div .down { width: 48px; height: 48px; margin-top: 30px; fill: none; stroke: var(--sun); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.f-div::before, .f-div::after { left: 50%; top: 50%; width: 760px; height: 760px; margin: -380px 0 0 -380px; }
+.f-div::after { width: 1160px; height: 1160px; margin: -580px 0 0 -580px; }
+.slide.active.f-div::before, .slide.active.f-div::after { animation: pulse 5s ease-in-out infinite; }
+.slide.active.f-div::after { animation-delay: 1.2s; }
+.slide.active .down { animation: bob 2s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.06); border-color: rgba(243, 198, 77, 0.22); } }
+@keyframes bob { 50% { transform: translateY(10px); } }
+
+/* =====================================================================
+   FORMAT f-case · example: heading + icon list left, two tilted photo cards right
+   (efir: e3-cs case / e3-list with icon badges)
+   ===================================================================== */
+.f-case .col { position: absolute; left: var(--pad-x); top: 0; bottom: 0; width: 960px; display: flex; flex-direction: column; justify-content: center; }
+.f-case .sub { margin-top: 20px; }
+.il { list-style: none; margin-top: 52px; display: flex; flex-direction: column; gap: 22px; }
+.il li { display: flex; align-items: center; gap: 28px; }
+.il i { flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--mist); border: 2px solid var(--teal-3); display: flex; align-items: center; justify-content: center; }
+.il svg { width: 36px; height: 36px; fill: var(--teal); }
+.il p { font-weight: 600; font-size: 38px; line-height: 1.25; }
+.duo { position: absolute; right: var(--pad-x); top: 50%; width: 640px; height: 760px; margin-top: -380px; }
+.duo figure { position: absolute; width: 420px; height: 560px; border-radius: 28px; overflow: hidden; border: 10px solid #fff; box-shadow: 0 30px 70px rgba(22, 33, 31, 0.25); }
+.duo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.duo .pa { left: 0; top: 0; transform: rotate(-5deg); z-index: 1; }
+.duo .pb { right: 0; bottom: 0; transform: rotate(5deg); z-index: 2; }
+.gl { position: absolute; width: 40px; height: 40px; z-index: 3; opacity: 0.2; }
+.gl svg { width: 100%; height: 100%; fill: #fff; filter: drop-shadow(0 0 8px rgba(243, 198, 77, 0.9)); }
+.gl.g0 { left: 40px; top: 120px; } .gl.g1 { left: 330px; top: 70px; } .gl.g2 { left: 560px; top: 300px; } .gl.g3 { left: 300px; top: 330px; }
+.slide.active .gl { animation: flash 2.6s ease-in-out infinite; }
+.slide.active .gl.g1 { animation-delay: 0.7s; } .slide.active .gl.g2 { animation-delay: 1.3s; } .slide.active .gl.g3 { animation-delay: 1.9s; }
+.slide.active .duo .pa { animation: floatA 7s ease-in-out infinite; }
+.slide.active .duo .pb { animation: floatB 7s ease-in-out infinite; }
+@keyframes flash { 0%, 100% { opacity: 0.15; transform: scale(0.6); } 20% { opacity: 1; transform: scale(1.1); } 40% { opacity: 0.15; transform: scale(0.6); } }
+@keyframes floatA { 50% { transform: rotate(-5deg) translateY(-14px); } }
+@keyframes floatB { 50% { transform: rotate(5deg) translateY(12px); } }
+
+/* ---------- motion safety ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+<section class="slide f-cover active" data-n="1">
+  <div class="cv-l">
+    <p class="t pill r d1"><span class="nw">ОНЛАЙН-СЕССИЯ</span></p>
+    <h1 class="t cv-h r d2">Пошаговый план: как за 6 месяцев освоить востребованную профессию <span class="ac"><span class="nw">EMDR-терапевта</span></span> <span class="mk">с доходом 300 000 руб/мес</span> и проработать личный травматический опыт</h1>
+  </div>
+  <div class="cv-r r d3"><svg class="stairs" viewBox="0 0 660 640" aria-hidden="true"><line x1="20" y1="621" x2="640" y2="621" stroke="#d9e2e0" stroke-width="3"/><rect x="40" y="538" width="96" height="82" rx="6" fill="#d7e6e4"/><text x="88" y="584" class="sn" fill="#0d5c58">01</text><rect x="136" y="456" width="96" height="164" rx="6" fill="#a9c7c4"/><text x="184" y="502" class="sn" fill="#0d5c58">02</text><rect x="232" y="374" width="96" height="246" rx="6" fill="#7fb0ab"/><text x="280" y="420" class="sn" fill="#fff">03</text><rect x="328" y="292" width="96" height="328" rx="6" fill="#5a9a94"/><text x="376" y="338" class="sn" fill="#fff">04</text><rect x="424" y="210" width="96" height="410" rx="6" fill="#3d8580"/><text x="472" y="256" class="sn" fill="#fff">05</text><rect x="520" y="128" width="96" height="492" rx="6" fill="#0d5c58"/><text x="568" y="174" class="sn" fill="#fff">06</text><g class="flag"><line x1="586" y1="128" x2="586" y2="18" stroke="#16211f" stroke-width="4" stroke-linecap="round"/><path class="fl" d="M588 20 l58 18 -58 18z" fill="#f3c64d"/></g><g class="man"><circle cx="88" cy="464" r="13" fill="#16211f"/><rect x="76" y="480" width="24" height="58" rx="11" fill="#16211f"/></g></svg></div>
+</section>
+<section class="slide f-orbit" data-n="2">
+  <div class="col">
+    <h2 class="t h lc r d1">В РЕЗУЛЬТАТЕ <span class="nw">ОНЛАЙН-СЕССИИ</span></h2>
+    <p class="t lead r d2">Вы узнаете, как <span class="ac">быстро и эффективно</span> помогать себе, родным, близким, детям, <span class="mk">не тратя при этом кучу времени и денег</span> на специалистов</p>
+  </div>
+  <div class="orbit r d3" aria-hidden="true"><div class="orb"><i class="sat s0"><svg viewBox="0 0 64 64"><g transform="translate(-9 4) scale(0.8)"><circle cx="32" cy="19" r="11"/><path d="M11 56c0-13 9-21 21-21s21 8 21 21z"/></g><g transform="translate(22 4) scale(0.8)"><circle cx="32" cy="19" r="11"/><path d="M11 56c0-13 9-21 21-21s21 8 21 21z"/></g></svg></i><i class="sat s1"><svg viewBox="0 0 64 64"><g transform="translate(-6 0) scale(0.9)"><circle cx="32" cy="19" r="11"/><path d="M11 56c0-13 9-21 21-21s21 8 21 21z"/></g><g transform="translate(30 18) scale(0.6)"><circle cx="32" cy="19" r="11"/><path d="M11 56c0-13 9-21 21-21s21 8 21 21z"/></g></svg></i><i class="sat s2"><svg viewBox="0 0 64 64"><g transform="translate(-12 8) scale(0.7)"><circle cx="32" cy="19" r="11"/><path d="M11 56c0-13 9-21 21-21s21 8 21 21z"/></g><g transform="translate(14 0) scale(0.8)"><circle cx="32" cy="19" r="11"/><path d="M11 56c0-13 9-21 21-21s21 8 21 21z"/></g><g transform="translate(38 18) scale(0.5)"><circle cx="32" cy="19" r="11"/><path d="M11 56c0-13 9-21 21-21s21 8 21 21z"/></g></svg></i><i class="sat s3"><svg viewBox="0 0 64 64"><circle cx="32" cy="19" r="11"/><path d="M11 56c0-13 9-21 21-21s21 8 21 21z"/></svg></i></div><div class="core"><svg viewBox="0 0 64 64"><circle cx="32" cy="19" r="11"/><path d="M11 56c0-13 9-21 21-21s21 8 21 21z"/></svg></div></div>
+</section>
+<section class="slide f-loop" data-n="3">
+  <div class="col">
+    <h2 class="t h lc r d1">ЕСЛИ РАНЬШЕ ВЫ</h2>
+    <ol class="nl">
+      <li class="r d2"><span class="no" aria-hidden="true">01</span><p class="t ">Тратили много времени на психологов</p></li>
+      <li class="r d3"><span class="no" aria-hidden="true">02</span><p class="t ">Пробовали разные методы проработки травматического опыта</p></li>
+      <li class="r d4 hot"><span class="no" aria-hidden="true">03</span><p class="t ">Получали <span class="nw">какие-то</span> результаты, но <span class="co">скатывались назад</span> в привычное состояние</p></li>
+    </ol>
+  </div>
+  <div class="loopw r d3"><svg class="loop" viewBox="0 0 560 560" aria-hidden="true"><circle cx="280" cy="280" r="200" class="ring"/><path d="M-12 -12 L4 0 L-12 12" transform="translate(453 180) rotate(60)" class="ar"/><path d="M-12 -12 L4 0 L-12 12" transform="translate(280 480) rotate(180)" class="ar"/><path d="M-12 -12 L4 0 L-12 12" transform="translate(107 180) rotate(300)" class="ar"/><g class="runner"><circle cx="280" cy="80" r="14"/></g><g class="nd"><circle cx="280" cy="80" r="44"/><text x="280" y="91">01</text></g><g class="nd"><circle cx="453" cy="380" r="44"/><text x="453" y="391">02</text></g><g class="nd hot"><circle cx="107" cy="380" r="44"/><text x="107" y="391">03</text></g><path class="back" d="M248 268a40 40 0 1 1 18 34" /><path class="backh" d="M232 262l16 10 10-16"/></svg></div>
+</section>
+<section class="slide f-sp flip" data-n="4">
+  <figure class="ph"><img src="img/g04-key.webp" alt=""></figure>
+  <div class="col">
+    <h2 class="t h lc r d1">Я ДАМ ВАМ МЕТОДОЛОГИЮ, <span class="ac">КОТОРАЯ СДЕЛАЕТ ВСЁ ЗА ВАС</span></h2>
+    <p class="t lead r d2">А вам останется только взять её и применить на себе <span class="mk">через практику</span></p>
+  </div>
+</section>
+<section class="slide f-sp" data-n="5">
+  <figure class="ph"><img src="img/g05-breath.webp" alt=""></figure>
+  <div class="col">
+    <h2 class="t h lc r d1">ПРАКТИКУ ПОЛУЧАТ ВСЕ, КТО <span class="ac">ДОСИДИТ ДО КОНЦА</span></h2>
+    <div class="plate r d2"><i class="breath" aria-hidden="true"></i><p class="t ">Вы прочувствуете, как <span class="mk">за 1 сеанс</span> травма убирается <span class="mk">безопасно и без отката назад</span></p></div>
+  </div>
+</section>
+<section class="slide f-cards" data-n="6">
+  <div class="col">
+    <h2 class="t h lc r d1">И САМОЕ ГЛАВНОЕ</h2>
+    <div class="card r d2"><span class="cn" aria-hidden="true">01</span><p class="t ">Вы сможете научиться делать это <span class="ac">самостоятельно</span> для себя, для родных, близких, коллег, детей</p></div>
+    <div class="card hot r d3"><span class="cn" aria-hidden="true">02</span><p class="t ">И ещё <span class="mk">зарабатывать</span> на этом</p><svg class="bars" viewBox="0 0 200 140" aria-hidden="true"><rect x="12" y="96" width="32" height="40" rx="6" style="--i:0"/><rect x="60" y="72" width="32" height="64" rx="6" style="--i:1"/><rect x="108" y="44" width="32" height="92" rx="6" style="--i:2"/><rect x="156" y="10" width="32" height="126" rx="6" style="--i:3"/></svg></div>
+  </div>
+  <figure class="phc r d2"><img src="img/g06-therapist.webp" alt=""></figure>
+</section>
+<section class="slide f-dk" data-n="7">
+  <div class="col">
+    <h2 class="t h lc r d1">МЕТОДОЛОГИЯ, КОТОРУЯ Я ДАМ</h2>
+    <p class="t lead r d2">Рекомендована Всемирной организацией здравоохранения как <span class="mk">наиболее эффективная</span> для проработки любого травматического опыта</p>
+  </div>
+  <div class="seal r d3" aria-hidden="true"><i class="ring"></i><div class="disc"><img src="img/g07-globe.webp" alt=""></div></div>
+</section>
+<section class="slide f-author" data-n="8">
+  <figure class="ph"><img src="img/anna-p12.webp" alt=""></figure>
+  <div class="tags">
+    <div class="tag r d5"><i><svg viewBox="0 0 64 64"><path d="M32 54S8 40 8 23c0-8 6-14 13-14 5 0 9 3 11 7 2-4 6-7 11-7 7 0 13 6 13 14 0 17-24 31-24 31z"/></svg></i><p class="t ">15 лет в живых отношениях с мужем</p></div>
+    <div class="tag r d6"><i><svg viewBox="0 0 64 64"><g transform="translate(-12 8) scale(0.7)"><circle cx="32" cy="19" r="11"/><path d="M11 56c0-13 9-21 21-21s21 8 21 21z"/></g><g transform="translate(14 0) scale(0.8)"><circle cx="32" cy="19" r="11"/><path d="M11 56c0-13 9-21 21-21s21 8 21 21z"/></g><g transform="translate(38 18) scale(0.5)"><circle cx="32" cy="19" r="11"/><path d="M11 56c0-13 9-21 21-21s21 8 21 21z"/></g></svg></i><p class="t ">Мама троих детей</p></div>
+  </div>
+  <div class="col">
+    <h2 class="nm r d1"><b class="t lc">АННА</b> <b class="t lc">САБА</b></h2>
+    <p class="t role r d2"><span class="nw">Врач-психиатр</span>, психотерапевт, сексолог</p>
+    <div class="stats r d3">
+      <div><b class="t num"><span class="count" data-to="10">10</span>+</b><p class="t ">лет практики</p></div>
+      <div><b class="t num"><span class="count" data-to="10">10</span>K+</b><p class="t ">проведено сессий</p></div>
+      <div><b class="t num"><span class="count" data-to="5">5</span>K+</b><p class="t ">учеников и студентов</p></div>
+    </div>
+    <p class="t found r d4">Основатель <span class="nw">онлайн-школы</span> ментального здоровья и Института психического здоровья</p>
+  </div>
+</section>
+<section class="slide f-div" data-n="9">
+  <div class="ctr">
+    <h2 class="t h lc r d1">ПОЧЕМУ ВАЖНО ПРОРАБОТАТЬ</h2>
+    <h2 class="t big r d2">ТРАВМАТИЧЕСКИЙ ОПЫТ</h2>
+    <p class="t pl r d3">Давайте разберемся</p>
+    <svg class="down r d4" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8v30M12 27l12 12 12-12"/></svg>
+  </div>
+</section>
+<section class="slide f-case" data-n="10">
+  <div class="col">
+    <h2 class="t h lc r d1">СНАЧАЛА НА ПРИМЕРЕ</h2>
+    <p class="t sub r d2">Развода Александры Беляковой и Сергея Косенко</p>
+    <ul class="il"><li class="r d3"><i><svg viewBox="0 0 64 64"><path d="M32 4l6 22 22 6-22 6-6 22-6-22-22-6 22-6z"/></svg></i><p class="t ">Со стороны всё красиво</p></li><li class="r d4"><i><svg viewBox="0 0 64 64"><g transform="translate(-14 10) scale(0.6)"><circle cx="32" cy="19" r="11"/><path d="M11 56c0-13 9-21 21-21s21 8 21 21z"/></g><g transform="translate(13 2) scale(0.75)"><circle cx="32" cy="19" r="11"/><path d="M11 56c0-13 9-21 21-21s21 8 21 21z"/></g><g transform="translate(40 10) scale(0.6)"><circle cx="32" cy="19" r="11"/><path d="M11 56c0-13 9-21 21-21s21 8 21 21z"/></g></svg></i><p class="t ">Миллионные аудитории в соц. сетях</p></li><li class="r d5"><i><svg viewBox="0 0 64 64"><path d="M32 5l8 17 19 2-14 13 4 19-17-10-17 10 4-19L5 24l19-2z"/></svg></i><p class="t ">Узнаваемость, деньги, слава</p></li><li class="r d6"><i><svg viewBox="0 0 64 64"><path d="M32 14C17 14 6 32 6 32s11 18 26 18 26-18 26-18-11-18-26-18zm0 29a11 11 0 1 1 0-22 11 11 0 0 1 0 22z"/><circle cx="32" cy="32" r="5"/></svg></i><p class="t ">Люди смотрят - завидуют</p></li></ul>
+  </div>
+  <div class="duo r d3" aria-hidden="true">
+    <figure class="pa"><img src="img/g10-a.webp" alt=""></figure>
+    <figure class="pb"><img src="img/g10-b.webp" alt=""></figure><i class="gl g0" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 4l6 22 22 6-22 6-6 22-6-22-22-6 22-6z"/></svg></i><i class="gl g1" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 4l6 22 22 6-22 6-6 22-6-22-22-6 22-6z"/></svg></i><i class="gl g2" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 4l6 22 22 6-22 6-6 22-6-22-22-6 22-6z"/></svg></i><i class="gl g3" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 4l6 22 22 6-22 6-6 22-6-22-22-6 22-6z"/></svg></i>
+  </div>
+</section>
+</main>
+</div>
+
+
+<div class="progress" id="progress"></div>
+<div class="deck-controls" id="controls"><span id="counter">1 / 10</span><span>← → пробел · E правка текста</span></div>
+<div class="edit-hotzone"></div>
+<button class="edit-toggle" id="editToggle" title="Правка текста (E)">✎</button>
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = document.querySelectorAll('.slide');
+        this.stage = document.getElementById('deckStage');
+        this.all = new URLSearchParams(location.search).has('all');
+        if (this.all) { this.setupAllMode(); return; }
+        this.current = 0;
+        this.setupStageScale();
+        this.setupNav();
+        const start = parseInt(location.hash.slice(1), 10);
+        this.show(Number.isFinite(start) ? start - 1 : 0);
+    }
+
+    // ?all: every slide stacked and fully revealed (used for checks and the contact sheet)
+    setupAllMode() {
+        document.documentElement.classList.add('all');
+        document.body.classList.add('all');
+        this.slides.forEach(s => s.classList.add('visible', 'active'));
+        const scale = () => {
+            const f = window.innerWidth / 1920;
+            this.stage.style.transform = `scale(${f})`;
+            this.stage.parentElement.style.height = (1080 * this.slides.length * f) + 'px';
+        };
+        scale();
+        window.addEventListener('resize', scale);
+    }
+
+    setupStageScale() {
+        const scale = () => {
+            const f = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+            const x = (window.innerWidth - 1920 * f) / 2;
+            const y = (window.innerHeight - 1080 * f) / 2;
+            this.stage.style.transform = `translate(${x}px, ${y}px) scale(${f})`;
+        };
+        scale();
+        window.addEventListener('resize', scale);
+    }
+
+    setupNav() {
+        document.addEventListener('keydown', e => {
+            if (e.target.isContentEditable) return;
+            if (e.target.closest && e.target.closest('input, video')) e.target.blur();
+            if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); this.show(this.current + 1); }
+            if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); this.show(this.current - 1); }
+            if (e.key === 'Home') this.show(0);
+            if (e.key === 'End') this.show(this.slides.length - 1);
+        });
+        let lock = false;
+        window.addEventListener('wheel', e => {
+            if (lock || Math.abs(e.deltaY) < 20) return;
+            lock = true; setTimeout(() => lock = false, 700);
+            this.show(this.current + (e.deltaY > 0 ? 1 : -1));
+        }, { passive: true });
+        let x0 = null;
+        window.addEventListener('touchstart', e => x0 = (e.target.closest && e.target.closest('.noswipe')) ? null : e.touches[0].clientX, { passive: true });
+        window.addEventListener('touchend', e => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0;
+            if (Math.abs(dx) > 40) this.show(this.current + (dx < 0 ? 1 : -1));
+            x0 = null;
+        });
+    }
+
+    show(i) {
+        this.current = Math.max(0, Math.min(i, this.slides.length - 1));
+        this.slides.forEach((s, k) => {
+            const on = k === this.current;
+            s.classList.toggle('active', on);
+            s.classList.toggle('visible', on);
+        });
+        history.replaceState(null, '', '#' + (this.current + 1));
+        document.getElementById('counter').textContent = `${this.current + 1} / ${this.slides.length}`;
+        document.getElementById('progress').style.width = ((this.current + 1) / this.slides.length * 100) + '%';
+        this.slides[this.current].querySelectorAll('.count').forEach(countUp);
+        document.dispatchEvent(new CustomEvent('slidechange', { detail: this.current }));
+    }
+}
+
+/* ===========================================
+   NUMBER COUNT-UP (author and proof slides)
+   Static HTML already holds the final value; animation only replays it.
+   =========================================== */
+function fmt(v, dec) {
+    const s = dec ? v.toFixed(dec).replace('.', ',') : Math.round(v).toString();
+    // group thousands only from 10 000, as on the landing ("7000+", "250 000")
+    return v >= 10000 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') : s;
+}
+function countUp(el) {
+    // site copy runs without motion (owner msg 839): the static number is already final
+    if (document.documentElement.classList.contains('no-anim')) return;
+    const to = parseFloat(el.dataset.to), from = parseFloat(el.dataset.from || '0'), dec = +(el.dataset.dec || 0);
+    const t0 = performance.now(), dur = 1600;
+    const step = t => {
+        const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(from + (to - from) * e, dec);
+        if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+}
+
+/* ===========================================
+   INLINE EDITING (E key or top-left corner), saved to localStorage
+   =========================================== */
+const editor = {
+    isActive: false,
+    key: 'emdr-v3-edits',
+    targets() { return document.querySelectorAll('.slide h1, .slide h2, .slide p, .slide b, .slide .opt, .slide .kicker, .slide .meta span, .slide .ed'); },
+    toggleEditMode() {
+        this.isActive = !this.isActive;
+        // the whole stage is editable: list items, labels and numbers too (owner msg 842)
+        document.getElementById('deckStage').contentEditable = this.isActive;
+        document.getElementById('editToggle').classList.toggle('active', this.isActive);
+        if (!this.isActive) this.save();
+    },
+    save() {
+        try { localStorage.setItem(this.key, JSON.stringify([...this.targets()].map(el => el.innerHTML))); } catch (e) {}
+    },
+    // Ctrl+S: save a copy of the deck with the edits baked in
+    download() {
+        const was = this.isActive; if (was) this.toggleEditMode();
+        const doc = document.documentElement.cloneNode(true);
+        doc.querySelectorAll('.slide').forEach((s, i) => { s.classList.toggle('active', i === 0); s.classList.remove('visible'); });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + doc.outerHTML], { type: 'text/html' }));
+        a.download = 'emdr-sessiya-v3-anna-saba.html'; a.click();
+        if (was) this.toggleEditMode();
+    },
+    load() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(this.key) || 'null');
+            if (saved) this.targets().forEach((el, i) => { if (saved[i] != null) el.innerHTML = saved[i]; });
+        } catch (e) {}
+    }
+};
+
+/* ===========================================
+   SAVE TO THE SITE (owner msg 826): the owner's link ?edit=<token> saves the deck
+   straight to doctorannasaba.ru through the pkt-edit service; without it Ctrl+S downloads a file
+   =========================================== */
+const SITE_PAGE = 'emdr-sessiya-v3';
+const site = {
+    tok: null,
+    readTok() {
+        const m = (location.search + location.hash).match(/edit=([\w-]+)/);
+        try { if (m) sessionStorage.setItem('efir-edit', m[1]); this.tok = sessionStorage.getItem('efir-edit'); } catch (e) { if (m) this.tok = m[1]; }
+    },
+    note(t) { const n = document.getElementById('ebar-msg'); if (n) n.textContent = t; },
+    // slide html as loaded: a save sends only the slides changed in this tab, the rest comes from the server
+    orig: [...document.querySelectorAll('.slide')].map(s => s.innerHTML),
+    merge(serverHtml) {
+        const doc = new DOMParser().parseFromString(serverHtml, 'text/html');
+        const srv = doc.querySelectorAll('.slide'), mine = document.querySelectorAll('.slide');
+        if (srv.length !== mine.length || mine.length !== this.orig.length) return null;
+        let pulled = 0;
+        mine.forEach((s, i) => {
+            if (s.innerHTML !== this.orig[i]) srv[i].innerHTML = s.innerHTML;
+            else if (srv[i].innerHTML !== this.orig[i]) pulled++;
+        });
+        const eb = doc.querySelector('#ebar'); if (eb) eb.remove();
+        doc.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+        doc.querySelectorAll('.slide').forEach((s, i) => { s.classList.toggle('active', i === 0); s.classList.remove('visible'); });
+        return { html: '<!DOCTYPE html>\n' + doc.documentElement.outerHTML, pulled };
+    },
+    save() {
+        if (editor.isActive) editor.toggleEditMode();
+        this.note('Сохраняю…');
+        fetch(location.origin + location.pathname, { cache: 'no-store' }).then(r => r.text()).then(srv => {
+            const m = this.merge(srv);
+            if (!m) { this.note('На сайте изменилось число слайдов: скопируйте правку, обновите страницу и вставьте'); return; }
+            return fetch('https://baza.serenkov.com/pkt-edit/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ page: SITE_PAGE, token: this.tok, html: m.html }) })
+                .then(r => {
+                    if (!r.ok) { this.note('Не сохранилось, нажмите ещё раз'); return; }
+                    this.orig = [...document.querySelectorAll('.slide')].map(s => s.innerHTML);
+                    // someone else changed other slides meanwhile: show the merged page
+                    if (m.pulled) location.reload(); else this.note('Сохранено. На сайте через 1–2 минуты');
+                });
+        }).catch(() => this.note('Нет связи, нажмите ещё раз'));
+    },
+    bar() {
+        if (!this.tok || document.getElementById('ebar')) return;
+        const b = document.createElement('div'); b.id = 'ebar';
+        b.innerHTML = '<button id="eb-e">Править текст</button><button id="eb-s">Сохранить на сайт</button><span id="ebar-msg"></span>';
+        document.body.appendChild(b);
+        b.addEventListener('click', e => { e.stopPropagation(); if (e.target.id === 'eb-e') editor.toggleEditMode(); if (e.target.id === 'eb-s') this.save(); });
+    }
+};
+site.readTok();
+// the owner edits the server copy: Pages lags a minute, and a stale reload there would wipe a newer save
+if (site.tok && location.hostname === 'doctorannasaba.ru')
+    location.replace('https://baza.serenkov.com/pkt-edit/api/live/' + SITE_PAGE + '/?edit=' + site.tok + (/^#\d+$/.test(location.hash) ? location.hash : ''));
+// live update for viewers: a newly published version reloads on the same slide
+if (location.protocol !== 'file:') {
+    let v = null;
+    setInterval(() => fetch(location.origin + location.pathname, { method: 'HEAD', cache: 'no-store' }).then(r => {
+        const t = r.headers.get('etag') || r.headers.get('last-modified'); if (!t) return;
+        if (v && t !== v && !editor.isActive) location.reload(); v = t;
+    }).catch(() => {}), 15000);
+}
+
+if (!new URLSearchParams(location.search).has('all')) {
+    // local edits are kept only for the offline file; on the site the saved page is the truth
+    if (location.protocol === 'file:') editor.load();
+    site.bar();
+}
+// owner msg 950: viewers and Anna (plain link, no token) get no editing at all, only the owner's link edits
+const canEdit = !!site.tok || location.protocol === 'file:';
+if (!canEdit) {
+    document.documentElement.classList.add('viewer');
+    const c = document.querySelector('#controls span:last-child'); if (c) c.textContent = '← → пробел';
+}
+if (canEdit && !new URLSearchParams(location.search).has('all')) {
+    const hot = document.querySelector('.edit-hotzone'), tog = document.getElementById('editToggle');
+    let hide = null;
+    const later = () => { hide = setTimeout(() => { if (!editor.isActive) tog.classList.remove('show'); }, 400); };
+    hot.addEventListener('mouseenter', () => { clearTimeout(hide); tog.classList.add('show'); });
+    hot.addEventListener('mouseleave', later);
+    tog.addEventListener('mouseenter', () => clearTimeout(hide));
+    tog.addEventListener('mouseleave', later);
+    hot.addEventListener('click', () => editor.toggleEditMode());
+    tog.addEventListener('click', () => editor.toggleEditMode());
+    document.addEventListener('keydown', e => {
+        if (['e', 'E', 'у', 'У'].includes(e.key) && !e.target.isContentEditable) editor.toggleEditMode();
+        if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (site.tok) site.save(); else { editor.save(); editor.download(); } }
+    });
+}
+
+window.deck = new SlidePresentation();
+
+</script>
+</body>
+</html>
