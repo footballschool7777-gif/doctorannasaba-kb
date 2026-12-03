@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Воронка практикума – схема для марафона Михаила Саба</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap">
+<style>
+:root{--ink:#141414;--grey:#62605e;--line:#dedad5;--mist:#f4f1eb;--coral:#f08f7a;--tg:#e7f0dd;--ok:#2f8a57;--vip:#b8860b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Montserrat',sans-serif;color:var(--ink);background:#fff;line-height:1.5;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 72px}
+h1{font-size:28px;line-height:1.2;font-weight:800;margin:8px 0 12px}
+h2{font-size:21px;line-height:1.25;font-weight:800;margin:44px 0 14px;padding-top:16px;border-top:2px solid var(--ink)}
+h1,h2,h3,b{text-wrap:balance}
+p,li,small,td,.redo,.bubble p{text-wrap:balance}
+p{margin:8px 0}
+.lead{color:var(--grey)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;padding:4px 10px;border-radius:4px}
+/* flow */
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.node{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.node.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.node.mist{background:var(--mist);border-color:var(--mist)}
+.node.vip{border:2px solid var(--vip)}
+.node b{display:block;font-size:17px;margin-bottom:4px}
+.node small{display:block;color:var(--grey);font-size:13px}
+.node.dark small{color:#bbb}
+.arrow{align-self:center;display:flex;flex-direction:column;align-items:center;color:var(--grey);font-size:13px;font-weight:600;padding:6px 0}
+.arrow:before{content:"";width:2px;height:18px;background:var(--ink)}
+.arrow:after{content:"▼";font-size:12px;color:var(--ink);line-height:1}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.timer{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.timer div{background:#fff;border-radius:10px;padding:10px;text-align:center;border:1px solid var(--line)}
+.timer div b{font-size:22px}
+/* messages */
+.msgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:18px}
+.msg{background:var(--tg);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.msg .when{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--grey)}
+.msg .name{font-weight:800;font-size:17px}
+.msg video,.msg img{width:100%;border-radius:12px;display:block;background:#000}
+.bubble{background:#fff;border-radius:12px;padding:12px;font-size:14px;line-height:1.45}
+.bubble p{margin:0 0 8px}.bubble p:last-child{margin:0}
+.btn{display:block;text-align:center;background:#fff;border-radius:10px;padding:10px;font-weight:700;font-size:14px;color:#2a7bc7}
+.redo{background:#fff4e5;border-left:4px solid var(--coral);border-radius:8px;padding:8px 10px;font-size:13px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+td:first-child{width:42%}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-weight:700;background:var(--mist)}
+.scroll{overflow-x:auto}
+.ok{color:var(--ok);font-weight:700}
+.q{counter-reset:q}
+.q li{list-style:none;counter-increment:q;padding:10px 0 10px 44px;position:relative;border-bottom:1px solid var(--line)}
+.q li:before{content:counter(q);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body><div class="wrap">
+
+<span class="tag">Схема воронки</span>
+<h1>Воронка практикума Анны&nbsp;Саба – образец для марафона Михаила&nbsp;Саба</h1>
+<p class="lead">Так устроена живая воронка практикума: что человек получает, в&nbsp;каком порядке и&nbsp;через сколько. По&nbsp;этой схеме собираю марафон, как только придёт его&nbsp;сайт.</p>
+
+<h2>1. Путь человека</h2>
+<div class="flow">
+  <div class="node dark"><b>Регистрация на&nbsp;лендинге</b><small>форма GetCourse → бесплатный заказ</small></div>
+  <div class="arrow">сразу</div>
+  <div class="split">
+    <div class="node mist"><b>Страница «Спасибо»</b><small>кнопка «Перейти в&nbsp;бот» – личная ссылка, бот узнаёт человека</small></div>
+    <div class="node mist"><b>Письмо на&nbsp;почту</b><small>через 2&nbsp;минуты, ссылка на&nbsp;бот</small></div>
+  </div>
+  <div class="arrow">человек нажал «Старт» в&nbsp;боте</div>
+  <div class="split">
+    <div class="node"><b>Бесплатный участник</b><small>Б1: гифка «как попасть в&nbsp;канал» + приветствие + 3&nbsp;подарка + кнопка в&nbsp;канал</small></div>
+    <div class="node vip"><b>Участник VIP</b><small>Б1-VIP: та же гифка, затем текст VIP: звонок менеджера, бонусы после диагностики</small></div>
+    <div class="node"><b>Не&nbsp;зарегистрирован</b><small>«Вы не&nbsp;зарегистрированы» + кнопка на&nbsp;лендинг</small></div>
+  </div>
+  <div class="arrow">через 2&nbsp;минуты</div>
+  <div class="node"><b>Б2: тест с&nbsp;личной ссылкой</b><small>«Тест будет недоступен через 24&nbsp;часа» – у&nbsp;каждого свой срок</small></div>
+  <div class="arrow">если тест не&nbsp;пройден</div>
+  <div class="node mist"><b>4&nbsp;напоминания с&nbsp;таймером</b>
+    <div class="timer">
+      <div><b>12&nbsp;ч</b><br><small>Н1</small></div>
+      <div><b>22&nbsp;ч</b><br><small>Н2</small></div>
+      <div><b>23&nbsp;ч</b><br><small>Н3</small></div>
+      <div><b>23,5&nbsp;ч</b><br><small>Н4 + фото отзывов</small></div>
+    </div>
+  </div>
+  <div class="arrow">тест пройден</div>
+  <div class="node dark"><b>Напоминания больше не&nbsp;приходят</b><small>человек попадает в&nbsp;группу «тест пройден». После 24&nbsp;часов страница теста закрыта.</small></div>
+</div>
+
+<p style="margin-top:20px"><b style="display:inline">Оплата VIP:</b> письмо приходит сразу, а&nbsp;если бот уже подключён – в&nbsp;бот уходит приветствие VIP. Каждое сообщение человек получает только один&nbsp;раз.</p>
+
+<h2>2. Сообщения в&nbsp;боте, как их видит человек</h2>
+<div class="msgs">
+
+<div class="msg">
+  <div class="when">Сразу после «Старт»</div>
+  <div class="name">Б1 · приветствие</div>
+  <video src="media/gif-kanal-B.mp4" autoplay muted loop playsinline></video>
+  <div class="bubble">
+    <p>Здравствуйте! Это бот-помощник онлайн-практикума Анны Саба «Как за&nbsp;4&nbsp;дня выйти из&nbsp;угнетающих чувств на&nbsp;новый уровень дохода, энергии, отношений, реализации».</p>
+    <p>Практикум пройдёт 25–28&nbsp;ноября, вся подробная информация об&nbsp;эфирах уже лежит в&nbsp;тг-канале.</p>
+    <p>➡️ ПЕРЕЙТИ В&nbsp;ТГ-КАНАЛ</p>
+    <p>Также в&nbsp;тг-канале уже вас ждут обещанные 3&nbsp;подарка:</p>
+    <p>1️⃣ Практика «Деньги х2»: как пробить финансовый потолок и&nbsp;удвоить доход.</p>
+    <p>2️⃣ Терапевтическая сессия «Убираем тревогу и&nbsp;выходим из&nbsp;недостаточности».</p>
+    <p>3️⃣ Гайд «Волшебная женщина»: как построить счастливые отношения, чтобы мужчина заботился, дарил подарки и&nbsp;носил на&nbsp;руках.</p>
+    <p>Подпишитесь на&nbsp;канал и&nbsp;закрепите его, чтобы не&nbsp;потерять. До&nbsp;старта практикума в&nbsp;нём будет много&nbsp;пользы.</p>
+  </div>
+  <div class="btn">Забрать бонусы в&nbsp;тг-канале практикума</div>
+  <div class="redo">Для марафона: новая гифка с&nbsp;Михаилом, название, даты и&nbsp;подарки марафона.</div>
+</div>
+
+<div class="msg">
+  <div class="when">Сразу после «Старт», если VIP</div>
+  <div class="name">Б1-VIP · приветствие VIP</div>
+  <video src="media/gif-kanal-B.mp4" autoplay muted loop playsinline></video>
+  <div class="bubble">
+    <p>Здравствуйте! Это бот-помощник онлайн-практикума Анны Саба «Как за&nbsp;4&nbsp;дня выйти из&nbsp;угнетающих чувств на&nbsp;новый уровень дохода, энергии, отношений, реализации».</p>
+    <p>Вы участник VIP-тарифа. Практикум пройдёт 25–28&nbsp;ноября. Вся подробная информация об&nbsp;эфирах уже лежит в&nbsp;тг-канале.</p>
+    <p>➡️ ПЕРЕЙТИ В&nbsp;ТГ-КАНАЛ</p>
+    <p>Также в&nbsp;тг-канале уже вас ждут обещанные 3&nbsp;полезных материала: (те&nbsp;же три, что в&nbsp;Б1)</p>
+    <p>❗️ На&nbsp;личный разбор вас запишет менеджер отдела заботы, он позвонит вам в&nbsp;ближайшее&nbsp;время.</p>
+    <p>❗️ Бонусы VIP-тарифа выдаются после проведения диагностики – это сделано для достижения максимальной эффективности. То&nbsp;есть сначала вам необходимо пройти диагностику, а&nbsp;затем бонусы VIP-тарифа. Это&nbsp;важно.</p>
+    <p>Подпишитесь на&nbsp;канал и&nbsp;закрепите его, чтобы не&nbsp;потерять. До&nbsp;старта практикума в&nbsp;нём будет много&nbsp;пользы.</p>
+  </div>
+  <div class="btn">Забрать бонусы в&nbsp;тг-канале практикума</div>
+  <div class="redo">Гифка приходит отдельным сообщением, текст – под&nbsp;ней. Для марафона: что входит в&nbsp;VIP.</div>
+</div>
+
+<div class="msg">
+  <div class="when">Через 2&nbsp;минуты после приветствия</div>
+  <div class="name">Б2 · тест</div>
+  <video src="media/gif-test.mp4" autoplay muted loop playsinline></video>
+  <div class="bubble">
+    <p>Этот тест помог тысячам моих клиентов выйти на&nbsp;новый уровень. Рекомендую и&nbsp;вам.</p>
+    <p>Время прохождения теста 2–5&nbsp;минут.</p>
+    <p>➡️ ПРОЙТИ ТЕСТ</p>
+    <p>Этот тест очень точно показывает, в&nbsp;чём именно ваш&nbsp;затык.</p>
+    <p>Вы можете не&nbsp;рассказывать о&nbsp;себе никому, а&nbsp;просто пройти тест, и&nbsp;по&nbsp;нему сразу станет понятно, что именно вас сдерживает и&nbsp;не&nbsp;даёт перейти на&nbsp;новый уровень в&nbsp;деньгах, отношениях, реализации, энергии, проявленности и&nbsp;других сферах&nbsp;жизни.</p>
+    <p>После прохождения теста вы получите персональную расшифровку и&nbsp;пошаговый план по&nbsp;выходу из&nbsp;замкнутого круга и&nbsp;повторяющихся сценариев в&nbsp;новую&nbsp;реальность.</p>
+    <p>❗️ Тест будет недоступен через 24&nbsp;часа после получения этого&nbsp;сообщения.</p>
+    <p>Пройдите сейчас ⤵️</p>
+  </div>
+  <div class="btn">Пройти тест и&nbsp;получить расшифровку</div>
+  <div class="redo">Для марафона: свой тест или тест практикума – решение Евгения.</div>
+</div>
+
+<div class="msg">
+  <div class="when">Через 12&nbsp;часов, если тест не&nbsp;пройден</div>
+  <div class="name">Н1</div>
+  <video src="media/gif-timer-12h.mp4" autoplay muted loop playsinline></video>
+  <div class="bubble">
+    <p>Вы ещё не&nbsp;прошли тест. Доступ к&nbsp;нему закроется через 12&nbsp;часов.</p>
+    <p>Время прохождения теста: 2–5&nbsp;минут.</p>
+    <p>По&nbsp;его результатам сразу станет понятно, что именно вас сдерживает и&nbsp;не&nbsp;даёт перейти на&nbsp;новый уровень в&nbsp;деньгах, отношениях, реализации и&nbsp;других сферах&nbsp;жизни.</p>
+    <p>И&nbsp;вы получите персональную расшифровку с&nbsp;пошаговым планом по&nbsp;выходу на&nbsp;новый&nbsp;уровень.</p>
+  </div>
+  <div class="btn">Пройти тест и&nbsp;получить расшифровку</div>
+</div>
+
+<div class="msg">
+  <div class="when">Через 22&nbsp;часа</div>
+  <div class="name">Н2</div>
+  <video src="media/gif-timer-2h.mp4" autoplay muted loop playsinline></video>
+  <div class="bubble">
+    <p>Через 2&nbsp;часа удаляю тест, который вы ещё не&nbsp;прошли.</p>
+    <p>Тест: «Где мой затык и&nbsp;как выйти на&nbsp;новый уровень».</p>
+    <p>Узнайте, что именно сдерживает вас и&nbsp;мешает жить жизнь мечты ⤵️</p>
+  </div>
+  <div class="btn">Пройти тест и&nbsp;получить расшифровку</div>
+</div>
+
+<div class="msg">
+  <div class="when">Через 23&nbsp;часа</div>
+  <div class="name">Н3</div>
+  <video src="media/gif-timer-1h.mp4" autoplay muted loop playsinline></video>
+  <div class="bubble">
+    <p>Остался 1&nbsp;час до&nbsp;удаления.</p>
+    <p>Пройдите тест сейчас, потом он будет&nbsp;недоступен.</p>
+  </div>
+  <div class="btn">Пройти тест и&nbsp;получить расшифровку</div>
+</div>
+
+<div class="msg">
+  <div class="when">Через 23,5&nbsp;часа</div>
+  <div class="name">Н4 + фото отзывов</div>
+  <video src="media/gif-timer-30m.mp4" autoplay muted loop playsinline></video>
+  <div class="bubble">
+    <p>❗️ 30&nbsp;минут до&nbsp;закрытия доступа.</p>
+    <p>Тест уже прошли более 1&nbsp;000&nbsp;человек. 97% были в&nbsp;шоке от&nbsp;его точности (отзывы на&nbsp;фото).</p>
+    <p>Если вы хотите через 2–5&nbsp;минут увидеть, что именно вас сдерживает и&nbsp;как выйти из&nbsp;повторяющихся сценариев в&nbsp;новую реальность, пройдите тест сейчас, пока он не&nbsp;удалён ⤵️</p>
+  </div>
+  <div class="btn">Пройти тест и&nbsp;получить расшифровку</div>
+  <img src="media/otzyvy-banner-A2.jpg" alt="Отзывы о тесте" loading="lazy">
+  <div class="redo">Для марафона: отзывы Михаила.</div>
+</div>
+
+<div class="msg">
+  <div class="when">«Старт» без регистрации</div>
+  <div class="name">Не&nbsp;зарегистрирован</div>
+  <div class="bubble"><p>Вы не&nbsp;зарегистрированы на&nbsp;практикум. Ссылка для&nbsp;регистрации:</p></div>
+  <div class="btn">Зарегистрироваться на&nbsp;практикум</div>
+  <div class="redo">Для марафона: кнопка на&nbsp;лендинг марафона.</div>
+</div>
+
+</div>
+
+<h2>3. Что у&nbsp;марафона уже есть и&nbsp;чего не&nbsp;хватает</h2>
+<div class="scroll"><table>
+<tr><th>Часть воронки</th><th>Марафон Михаила&nbsp;Саба</th></tr>
+<tr><td>Бот</td><td class="ok">@Mikhailsaba_marathon_bot, аватар стоит</td></tr>
+<tr><td>Канал</td><td class="ok">«Трансформационный марафон Михаила Саба», аватар стоит</td></tr>
+<tr><td>Регистрация и&nbsp;VIP в&nbsp;GetCourse</td><td class="ok">созданы, VIP пока 1980&nbsp;₽ по&nbsp;образцу</td></tr>
+<tr><td>Дашборд</td><td class="ok">«Марафон Михаил Саба»</td></tr>
+<tr><td>Приветствие и&nbsp;приветствие VIP в&nbsp;боте</td><td>есть текстом, без гифки – дополню по&nbsp;сайту</td></tr>
+<tr><td>Лендинг и&nbsp;форма, «Спасибо»</td><td>ждут сайт</td></tr>
+<tr><td>Письма на&nbsp;почту</td><td>после регистрации и&nbsp;VIP – сделаю по&nbsp;сайту</td></tr>
+<tr><td>Тест и&nbsp;4&nbsp;напоминания</td><td>ждут решения о&nbsp;тесте</td></tr>
+<tr><td>Гифки</td><td>переделать все: на&nbsp;них Анна и&nbsp;даты практикума</td></tr>
+</table></div>
+
+<h2>4. Что нужно от&nbsp;вас или с&nbsp;сайта</h2>
+<ol class="q">
+<li>Название марафона, даты и&nbsp;подарки за&nbsp;регистрацию.</li>
+<li>Свой тест у&nbsp;марафона или берём тест практикума.</li>
+<li>Цена VIP (сейчас 1980&nbsp;₽) и&nbsp;что в&nbsp;него&nbsp;входит.</li>
+<li>Отзывы Михаила для последнего напоминания.</li>
+</ol>
+
+</div></body></html>
