@@ -197,7 +197,7 @@ body.all * { transition: none !important; animation: none !important; }
 .seal .ring::before, .seal .ring::after { content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%; background: var(--sun); left: 50%; top: -12px; margin-left: -11px; }
 .seal .ring::after { top: auto; bottom: -12px; }
 .seal .disc { position: absolute; inset: 44px; border-radius: 50%; overflow: hidden; background: #fbf6ec; box-shadow: 0 0 0 14px rgba(255, 255, 255, 0.08), 0 40px 90px rgba(0, 0, 0, 0.3); }
-.seal img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.12); }
+.seal img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .slide.active .seal .ring { animation: spin 40s linear infinite; }
 .f-dk::before, .f-div::before, .f-div::after { content: ""; position: absolute; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.08); pointer-events: none; }
 .f-dk::before { right: 0; top: 50%; width: 900px; height: 900px; margin: -450px -0px 0 0; transform: translateX(150px); }
@@ -363,9 +363,9 @@ body.all * { transition: none !important; animation: none !important; }
 @keyframes b1-walk { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 70%, 92% { offset-distance: 100%; opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 
 /* ---------- 17 · dark statement + spinning "same rake" circle ---------- */
-.b1-s17 .seal img { transform: scale(1.12); }
+.b1-s17 .seal img { transform: none; }
 .b1-sl.active.b1-s17 .seal img { animation: b1-rot 60s linear infinite; }
-@keyframes b1-rot { from { transform: scale(1.12) rotate(0deg); } to { transform: scale(1.12) rotate(360deg); } }
+@keyframes b1-rot { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 /* ---------- 18 · heading left + 2×2 icon cards ---------- */
 .b1-s18 .b1-l { position: absolute; left: var(--pad-x); right: var(--pad-x); top: 150px; }
@@ -1504,7 +1504,7 @@ body.all * { transition: none !important; animation: none !important; }
 .b5-s92.active .b5-dots b:nth-child(3) { animation-delay: 0.4s; }
 @keyframes b5-type { 0%, 60%, 100% { transform: none; background: var(--teal-3); } 30% { transform: translateY(-10px); background: var(--teal); } }
 .b5-s92 .lead { font-size: 56px; font-weight: 700; color: #fff; }
-.b5-s92 .seal img { object-position: 62% 50%; transform: scale(1.3); }
+.b5-s92 .seal img { object-position: 50% 50%; transform: none; }
 .b5-bub { position: absolute; width: 96px; height: 70px; border-radius: 26px 26px 26px 6px; background: #fff; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25); opacity: 0.95; }
 .b5-bub::before { content: ""; position: absolute; left: 22px; right: 22px; top: 22px; height: 8px; border-radius: 4px; background: var(--teal-3); box-shadow: 0 16px 0 var(--sun); }
 .b5-bub.b5-bb1 { left: -40px; top: 90px; }
@@ -3013,7 +3013,7 @@ body.all * { transition: none !important; animation: none !important; }
     <ul class="b5-cl"><li class="r d2"><i class="b5-ck" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 33l12 12 24-26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></i><p class="t">2 занятия в неделю по 5 часов (лекция + практика)</p></li><li class="r d2"><i class="b5-ck" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 33l12 12 24-26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></i><p class="t">Всего 250 часов обучения за 6 месяцев</p></li><li class="r d3"><i class="b5-ck" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 33l12 12 24-26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></i><p class="t">Доступ к записям 1 год и материалы навсегда</p></li><li class="r d3"><i class="b5-ck" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 33l12 12 24-26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></i><p class="t"><span class="nw">Преподаватели-практики</span> и супервизоры</p></li><li class="r d4"><i class="b5-ck" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 33l12 12 24-26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></i><p class="t">Супервизии и обратная связь</p></li><li class="r d4"><i class="b5-ck" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 33l12 12 24-26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></i><p class="t">Включает гипнотерапию и системную психологию</p></li><li class="r d5"><i class="b5-ck" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 33l12 12 24-26" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></i><p class="t"><span class="mk">Личная терапия</span> в ходе обучения</p></li></ul>
     <div class="b5-plus r d4"><p class="t">+</p></div>
     <div class="b5-cover r d3">
-      <figure class="b5-lap"><img src="img/b5-s93.webp" alt=""></figure>
+      <figure class="b5-lap"><img src="img/b5-s93-p.webp" alt=""></figure>
       <div class="b5-book">
         <p class="t b5-bk-pill">EMDR 3.0</p>
         <i class="b5-bk-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 4l24 9v17c0 15-10 26-24 31C18 56 8 45 8 30V13z"/><path d="M22 32l7 7 13-14" fill="none" stroke="#0d5c58" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
