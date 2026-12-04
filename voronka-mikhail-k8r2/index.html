@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Воронка практикума – схема для марафона Михаила Саба</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap">
+<style>
+:root{--ink:#141414;--grey:#62605e;--line:#dedad5;--mist:#f4f1eb;--coral:#f08f7a;--tg:#e7f0dd;--ok:#2f8a57;--vip:#b8860b}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Montserrat',sans-serif;color:var(--ink);background:#fff;line-height:1.5;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 72px}
+h1{font-size:28px;line-height:1.2;font-weight:800;margin:8px 0 12px}
+h2{font-size:21px;line-height:1.25;font-weight:800;margin:44px 0 14px;padding-top:16px;border-top:2px solid var(--ink)}
+h1,h2,h3,b{text-wrap:balance}
+p,li,small,td,.redo,.bubble p{text-wrap:balance}
+p{margin:8px 0}
+.lead{color:var(--grey)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:#fff;padding:4px 10px;border-radius:4px}
+/* flow */
+.flow{display:flex;flex-direction:column;align-items:stretch;gap:0}
+.node{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.node.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.node.mist{background:var(--mist);border-color:var(--mist)}
+.node.vip{border:2px solid var(--vip)}
+.node b{display:block;font-size:17px;margin-bottom:4px}
+.node small{display:block;color:var(--grey);font-size:13px}
+.node.dark small{color:#bbb}
+.arrow{align-self:center;display:flex;flex-direction:column;align-items:center;color:var(--grey);font-size:13px;font-weight:600;padding:6px 0}
+.arrow:before{content:"";width:2px;height:18px;background:var(--ink)}
+.arrow:after{content:"▼";font-size:12px;color:var(--ink);line-height:1}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.timer{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.timer div{background:#fff;border-radius:10px;padding:10px;text-align:center;border:1px solid var(--line)}
+.timer div b{font-size:22px}
+/* messages */
+.msgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:18px}
+.msg{background:var(--tg);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.msg .when{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--grey)}
+.msg .name{font-weight:800;font-size:17px}
+.msg video,.msg img{width:100%;border-radius:12px;display:block;background:#000}
+.bubble{background:#fff;border-radius:12px;padding:12px;font-size:14px;line-height:1.45}
+.bubble p{margin:0 0 8px}.bubble p:last-child{margin:0}
+.btn{display:block;text-align:center;background:#fff;border-radius:10px;padding:10px;font-weight:700;font-size:14px;color:#2a7bc7}
+.redo{background:#fff4e5;border-left:4px solid var(--coral);border-radius:8px;padding:8px 10px;font-size:13px}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+td:first-child{width:42%}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-weight:700;background:var(--mist)}
+.scroll{overflow-x:auto}
+.ok{color:var(--ok);font-weight:700}
+.q{counter-reset:q}
+.q li{list-style:none;counter-increment:q;padding:10px 0 10px 44px;position:relative;border-bottom:1px solid var(--line)}
+.q li:before{content:counter(q);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+.node.tg{background:var(--tg);border-color:var(--tg)}
+.node.off{opacity:.55;border-style:dashed}
+.node.gc{background:#eef3fb;border-color:#cfdcf2}
+.node.no{background:#fff4e5;border-color:#f3d2b0}
+.lab{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--grey);margin-bottom:4px}
+.node ul{margin:6px 0 0 18px;font-size:14px}.node li{margin:2px 0;text-wrap:balance}
+.col{display:flex;flex-direction:column}
+.branch{border-left:3px solid var(--ink);padding-left:12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;font-size:13px}
+.legend span{padding:4px 10px;border-radius:8px;border:1px solid var(--line)}
+</style>
+</head>
+<body><div class="wrap">
+
+<span class="tag">Схема воронки</span>
+<h1>Воронка марафона Михаила&nbsp;Саба: сайт → бот → закрытый канал → бонусы</h1>
+<p class="lead">Нарисовала по&nbsp;вашему голосовому. Тексты сообщений составлю после вашего «да» по&nbsp;схеме.</p>
+<div class="legend"><span style="background:var(--mist)">сайт</span><span style="background:var(--tg)">Telegram</span><span style="background:#eef3fb">GetCourse</span><span style="background:#fff4e5">отказ и&nbsp;оплата</span></div>
+
+<h2>1. Путь человека</h2>
+<div class="flow">
+ <div class="node mist"><span class="lab">Сайт марафона</span><b>Регистрация</b><small>Бесплатный тариф, «3&nbsp;эфира» или VIP</small></div>
+ <div class="arrow"></div>
+ <div class="node mist"><span class="lab">Страница «Спасибо»</span><b>Две кнопки</b>
+  <div class="split" style="margin-top:8px">
+   <div class="node tg"><b>Telegram</b><small>работает</small></div>
+   <div class="node off"><b>MAX</b><small>пока не&nbsp;активна</small></div>
+  </div></div>
+ <div class="arrow">кнопка Telegram</div>
+ <div class="node tg"><span class="lab">Бот · сразу</span><b>Сообщение 1: организационное</b>
+  <ul><li>Даты марафона: 23–25&nbsp;декабря, что будет каждый день</li><li>Марафон проходит в&nbsp;Telegram-канале</li><li>Бонусы за&nbsp;регистрацию уже ждут в&nbsp;канале + коротко, что это за&nbsp;бонусы</li><li>Ссылка на&nbsp;канал вшита в&nbsp;текст</li></ul></div>
+ <div class="arrow">через 3&nbsp;минуты</div>
+ <div class="node tg"><span class="lab">Бот</span><b>Сообщение 2: киллер-бонус «Бестиарий»</b><small>Текст-заглушка, вы потом поменяете</small></div>
+ <div class="arrow">ссылка в&nbsp;тексте</div>
+ <div class="node dark"><span class="lab" style="color:#bbb">Канал марафона · закрытый</span><b>Заявка на&nbsp;вступление</b><small>Вход только по&nbsp;заявке</small></div>
+ <div class="arrow">автопроверка каждые 5&nbsp;минут</div>
+ <div class="node dark"><b>Заявка одобрена – человек в&nbsp;канале</b><small>Вышел из&nbsp;канала – больше не&nbsp;пустит никогда</small></div>
+ <div class="arrow">сразу после одобрения</div>
+ <div class="node tg"><span class="lab">Бот</span><b>Уведомление: «Канал открыт»</b>
+  <ul><li>Вступить можно только один раз</li><li>Выйдете из&nbsp;канала – он закроется для вас навсегда</li><li>Ссылка на&nbsp;пост с&nbsp;бонусом</li></ul></div>
+</div>
+
+<h2>2. Что лежит в канале</h2>
+<div class="split">
+ <div class="node"><span class="lab">Закреп</span><b>Организационная информация</b><small>Даты, расписание, как проходит марафон. В&nbsp;текст вшиты ссылки на&nbsp;бонусы</small></div>
+ <div class="node"><span class="lab">Пост · сразу</span><b>Киллер-бонус «Бестиарий»</b><small>Тот же бонус, что в&nbsp;боте через 3&nbsp;минуты</small></div>
+</div>
+
+<h2>3. Бонус по ссылке из канала</h2>
+<div class="flow">
+ <div class="node"><b>Человек нажал ссылку на&nbsp;бонус</b><small>Бонусы лежат на&nbsp;GetCourse, ссылки вошьём, когда они будут там</small></div>
+ <div class="arrow"></div>
+ <div class="split">
+  <div class="col branch">
+   <div class="node gc"><span class="lab">Бонус для всех тарифов</span><b>Обещан при регистрации</b></div>
+   <div class="arrow"></div>
+   <div class="node gc"><b>Открывается любому</b><small>Без проверки тарифа</small></div>
+  </div>
+  <div class="col branch">
+   <div class="node gc"><span class="lab">Бонус платного тарифа</span><b>Страница GetCourse</b><small>«Введите email, на&nbsp;который вы регистрировались»</small></div>
+   <div class="arrow">GetCourse смотрит тариф по&nbsp;email</div>
+   <div class="split">
+    <div class="node gc"><b>Платный тариф</b><small>Бонус открывается</small></div>
+    <div class="node no"><b>Бесплатный тариф</b><small>«Чтобы получить бонус, перейдите на&nbsp;платный тариф»: что получит + форма оплаты</small></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<h2>4. Что я сделаю после вашего «да»</h2>
+<ol class="q">
+ <li>Тексты: сообщение&nbsp;1 бота, «Бестиарий» (заглушка), уведомление «Канал открыт», закреп канала – вам на&nbsp;проверку</li>
+ <li>Канал закрытый, вход по&nbsp;заявке, автопроверка каждые 5&nbsp;минут, выход – вход закрыт навсегда</li>
+ <li>Бот: сообщение&nbsp;1 → через 3&nbsp;минуты «Бестиарий» → уведомление после одобрения заявки</li>
+ <li>Страницы бонусов в&nbsp;GetCourse с&nbsp;проверкой тарифа по&nbsp;email – когда пришлёте бонусы</li>
+</ol>
+
+</div></body></html>
