@@ -284,7 +284,7 @@ p{line-height:1.46}
 .registration h2{max-width:14ch}
 #signup{display:grid;gap:13px;margin-top:24px;max-width:550px}
 #signup>label:not(.consent),legend{font-size:.93rem;font-weight:700}
-#signup input[type=email]{display:block;width:100%;margin-top:5px;padding:11px 14px;font:inherit;font-weight:500;color:var(--ink);border:1px solid #aca0b3;border-radius:10px;background:#fffcfb;min-height:47px}
+#signup input[type=email],#signup input[type=text]{display:block;width:100%;margin-top:5px;padding:11px 14px;font:inherit;font-weight:500;color:var(--ink);border:1px solid #aca0b3;border-radius:10px;background:#fffcfb;min-height:47px}
 fieldset{margin:0;border:0;padding:0;min-width:0}
 legend{margin-bottom:6px;padding:0}
 .choice{display:flex;align-items:center;gap:10px;border:1px solid #cfc1d5;border-radius:10px;padding:10px 13px;margin:5px 0;font-size:.98rem;font-weight:700;cursor:pointer}
@@ -292,6 +292,8 @@ legend{margin-bottom:6px;padding:0}
 input{accent-color:var(--blue)}
 .consent{display:flex;align-items:flex-start;gap:8px;font-size:.83rem;color:var(--muted)}
 .consent input{margin-top:3px;flex:none}
+.consent span{flex:1;min-width:0}
+.consent[hidden]{display:none}
 #status:empty{display:none}
 #status{font-size:.94rem}
 .reg-preview{min-height:400px;aspect-ratio:1.17;max-width:595px;margin:auto}
@@ -1453,10 +1455,13 @@ html:has(.story-dialog[open]) { overflow:hidden }
     </aside>
     <button id="booking-back" type="button" hidden="">Вернуться к предыдущему тарифу</button>
     <form id="signup">
-      <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required=""></label>
-      <label>Телефон<input name="phone" type="tel" autocomplete="tel" maxlength="32" required=""></label>
+      <label>Email<input name="email" type="email" autocomplete="email" maxlength="60" placeholder="Введите ваш e-mail" required=""></label>
+      <label>Имя<input name="full_name" type="text" autocomplete="given-name" maxlength="60" placeholder="Введите ваше имя" required=""></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="Введите ваш телефон" required=""></label>
       <input name="tier" type="hidden" value="open">
-      <label class="consent"><input type="checkbox" name="consent" required=""> Я <a href="https://doctor-saba.com/doctor-saba-soglasie-na-opd" target="_blank" rel="noopener">согласен(на)</a> на обработку персональных данных по <a href="https://doctor-saba.com/doctor-saba-politika-opd" target="_blank" rel="noopener">Политике</a> и с <a href="https://doctor-saba.com/doctor-saba-oferta-obrazovanie" target="_blank" rel="noopener">офертой</a>.</label>
+      <label class="consent consent-paid" hidden><input type="checkbox" name="oferta"><span>Даю согласие с&nbsp;договором <a href="https://doctor-saba.com/doctor-saba-oferta-obrazovanie" target="_blank" rel="noopener">офертой на&nbsp;образовательные услуги</a></span></label>
+      <label class="consent"><input type="checkbox" name="consent" required=""><span>Я <a href="https://doctor-saba.com/doctor-saba-soglasie-na-opd" target="_blank" rel="noopener">согласен(на)</a> на&nbsp;обработку моих персональных данных в&nbsp;соответствии с&nbsp;<a href="https://doctor-saba.com/doctor-saba-politika-opd" target="_blank" rel="noopener">Политикой обработки персональных данных</a></span></label>
+      <label class="consent"><input type="checkbox" name="mailing"><span>Даю <a href="https://doctor-saba.com/doctor-saba-soglasie-na-reklamu" target="_blank" rel="noopener">согласие</a> на&nbsp;получение информационных и&nbsp;маркетинговых рассылок (можно отказаться в&nbsp;любой момент в&nbsp;личном кабинете)</span></label>
       <button class="button" type="submit"><span class="button-sparks" aria-hidden="true"><i></i><i></i><i></i></span><span data-e="e171" class="button-label">Зарегистрироваться бесплатно</span><span class="bonus-badge">Три бонуса сразу</span></button><p data-e="e160" id="status" role="status" aria-live="polite"></p>
     </form>
     
@@ -1632,6 +1637,7 @@ function openBooking(tier) {
   const terms = bookingTerms[tier];
   form.elements.tier.value = tier;
   booking.dataset.mode = tier;
+  { const p = tier !== 'open', of = form.elements.oferta; form.querySelector('.consent-paid').hidden = !p; of.required = p; if (!p) of.checked = false; }
   for (const badge of booking.querySelectorAll('.bonus-badge')) badge.hidden = tier !== 'open';
   const heading = document.getElementById('booking-title');
   heading.textContent = terms.title;
@@ -1746,8 +1752,9 @@ form.addEventListener('submit', async event => {
       'formParams[setted_offer_id]':'', 'formParams[willCreatePaidDeal]':'',
       '__gc__internal__form__helper':location.href, '__gc__internal__form__helper_ref':document.referrer,
       'requestTime':'1792414165', 'requestSimpleSign':'e8c55248f71272eea73c01cb5f9d6ef5', 'isHtmlWidget':'1',
-      'formParams[email]':payload.email, 'formParams[phone]':phone, 'pdpConfirmCheckbox':'1'
+      'formParams[email]':payload.email, 'formParams[full_name]':form.elements.full_name.value.trim(), 'formParams[phone]':phone, 'pdpConfirmCheckbox':'1'
     };
+    if (form.elements.mailing.checked) fields['confirmMailingCheckbox'] = '1';
     for (const [name, value] of Object.entries(fields)) {
       const input = document.createElement('input');
       input.type = 'hidden'; input.name = name; input.value = value;
