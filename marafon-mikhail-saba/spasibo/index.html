@@ -2,46 +2,83 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Завершите регистрацию · Марафон Михаила Саба</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Oswald:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--ft:'Unbounded',sans-serif;--fb:'Manrope',-apple-system,BlinkMacSystemFont,sans-serif;--bg:#f6f0e6;--card:#fffdf8;--line:rgba(138,92,24,.2);--ink:#23190d;--muted:#5f5446;--gold:#d6a24a;--gold2:#b9832e;--goldt:#8a5714;--btnink:#2a1c06}
-*{box-sizing:border-box;margin:0}
-body{background:radial-gradient(120% 80% at 80% 0%,#fbf5ea,#f6f0e6 60%,#efe6d6);color:var(--ink);font:500 16px/1.55 var(--fb);min-height:100svh}
-.k{display:inline-flex;align-items:center;gap:10px;font:700 11px var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--goldt)}
-.k:before{content:"";width:26px;height:2px;border-radius:2px;background:var(--gold2)}
-h1{font:600 clamp(22px,3.6vw,34px)/1.22 var(--ft);color:var(--ink);text-wrap:balance}
-h1 em{font-style:normal;color:var(--gold2)}
-.pill{display:inline-block;padding:6px 14px;border-radius:99px;background:linear-gradient(135deg,#f6dc9e,#c9953f);color:var(--btnink);font:700 13px var(--fb)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 16px 16px 26px;border-radius:99px;background:linear-gradient(135deg,#f6dc9e,#d6a24a 55%,#b9832e);color:var(--btnink);font:700 17px var(--fb);text-decoration:none;white-space:nowrap;box-shadow:0 14px 30px -12px rgba(185,131,46,.6);transition:transform .25s}
-.btn:hover{transform:translateY(-2px)}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.btn .tg{width:22px;height:22px;flex:0 0 auto}
-.btn i{width:38px;height:38px;border-radius:50%;background:#1b1711;display:grid;place-items:center;color:var(--gold)}
-.btn i svg{width:18px;height:18px}
-@media (prefers-reduced-motion:reduce){.btn{transition:none}}
-.w{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:clamp(28px,6vw,72px) 16px}
-.c{width:100%;max-width:640px;text-align:center}
-.c .pill{margin-top:16px}
-.pr{margin:24px 0 30px}
-.pr-t{display:flex;justify-content:flex-end;margin-bottom:8px;font:600 22px var(--ft);color:var(--gold2)}
-.bar{height:12px;border-radius:99px;background:#fff;border:1px solid var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b9832e,#f6dc9e);transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
-.c .btn{margin-top:28px}
-@media (max-width:520px){.c .btn{display:flex;width:100%;padding-left:20px}}
-@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
-</style></head><body><main class="w"><div class="c">
-<p class="k">Остался один шаг</p><br>
-<span class="pill">Марафон 23–25&nbsp;декабря · онлайн</span>
-<div class="pr"><div class="pr-t" id="pct">90%</div><div class="bar"><i id="fill"></i></div></div>
-<h1 id="tgh">Перейдите в&nbsp;<em>Telegram</em>, чтобы завершить регистрацию, получить бонусы и&nbsp;ваш именной&nbsp;билет</h1>
-<a class="btn" href="https://doctor-saba.com/tlgrm?bot=Mikhailsaba_marathon_bot"><svg class="tg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.6l-2.96 13.96c-.22 1-.81 1.24-1.64.77l-4.53-3.34-2.19 2.1c-.24.24-.45.45-.92.45l.33-4.62 8.41-7.6c.37-.32-.08-.5-.57-.18L7.3 13.05l-4.47-1.4c-.97-.3-.99-.97.2-1.44l17.48-6.74c.81-.3 1.52.18 1.26 1.13z"/></svg>Перейти в&nbsp;Telegram<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
-</div></main>
+:root{--night:#100e0d;--gold:#ffbf70;--goldd:#e8a846;--cream:#ffdcac;--muted:#c9bfb3;--display:Oswald,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night)}
+body{background:var(--night);color:#fff;font:500 16px/1.5 Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,li,.button-label{text-wrap:balance}
+.sky{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:clamp(22px,5vw,64px) 18px clamp(28px,5vw,64px)}
+.sky::before{content:"";position:absolute;inset:0;z-index:-3;background:url(../files/hero-gory.jpg) center bottom/cover no-repeat;opacity:.55}
+.sky::after{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(70% 55% at 78% 8%,#5a3412aa,transparent 70%),radial-gradient(60% 40% at 10% 100%,#3a230f99,transparent 70%),linear-gradient(180deg,#100e0dee 0%,#100e0d99 45%,#100e0dcc 82%,#100e0d 100%)}
+.stars{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe0ad;box-shadow:0 0 6px #ffbf70;opacity:.5}
+@media(prefers-reduced-motion:no-preference){.stars i{animation:tw 3.6s ease-in-out infinite alternate}}
+@keyframes tw{from{opacity:.15}to{opacity:.85}}
+.c{width:min(100%,720px);text-align:center}
+.date{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:.5em .7em;color:var(--cream);font:700 clamp(.74rem,1.1vw,.92rem)/1.25 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.date time{display:inline-flex;align-items:center;gap:.55em;padding-left:.7em;border-left:1px solid #bb9565;white-space:nowrap}
+.date time::before{content:"";width:.6em;height:.6em;border-radius:50%;background:#ff524c;box-shadow:0 0 0 2px #ff514529}
+.badge{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:99px;border:1px solid #ffbf7066;background:#1a1715cc;color:var(--gold);font:700 .84rem/1.2 Manrope,sans-serif}
+.pr{margin:clamp(16px,3vw,26px) auto clamp(14px,2.6vw,22px);max-width:560px}
+.pr-t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;color:var(--muted);font:600 .86rem Manrope,sans-serif}
+.pr-t b{font:700 1.5rem var(--display);color:var(--gold)}
+.bar{height:10px;border-radius:99px;background:#ffffff1a;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b9832e,#ffbf70,#ffe0ad);transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+h1{font:700 clamp(1.85rem,4.4vw,3.3rem)/1.06 var(--display);text-transform:uppercase;letter-spacing:-.01em;color:#fff}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{margin:14px auto 0;max-width:560px;color:#eadfd2;font-size:clamp(.98rem,1.4vw,1.12rem)}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(18px,3vw,28px)}
+.button{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:16px 30px;border-radius:50px;border:0;color:#fff;text-decoration:none;font:700 clamp(1.05rem,1.4vw,1.25rem)/1.2 Manrope,sans-serif;background:linear-gradient(112deg,#222bc5,#3349ea 54%,#306bfa);box-shadow:0 10px 30px #1722aa55;transition:box-shadow .16s ease,transform .16s ease}
+.button:hover{box-shadow:0 12px 34px #1722aa88;transform:translateY(-1px)}
+.button:focus-visible{outline:3px solid var(--goldd);outline-offset:3px}
+.button svg{width:24px;height:24px;flex:none}
+.button-sparks{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:-1}
+.button-sparks::before{content:"";position:absolute;inset:-40% -35%;background:linear-gradient(107deg,transparent 33%,#aea1fc18 43%,#e9dbff48 50%,#aba3f51a 57%,transparent 67%);transform:translateX(-68%)}
+.button-sparks i{position:absolute;width:8px;height:10px;background:#ffebc1;opacity:.78;clip-path:polygon(50% 0,60% 37%,100% 50%,61% 60%,50% 100%,39% 61%,0 50%,39% 38%)}
+.button-sparks i:nth-child(1){left:6%;top:20%}.button-sparks i:nth-child(2){right:8%;bottom:12%;width:5px;height:6px}.button-sparks i:nth-child(3){right:4%;top:17%;width:6px;height:8px}
+@media(prefers-reduced-motion:no-preference){.button-sparks::before{animation:sheen 6.8s ease-in-out infinite}.button-sparks i{animation:tw 3.8s ease-in-out infinite alternate}}
+@keyframes sheen{0%,55%{transform:translateX(-68%)}80%,100%{transform:translateX(68%)}}
+.max{background:#1a1715;border:1.5px solid #ffbf7055;color:#f3e6d4;box-shadow:none;cursor:default}
+.max:hover{transform:none;box-shadow:none}
+.max small{padding:3px 9px;border-radius:99px;background:#ffbf7022;color:var(--gold);font:700 .72rem/1.2 Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.max .mx{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#7b5cff,#3c8bff);display:grid;place-items:center;font:800 13px/1 Manrope,sans-serif;color:#fff}
+.note{margin-top:12px;color:var(--muted);font-size:.86rem}
+.more{background:var(--night);padding:clamp(36px,6vw,72px) 18px clamp(44px,6vw,80px)}
+.more .in{width:min(100%,980px);margin:auto}
+.more h2{display:flex;align-items:center;gap:18px;font:700 clamp(1.4rem,2.6vw,2.1rem)/1.1 var(--display);text-transform:uppercase;color:#fff;margin:0 0 18px}
+.more h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffbf7066,#ffbf7000)}
+.more h2+.grid{margin-bottom:clamp(30px,4vw,48px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{display:flex;gap:14px;align-items:center;padding:12px;border-radius:20px;background:#fdfbf8;color:#191715}
+.card img{width:84px;height:84px;flex:none;border-radius:14px;object-fit:cover}
+.card h3{font:800 1.02rem/1.25 Manrope,sans-serif;letter-spacing:-.02em}
+.card p{margin-top:4px;color:#514d49;font-size:.9rem;line-height:1.4}
+.grid.dark .card{background:#1a1715;color:#fff;border:1px solid #ffbf7033}
+.grid.dark .card p{color:#d9cfc3}
+.grid.dark .card h3{color:var(--gold)}
+@media(max-width:520px){.date{flex-direction:column}.date time{border-left:0;padding-left:0}.acts{flex-direction:column;align-items:stretch}.button{width:100%;min-height:58px;padding:14px 18px}.card img{width:72px;height:72px}}
+</style></head><body>
+<section class="sky"><div class="stars" id="stars" aria-hidden="true"></div><div class="c">
+<p class="date"><span data-e="k1">Трансформационный марафон</span><time datetime="2026-12-23" data-e="k2">23–25 декабря</time></p><br>
+<span class="badge" data-e="badge">Бесплатное участие</span>
+<div class="pr"><div class="pr-t"><span data-e="prt">Регистрация почти завершена</span><b id="pct">90%</b></div><div class="bar"><i id="fill"></i></div></div>
+<h1 data-e="h1">Остался один шаг: перейдите в <em>Telegram</em> и заберите 3 подарка</h1>
+<p class="sub" data-e="sub">В боте марафона ждут именной билет, ссылки на эфиры и подарки.</p>
+<div class="acts">
+<a class="button" href="https://doctor-saba.com/tlgrm?bot=Mikhailsaba_marathon_bot"><span class="button-sparks" aria-hidden="true"><i></i><i></i><i></i></span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.6l-2.96 13.96c-.22 1-.81 1.24-1.64.77l-4.53-3.34-2.19 2.1c-.24.24-.45.45-.92.45l.33-4.62 8.41-7.6c.37-.32-.08-.5-.57-.18L7.3 13.05l-4.47-1.4c-.97-.3-.99-.97.2-1.44l17.48-6.74c.81-.3 1.52.18 1.26 1.13z"/></svg><span class="button-label" data-e="btg">Перейти в Telegram</span></a>
+<span class="button max" aria-disabled="true"><span class="mx" aria-hidden="true">M</span><span class="button-label" data-e="bmax">MAX</span><small data-e="bmaxs">скоро</small></span>
+</div>
+</div></section>
+<section class="more"><div class="in"><h2 data-e="l0">3 подарка за регистрацию</h2><div class="grid"><div class="card"><img src="../files/bonus-karta.webp" alt="" loading="lazy"><div><h3 data-e="c0h0">Индивидуальный план по карте рождения</h3><p data-e="c0p0">Создаётся по вашей дате, времени и месту рождения</p></div></div><div class="card"><img src="../files/bonus-kniga.webp" alt="" loading="lazy"><div><h3 data-e="c0h1">Пособие «Знаки реальности»</h3><p data-e="c0p1">Как распознавать знаки Вселенной и использовать их во благо себе</p></div></div><div class="card"><img src="../files/bonus-dengi.webp" alt="" loading="lazy"><div><h3 data-e="c0h2">Аудиопрактика «Деньги X2»</h3><p data-e="c0p2">Как увеличить доход и чувствовать себя спокойно с деньгами</p></div></div></div></div></section>
 <script>
 (function(){var f=document.getElementById('fill'),p=document.getElementById('pct'),T=90;
+var st=document.getElementById('stars'),s=11;function r(){s=s*16807%2147483647;return s/2147483647}
+for(var i=0;i<46;i++){var e=document.createElement('i');e.style.left=r()*100+'%';e.style.top=r()*100+'%';e.style.animationDelay=(-r()*3.6)+'s';st.appendChild(e)}
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){f.style.width=T+'%';return}
-setTimeout(function(){f.style.width=T+'%';var s=null;function st(t){if(!s)s=t;var k=Math.min((t-s)/1300,1);p.textContent=Math.round(k*T)+'%';if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)},250)})();
+setTimeout(function(){f.style.width=T+'%';var a=null;function g(t){if(!a)a=t;var k=Math.min((t-a)/1300,1);p.textContent=Math.round(k*T)+'%';if(k<1)requestAnimationFrame(g)}requestAnimationFrame(g)},250)})();
 </script>
-
 <!-- legal footer as on doctor-saba.com/rezult_marafon_ -->
 <footer><div class="sx-saba-legal-footer-v2" role="contentinfo">
   <div class="sx-saba-legal-footer-v2__inner">
@@ -208,4 +245,79 @@ setTimeout(function(){f.style.width=T+'%';var s=null;function st(t){if(!s)s=t;va
   }
 }
 </style></footer>
+
+<style id="ebar-css">
+#ebar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:99999;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);padding:8px 10px;border-radius:14px;background:rgba(20,18,16,.94);box-shadow:0 8px 30px rgba(0,0,0,.45);font:500 14px/1.2 system-ui,-apple-system,sans-serif;color:#f4efe6}
+#ebar button{font:inherit;color:#1b1714;background:#f4efe6;border:0;border-radius:9px;padding:8px 12px;cursor:pointer}
+#ebar #esave{background:#d9b26a}
+#ebar #emsg{flex-basis:100%;text-align:center;opacity:.85;font-size:13px}#ebar #emsg:empty{display:none}
+body.editing [data-e]{outline:1.5px dashed rgba(217,178,106,.7);outline-offset:3px;cursor:text}
+body.editing [data-e]:focus{outline:2px solid #d9b26a}
+</style>
+<script id="ebar-js">
+/* owner edit mode (owner msg 21488): ?edit=<token> shows the bar, texts marked data-e become editable,
+   saving patches only the changed texts into the page on the server (pkt-edit), live in 1-2 min */
+(function () {
+  const PAGE = 'mms-spasibo-free';
+  const tok = (() => { const m = (location.search + location.hash).match(/edit=([\w-]+)/); try { if (m) sessionStorage.setItem('mms-edit', m[1]); return sessionStorage.getItem('mms-edit'); } catch (e) { return m && m[1]; } })();
+  /* the owner edits the fresh copy straight from disk: Pages lags 1-2 min and a stale tab would wipe newer saves */
+  if (tok && location.hostname === 'doctorannasaba.ru') { location.replace('https://baza.serenkov.com/pkt-edit/api/live/' + PAGE + '/?edit=' + tok); return; }
+  if (!tok) {
+    /* viewers get a newly published version automatically */
+    if (location.protocol !== 'file:') {
+      let v = null;
+      setInterval(() => fetch(location.origin + location.pathname, { method: 'HEAD', cache: 'no-store' }).then(r => {
+        const t = r.headers.get('etag') || r.headers.get('last-modified'); if (!t) return;
+        if (v && t !== v) location.reload(); v = t; }).catch(() => {}), 30000);
+    }
+    return;
+  }
+  let snap = null;
+  const els = () => document.querySelectorAll('[data-e]');
+  const note = t => { const n = document.getElementById('emsg'); if (n) n.textContent = t; };
+  const editing = () => document.body.classList.contains('editing');
+  function setEdit(on) {
+    if (on && !snap) { snap = {}; els().forEach(e => snap[e.dataset.e] = e.innerHTML); }
+    document.body.classList.toggle('editing', on);
+    els().forEach(e => e.contentEditable = on ? 'true' : 'false');
+    document.getElementById('etog').textContent = on ? 'Закончить правку' : 'Править тексты';
+    note(on ? 'Нажмите на текст и правьте' : '');
+  }
+  function save() {
+    if (!snap) { note('Правок нет'); return; }
+    setEdit(false);
+    const changed = [...els()].filter(e => e.innerHTML !== snap[e.dataset.e]);
+    if (!changed.length) { note('Правок нет'); return; }
+    note('Сохраняю…');
+    fetch(location.origin + location.pathname, { cache: 'no-store' }).then(r => r.text()).then(srv => {
+      const doc = new DOMParser().parseFromString(srv, 'text/html');
+      let miss = 0;
+      changed.forEach(e => { const t = doc.querySelector('[data-e="' + e.dataset.e + '"]'); if (t) t.innerHTML = e.innerHTML; else miss++; });
+      if (miss) { note('Страница на сервере изменилась: обновите и повторите'); return; }
+      return fetch('https://baza.serenkov.com/pkt-edit/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ page: PAGE, token: tok, html: '<!doctype html>\n' + doc.documentElement.outerHTML }) })
+        .then(r => { if (r.ok) { changed.forEach(e => snap[e.dataset.e] = e.innerHTML); note('Сохранено. На сайте через 1–2 минуты'); } else note('Не сохранилось, нажмите ещё раз'); });
+    }).catch(() => note('Нет связи, нажмите ещё раз'));
+  }
+  function bar() {
+    const b = document.createElement('div'); b.id = 'ebar';
+    b.innerHTML = '<button id="etog">Править тексты</button><button class="fmt" data-c="bold" title="Жирный"><b>Ж</b></button><button id="esave">Сохранить</button><span id="emsg"></span>';
+    document.body.appendChild(b);
+    document.getElementById('etog').onclick = () => setEdit(!editing());
+    document.getElementById('esave').onclick = save;
+    const f = b.querySelector('.fmt'); f.onmousedown = e => e.preventDefault(); f.onclick = () => document.execCommand('bold', false, null);
+  }
+  /* while editing, links and buttons must not navigate or add to cart */
+  document.addEventListener('click', e => {
+    if (!editing() || e.target.closest('#ebar')) return;
+    if (e.target.closest('a,button,[data-pay],[data-add],label')) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  document.addEventListener('paste', e => {
+    if (!editing()) return; e.preventDefault();
+    document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain'));
+  });
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(); } });
+  if (document.body) bar(); else document.addEventListener('DOMContentLoaded', bar);
+})();
+</script>
 </body></html>
