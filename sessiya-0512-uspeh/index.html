@@ -131,6 +131,14 @@ body{font-family:'Manrope',Arial,sans-serif;color:var(--ink);-webkit-text-size-a
   .footer-meta,.footer-links a{font-size:11.5px}
 }
 </style>
+<style id="editcss">
+body.editing .hero h1,body.editing .hero p,body.editing .ok-title,body.editing .ok-text,body.editing .card .btn,body.editing .consent,body.editing .footer-name,body.editing .footer-meta{outline:2px dashed #2481cc;outline-offset:2px}
+#ebar{position:fixed;left:0;right:0;bottom:0;z-index:99999;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px;background:#fff;box-shadow:0 -1px 4px rgba(0,0,0,.15);font:14px Arial,sans-serif}
+#ebar button{font:inherit;padding:8px 14px;border:0;border-radius:10px;background:#2481cc;color:#fff;cursor:pointer}
+#ebar .fmt{background:#eef4fa;color:#1d2a36;min-width:38px;padding:8px 10px}
+#ebar .fmt b,#ebar .fmt i,#ebar .fmt u{pointer-events:none}
+#emsg{color:#1d2a36}
+</style>
 </head>
 <body>
 
@@ -140,7 +148,7 @@ body{font-family:'Manrope',Arial,sans-serif;color:var(--ink);-webkit-text-size-a
   <p>Суббота, 05.12, 11:00&nbsp;МСК. Посмотрите, как проходит обучение ПКТ&nbsp;изнутри</p>
 </div></header>
 
-<main class="card-wrap">
+<section class="card-wrap">
   <div class="card">
     <!-- ===== SUCCESS MESSAGE (shown after the form is sent) ===== -->
     <h2 class="ok-title">Вы зарегистрированы</h2>
@@ -148,7 +156,7 @@ body{font-family:'Manrope',Arial,sans-serif;color:var(--ink);-webkit-text-size-a
     <p class="ok-text">Ссылку на Zoom пришлём за 10 минут до встречи вам на почту <span style="white-space:nowrap">и&nbsp;в&nbsp;Telegram&#8209;бот.</span></p>
     <p class="ok-text"><a href="https://doctor-saba.com/tlgrm?bot=doctor_saba_bot" target="_blank" style="display:inline-block;background:#2AABEE;color:#ffffff;padding:14px 28px;border-radius:10px;font-weight:600;text-decoration:none;">Получить ссылку в&nbsp;Telegram</a></p>
   </div>
-</main>
+</section>
 
 <!-- ===== FOOTER ===== -->
 <footer class="footer"><div class="footer-in">
@@ -166,5 +174,57 @@ body{font-family:'Manrope',Arial,sans-serif;color:var(--ink);-webkit-text-size-a
   </nav>
 </div></footer>
 
+<script>
+/* owner edit mode: ?edit=<token> shows the bar; saving goes to pkt-edit (doctorannasaba.ru live in 1-2 min) */
+const PAGE = 'sessiya-0512-uspeh';
+const tok = (() => { const m = (location.search + location.hash).match(/edit=([\w-]+)/); try { if (m) sessionStorage.setItem('pr-edit', m[1]); return sessionStorage.getItem('pr-edit'); } catch (e) { return m && m[1]; } })();
+function note(t) { const n = document.getElementById('emsg'); if (n) n.textContent = t; }
+function setEdit(on) {
+  document.body.classList.toggle('editing', on);
+  document.querySelectorAll('.hero h1, .hero p, .ok-title, .ok-text, .card .btn, .consent, .footer-name, .footer-meta').forEach(e => e.contentEditable = on);
+  document.getElementById('etog').textContent = on ? 'Закончить правку' : 'Править тексты';
+}
+function save() {
+  setEdit(false);
+  const doc = document.documentElement.cloneNode(true);
+  doc.querySelectorAll('[contenteditable]').forEach(e => e.removeAttribute('contenteditable'));
+  doc.querySelector('body').classList.remove('editing');
+  const b = doc.querySelector('#ebar'); if (b) b.remove();
+  note('Сохраняю…');
+  fetch('https://baza.serenkov.com/pkt-edit/api/save', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ page: PAGE, token: tok, html: '<!doctype html>\n' + doc.outerHTML }) })
+    .then(r => note(r.ok ? 'Сохранено. На сайте через 1–2 минуты' : 'Не сохранилось, нажмите ещё раз'))
+    .catch(() => note('Нет связи, нажмите ещё раз'));
+}
+/* the owner edits the fresh copy straight from disk: Pages lags 1-2 min and a stale tab would wipe newer saves */
+if (tok && location.hostname === 'doctorannasaba.ru') location.replace('https://baza.serenkov.com/pkt-edit/api/live/' + PAGE + '/?edit=' + tok);
+else if (tok) {
+  const bar = document.createElement('div'); bar.id = 'ebar';
+  bar.innerHTML = '<button id="etog">Править тексты</button><button class="fmt" data-c="bold" title="Жирный"><b>Ж</b></button><button class="fmt" data-c="italic" title="Курсив"><i>К</i></button><button class="fmt" data-c="underline" title="Подчеркнуть"><u>Ч</u></button><button class="fmt" data-c="removeFormat" title="Убрать оформление">✕</button><button id="esave">Сохранить</button><span id="emsg"></span>';
+  document.body.appendChild(bar);
+  document.getElementById('etog').onclick = () => setEdit(!document.body.classList.contains('editing'));
+  document.getElementById('esave').onclick = save;
+  bar.querySelectorAll('.fmt').forEach(b => {
+    b.onmousedown = e => e.preventDefault();
+    b.onclick = () => { if (!document.body.classList.contains('editing')) setEdit(true); document.execCommand(b.dataset.c, false, null); };
+  });
+  /* while editing, links and the form button must not navigate away */
+  document.addEventListener('click', e => { if (document.body.classList.contains('editing') && e.target.closest('a, button[type=submit], form')) { if (!e.target.closest('#ebar')) e.preventDefault(); } }, true);
+  document.addEventListener('submit', e => { if (document.body.classList.contains('editing')) e.preventDefault(); }, true);
+  document.addEventListener('paste', e => {
+    if (!document.body.classList.contains('editing')) return;
+    e.preventDefault();
+    document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain'));
+  });
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(); } });
+}
+/* viewers get a newly published version automatically */
+if (location.protocol !== 'file:' && !tok) {
+  let v = null;
+  setInterval(() => fetch(location.href, { method: 'HEAD', cache: 'no-store' }).then(r => {
+    const t = r.headers.get('etag') || r.headers.get('last-modified'); if (!t) return;
+    if (v && t !== v) location.reload(); v = t; }).catch(() => {}), 30000);
+}
+</script>
 </body>
 </html>
