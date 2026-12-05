@@ -2006,7 +2006,7 @@ window.addEventListener('resize', positionGiftTrail);
   let pageLoaded = document.readyState === 'complete';
 
   function updatePreview() {
-    if (!pageLoaded || document.hidden || dialog.open || booking.open || dock.classList.contains('is-folded') || motion.matches) {
+    if (!pageLoaded || document.hidden || dock.hidden || dialog.open || booking.open || dock.classList.contains('is-folded') || motion.matches) {
       preview.pause();
     } else {
       if (!preview.hasAttribute('src')) preview.src = preview.dataset.src;
@@ -2091,7 +2091,16 @@ window.addEventListener('resize', positionGiftTrail);
   });
   motion.addEventListener('change', updatePreview);
   new MutationObserver(updatePreview).observe(booking, {attributes:true,attributeFilter:['open']});
-  dock.hidden = false;
+  // The dock covers the left part of the hero button on small phones: show it only once that button is off screen.
+  const heroButton = document.querySelector('.hero a[href="#formats"]');
+  if (heroButton && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      dock.hidden = entry.isIntersecting;
+      updatePreview();
+    }).observe(heroButton);
+  } else {
+    dock.hidden = false;
+  }
   updatePlayButton();
   updatePreview();
 })();
