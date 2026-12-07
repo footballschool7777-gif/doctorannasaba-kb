@@ -1422,7 +1422,7 @@ document.getElementById('mdForm').addEventListener('submit',function(e){e.preven
  if(key==='cart'){q.items=cart.slice();q.auto_key=KEY}else if(key.indexOf('gift')===0)q.gift=gift;
  b.disabled=true;er.hidden=true;var bt=b.firstChild.textContent;b.firstChild.textContent='Создаём заказ…';
  fetch('https://baza.serenkov.com/bf-pay/api/order',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(q)})
-  .then(function(r){return r.json().then(function(j){if(!r.ok||!j.pay)throw j;location.href=j.pay})})
+  .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw j;location.href='/bf-anna/v5b/spasibo/'})})
   .catch(function(j){b.disabled=false;b.firstChild.textContent=bt;er.hidden=false;
    er.textContent=j&&j.error==='fields'?'Проверьте имя, email и\u00a0телефон':'Не\u00a0получилось создать заказ. Попробуйте ещё раз через минуту'})});
 if(Q.get('modal'))openPay(Q.get('modal'));
