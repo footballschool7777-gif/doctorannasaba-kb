@@ -34,8 +34,29 @@ h1{font-size:24px;line-height:1.2;margin:0 0 14px}
 .ev.open .more{display:block}
 .empty{padding:24px;text-align:center;color:#9a7b5c}
 .hint{font-size:13px;color:#9a7b5c;margin:12px 2px 0}
+.editbar{display:none;align-items:center;justify-content:space-between;gap:8px;background:#fff3d6;border:1px solid #e6c98f;border-radius:10px;padding:8px 12px;margin:0 0 12px;font-size:14px}
+body.edit .editbar{display:flex}
+.btn{background:#2b2420;color:#fff;border:none;border-radius:8px;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer;min-height:44px}
+.btn.ghost{background:#fffaf4;color:#2b2420;border:1px solid #e6d9c8}
+.btn.del{background:#fffaf4;color:#B3252D;border:1px solid #B3252D}
+.edit-ev{display:none;margin-top:6px}
+body.edit .ev.open .edit-ev{display:inline-block}
+.modal{position:fixed;inset:0;background:rgba(43,36,32,.45);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:16px 10px;z-index:9}
+.modal.on{display:flex}
+.form{background:#fffaf4;border-radius:14px;max-width:520px;width:100%;padding:16px}
+.form h3{margin:0 0 10px;font-size:20px}
+.form label{display:block;font-size:13px;color:#6b5a4c;margin:10px 0 4px}
+.form input,.form textarea{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid #d9c8b4;border-radius:8px;background:#fff;color:#2b2420}
+.form textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ftags{display:flex;flex-wrap:wrap;gap:6px}
+.ftags .tag{font-size:13px;padding:5px 10px}
+.factions{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:16px}
+.ferr{color:#B3252D;font-size:14px;margin:8px 0 0;min-height:1em}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#2b2420;color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;display:none;z-index:10;max-width:92vw;text-align:center}
 </style></head><body><main>
 <h1>Календарь команды</h1>
+<div class="editbar"><span>Режим правки</span><button class="btn" id="add">+ Добавить событие</button></div>
 <div class="bar">
   <button class="nav" id="prev" aria-label="Предыдущий месяц">‹</button>
   <div style="text-align:center"><h2 id="month"></h2><button class="today-btn" id="now">к текущему месяцу</button></div>
@@ -43,13 +64,33 @@ h1{font-size:24px;line-height:1.2;margin:0 0 14px}
 </div>
 <div class="tags" id="tags"></div>
 <div class="days" id="days"></div>
-<p class="hint">Нажмите на событие, чтобы увидеть подробности. Теги можно выбрать несколько.</p>
+<p class="hint" id="hint">Нажмите на событие, чтобы увидеть подробности. Теги можно выбрать несколько.</p>
 </main>
+<div class="modal" id="modal"><form class="form" id="form" autocomplete="off">
+<h3 id="ftitle">Событие</h3>
+<label for="f-title">Название</label><input id="f-title" required maxlength="200">
+<div class="row2"><div><label for="f-start">Дата</label><input type="date" id="f-start" required></div>
+<div><label for="f-end">До (если несколько дней)</label><input type="date" id="f-end"></div></div>
+<label for="f-time">Время</label><input id="f-time" placeholder="11:00 МСК" maxlength="40">
+<label>Теги</label><div class="ftags" id="f-tags"></div>
+<label for="f-lead">Ведёт</label><input id="f-lead" maxlength="120">
+<label for="f-format">Формат</label><input id="f-format" placeholder="онлайн, Zoom" maxlength="120">
+<label for="f-place">Где</label><input id="f-place" maxlength="200">
+<label for="f-details">Описание</label><textarea id="f-details" maxlength="2000"></textarea>
+<label for="f-link">Ссылка</label><input id="f-link" type="url" placeholder="https://" maxlength="500">
+<p class="ferr" id="ferr"></p>
+<div class="factions"><button type="button" class="btn del" id="fdel">Удалить</button>
+<span><button type="button" class="btn ghost" id="fcancel">Отмена</button> <button type="submit" class="btn" id="fsave">Сохранить</button></span></div>
+</form></div>
+<div class="toast" id="toast"></div>
 <script>
 const WD=['вс','пн','вт','ср','чт','пт','сб'];
 const MONTHS=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
 const NB=' ';
 let data={tags:[],events:[]},sel=new Set(),cur=new Date();cur.setDate(1);
+const API='https://baza.serenkov.com/kalendar-edit/api/';
+const TOKEN=new URLSearchParams(location.search).get('edit')||'';
+let base='',editIdx=-1,ftags=new Set();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // glue the last two words so a line never ends with a lone word
 const glue=s=>esc(s).replace(/(^| )(в|и|с|к|на|по|о|у|за|от|до|из)( )/gi,'$1$2'+NB).replace(/ ([^ ]+)$/,NB+'$1').replace(/ ([^ \u00a0]+\u00a0[^ \u00a0]{1,2}\u00a0[^ ]+)$/,NB+'$1');
@@ -87,6 +128,7 @@ function render(){
         if(e.lead)rows.push('<p>Ведёт: '+esc(e.lead)+'</p>');
         if(e.details)rows.push('<p>'+glue(e.details)+'</p>');
         if(e.link)rows.push('<p><a href="'+esc(e.link)+'" target="_blank" rel="noopener">Ссылка</a></p>');
+        rows.push('<span class="btn ghost edit-ev" role="button" data-i="'+data.events.indexOf(e)+'">Изменить</span>');
         return '<button class="ev" style="--c:'+color(e.tags[0])+'"><b>'+(e.time?esc(e.time)+' ':'')+glue(e.title)+'</b>'+
           (multi?'<span class="span">день '+no+' из '+total+'</span>':'')+'<br>'+
           e.tags.map(t=>'<span class="chip" style="--c:'+color(t)+'">'+esc(t)+'</span>').join('')+
@@ -94,12 +136,60 @@ function render(){
       }).join('')+'</div></div>';
   }
   document.getElementById('days').innerHTML=shown?html:'<div class="empty">В этом месяце нет событий с выбранными тегами</div>';
-  document.querySelectorAll('.ev').forEach(b=>b.onclick=()=>b.classList.toggle('open'));
+  document.querySelectorAll('.ev').forEach(b=>b.onclick=ev=>{const x=ev.target.closest('.edit-ev');if(x){ev.stopPropagation();openForm(+x.dataset.i);return}if(ev.target.closest('a'))return;b.classList.toggle('open')});
 }
 document.getElementById('prev').onclick=()=>{cur.setMonth(cur.getMonth()-1);render()};
 document.getElementById('next').onclick=()=>{cur.setMonth(cur.getMonth()+1);render()};
 document.getElementById('now').onclick=()=>{cur=new Date();cur.setDate(1);render()};
-fetch('events.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{data=j;render()}).catch(()=>{document.getElementById('days').innerHTML='<div class="empty">Не удалось загрузить события</div>'});
+const $=id=>document.getElementById(id);
+async function md5hex(buf){const h=await crypto.subtle.digest('SHA-256',buf);return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function load(){
+  return fetch(API+'events',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})
+    .catch(()=>fetch('events.json',{cache:'no-store'}).then(r=>r.arrayBuffer()))
+    .then(async b=>{base=await md5hex(b);data=JSON.parse(new TextDecoder().decode(b));render()})
+    .catch(()=>{$('days').innerHTML='<div class="empty">Не удалось загрузить события</div>'});
+}
+function toast(t){const x=$('toast');x.textContent=t;x.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>x.style.display='none',4000)}
+function tagsForm(){
+  $('f-tags').innerHTML=data.tags.map(t=>'<button type="button" class="tag'+(ftags.has(t.name)?' on':'')+'" style="--c:'+t.color+'" data-t="'+esc(t.name)+'">'+esc(t.name)+'</button>').join('');
+  $('f-tags').querySelectorAll('.tag').forEach(b=>b.onclick=()=>{const t=b.dataset.t;ftags.has(t)?ftags.delete(t):ftags.add(t);tagsForm()});
+}
+const FIELDS=['title','start','end','time','lead','format','place','details','link'];
+function openForm(i){
+  editIdx=i;const e=i>=0?data.events[i]:{start:iso(new Date(cur.getFullYear(),cur.getMonth(),Math.max(1,new Date().getMonth()===cur.getMonth()?new Date().getDate():1))),tags:[]};
+  FIELDS.forEach(k=>$('f-'+k).value=e[k]||'');
+  ftags=new Set(e.tags||[]);tagsForm();
+  $('ftitle').textContent=i>=0?'Изменить событие':'Новое событие';$('fdel').style.display=i>=0?'':'none';$('ferr').textContent='';
+  $('modal').classList.add('on');$('f-title').focus();
+}
+function closeForm(){$('modal').classList.remove('on')}
+async function save(events,done){
+  $('fsave').disabled=$('fdel').disabled=true;$('ferr').textContent='';
+  try{
+    const r=await fetch(API+'save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:TOKEN,base,events})});
+    const j=await r.json().catch(()=>({}));
+    if(r.status===409){closeForm();toast(j.error||'Календарь изменился, обновляю');await load();return}
+    if(!r.ok){$('ferr').textContent=j.error||'Не удалось сохранить';return}
+    closeForm();await load();toast(done+' На общей странице – примерно через 2 минуты.');
+  }catch(e){$('ferr').textContent='Нет связи, попробуйте ещё раз'}
+  finally{$('fsave').disabled=$('fdel').disabled=false}
+}
+$('form').onsubmit=ev=>{
+  ev.preventDefault();const e={};FIELDS.forEach(k=>{const v=$('f-'+k).value.trim();if(v)e[k]=v});
+  e.tags=data.tags.map(t=>t.name).filter(n=>ftags.has(n));
+  if(!e.tags.length){$('ferr').textContent='Выберите хотя бы один тег';return}
+  if(e.end&&e.end<e.start){$('ferr').textContent='Дата окончания раньше начала';return}
+  const list=data.events.slice();if(editIdx>=0)list[editIdx]=e;else list.push(e);
+  const [y,m]=e.start.split('-').map(Number);cur=new Date(y,m-1,1);
+  save(list,'Сохранено.');
+};
+$('fdel').onclick=()=>{if(!confirm('Удалить событие «'+data.events[editIdx].title+'»?'))return;const list=data.events.filter((_,i)=>i!==editIdx);save(list,'Удалено.')};
+$('fcancel').onclick=closeForm;
+$('modal').onclick=ev=>{if(ev.target===$('modal'))closeForm()};
+$('add').onclick=()=>openForm(-1);
+if(TOKEN)fetch(API+'check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:TOKEN})})
+  .then(r=>{if(r.ok){document.body.classList.add('edit');$('hint').textContent='Режим правки: нажмите на событие и «Изменить». Ссылку с правкой никому не пересылайте.'}else toast('Ссылка для правки не подходит, календарь открыт только для просмотра')});
+load();
 render();
 </script>
 </body></html>
