@@ -81,7 +81,7 @@ form.pay{gap:8px}form.pay input[type=email],form.pay input[type=tel]{height:44px
 <h1 id="h1" style="margin-top:12px">Заберите <em>11&nbsp;аудиопрактик</em> Михаила Саба</h1>
 <form class="pay" id="f" novalidate>
 <label>Почта<input type="email" name="email" id="email" autocomplete="email" required></label>
-<label>Телефон<input type="tel" name="phone" id="phone" autocomplete="tel" required></label>
+<label>Телефон<input type="tel" name="phone" id="phone" autocomplete="tel" placeholder="необязательно"></label>
 <label class="ok"><input type="checkbox" id="consent" checked required><span>Принимаю условия <a href="https://doctor-saba.com/doctor-saba-oferta-info-uslugi" target="_blank" rel="noopener">оферты</a> и&nbsp;даю согласие на&nbsp;обработку персональных данных</span></label>
 <button class="button" type="submit"><span class="button-sparks" aria-hidden="true"><i></i><i></i><i></i></span><span class="button-label" id="btn">Оплатить 1&nbsp;888&nbsp;₽</span></button>
 <p class="st" id="st" role="status"></p>
@@ -256,7 +256,7 @@ form.pay{gap:8px}form.pay input[type=email],form.pay input[type=tel]{height:44px
 <script>
 (function(){
 var q=new URLSearchParams(location.search),up=q.get('t')==='up';
-var T={vip:{block:'2266649625',btn:'Оплатить 1\u00a0888\u00a0₽',items:['<b>11 аудиопрактик</b>: деньги, здоровье и\u00a0сон, отношения, энергия','<b>Закрытый VIP-день</b> «Синергия Души и\u00a0Разума» 25\u00a0декабря','<b>VIP-чат</b> с\u00a0записями и\u00a0презентациями всех\u00a0эфиров','<b>Диагностика «Истинный путь»</b>: менеджер позвонит и\u00a0запишет']},
+var T={vip:{block:'2267453993',btn:'Оплатить 1\u00a0888\u00a0₽',items:['<b>11 аудиопрактик</b>: деньги, здоровье и\u00a0сон, отношения, энергия','<b>Закрытый VIP-день</b> «Синергия Души и\u00a0Разума» 25\u00a0декабря','<b>VIP-чат</b> с\u00a0записями и\u00a0презентациями всех\u00a0эфиров','<b>Диагностика «Истинный путь»</b>: менеджер позвонит и\u00a0запишет']},
 up:{block:'2267453035',btn:'Доплатить 222\u00a0₽',items:['<b>11 аудиопрактик</b>: деньги, здоровье и\u00a0сон, отношения, энергия','<b>Диагностика «Истинный путь»</b>: менеджер позвонит и\u00a0запишет']}}[up?'up':'vip'];
 if(up)document.getElementById('badge').innerHTML='Доплата до\u00a0тарифа «Всё и\u00a0сразу»';
 document.getElementById('btn').textContent=T.btn;
@@ -265,16 +265,18 @@ function clean(v){v=(v||'').trim();return /^\{.*\}$/.test(v)?'':v}
 var em=document.getElementById('email'),ph=document.getElementById('phone');
 em.value=clean(q.get('e'));ph.value=clean(q.get('p'));
 var f=document.getElementById('f'),st=document.getElementById('st'),busy=false;
-f.addEventListener('submit',function(ev){ev.preventDefault();if(busy)return;
+function go(){if(busy)return;
  var e=em.value.trim(),p=ph.value.trim();
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){st.textContent='Введите почту, с\u00a0которой вы регистрировались на\u00a0марафон.';em.focus();return}
- if(!/^\+?[0-9]{7,15}$/.test(p.replace(/[ ().-]/g,''))){st.textContent='Введите телефон с\u00a0кодом страны.';ph.focus();return}
+ if(p&&!/^\+?[0-9]{7,15}$/.test(p.replace(/[ ().-]/g,''))){st.textContent='Введите телефон с\u00a0кодом страны.';ph.focus();return}
  if(!document.getElementById('consent').checked){st.textContent='Отметьте согласие с\u00a0офертой.';return}
  busy=true;st.textContent='Переходим к\u00a0оплате…';
  var g=document.createElement('form');g.method='post';g.acceptCharset='UTF-8';g.action='https://doctor-saba.com/pl/lite/block-public/process-html?id='+T.block;
  var fl={'formParams[setted_offer_id]':'','formParams[willCreatePaidDeal]':'','__gc__internal__form__helper':location.href,'__gc__internal__form__helper_ref':document.referrer,'requestTime':'1792414165','requestSimpleSign':'e8c55248f71272eea73c01cb5f9d6ef5','isHtmlWidget':'1','formParams[email]':e,'formParams[phone]':p,'pdpConfirmCheckbox':'1'};
  for(var k in fl){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=fl[k];g.appendChild(i)}
- g.hidden=true;document.body.appendChild(g);g.submit();setTimeout(function(){busy=false;st.textContent=''},8000)});
+ g.hidden=true;document.body.appendChild(g);g.submit();setTimeout(function(){busy=false;st.textContent=''},8000)}
+f.addEventListener('submit',function(ev){ev.preventDefault();go()});
+if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)&&!sessionStorage.getItem('a11-auto')){sessionStorage.setItem('a11-auto','1');go()}
 var s=document.getElementById('stars'),r0=7;function r(){r0=r0*16807%2147483647;return r0/2147483647}
 for(var i=0;i<40;i++){var e2=document.createElement('i');e2.style.left=r()*100+'%';e2.style.top=r()*100+'%';e2.style.animationDelay=(-r()*3.6)+'s';s.appendChild(e2)}
 })();
