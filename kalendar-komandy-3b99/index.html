@@ -77,7 +77,8 @@ body.edit .ev.open .edit-ev{display:inline-block}
 <label for="f-format">Формат</label><input id="f-format" placeholder="онлайн, Zoom" maxlength="120">
 <label for="f-place">Где</label><input id="f-place" maxlength="200">
 <label for="f-details">Описание</label><textarea id="f-details" maxlength="2000"></textarea>
-<label for="f-link">Ссылка</label><input id="f-link" type="url" placeholder="https://" maxlength="500">
+<label for="f-link">Регистрация – ссылка</label><input id="f-link" type="url" placeholder="https://" maxlength="500">
+<label for="f-buy">Купить – ссылка</label><input id="f-buy" type="url" placeholder="https://" maxlength="500">
 <p class="ferr" id="ferr"></p>
 <div class="factions"><button type="button" class="btn del" id="fdel">Удалить</button>
 <span><button type="button" class="btn ghost" id="fcancel">Отмена</button> <button type="submit" class="btn" id="fsave">Сохранить</button></span></div>
@@ -127,7 +128,8 @@ function render(){
         if(e.place)rows.push('<p>Где: '+esc(e.place)+'</p>');
         if(e.lead)rows.push('<p>Ведёт: '+esc(e.lead)+'</p>');
         if(e.details)rows.push('<p>'+glue(e.details)+'</p>');
-        if(e.link)rows.push('<p><a href="'+esc(e.link)+'" target="_blank" rel="noopener">Ссылка</a></p>');
+        if(e.link)rows.push('<p><a href="'+esc(e.link)+'" target="_blank" rel="noopener">Регистрация</a></p>');
+        if(e.buy)rows.push('<p><a href="'+esc(e.buy)+'" target="_blank" rel="noopener">Купить</a></p>');
         rows.push('<span class="btn ghost edit-ev" role="button" data-i="'+data.events.indexOf(e)+'">Изменить</span>');
         return '<button class="ev" style="--c:'+color(e.tags[0])+'"><b>'+(e.time?esc(e.time)+' ':'')+glue(e.title)+'</b>'+
           (multi?'<span class="span">день '+no+' из '+total+'</span>':'')+'<br>'+
@@ -154,7 +156,7 @@ function tagsForm(){
   $('f-tags').innerHTML=data.tags.map(t=>'<button type="button" class="tag'+(ftags.has(t.name)?' on':'')+'" style="--c:'+t.color+'" data-t="'+esc(t.name)+'">'+esc(t.name)+'</button>').join('');
   $('f-tags').querySelectorAll('.tag').forEach(b=>b.onclick=()=>{const t=b.dataset.t;ftags.has(t)?ftags.delete(t):ftags.add(t);tagsForm()});
 }
-const FIELDS=['title','start','end','time','lead','format','place','details','link'];
+const FIELDS=['title','start','end','time','lead','format','place','details','link','buy'];
 function openForm(i){
   editIdx=i;const e=i>=0?data.events[i]:{start:iso(new Date(cur.getFullYear(),cur.getMonth(),Math.max(1,new Date().getMonth()===cur.getMonth()?new Date().getDate():1))),tags:[]};
   FIELDS.forEach(k=>$('f-'+k).value=e[k]||'');
