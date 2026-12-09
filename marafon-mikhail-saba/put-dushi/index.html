@@ -1126,7 +1126,8 @@ html:has(#planetPlayer:modal){overflow:hidden}
 #reportTerm{width:min(440px,calc(100% - 32px));margin:auto;border:1px solid #d3e2ed;border-radius:20px;padding:22px;background:#f5fbff;color:#113953;box-shadow:0 15px 48px #102f4266}
 #reportTerm::backdrop{background:#101f36a1}
 #reportTerm h2{margin:0 48px 9px 0;font-size:1.3rem}
-#reportTerm p{margin:0;line-height:1.6}
+#reportTerm p{margin:0;line-height:1.6;white-space:pre-line}
+#reportTerm{max-height:calc(100dvh - 32px);overflow:auto}
 #reportTerm button{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:inherit;font-size:26px;cursor:pointer}
 #reportTerm button:hover{background:#e2eef5}
 .report-health{color:#64323b;font-weight:650}
@@ -3370,7 +3371,7 @@ var VIDEOS = {
   };
   // Краткие пояснения для интерфейса. Тексты экспертов загружаются отдельно.
   const reportTerms = {
-    nak: ['Накшатра', 'В индийской астрологии так называют участок зодиака, по которому проходит Луна. На сайте определяется участок, где находилась Луна в момент рождения.', 'накшатр[а-яё]*'],
+    nak: ['Накшатра', 'Накшатра – это лунная стоянка. Луна за месяц проходит по небу 27 стоянок. На сайте определяется стоянка, где находилась Луна в момент рождения.', 'накшатр[а-яё]*'],
     pada: ['Пада', 'Четверть накшатры. В разборе их четыре, а выделенная четверть соответствует положению Луны в момент рождения.', 'пад(?:а|ы|е|у|ой|ам|ами|ах)'],
     navamsha: ['Навамша', 'Деление знака зодиака на девять частей. Здесь навамша уточняет, с каким знаком связана каждая четверть накшатры.', 'навамш[а-яё]*'],
     ruler: ['Планета-управитель', 'В индийской астрологии каждой накшатре сопоставляют планету или один из лунных узлов. В разборе через эту связь объясняют часть её качеств.', 'планет[а-яё]*[-‑ ]управител[а-яё]*'],
@@ -3381,10 +3382,10 @@ var VIDEOS = {
     dharma: ['Дхарма', 'В перечне жизненных целей — долг, принципы и следование тому, что в традиции считается правильным.', 'дхарм[а-яё]*'],
     kama: ['Кама', 'В перечне жизненных целей — желания, удовольствия и чувственный опыт.', 'кам(?:а|ы|е|у|ой)'],
     moksha: ['Мокша', 'Духовное освобождение, в индийских учениях — выход из круговорота перерождений.', 'мокш[а-яё]*'],
-    guna: ['Гуна', 'Одно из трёх качеств природы в индийской философии: саттва, раджас и тамас.', 'гун(?:а|ы|у|ой|ам|ами|ах)?'],
-    sattva: ['Саттва', 'Качество, которое в индийской философии связывают с ясностью, чистотой и равновесием.', 'саттв[а-яё]*'],
-    rajas: ['Раджас', 'Качество, которое связывают с активностью, стремлением и страстью.', 'раджас[а-яё]*'],
-    tamas: ['Тамас', 'Качество, которое связывают с покоем, инерцией или заторможенностью.', 'тамас[а-яё]*'],
+    guna: ['Гуна', 'Гуна значит «нить» или «качество». В Ведах названы три гуны: саттва, раджас и тамас. Из этих трёх нитей соткана вся природа: вещи, пища, поступки и сам человек.\n\nВсе три гуны есть в каждом человеке. Меняется только то, какая из них сейчас сильнее: когда одна поднимается, две другие отступают (Гита 14.10).\n\nЦель. Веды не призывают стать «самым саттвичным». Высшая цель в том, чтобы подняться над всеми тремя гунами (гунатита). Такой человек спокоен и в радости, и в горе, ровно относится к похвале и упрёку и знает себя душой, а не телом (Гита 14.20–26).', 'гун(?:а|ы|у|ой|ам|ами|ах)?'],
+    sattva: ['Саттва – ясность и свет', 'Цвет белый. Это чистота, спокойствие, знание и доброта. Человек в саттве видит вещи такими, какие они есть, и делает дело без жадности до награды.\n\nЛовушка саттвы в том, что она тоже держит человека: он привязывается к радости и к собственному знанию (Гита 14.6).\n\nЦель. Веды не призывают стать «самым саттвичным». Высшая цель в том, чтобы подняться над всеми тремя гунами (гунатита). Такой человек спокоен и в радости, и в горе, ровно относится к похвале и упрёку и знает себя душой, а не телом (Гита 14.20–26).', 'саттв[а-яё]*'],
+    rajas: ['Раджас – движение и страсть', 'Цвет красный. Это желание, жажда, азарт и беспокойство. Раджас заставляет действовать, добиваться и копить, но покоя не даёт.\n\nОн держит человека через привязанность к делам и их плодам (Гита 14.7).\n\nЦель. Веды не призывают стать «самым саттвичным». Высшая цель в том, чтобы подняться над всеми тремя гунами (гунатита). Такой человек спокоен и в радости, и в горе, ровно относится к похвале и упрёку и знает себя душой, а не телом (Гита 14.20–26).', 'раджас[а-яё]*'],
+    tamas: ['Тамас – тьма и инерция', 'Цвет чёрный. Это лень, сонливость, тупик, заблуждение и небрежность. Человек в тамасе не видит, что правильно, и ничего не хочет менять.\n\nТамас держит через невежество (Гита 14.8).\n\nЦель. Веды не призывают стать «самым саттвичным». Высшая цель в том, чтобы подняться над всеми тремя гунами (гунатита). Такой человек спокоен и в радости, и в горе, ровно относится к похвале и упрёку и знает себя душой, а не телом (Гита 14.20–26).', 'тамас[а-яё]*'],
     gana: ['Гана', 'Традиционная группа накшатр. Названия «божественная», «человеческая» и «демоническая» обозначают типы в этой классификации.', 'ган(?:а|ы|у|ой)|д[эе]в(?:а|ы)|манушь?я|ракшас[а-яё]*'],
     varna: ['Варна', 'Категория в исторической социальной классификации Индии. В отчёте служит традиционной характеристикой накшатры.', 'варн[а-яё]*|брахман[а-яё]*|кшатри[а-яё]*|вайшь[а-яё]*|шудр[а-яё]*|млечч?х[а-яё]*'],
     ayurveda: ['Аюрведический тип', 'Категория традиционной индийской системы. Вата, питта и капха — названия трёх дош, или типов факторов, которыми она описывает работу организма.', 'аюрвед[а-яё]*|ват(?:а|ы|е|у)|питт[а-яё]*|капх[а-яё]*|дош(?:а|и|у|ей)?'],
@@ -3405,7 +3406,7 @@ var VIDEOS = {
       const escaped = name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
       const pattern = /[ая]$/i.test(escaped) ? escaped.slice(0,-1) + '(?:а|ы|е|у|ой|я|и|ю|ей)' : escaped;
       const description = names.length === 1 && note ? note.charAt(0).toUpperCase()+note.slice(1)+'. ' : '';
-      return ['patron-'+index,[name,description+'Это имя покровителя, указанного в традиционном описании участка «'+n.name+'».',pattern]];
+      return ['patron-'+index,[name,description+'Это имя покровителя, указанного в традиционном описании лунной стоянки «'+n.name+'».',pattern]];
     }));
     termPatterns = Object.entries({...patronTerms,...reportTerms}).filter(([,term]) => term[2]);
     termPattern = new RegExp('(?<![\\p{L}])(?:' + termPatterns.map(([,term]) => '(' + term[2] + ')').join('|') + ')(?![\\p{L}])','giu');
@@ -3545,7 +3546,7 @@ var VIDEOS = {
     if (heading === 'Описание накшатры') return ['character','Подробное описание','report-character'];
     if (heading === 'Мужчины') return ['character','Описание для мужчин','report-men'];
     if (heading === 'Женщины') return ['character','Описание для женщин','report-women'];
-    if (heading.startsWith('Пады накшатры')) return ['tradition','Четыре части лунного участка','report-padas'];
+    if (heading.startsWith('Пады накшатры')) return ['tradition','Четыре части лунной стоянки','report-padas'];
     if (heading === 'Планета-управитель') return ['tradition','Как трактуют влияние планеты','report-planet'];
     if (heading === 'Профессии') return ['work','Профессии и занятия','report-jobs'];
     if (heading === 'Места') return ['work','Места и среда','report-places'];
@@ -3737,16 +3738,16 @@ var VIDEOS = {
       '<i style="--moon-offset:'+position.toFixed(3)+'%"></i></div>';
     return '<figure class="astro-atlas" aria-labelledby="planet-atlas-title">' +
       '<div class="astro-portrait"><img src="' + esc(offlineImage(film.cover)) + '" alt="" width="400" height="490" decoding="async">' +
-      '<div><span>Управитель участка</span><strong>' + esc(ruler) + '</strong></div></div>' +
+      '<div><span>Управитель стоянки</span><strong>' + esc(ruler) + '</strong></div></div>' +
       '<figcaption class="astro-data"><strong id="planet-atlas-title">Где была Луна при рождении</strong>' +
       '<span class="astro-sign"><span aria-hidden="true">' + zodiacMark(sign) + '</span>' + sign[1] + '<b>' + degree + '°</b></span>' + chart +
-      '<span class="astro-key"><i aria-hidden="true"></i> Луна на участке «' + esc(name) + '»</span>' +
-      (segments.length > 1 ? '<span class="astro-range">Участок охватывает два знака. ' +
+      '<span class="astro-key"><i aria-hidden="true"></i> Луна на стоянке «' + esc(name) + '»</span>' +
+      (segments.length > 1 ? '<span class="astro-range">Стоянка охватывает два знака. ' +
         segments.map(({index}) => zodiac[index][1]).join(' и ') + '.</span>' : '') + '</figcaption></figure>';
   }
 
   function quarterMap(pada) {
-    return '<nav class="astro-quarters" aria-label="Четыре части лунного участка">' +
+    return '<nav class="astro-quarters" aria-label="Четыре части лунной стоянки">' +
       Array.from({length:4},(_,i) => {
         const part = i+1, current = part === pada;
         return '<a href="#report-quarter-' + part + '" data-report-jump="report-quarter-' + part + '"' + (current ? ' aria-current="true"' : '') +
@@ -3792,7 +3793,7 @@ var VIDEOS = {
     const emblem = symbolMarks.find(([pattern]) => pattern.test(symbol || ''))?.[1] || '◇';
     const separated = symbolItems?.length > 1 && !symbol.includes('запряженная');
     return '<dl class="astro-symbols">' +
-      (symbol ? '<div class="astro-symbol"><span class="astro-sigil" aria-hidden="true">' + emblem + '</span><dt>Символы участка</dt><dd>' +
+      (symbol ? '<div class="astro-symbol"><span class="astro-sigil" aria-hidden="true">' + emblem + '</span><dt>Символы стоянки</dt><dd>' +
         (separated ? '<ul>' + symbolItems.map(item => '<li>'+esc(item)+'</li>').join('') + '</ul>' : esc(symbol)) + '</dd></div>' : '') +
       (element ? '<div class="astro-element '+theme+'"><span class="astro-sigil" aria-hidden="true">'+mark+'</span><dt>Элемент</dt><dd>'+esc(element)+'</dd></div>' : '') +
       (quality ? '<div class="astro-quality"><span class="astro-sigil" aria-hidden="true">✷</span><dt>Основное качество</dt><dd>'+esc(quality)+'</dd></div>' : '') +
@@ -3848,8 +3849,8 @@ var VIDEOS = {
       ['report-tradition','Символы и детали'], ['report-glossary','Словарь'], ['resMatrix','Таблица качеств'], ['report-community','Бестиарий']
     ].filter(Boolean);
     let h = '<article class="nk"><header class="nk-head" id="report-overview"><div class="nk-wheel">' +
-      wheelSVG({n:r.nk.abhijit ? 0 : n.n,lon:r.lon}) + '</div><div class="nk-hd"><p class="nk-pre">Ваш лунный участок</p>' +
-      '<h2 class="nk-name">' + esc(n.name) + '</h2><p class="report-context">Участок зодиака, где была Луна при вашем рождении. Его называют ' +
+      wheelSVG({n:r.nk.abhijit ? 0 : n.n,lon:r.lon}) + '</div><div class="nk-hd"><p class="nk-pre">Ваша лунная стоянка</p>' +
+      '<h2 class="nk-name">' + esc(n.name) + '</h2><p class="report-context">Лунная стоянка, где была Луна при вашем рождении. Её называют ' +
       termButton('nak','накшатрой') + '.</p>';
     if (!r.nk.abhijit) {
       h += '<div class="report-pada"><p class="nk-sub">Ваша четверть (' + termButton('pada','пада') + ') — ' + r.nk.pada + ' из 4.</p><span class="report-pada-meter" aria-hidden="true">' +
@@ -3858,7 +3859,7 @@ var VIDEOS = {
     h += '</div></header>';
     if (r.unknown) {
       h += '<p class="note">Время рождения не указано. Для расчёта использовано 12:00 по времени города рождения.';
-      if (r.changes) h += ' <b>В этот день Луна меняет участок с «' + esc(NAKS[r.changes[0]-1].name) + '» на «' + esc(NAKS[r.changes[1]-1].name) + '».</b> Для точного ответа нужно время рождения.';
+      if (r.changes) h += ' <b>В этот день Луна меняет стоянку с «' + esc(NAKS[r.changes[0]-1].name) + '» на «' + esc(NAKS[r.changes[1]-1].name) + '».</b> Для точного ответа нужно время рождения.';
       h += '</p>';
     }
     if (hasMedia) {
@@ -3882,7 +3883,7 @@ var VIDEOS = {
             /(?:покровитель|божество|[Уу]правляет этой накшатрой)/.test(p) && patronNames.some(name => p.toLowerCase().includes(name.toLowerCase())));
           h += '<details class="sec report-deity-note" id="report-patron"><summary><span class="sn">' +
             (patronNames.length > 1 ? 'Читать о покровителях' : 'Читать о покровителе') + '</span>' + CHEV +
-          '</summary><div class="rtxt"><p><b>' + esc(patron) + '.</b> В отчёте это ' + termButton('deity',patronNames.length > 1 ? 'покровители лунного участка' : 'покровитель лунного участка') +
+          '</summary><div class="rtxt"><p><b>' + esc(patron) + '.</b> В отчёте это ' + termButton('deity',patronNames.length > 1 ? 'покровители лунной стоянки' : 'покровитель лунной стоянки') +
           ' в индийской традиции. Эти образы помогают понять символику, которая встречается в описании.</p>' +
           (expertContext ? '<p>' + esc(expertContext) + '</p>' : '') + '</div></details></section>';
         }
@@ -3914,8 +3915,8 @@ var VIDEOS = {
     h += '<div class="secs">' + sections.tradition.join('');
     if (n.params.length) {
       h += '<details class="sec report-parts" id="report-parameters"><summary><span class="sn">Параметры расчёта и классификации</span>' + CHEV +
-        '</summary><dl class="pdl">' + (!r.nk.abhijit ? '<div><dt>Положение Луны внутри участка</dt><dd>' +
-          r.nk.degInside.toFixed(1).replace('.',',') + '° · участок ' + n.n + ' из 27</dd></div>' : '') + n.params.filter(([key]) => !symbols.includes(key)).map(([key,value]) => {
+        '</summary><dl class="pdl">' + (!r.nk.abhijit ? '<div><dt>Положение Луны внутри стоянки</dt><dd>' +
+          r.nk.degInside.toFixed(1).replace('.',',') + '° · стоянка ' + n.n + ' из 27</dd></div>' : '') + n.params.filter(([key]) => !symbols.includes(key)).map(([key,value]) => {
           const label = parameterLabels[key] || key;
           const term = parameterTerms[key];
           return '<div><dt>' + (term ? termButton(term,label) : esc(label)) + '</dt><dd>' + esc(value) + '</dd></div>';
