@@ -1750,7 +1750,7 @@ html:has(#calculationScreen:modal){overflow:hidden}
           <span class="guide-status" id="guideStatus">Видео скоро появится</span>
           <button type="button" class="guide-play" id="guidePlay" hidden aria-label="Смотреть видео «Как читать расшифровку»">▶ Смотреть видео</button>
         </div>
-        <video id="guidePlayer" aria-labelledby="howT" controls playsinline preload="none" hidden></video>
+        <video id="guidePlayer" aria-labelledby="howT" controls playsinline preload="none" poster="video/howto.jpg" hidden></video>
       </div>
     </section>
     <div id="resNak"></div>
@@ -2638,7 +2638,7 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
 // howto — файл горизонтального видео для встроенного плеера отчёта. Пустой URL показывает обложку.
 // Ссылка: файл .mp4/.webm/.mov или адрес встраиваемого плеера (YouTube, VK, Rutube) – откроется в окне.
 var VIDEOS = {
-  howto:      { title: 'Как читать расшифровку', url: '' },
+  howto:      { title: 'Как читать расшифровку', url: 'video/howto.mp4' },
   planet:     { title: 'Планета-управитель', url: '' },
   deity:      { title: 'Божество', url: '' },
   symbol:     { title: 'Символ', url: '' },
