@@ -4362,6 +4362,31 @@ html.viewer #dn-btn, html.viewer #dn-panel, body.all #dn-btn, body.all #dn-panel
 .v6-algo .b2-sg.v6-st p { font-size: 38px; }
 .v6-algo .b2-sg.s3 { padding-top: 96px; }
 .slide.active.v6-algo .v6-st { animation: v6-pin .8s var(--ease) backwards; animation-delay: calc(.4s + var(--i) * .35s); }
+.v6-sap .imgph { width: 1920px; }
+.v6-sap .imgph::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, rgba(6,40,38,0) 25%, rgba(6,40,38,.85) 46%, #062826 62%); }
+.v6-sap { background: #062826; }
+.v6-sap .b1-r { left: 900px; right: 110px; z-index: 3; }
+.v6-sap .b1-k { color: var(--sun); }
+.v6-sap .b1-h { color: #fff; font-size: 76px; }
+.v6-sap .b1-q { position: relative; background: rgba(255,255,255,.1); color: rgba(255,255,255,.92); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(6px); padding: 40px 40px 36px 110px; }
+.v6-sap .v6-qm { position: absolute; left: 26px; top: 6px; font-style: normal; font-weight: 800; font-size: 160px; line-height: 1; color: var(--sun); }
+.v6-sap .b1-plate { background: var(--sun); color: #0d2b29; }
+.v6-sap .b1-plate p { font-size: 38px; font-weight: 800; line-height: 1.25; }
+.v6-sap .b1-ft { color: rgba(255,255,255,.62); border-top-color: rgba(255,255,255,.22); }
+.v6-sap .b1-ft span:last-child { color: #fff; }
+.v6-podium .b3-bigq { opacity: .5; }
+.v6-podium .v6-pod { position: absolute; left: 128px; width: 1200px; top: 300px; height: 470px; display: flex; align-items: flex-end; justify-content: center; gap: 22px; z-index: 2; }
+.v6-podium .v6-pc { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.v6-podium .v6-pc .v { margin: 10px 0 18px; font-weight: 800; font-size: 52px; letter-spacing: -.02em; color: var(--teal); white-space: nowrap; }
+.v6-podium .v6-blk { width: 100%; display: flex; align-items: flex-start; justify-content: center; padding-top: 26px; border-radius: 26px 26px 0 0; background: linear-gradient(180deg, #13706b, var(--teal)); color: #fff; box-shadow: 0 20px 40px rgba(13,92,88,.2); }
+.v6-podium .v6-blk p { font-weight: 800; font-size: 38px; }
+.v6-podium .p1 .v6-blk { height: 220px; background: linear-gradient(180deg, #ffe9a8, var(--sun)); color: var(--ink); }
+.v6-podium .p1 .v { font-size: 64px; color: var(--ink); }
+.v6-podium .p2 .v6-blk, .v6-podium .p3 .v6-blk { height: 150px; }
+.slide.active.v6-podium .v6-pc { animation: v6-rise .9s var(--ease) backwards; animation-delay: calc(.3s + var(--i) * .3s); }
+@keyframes v6-rise { from { opacity: 0; translate: 0 80px; } to { opacity: 1; translate: 0 0; } }
+.v6-podium .b3-seg { display: none; }
+.v6-podium .v5-places ~ .b3-ask, .v6-podium .b3-ask { top: 800px; right: 128px; left: 128px; }
 </style>
 </head>
 <body>
@@ -4951,7 +4976,7 @@ html.viewer #dn-btn, html.viewer #dn-panel, body.all #dn-btn, body.all #dn-panel
 <section class="slide b2-sl b2-s34 b2-dk v6-mirror" data-n="43">
   <div class="imgph b2-phL v6-full has-img"><img src="../emdr-sessiya-v3/img/b1-s27-surprise.webp" alt="Женщина смотрит в&nbsp;зеркало и&nbsp;удивлённо поднимает брови, тёплый свет, крупный план"></div>
   <div class="b2-col">
-    <p class="b2-k">А&nbsp;теперь давайте&nbsp;посмотрим</p>
+    <p class="b2-k">Посмотрим</p>
     <div class="b2-trow">
       <h2 class="b2-big">На&nbsp;себя</h2>
       
@@ -5374,13 +5399,13 @@ html.viewer #dn-btn, html.viewer #dn-panel, body.all #dn-btn, body.all #dn-panel
 </div>
 <div class="b3-foot"><span>Анна&nbsp;Саба · <span class="nw">онлайн-сессия</span>&nbsp;EMDR</span><span>55</span></div>
 </section>
-<section class="slide b1-sl b1-s12 v5-st" data-n="65">
+<section class="slide b1-sl b1-s12 v5-st v6-sap" data-n="65">
   <div class="imgph b1-bleed has-img"><img src="img/s-star-mirror.webp" alt="Гримёрка артистки: зеркало с лампами и вечернее платье"></div>
   <div class="b1-col b1-r">
     <p class="b1-k r d1">История из&nbsp;жизни</p>
     <h2 class="b1-h r d1">Психолог&nbsp;– сапожник без&nbsp;сапог?</h2>
-    <p class="b1-card b1-q r d2">Недавно мы&nbsp;говорили с&nbsp;девушкой, которая подбирает психологов для&nbsp;звёзд эстрады. Её&nbsp;вопрос: „Где&nbsp;найти нормальных? Они все&nbsp;травмированные“. И&nbsp;ещё: „Я&nbsp;прихожу решить вопрос с&nbsp;отношениями, а&nbsp;у&nbsp;психолога самого отношений&nbsp;нет“.</p>
-    <div class="b1-plate r d3"><p>Психолог с&nbsp;непроработанной травмой самоутверждается за&nbsp;счёт клиентов. Как&nbsp;в&nbsp;Инстаграме: человек либо хейтит, чтобы почувствовать себя лучше, либо проваливается в&nbsp;угнетающие чувства&nbsp;– „у&nbsp;них получилось, а&nbsp;у&nbsp;меня&nbsp;нет“.</p></div>
+    <p class="b1-card b1-q r d2"><i class="v6-qm" aria-hidden="true">“</i>Недавно мы&nbsp;говорили с&nbsp;девушкой, которая подбирает психологов для&nbsp;звёзд эстрады. Её&nbsp;вопрос: „Где&nbsp;найти нормальных? Они все&nbsp;травмированные“. И&nbsp;ещё: „Я&nbsp;прихожу решить вопрос с&nbsp;отношениями, а&nbsp;у&nbsp;психолога самого отношений&nbsp;нет“.</p>
+    <div class="b1-plate r d3"><p>Психолог с&nbsp;непроработанной травмой самоутверждается за&nbsp;счёт&nbsp;клиентов.</p></div>
   </div>
   <footer class="b1-ft b1-fr" style="--b1-fl:888px"><span>Анна Саба · онлайн-сессия EMDR</span><span>56</span></footer>
 </section>
@@ -5397,14 +5422,14 @@ html.viewer #dn-btn, html.viewer #dn-panel, body.all #dn-btn, body.all #dn-panel
 <div class="b3-wide b3-in" style="--i:5"><p>И&nbsp;мы&nbsp;всегда встречаемся <span class="mk">с&nbsp;<span class="nw">3-мя</span> видами запросов</span></p><div class="b3-dots3"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div></div>
 <div class="b3-foot"><span>Анна&nbsp;Саба · <span class="nw">онлайн-сессия</span>&nbsp;EMDR</span><span>57</span></div>
 </section>
-<section class="slide b3-sl b3-s58" data-n="67">
+<section class="slide b3-sl b3-s58 v6-podium" data-n="67">
 
 <div class="b3-bigq">?</div>
 <div class="b3-top58"><h2 class="b3-h b3-in" style="--i:0"><span class="ac">3</span> основных запроса</h2><p class="b3-lead v5-sub58 b3-in" style="--i:1">По&nbsp;опросам наших подписчиков</p></div>
-<div class="b3-stats v5-places">
-  <div class="b3-st b3-in" style="--i:1"><div><div class="v">Деньги</div><p>1&nbsp;место</p></div></div>
-  <div class="b3-st b3-in" style="--i:2"><div><div class="v">Отношения</div><p>2&nbsp;место</p></div></div>
-  <div class="b3-st b3-in" style="--i:3"><div><div class="v">Найти себя</div><p>2&nbsp;место</p></div></div>
+<div class="v6-pod">
+  <div class="v6-pc p2" style="--i:1"><div class="gif" data-lottie="1f496" style="--sz:110px"></div><div class="v">Отношения</div><div class="v6-blk"><p>2&nbsp;место</p></div></div>
+  <div class="v6-pc p1" style="--i:0"><div class="gif" data-lottie="1f4b8" style="--sz:130px"></div><div class="v">Деньги</div><div class="v6-blk"><p>1&nbsp;место</p></div></div>
+  <div class="v6-pc p3" style="--i:2"><div class="gif" data-lottie="2728" style="--sz:110px"></div><div class="v">Найти себя</div><div class="v6-blk"><p>2&nbsp;место</p></div></div>
 </div>
 <div class="b3-seg"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div>
 <div class="b3-ask b3-in" style="--i:5"><span class="b3-chat"><svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path></svg></span><p>Пишите в&nbsp;комментариях, какой из&nbsp;<span class="ac"><span class="nw">3-х</span></span> видов для&nbsp;вас в&nbsp;данный момент наиболее актуален?</p></div>
