@@ -4387,6 +4387,31 @@ html.viewer #dn-btn, html.viewer #dn-panel, body.all #dn-btn, body.all #dn-panel
 @keyframes v6-rise { from { opacity: 0; translate: 0 80px; } to { opacity: 1; translate: 0 0; } }
 .v6-podium .b3-seg { display: none; }
 .v6-podium .v5-places ~ .b3-ask, .v6-podium .b3-ask { top: 800px; right: 128px; left: 128px; }
+.v6-next { background: radial-gradient(80% 100% at 50% 60%, #13706b 0%, var(--teal) 45%, #062826 100%); color: #fff; }
+.v6-next .b4-hd { color: #fff; }
+.v6-next .b4-hd .ac { color: var(--sun); }
+.v6-next .v6-trk { position: absolute; left: 128px; right: 128px; top: 330px; height: 420px; display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; }
+.v6-next .v6-ln { position: absolute; left: 16.6%; right: 16.6%; top: 130px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.18); }
+.v6-next .v6-ln i { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; border-radius: 3px; background: var(--sun); }
+.slide.active.v6-next .v6-ln i { animation: v6-fill 1.6s var(--ease) .3s backwards; }
+@keyframes v6-fill { from { width: 0; } }
+.v6-next .v6-nd { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; z-index: 2; }
+.v6-next .v6-c { width: 200px; height: 200px; margin-top: 33px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #0a4643; border: 4px solid rgba(255,255,255,.3); }
+.v6-next .done .v6-c { width: 140px; height: 140px; margin-top: 63px; background: #3a6b4f; border-color: var(--sun); }
+.v6-next .done svg { width: 70px; height: 70px; fill: none; stroke: var(--sun); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.v6-next .now .v6-c { width: 266px; height: 266px; margin-top: 0; background: radial-gradient(circle, #fff 30%, #ffe9a8 100%); border: 0; box-shadow: 0 0 0 18px rgba(243,198,77,.35), 0 0 80px rgba(243,198,77,.5); }
+.slide.active.v6-next .now .v6-c { animation: b2-breathe 3s ease-in-out infinite; }
+.v6-next .next .v6-c { width: 140px; height: 140px; margin-top: 63px; border-style: dashed; }
+.v6-next .next .v6-c span { font-weight: 800; font-size: 60px; color: rgba(255,255,255,.5); }
+.v6-next .b4-n { margin-top: 34px; font-weight: 800; font-size: 56px; line-height: 1; color: #fff; }
+.v6-next .now .b4-n { font-size: 84px; color: var(--sun); }
+.v6-next .done .b4-n, .v6-next .next .b4-n { color: rgba(255,255,255,.7); }
+.v6-next small { margin-top: 14px; font-weight: 700; font-size: 24px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+.v6-next .now small { color: var(--sun); }
+.slide.active.v6-next .v6-nd { animation: v6-pin .8s var(--ease) backwards; animation-delay: calc(.2s + var(--i) * .3s); }
+.v6-next .b4-ask { top: 850px; left: 50%; transform: translateX(-50%); background: var(--sun); color: #0d2b29; white-space: nowrap; }
+.v6-next .b4-ft { color: rgba(255,255,255,.6); border-top-color: rgba(255,255,255,.22); }
+.v6-next .b4-ft span:last-child { color: #fff; }
 </style>
 </head>
 <body>
@@ -5773,12 +5798,13 @@ html.viewer #dn-btn, html.viewer #dn-panel, body.all #dn-btn, body.all #dn-panel
   </div>
   <footer class="b4-ft" style="right:704px"><span>Анна&nbsp;Саба · онлайн-сессия EMDR</span><span>74</span></footer>
 </section>
-<section class="slide b4-sl b4-mist b4-s82" data-n="85">
+<section class="slide b4-sl b4-s82 v6-next" data-n="85">
   <h2 class="b4-h b4-hd b4-in" style="--d:0">Следующий <span class="ac">запрос</span></h2>
-  <div class="b4-st v5-req">
-    <div class="b4-stc b4-in" style="--d:1"><b class="b4-n">Деньги</b></div>
-    <div class="b4-stc b4-hot b4-in" style="--d:2"><div class="gif" data-lottie="1f49e" style="--sz:120px"></div><b class="b4-n">Отношения</b></div>
-    <div class="b4-stc b4-in" style="--d:3"><b class="b4-n">Найти себя</b></div>
+  <div class="v6-trk">
+    <div class="v6-ln"><i></i></div>
+    <div class="v6-nd done" style="--i:0"><div class="v6-c"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></div><b class="b4-n">Деньги</b><small>разобрали</small></div>
+    <div class="v6-nd now" style="--i:1"><div class="v6-c"><div class="gif" data-lottie="1f49e" style="--sz:150px"></div></div><b class="b4-n">Отношения</b><small>сейчас</small></div>
+    <div class="v6-nd next" style="--i:2"><div class="v6-c"><span>3</span></div><b class="b4-n">Найти себя</b><small>дальше</small></div>
   </div>
   <p class="b4-ask b4-in" style="--d:6">Пишите, кому&nbsp;актуально?</p>
   <footer class="b4-ft"><span>Анна&nbsp;Саба · онлайн-сессия EMDR</span><span>75</span></footer>
