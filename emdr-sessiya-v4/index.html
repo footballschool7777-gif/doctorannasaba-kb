@@ -4326,6 +4326,23 @@ html.viewer #dn-btn, html.viewer #dn-panel, body.all #dn-btn, body.all #dn-panel
 .v6-mirror .b2-b { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(8px); }
 .v6-mirror .b2-b.b2-b2 { background: var(--sun); color: #0d2b29; border-color: transparent; }
 .v6-mirror .b2-foot.b2-fr { left: 1040px; }
+.v6-dream.b2-dk { background: radial-gradient(70% 90% at 72% 50%, #13706b 0%, var(--teal) 40%, #062826 100%); }
+.v6-dream .v6-glow { position: absolute; left: 1290px; top: 540px; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; background: radial-gradient(circle, rgba(243,198,77,.35), rgba(243,198,77,0) 65%); }
+.slide.active.v6-dream .v6-glow { animation: b2-breathe 5s ease-in-out infinite; }
+.v6-dream .b2-col { width: 620px; }
+.v6-dream .b2-h { color: #fff; }
+.v6-dream .b2-h .ac { color: var(--sun); }
+.v6-dream .b2-lead { color: rgba(255,255,255,.8); }
+.v6-dream .b2-chat span { text-wrap: balance; }
+.v6-dream .v6-board { position: absolute; left: 820px; right: 110px; top: 150px; bottom: 150px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1fr 1fr; gap: 26px; z-index: 2; }
+.v6-dream .v6-dc { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 26px 10px; border-radius: 28px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(6px); box-shadow: 0 24px 50px rgba(0,0,0,.18); text-align: center; }
+.v6-dream .v6-dc:nth-child(odd) { transform: rotate(-2deg); }
+.v6-dream .v6-dc:nth-child(even) { transform: rotate(2deg); }
+.v6-dream .v6-dc:nth-child(3n+1) { background: rgba(243,198,77,.16); border-color: rgba(243,198,77,.45); }
+.v6-dream .v6-dc p { font-weight: 800; font-size: 25px; letter-spacing: -.01em; line-height: 1.15; color: #fff; text-wrap: balance; }
+.v6-dream .v6-dc .gif { --sz: 84px; }
+.slide.active.v6-dream .v6-dc { animation: v6-pin .9s var(--ease) backwards; animation-delay: calc(.3s + var(--i) * .22s); }
+@keyframes v6-pin { from { opacity: 0; translate: 0 40px; scale: .85; } to { opacity: 1; translate: 0 0; scale: 1; } }
 </style>
 </head>
 <body>
@@ -5203,24 +5220,22 @@ html.viewer #dn-btn, html.viewer #dn-panel, body.all #dn-btn, body.all #dn-panel
   
   <footer class="b2-foot b2-fl"><span>Анна Саба · онлайн-сессия EMDR</span><span>47</span></footer>
 </section>
-<section class="slide b2-sl b2-mist b2-s48" data-n="57">
+<section class="slide b2-sl b2-dk b2-s48 v6-dream" data-n="57">
+  <div class="v6-glow"></div>
   <div class="b2-col">
     <h2 class="b2-h">Жизнь <span class="ac">мечты</span></h2>
     <p class="b2-lead">Гораздо ближе, чем&nbsp;кажется</p>
-    <p class="b2-chat"><span>Пишите в&nbsp;чате своё</span></p>
-    <div class="gif b2-star" data-lottie="1f929" style="--sz:200px"></div>
+    <p class="b2-chat"><span>Пишите в&nbsp;чате, о&nbsp;чём вы&nbsp;мечтаете</span></p>
   </div>
-  <div class="b2-sky">
-    <div class="b2-oval"><i></i></div>
-    <div class="b2-core"></div>
-    <p class="b2-dr" style="left:50%;top:4%;--i:0">Новый доход</p>
-    <p class="b2-dr" style="left:78%;top:16%;--i:1">Здоровые отношения</p>
-    <p class="b2-dr" style="left:86%;top:50%;--i:2">Путешествия</p>
-    <p class="b2-dr" style="left:80%;top:84%;--i:3">Реализованность</p>
-    <p class="b2-dr" style="left:50%;top:96%;--i:4">Амбиции</p>
-    <p class="b2-dr" style="left:20%;top:84%;--i:5">Любовь к&nbsp;себе</p>
-    <p class="b2-dr" style="left:12%;top:50%;--i:6">Здоровье</p>
-    <p class="b2-dr" style="left:21%;top:16%;--i:7">Состояние потока</p>
+  <div class="v6-board">
+      <div class="v6-dc" style="--i:0"><div class="gif" data-lottie="1f4b8" style="--sz:84px"></div><p>Новый доход</p></div>
+      <div class="v6-dc" style="--i:1"><div class="gif" data-lottie="1f496" style="--sz:84px"></div><p>Здоровые отношения</p></div>
+      <div class="v6-dc" style="--i:2"><div class="gif" data-lottie="2708_fe0f" style="--sz:84px"></div><p>Путешествия</p></div>
+      <div class="v6-dc" style="--i:3"><div class="gif" data-lottie="1f3c6" style="--sz:84px"></div><p>Реализованность</p></div>
+      <div class="v6-dc" style="--i:4"><div class="gif" data-lottie="1f680" style="--sz:84px"></div><p>Амбиции</p></div>
+      <div class="v6-dc" style="--i:5"><div class="gif" data-lottie="1f970" style="--sz:84px"></div><p>Любовь к&nbsp;себе</p></div>
+      <div class="v6-dc" style="--i:6"><div class="gif" data-lottie="1f4aa" style="--sz:84px"></div><p>Здоровье</p></div>
+      <div class="v6-dc" style="--i:7"><div class="gif" data-lottie="1f30a" style="--sz:84px"></div><p>Состояние потока</p></div>
   </div>
   <footer class="b2-foot"><span>Анна Саба · онлайн-сессия EMDR</span><span>48</span></footer>
 </section>
