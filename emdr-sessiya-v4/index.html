@@ -4412,6 +4412,8 @@ html.viewer #dn-btn, html.viewer #dn-panel, body.all #dn-btn, body.all #dn-panel
 .v6-next .b4-ask { top: 850px; left: 50%; transform: translateX(-50%); background: var(--sun); color: #0d2b29; white-space: nowrap; }
 .v6-next .b4-ft { color: rgba(255,255,255,.6); border-top-color: rgba(255,255,255,.22); }
 .v6-next .b4-ft span:last-child { color: #fff; }
+.has-img video { position: relative; z-index: 5; }
+.b3-v75 .imgph::before, .b3-v75 .imgph::after { display: none; }
 </style>
 </head>
 <body>
@@ -5992,8 +5994,6 @@ html.viewer #dn-btn, html.viewer #dn-panel, body.all #dn-btn, body.all #dn-panel
 </div>
 <div class="b3-v75">
   <div class="imgph dark has-img"><video src="../emdr-sessiya-v3/img/v3-valentina.mp4" poster="../emdr-sessiya-v3/img/v3-valentina.jpg" controls="" playsinline="" preload="none" aria-label="Видео: Валентина ДО и ПОСЛЕ 3 месяцев работы по протоколу EMDR 3.0 – два кадра рядом, она рассказывает о переменах, 16:9"></video></div>
-  <i class="sweep"></i>
-  <div class="b3-play"><i></i><i></i><b><svg viewBox="0 0 24 24"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z"></path></svg></b></div>
   
 </div>
 <div class="b3-foot"><span>Анна&nbsp;Саба · <span class="nw">онлайн-сессия</span>&nbsp;EMDR</span><span>89</span></div>
@@ -6884,13 +6884,13 @@ html.viewer #dn-btn, html.viewer #dn-panel, body.all #dn-btn, body.all #dn-panel
   </div>
   <div class="b6-144-row">
     <div class="b6-144-v r d3" style="--i:0">
-      <div class="imgph b6-144-ph has-img" style="width:420px;height:560px"><video src="../emdr-sessiya-v3/img/v6-rv66.mp4" poster="../emdr-sessiya-v3/img/v6-rv66.jpg" controls="" playsinline="" preload="none" aria-label="Видеоотзыв выпускницы: про стоимость обучения, кадр с лицом крупно, вертикальное видео"></video><i class="b6-play" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M14 10l16 10-16 10z"></path></svg></i></div>
+      <div class="imgph b6-144-ph has-img" style="width:420px;height:560px"><video src="../emdr-sessiya-v3/img/v6-rv66.mp4" poster="../emdr-sessiya-v3/img/v6-rv66.jpg" controls="" playsinline="" preload="none" aria-label="Видеоотзыв выпускницы: про стоимость обучения, кадр с лицом крупно, вертикальное видео"></video></div>
       <p class="b6-144-q">ПКТ&nbsp;– это&nbsp;дорого?</p></div>
     <div class="b6-144-v r d4" style="--i:1">
-      <div class="imgph b6-144-ph has-img" style="width:420px;height:560px"><video src="../emdr-sessiya-v3/img/v6-rv71.mp4" poster="../emdr-sessiya-v3/img/v6-rv71.jpg" controls="" playsinline="" preload="none" aria-label="Видеоотзыв выпускницы: как решилась на обучение, вертикальное видео"></video><i class="b6-play" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M14 10l16 10-16 10z"></path></svg></i></div>
+      <div class="imgph b6-144-ph has-img" style="width:420px;height:560px"><video src="../emdr-sessiya-v3/img/v6-rv71.mp4" poster="../emdr-sessiya-v3/img/v6-rv71.jpg" controls="" playsinline="" preload="none" aria-label="Видеоотзыв выпускницы: как решилась на обучение, вертикальное видео"></video></div>
       <p class="b6-144-q">Смущала&nbsp;стоимость?</p></div>
     <div class="b6-144-v r d5" style="--i:2">
-      <div class="imgph b6-144-ph has-img" style="width:420px;height:560px"><video src="../emdr-sessiya-v3/img/v6-rv74.mp4" poster="../emdr-sessiya-v3/img/v6-rv74.jpg" controls="" playsinline="" preload="none" aria-label="Видеоотзыв выпускницы: окупилось ли обучение, вертикальное видео"></video><i class="b6-play" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M14 10l16 10-16 10z"></path></svg></i></div>
+      <div class="imgph b6-144-ph has-img" style="width:420px;height:560px"><video src="../emdr-sessiya-v3/img/v6-rv74.mp4" poster="../emdr-sessiya-v3/img/v6-rv74.jpg" controls="" playsinline="" preload="none" aria-label="Видеоотзыв выпускницы: окупилось ли обучение, вертикальное видео"></video></div>
       <p class="b6-144-q">Это&nbsp;дорого?</p></div>
   </div>
   <div class="b6-ft "><span>Анна&nbsp;Саба · <span class="nw">онлайн-сессия</span> EMDR</span><span>141</span></div>
@@ -7414,7 +7414,8 @@ class SlidePresentation {
     setupNav() {
         document.addEventListener('keydown', e => {
             if (e.target.isContentEditable) return;
-            if (e.target.closest && e.target.closest('input, video')) e.target.blur();
+            if (e.target.closest && e.target.closest('video')) return;
+            if (e.target.closest && e.target.closest('input')) e.target.blur();
             if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); this.show(this.current + 1); }
             if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); this.show(this.current - 1); }
             if (e.key === 'Home') this.show(0);
