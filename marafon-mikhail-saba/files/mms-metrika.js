@@ -2,7 +2,13 @@
 (function () {
   var ID = 96163827;
   function goal(name, params) {
-    try { window.ym && window.ym(ID, 'reachGoal', name, params || {}); } catch (e) {}
+    try {
+      if (!window.ym) return;
+      window.ym(ID, 'reachGoal', name, params || {});
+      // Visit params are stored even before the goals exist in the counter.
+      var v = {}; v[name] = params || {};
+      window.ym(ID, 'params', {mms: v});
+    } catch (e) {}
   }
   var slug = location.pathname.replace(/^\/marafon-mikhail-saba\/?/, '').replace(/\/$/, '') || 'main';
   var q = new URLSearchParams(location.search);
