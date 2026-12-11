@@ -4343,6 +4343,25 @@ html.viewer #dn-btn, html.viewer #dn-panel, body.all #dn-btn, body.all #dn-panel
 .v6-dream .v6-dc .gif { --sz: 84px; }
 .slide.active.v6-dream .v6-dc { animation: v6-pin .9s var(--ease) backwards; animation-delay: calc(.3s + var(--i) * .22s); }
 @keyframes v6-pin { from { opacity: 0; translate: 0 40px; scale: .85; } to { opacity: 1; translate: 0 0; scale: 1; } }
+.v6-algo .imgph.v6-bg { left: 0; top: 0; right: auto; width: 1920px; height: 1080px; border: 0; border-radius: 0; z-index: 0; }
+.v6-algo .imgph.v6-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,40,38,.92) 0%, rgba(6,40,38,.55) 45%, rgba(6,40,38,.85) 100%); }
+.v6-algo .b2-h { z-index: 3; color: #fff; width: 1100px; top: 110px; }
+.v6-algo .v6-path { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 2; overflow: visible; }
+.v6-algo .v6-path .p1 { fill: none; stroke: rgba(255,255,255,.22); stroke-width: 14; stroke-linecap: round; }
+.v6-algo .v6-path .p2 { fill: none; stroke: var(--sun); stroke-width: 5; stroke-dasharray: 18 20; stroke-linecap: round; }
+.slide.active.v6-algo .v6-path .p2 { animation: b2-flow2 1.2s linear infinite; }
+.v6-algo .v6-wk { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: var(--sun); border: 5px solid #fff; box-shadow: 0 0 0 10px rgba(243,198,77,.3); z-index: 2; offset-path: path("M215 845 C380 845 400 725 560 725 C740 725 760 605 930 605 C1110 605 1130 485 1300 485 C1460 485 1480 345 1655 345"); offset-rotate: 0deg; }
+.slide.active.v6-algo .v6-wk { animation: v6-walk 6s ease-in-out infinite; }
+@keyframes v6-walk { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 85% { offset-distance: 100%; opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+.v6-algo .b2-pt { top: auto; z-index: 3; position: absolute; }
+.v6-algo .b2-pt.v6-a { left: 130px; top: 760px; width: 170px; height: 170px; font-size: 30px; }
+.v6-algo .b2-pt.v6-b { left: 1540px; top: 230px; width: 230px; height: 230px; font-size: 40px; right: auto; }
+.slide.active.v6-algo .b2-pt.v6-b { animation: b2-breathe 3.4s ease-in-out infinite; }
+.v6-algo .b2-sg.v6-st { margin-left: 0; width: 320px; height: auto; min-height: 210px; padding: 74px 20px 26px; z-index: 3; background: rgba(6,40,38,.82); border-color: rgba(255,255,255,.25); backdrop-filter: blur(6px); }
+.v6-algo .b2-sg.v6-st .gif { top: -52px; margin-left: -48px; }
+.v6-algo .b2-sg.v6-st p { font-size: 38px; }
+.v6-algo .b2-sg.s3 { padding-top: 96px; }
+.slide.active.v6-algo .v6-st { animation: v6-pin .8s var(--ease) backwards; animation-delay: calc(.4s + var(--i) * .35s); }
 </style>
 </head>
 <body>
@@ -5253,17 +5272,16 @@ html.viewer #dn-btn, html.viewer #dn-panel, body.all #dn-btn, body.all #dn-panel
   <div class="imgph b2-ph has-img"><img src="../emdr-sessiya-v3/img/b2-s39.webp" alt="Дорога через поле к&nbsp;горизонту на&nbsp;рассвете, вид от&nbsp;первого лица"></div>
   <footer class="b2-foot"><span>Анна Саба · онлайн-сессия EMDR</span><span>49</span></footer>
 </section>
-<section class="slide b2-sl b2-dk b2-s50" data-n="59">
+<section class="slide b2-sl b2-dk b2-s50 v6-algo" data-n="59">
+  <div class="imgph dark b2-ph v6-bg has-img"><img src="../emdr-sessiya-v3/img/b2-s39.webp" alt="Та же&nbsp;дорога к&nbsp;горизонту: на&nbsp;ней отмечены этапы пути"></div>
   <h2 class="b2-h">Алгоритм достижения желаемого <span class="ac">очень прост</span></h2>
-  <div class="imgph dark b2-ph has-img"><img src="../emdr-sessiya-v3/img/b2-s39.webp" alt="Та же&nbsp;дорога к&nbsp;горизонту: на&nbsp;ней отмечены этапы пути"></div>
-  <div class="b2-row">
-    <div class="b2-ln"><i></i></div>
-    <p class="b2-pt a">Точка А</p>
-    <div class="b2-sg s1"><small>«Холодный душ»</small><p>Осознание</p></div>
-    <div class="b2-sg s2"><small>«Туда-сюда»</small><p>Чаша весов</p></div>
-    <div class="b2-sg s3"><p>Действие</p></div>
-    <p class="b2-pt b">Точка Б</p>
-  </div>
+  <svg class="v6-path" viewBox="0 0 1920 1080" aria-hidden="true"><path class="p1" d="M215 845 C380 845 400 725 560 725 C740 725 760 605 930 605 C1110 605 1130 485 1300 485 C1460 485 1480 345 1655 345"></path><path class="p2" d="M215 845 C380 845 400 725 560 725 C740 725 760 605 930 605 C1110 605 1130 485 1300 485 C1460 485 1480 345 1655 345"></path></svg>
+  <i class="v6-wk" aria-hidden="true"></i>
+  <p class="b2-pt a v6-a">Точка А</p>
+  <div class="b2-sg s1 v6-st" style="left:400px;top:620px;--i:0"><div class="gif" data-lottie="1f976" style="--sz:96px"></div><small>«Холодный душ»</small><p>Осознание</p></div>
+  <div class="b2-sg s2 v6-st" style="left:770px;top:500px;--i:1"><div class="gif" data-lottie="2696_fe0f" style="--sz:96px"></div><small>«Туда-сюда»</small><p>Чаша весов</p></div>
+  <div class="b2-sg s3 v6-st" style="left:1140px;top:380px;--i:2"><div class="gif" data-lottie="26a1" style="--sz:96px"></div><p>Действие</p></div>
+  <p class="b2-pt b v6-b">Точка Б</p>
   <footer class="b2-foot"><span>Анна Саба · онлайн-сессия EMDR</span><span>50</span></footer>
 </section>
 <section class="slide b3-sl b3-s51" data-n="60">
