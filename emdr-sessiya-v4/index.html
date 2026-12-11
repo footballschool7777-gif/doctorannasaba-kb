@@ -4414,22 +4414,24 @@ html.viewer #dn-btn, html.viewer #dn-panel, body.all #dn-btn, body.all #dn-panel
 .v6-next .b4-ft span:last-child { color: #fff; }
 .has-img video { position: relative; z-index: 5; }
 .b3-v75 .imgph::before, .b3-v75 .imgph::after { display: none; }
-.v6-plan { background: #0f1c1b; color: #fff; }
-.v6-plan .imgph.b5-photo { left: auto; right: 0; top: 0; width: 980px; height: 1080px; border: 0; border-radius: 0; z-index: 0; }
-.v6-plan .imgph.b5-photo img { object-position: 60% 30% !important; }
-.v6-plan .imgph.b5-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0f1c1b 0%, rgba(15,28,27,.6) 30%, rgba(15,28,27,0) 60%); }
-.v6-plan .b5-col { left: 128px; width: 1020px; z-index: 2; }
-.v6-plan .b5-h { color: #fff; font-size: 80px; }
+.v6-plan { background: radial-gradient(90% 110% at 50% 100%, #13706b 0%, var(--teal) 45%, #062826 100%); color: #fff; }
+.v6-plan .b5-col { left: 128px; right: 128px; width: auto; top: 0; bottom: 0; justify-content: center; gap: 70px; z-index: 2; }
+.v6-plan .b5-h { color: #fff; font-size: 96px; }
 .v6-plan .b5-h .ac { color: var(--sun); }
-.v6-plan .b5-road { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
+.v6-plan .b5-road { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; margin-top: 0; flex-direction: row; }
 .v6-plan .b5-road::before { display: none; }
-.v6-plan .b5-st { gap: 20px; padding: 26px 26px; border-radius: 24px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(6px); }
-.v6-plan .b5-st .b5-nc { box-shadow: none; flex: none; background: var(--sun); color: #0d2b29; }
-.v6-plan .b5-st p { padding: 0; font-size: 31px; color: #fff; text-wrap: balance; }
+.v6-plan .v6-tl { position: absolute; left: 6%; right: 6%; top: 44px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.18); }
+.v6-plan .v6-tl i { position: absolute; inset: 0; border-radius: 3px; background: var(--sun); transform-origin: left; }
+.slide.active.v6-plan .v6-tl i { animation: v6-tlx 2.4s var(--ease) .3s backwards; }
+@keyframes v6-tlx { from { transform: scaleX(0); } }
+.v6-plan .b5-st { flex-direction: column; align-items: center; text-align: center; gap: 26px; padding: 0; background: none; border: 0; }
+.v6-plan .b5-st .b5-nc { position: relative; z-index: 1; flex: none; width: 92px; height: 92px; font-size: 40px; background: #0a4643; color: var(--sun); border: 4px solid var(--sun); box-shadow: 0 0 0 10px rgba(6,40,38,.9); }
+.v6-plan .b5-st p { padding: 22px 12px; min-height: 170px; width: 100%; display: flex; align-items: center; justify-content: center; border-radius: 22px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); font-size: 27px; font-weight: 700; color: #fff; text-wrap: balance; }
 .slide.active.v6-plan .b5-st p, .slide.active.v6-plan .b5-st .b5-nc { animation: none; }
-.slide.active.v6-plan .b5-st { animation: v6-pin .7s var(--ease) backwards, v6-glow 7.2s ease-in-out infinite; animation-delay: calc(.2s + var(--i) * .15s), calc(1.2s + var(--i) * 1.2s); }
-@keyframes v6-glow { 0%, 20%, 100% { border-color: rgba(255,255,255,.14); background: rgba(255,255,255,.07); } 8% { border-color: var(--sun); background: rgba(243,198,77,.16); } }
-.v6-plan .b5-ft { color: rgba(255,255,255,.6); border-top-color: rgba(255,255,255,.2); }
+.slide.active.v6-plan .b5-st { animation: v6-pin .7s var(--ease) backwards; animation-delay: calc(.3s + var(--i) * .3s); }
+.slide.active.v6-plan .b5-st .b5-nc { animation: v6-nc 7.2s ease-in-out infinite; animation-delay: calc(2.4s + var(--i) * 1.2s); }
+@keyframes v6-nc { 0%, 18%, 100% { background: #0a4643; color: var(--sun); } 6%, 12% { background: var(--sun); color: #0d2b29; } }
+.v6-plan .b5-ft { color: rgba(255,255,255,.6); border-top-color: rgba(255,255,255,.2); right: 64px; }
 .v6-plan .b5-ft span:last-child { color: #fff; }
 </style>
 </head>
@@ -6334,7 +6336,7 @@ html.viewer #dn-btn, html.viewer #dn-panel, body.all #dn-btn, body.all #dn-panel
 <section class="slide b5-sl b5-112 v6-plan" data-n="119" style="--p:.647">
   <div class="b5-col">
     <div class="b5-hrow r d2"><h2 class="b5-h">Что&nbsp;<span class="ac">будет&nbsp;дальше</span></h2></div>
-    <div class="b5-road r d3">
+    <div class="b5-road r d3"><i class="v6-tl" aria-hidden="true"><i></i></i>
       <div class="b5-st" style="--i:0"><span class="b5-nc">1</span><p>Расскажу о&nbsp;программе более&nbsp;подробно</p></div>
       <div class="b5-st" style="--i:1"><span class="b5-nc">2</span><p>Как&nbsp;всё&nbsp;проходит</p></div>
       <div class="b5-st" style="--i:2"><span class="b5-nc">3</span><p>Сколько&nbsp;стоит</p></div>
@@ -6343,7 +6345,6 @@ html.viewer #dn-btn, html.viewer #dn-panel, body.all #dn-btn, body.all #dn-panel
       <div class="b5-st" style="--i:5"><span class="b5-nc">6</span><p>Новогодняя практика</p></div>
     </div>
   </div>
-  <div class="imgph b5-photo b5-r has-img"><img src="img/anna-real.webp" alt="Анна Саба, портрет в чёрном жакете и кожаных перчатках"></div>
   <div class="b5-ft b5-fr"><span>Анна Саба · онлайн-сессия EMDR</span><span>108</span></div>
 </section>
 <section class="slide b5-sl b5-113" data-n="120" style="--p:.653">
