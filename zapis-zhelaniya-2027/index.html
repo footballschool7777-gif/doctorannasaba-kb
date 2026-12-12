@@ -10,12 +10,17 @@ html,body{margin:0}
 body{background:radial-gradient(900px 420px at 50% -160px,rgba(185,131,46,.20),transparent 70%),linear-gradient(180deg,#fffdf8 0%,#fbf5ea 100%);color:var(--ink);font-family:'Manrope',Arial,sans-serif;-webkit-text-size-adjust:100%}
 .page{width:min(92vw,880px);margin:0 auto;padding:clamp(22px,4vw,48px) 0 clamp(28px,5vw,56px)}
 h1{margin:0 0 clamp(16px,2.6vw,26px);text-align:center;font-weight:800;font-size:clamp(23px,4.4vw,38px);line-height:1.16;letter-spacing:-.02em;text-wrap:balance}
-.video{position:relative;width:min(100%,calc((100vh - 285px)*1.7778));min-width:min(100%,520px);margin:0 auto;aspect-ratio:16/9;border-radius:clamp(14px,2vw,22px);overflow:hidden;background:#1b140a;box-shadow:0 22px 54px -22px rgba(138,87,20,.45)}
+.video{position:relative;width:min(100%,calc((100vh - 345px)*1.7778));min-width:min(100%,520px);margin:0 auto;aspect-ratio:16/9;border-radius:clamp(14px,2vw,22px);overflow:hidden;background:#1b140a;box-shadow:0 22px 54px -22px rgba(138,87,20,.45)}
 .video iframe,.video .poster{position:absolute;inset:0;width:100%;height:100%;border:0}
 .poster{display:block;padding:0;margin:0;cursor:pointer;background:#1b140a center/cover no-repeat url(cover.jpg);border:0}
 .poster .play{position:absolute;left:50%;top:50%;width:clamp(58px,10vw,92px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(180deg,#f6dc9e,#d6a24a);box-shadow:0 14px 34px -10px rgba(138,87,20,.7);transition:transform .2s}
 .poster:hover .play{transform:translate(-50%,-50%) scale(1.06)}
 .poster .play::after{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-style:solid;border-width:clamp(11px,1.9vw,17px) 0 clamp(11px,1.9vw,17px) clamp(18px,3.1vw,28px);border-color:transparent transparent transparent #2a1c06}
+.timer{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto clamp(14px,2.2vw,22px);text-align:center}
+.timer .lbl{font-weight:600;font-size:clamp(14px,1.8vw,16px);color:var(--gold-dark)}
+.timer .clock{display:flex;gap:6px;font-variant-numeric:tabular-nums}
+.timer .clock span{min-width:54px;padding:6px 8px;border-radius:10px;background:#fff;border:1px solid var(--line);font-weight:800;font-size:clamp(18px,2.6vw,22px);line-height:1.1;box-shadow:0 8px 20px -14px rgba(138,87,20,.5)}
+.timer .clock small{display:block;font-weight:500;font-size:11px;color:var(--gold-dark)}
 .cta{display:flex;justify-content:center;margin-top:clamp(18px,3vw,30px)}
 .btn{appearance:none;border:0;cursor:pointer;font:700 17px/1.2 'Manrope',Arial,sans-serif;color:#2a1c06;padding:18px 40px;min-height:56px;border-radius:999px;background:linear-gradient(180deg,#f6dc9e,#d6a24a);box-shadow:0 18px 40px -16px rgba(214,162,74,.7),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px)}
@@ -29,6 +34,7 @@ h1{margin:0 0 clamp(16px,2.6vw,26px);text-align:center;font-weight:800;font-size
 </style></head><body>
 <main class="page">
 <h1>Запись онлайн-сессии и&nbsp;практики исполнения желаний в&nbsp;2027&nbsp;году</h1>
+<div class="timer" id="timer" aria-live="off"><span class="lbl" id="tLbl">Запись доступна ещё</span><span class="clock"><span><b id="tH">48</b><small>часов</small></span><span><b id="tM">00</b><small>минут</small></span><span><b id="tS">00</b><small>секунд</small></span></span></div>
 <div class="video" id="video">
   <!-- Poster: replace cover.jpg in this folder (16:9, e.g. 1920x1080 JPG). The player loads on click. -->
   <button class="poster" id="poster" type="button" aria-label="Смотреть запись"><span class="play"></span></button>
@@ -66,6 +72,11 @@ h1{margin:0 0 clamp(16px,2.6vw,26px);text-align:center;font-weight:800;font-size
 </style>
 <script>
 (function(){
+  // 48h countdown: recording mailing sent 12.12.2026 19:45 MSK
+  var end=Date.parse('2026-12-14T19:45:00+03:00'),tH=document.getElementById('tH'),tM=document.getElementById('tM'),tS=document.getElementById('tS');
+  function p2(n){return n<10?'0'+n:''+n}
+  function tick(){var d=Math.max(0,Math.floor((end-Date.now())/1000));tH.textContent=p2(Math.floor(d/3600));tM.textContent=p2(Math.floor(d%3600/60));tS.textContent=p2(d%60);if(!d){document.getElementById('tLbl').textContent='Время просмотра записи закончилось';clearInterval(iv)}}
+  var iv=setInterval(tick,1000);tick();
   var poster=document.getElementById('poster'),video=document.getElementById('video');
   poster.addEventListener('click',function(){
     var f=document.createElement('iframe');
