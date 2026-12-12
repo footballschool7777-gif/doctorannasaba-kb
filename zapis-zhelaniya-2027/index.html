@@ -10,7 +10,7 @@ html,body{margin:0}
 body{background:radial-gradient(900px 420px at 50% -160px,rgba(185,131,46,.20),transparent 70%),linear-gradient(180deg,#fffdf8 0%,#fbf5ea 100%);color:var(--ink);font-family:'Manrope',Arial,sans-serif;-webkit-text-size-adjust:100%}
 .page{width:min(92vw,880px);margin:0 auto;padding:clamp(22px,4vw,48px) 0 clamp(28px,5vw,56px)}
 h1{margin:0 0 clamp(16px,2.6vw,26px);text-align:center;font-weight:800;font-size:clamp(23px,4.4vw,38px);line-height:1.16;letter-spacing:-.02em;text-wrap:balance}
-.video{position:relative;width:100%;aspect-ratio:16/9;border-radius:clamp(14px,2vw,22px);overflow:hidden;background:#1b140a;box-shadow:0 22px 54px -22px rgba(138,87,20,.45)}
+.video{position:relative;width:min(100%,calc((100vh - 285px)*1.7778));min-width:min(100%,520px);margin:0 auto;aspect-ratio:16/9;border-radius:clamp(14px,2vw,22px);overflow:hidden;background:#1b140a;box-shadow:0 22px 54px -22px rgba(138,87,20,.45)}
 .video iframe,.video .poster{position:absolute;inset:0;width:100%;height:100%;border:0}
 .poster{display:block;padding:0;margin:0;cursor:pointer;background:#1b140a center/cover no-repeat url(cover.jpg);border:0}
 .poster .play{position:absolute;left:50%;top:50%;width:clamp(58px,10vw,92px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(180deg,#f6dc9e,#d6a24a);box-shadow:0 14px 34px -10px rgba(138,87,20,.7);transition:transform .2s}
@@ -40,14 +40,14 @@ h1{margin:0 0 clamp(16px,2.6vw,26px);text-align:center;font-weight:800;font-size
 <!-- SX LEGAL FOOTER STATIC B (10.11.2026) -->
 <div class="sx-ipz-legal-footer sx-saba-legal-static-b" role="contentinfo">
   <div class="sx-ipz-legal-footer__inner">
-    <div class="sx-ipz-legal-footer__name">Институт психического здоровья доктора Анны Саба</div>
+    <div class="sx-ipz-legal-footer__name">Институт психического здоровья доктора Анны&nbsp;Саба</div>
     <div class="sx-ipz-legal-footer__meta">© 2026 ООО «Институт психического здоровья доктора Анны Саба» · ИНН 7751373785 · ОГРН 1257700442911<br>Адрес: Российская Федерация, г. Москва · Эл. почта: <a href="mailto:dr.annasaba@yandex.ru">dr.annasaba@yandex.ru</a></div>
     <div class="sx-ipz-legal-footer__line"></div>
     <div class="sx-ipz-legal-footer__links" aria-label="Юридические документы">
       <a href="https://ipzdas.ru/pl/fileservice/user/file/download/h/c799ab31557c0adfd3dff5536e87f9d6.pdf" target="_blank" rel="noopener">Публичный договор-оферта на образовательные услуги</a>
       <a href="https://ipzdas.ru/pl/fileservice/user/file/download/h/ed9cde1d972ec2a9ef06a5aedb2a21b1.pdf" target="_blank" rel="noopener">Политика в отношении обработки персональных данных</a>
       <a href="https://ipzdas.ru/pl/fileservice/user/file/download/h/3f5bf60336e00988ecebdf15a8a4c8b5.pdf" target="_blank" rel="noopener">Согласие на обработку персональных данных</a>
-      <a href="https://ipzdas.ru/pl/fileservice/user/file/download/h/c7094b3abd0f920eb2cf23342e36bb68.pdf" target="_blank" rel="noopener">Согласие на получение рекламных и информационных рассылок</a>
+      <a href="https://ipzdas.ru/pl/fileservice/user/file/download/h/c7094b3abd0f920eb2cf23342e36bb68.pdf" target="_blank" rel="noopener">Согласие на получение рекламных и&nbsp;информационных&nbsp;рассылок</a>
     </div>
   </div>
 </div>
@@ -79,6 +79,7 @@ h1{margin:0 0 clamp(16px,2.6vw,26px);text-align:center;font-weight:800;font-size
   btn.addEventListener('click',function(){
     var open=wrap.classList.toggle('open');
     btn.setAttribute('aria-expanded',open?'true':'false');
+    if(open){var fr=wrap.querySelector('iframe');if(fr)setTimeout(function(){fr.src=fr.src},400)}
     if(open)setTimeout(function(){wrap.scrollIntoView({behavior:'smooth',block:'start'})},60);
   });
   if(location.hash==='#form'){wrap.classList.add('open');wrap.style.marginTop='';btn.setAttribute('aria-expanded','true')}
