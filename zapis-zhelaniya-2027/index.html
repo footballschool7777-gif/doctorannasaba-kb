@@ -81,6 +81,7 @@ h1{margin:0 0 clamp(16px,2.6vw,26px);text-align:center;font-weight:800;font-size
     btn.setAttribute('aria-expanded',open?'true':'false');
     if(open)setTimeout(function(){wrap.scrollIntoView({behavior:'smooth',block:'start'})},60);
   });
+  if(location.hash==='#form'){wrap.classList.add('open');wrap.style.marginTop='';btn.setAttribute('aria-expanded','true')}
 })();
 </script>
 </body></html>
