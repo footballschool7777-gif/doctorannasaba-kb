@@ -360,13 +360,14 @@ document.getElementById('videos').addEventListener('click', async e => {
 
 // ---- tab «Пробные» (Zemskova msg 86341): trial uniqueisations, grouped by v.tab, read-only ----
 const PSY = '7954290';
+const MU = s => s.startsWith('/') ? 'https://baza.serenkov.com' + s : s;  // server path or file next to this page
 function tcard(vid, v) {
   const x = (v.pubs || []).filter(p => p.kind == 'trial').pop();
   const st = x ? `${PST[x.status] || esc(x.status)}${x.when ? ' ' + esc(x.when.slice(8, 10) + '.' + x.when.slice(5, 7) + ' в' + NB + x.when.slice(11)) : ''}${x.acc && x.acc != PSY ? ' · ' + esc(ACCS[x.acc] || x.acc) : ''}` + (x.url ? ` · <a href="${esc(x.url)}" target="_blank">открыть пост</a>` : '') : 'ещё не поставлено';
   return `<div class="vc" data-vid="${vid}"><h3>${nb(v.title || 'Видео ' + vid)}</h3>
-  <video src="https://baza.serenkov.com${esc(v.src)}" controls playsinline preload="metadata"></video>
+  ${v.src ? `<video src="${esc(MU(v.src))}" controls playsinline preload="metadata"></video>` : '<p class="tags">Видео прислано в рабочий чат.</p>'}
   <p class="tst"><b>Пробник:</b> ${st}</p>
-  <div class="cov">${v.cover ? `<a href="https://baza.serenkov.com${esc(v.cover)}" target="_blank"><img src="https://baza.serenkov.com${esc(v.cover)}" alt="обложка"></a>` : ''}
+  <div class="cov">${v.cover ? `<a href="${esc(MU(v.cover))}" target="_blank"><img src="${esc(MU(v.cover))}" alt="обложка"></a>` : ''}
   <div class="cell">${v.caption ? `<div class="cv cap">${esc(v.caption)}</div><button type="button" data-copy>Копировать</button>` : ''}</div></div>
   ${v.c ? `<p class="tags">Оригинал: <a href="https://www.instagram.com/reel/${esc(v.c)}/" target="_blank">открыть</a></p>` : ''}</div>`;
 }
@@ -374,7 +375,9 @@ function drawTrials(fresh) {
   const box = document.getElementById('trials'), g = {};
   if (fresh) {  // fetch on every open: the page may have been loaded before new trial videos were added
     box.innerHTML = '<p class="tags">Загружаю…</p>';
-    fetch(API + 'state?t=' + Date.now(), {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error('ответ ' + r.status); return r.json(); })
+    // baza.serenkov.com is unreachable from some networks (Zemskova 86376): wait 8 s, then use the copy on this site
+    const get = (u, ms) => { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); return fetch(u, {cache: 'no-store', signal: c.signal}).finally(() => clearTimeout(t)).then(r => { if (!r.ok) throw new Error('ответ ' + r.status); return r.json(); }); };
+    get(API + 'state?t=' + Date.now(), 8000).catch(() => get('trials.json?t=' + Date.now(), 15000))
       .then(j => { VD = j.videos || VD; ACCS = j.accs || ACCS; drawTrials(); })
       .catch(err => { box.innerHTML = `<p class="tags">Не загрузилось: ${esc(String(err && err.message || err))}. <button type="button" data-retry>Повторить</button></p>`; });
     return;
