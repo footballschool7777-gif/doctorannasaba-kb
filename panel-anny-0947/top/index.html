@@ -370,8 +370,13 @@ function tcard(vid, v) {
   <div class="cell">${v.caption ? `<div class="cv cap">${esc(v.caption)}</div><button type="button" data-copy>Копировать</button>` : ''}</div></div>
   ${v.c ? `<p class="tags">Оригинал: <a href="https://www.instagram.com/reel/${esc(v.c)}/" target="_blank">открыть</a></p>` : ''}</div>`;
 }
-function drawTrials() {
+function drawTrials(fresh) {
   const box = document.getElementById('trials'), g = {};
+  if (fresh) {  // fetch on every open: the page may have been loaded before new trial videos were added
+    box.innerHTML = '<p class="tags">Загружаю…</p>';
+    fetch(API + 'state', {cache: 'no-store'}).then(r => r.json()).then(j => { VD = j.videos || VD; ACCS = j.accs || ACCS; drawTrials(); }).catch(() => drawTrials());
+    return;
+  }
   Object.entries(VD).filter(([, v]) => v.tab).sort((a, b) => (a[1].at || '').localeCompare(b[1].at || '')).forEach(e => (g[e[1].tab] = g[e[1].tab] || []).push(e));
   const keys = Object.keys(g).sort((a, b) => (g[b][0][1].at || '').localeCompare(g[a][0][1].at || ''));
   box.innerHTML = keys.map(k => `<div class="zone"><h2>${nb(k)} – ${g[k].length}</h2><div class="tg">${g[k].map(([i, v]) => tcard(i, v)).join('')}</div></div>`).join('') || '<p class="tags">Пока пусто.</p>';
@@ -475,7 +480,7 @@ cwBox.addEventListener('click', async e => {
   } catch (err) { note.textContent = 'Не передалось: ' + err.message + '. Правки на экране сохранены, попробуйте ещё раз.'; sv.disabled = false; }
 });
 const tabs = document.getElementById('tabs');
-const showTab = t => { tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab == t)); document.getElementById('refs').hidden = t != 'refs'; document.getElementById('videos').hidden = t != 'videos'; document.getElementById('trials').hidden = t != 'trials'; cwBox.hidden = t != 'cw'; if (t == 'videos') drawVideos(); if (t == 'trials') drawTrials(); if (t == 'cw') cwLoad(); try { localStorage.setItem('panelTab', t); } catch (e) {} };
+const showTab = t => { tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab == t)); document.getElementById('refs').hidden = t != 'refs'; document.getElementById('videos').hidden = t != 'videos'; document.getElementById('trials').hidden = t != 'trials'; cwBox.hidden = t != 'cw'; if (t == 'videos') drawVideos(); if (t == 'trials') drawTrials(true); if (t == 'cw') cwLoad(); try { localStorage.setItem('panelTab', t); } catch (e) {} };
 tabs.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); });
 setMe(ME); drawChips();
 stp.then(() => { draw(true); let t = 'refs'; try { t = localStorage.getItem('panelTab') || 'refs'; } catch (e) {}
