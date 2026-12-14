@@ -374,7 +374,9 @@ function drawTrials(fresh) {
   const box = document.getElementById('trials'), g = {};
   if (fresh) {  // fetch on every open: the page may have been loaded before new trial videos were added
     box.innerHTML = '<p class="tags">Загружаю…</p>';
-    fetch(API + 'state', {cache: 'no-store'}).then(r => r.json()).then(j => { VD = j.videos || VD; ACCS = j.accs || ACCS; drawTrials(); }).catch(() => drawTrials());
+    fetch(API + 'state?t=' + Date.now(), {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error('ответ ' + r.status); return r.json(); })
+      .then(j => { VD = j.videos || VD; ACCS = j.accs || ACCS; drawTrials(); })
+      .catch(err => { box.innerHTML = `<p class="tags">Не загрузилось: ${esc(String(err && err.message || err))}. <button type="button" data-retry>Повторить</button></p>`; });
     return;
   }
   Object.entries(VD).filter(([, v]) => v.tab).sort((a, b) => (a[1].at || '').localeCompare(b[1].at || '')).forEach(e => (g[e[1].tab] = g[e[1].tab] || []).push(e));
@@ -382,6 +384,7 @@ function drawTrials(fresh) {
   box.innerHTML = keys.map(k => `<div class="zone"><h2>${nb(k)} – ${g[k].length}</h2><div class="tg">${g[k].map(([i, v]) => tcard(i, v)).join('')}</div></div>`).join('') || '<p class="tags">Пока пусто.</p>';
 }
 document.getElementById('trials').addEventListener('click', e => {
+  if (e.target.closest('[data-retry]')) { drawTrials(true); return; }
   const b = e.target.closest('[data-copy]'); if (!b) return;
   const t = b.closest('.cell').querySelector('.cv').innerText;
   const ok = () => { b.textContent = 'Скопировано'; setTimeout(() => b.textContent = 'Копировать', 1500); };
