@@ -77,6 +77,10 @@ p{margin:8px 0 0;text-wrap:pretty}details p{font-size:15px;color:#4a413e}.mute{c
 .vt th{color:var(--mute);font-weight:600}.vt td a{color:var(--acc);font-weight:700}
 .vt label{display:flex;gap:6px;align-items:center;cursor:pointer}.vt input{width:18px;height:18px}
 .vt img{display:block;width:56px;border-radius:6px;margin:4px 0 0}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.tg .vc{margin:0}.tg .cov{display:flex;gap:10px;align-items:flex-start;margin:10px 0 0}
+.tg .cov img{width:96px;border-radius:8px;display:block}.tg .cap{white-space:pre-wrap;font-size:14px;line-height:1.45;text-wrap:pretty;margin:0 0 6px}
+.tg .tst{font-size:14px;margin:10px 0 0}.tg .tst a{color:var(--acc);font-weight:700}
 .pubf{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0 0}
 .pubf input{font:600 15px Manrope,system-ui,sans-serif;padding:10px;border:1px solid #e3d6d0;border-radius:10px;width:100%;box-sizing:border-box}
 .pubf button{padding:13px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:700 15px Manrope,system-ui,sans-serif;cursor:pointer}
@@ -121,8 +125,8 @@ details.cwold>summary{cursor:pointer;color:var(--acc);font-weight:700;margin:0 0
 <p class="lead">1712&nbsp;роликов из&nbsp;наших подборок. Пересылки сняты у&nbsp;роликов больше 300&nbsp;000 просмотров, у&nbsp;остальных стоит «нет данных». У&nbsp;1500 роликов с&nbsp;речью – матрица хуков и&nbsp;текстов. Процент&nbsp;– доля комментариев и&nbsp;пересылок от&nbsp;просмотров.</p>
 <div class="gate" id="gate"><div><h2>Кто сейчас работает?</h2><button type="button" data-who="evgeny">Евгений</button><button type="button" data-who="zemskova">Анна Земскова</button></div></div>
 <p class="whobar" id="whobar"></p>
-<div class="tabs" id="tabs"><button type="button" data-tab="refs" class="on">Референсы</button><button type="button" data-tab="videos">Видео</button><button type="button" data-tab="cw">Кодовые слова</button></div>
-<div id="videos" hidden></div><div id="cw" hidden></div><div id="refs">
+<div class="tabs" id="tabs"><button type="button" data-tab="refs" class="on">Референсы</button><button type="button" data-tab="videos">Видео</button><button type="button" data-tab="trials">Пробные</button><button type="button" data-tab="cw">Кодовые слова</button></div>
+<div id="videos" hidden></div><div id="trials" hidden></div><div id="cw" hidden></div><div id="refs">
 <div class="editbar" id="eb" hidden>Режим правки: тексты матрицы и блок «Производство» сохраняются на сайте сами.</div>
 <div class="panel"><label>Автор</label><div class="chips" id="chips"></div><select id="acc" hidden></select><div class="row">
 <div style="grid-column:1/-1"><label for="sort">Сортировать по</label><select id="sort">
@@ -330,7 +334,7 @@ function vcard(vid, v) {
 }
 function drawVideos() {
   const box = document.getElementById('videos');
-  const all = Object.entries(VD).sort((a, b) => (b[1].at || '').localeCompare(a[1].at || ''));
+  const all = Object.entries(VD).filter(([, v]) => !v.tab).sort((a, b) => (b[1].at || '').localeCompare(a[1].at || ''));
   const yes = all.filter(([, v]) => (v.pubs || []).some(p => p.status == 'published')), no = all.filter(x => !yes.includes(x));
   box.innerHTML = `<div class="zone z-no"><h2>Не опубликовано – ${no.length}</h2>${no.map(([i, v]) => vcard(i, v)).join('') || '<p class="tags">Пока пусто.</p>'}</div>
   <div class="zone z-yes"><h2>Опубликовано – ${yes.length}</h2>${yes.map(([i, v]) => vcard(i, v)).join('') || '<p class="tags">Пока пусто.</p>'}</div>`;
@@ -352,6 +356,31 @@ document.getElementById('videos').addEventListener('click', async e => {
     drawVideos(); const n = document.querySelector(`.vc[data-vid="${vid}"] .saved`);
     if (n) n.textContent = 'Передано Джарвису. Ссылку и скрин поставлю сюда после выхода, отчёт – ' + (ME == 'evgeny' ? 'в личку.' : 'в рабочий чат, раздел СММ.');
   } catch (err) { note.textContent = 'Не передалось: ' + err.message; b.disabled = false; }
+});
+
+// ---- tab «Пробные» (Zemskova msg 86341): trial uniqueisations, grouped by v.tab, read-only ----
+const PSY = '7954290';
+function tcard(vid, v) {
+  const x = (v.pubs || []).filter(p => p.kind == 'trial').pop();
+  const st = x ? `${PST[x.status] || esc(x.status)}${x.when ? ' ' + esc(x.when.slice(8, 10) + '.' + x.when.slice(5, 7) + ' в' + NB + x.when.slice(11)) : ''}${x.acc && x.acc != PSY ? ' · ' + esc(ACCS[x.acc] || x.acc) : ''}` + (x.url ? ` · <a href="${esc(x.url)}" target="_blank">открыть пост</a>` : '') : 'ещё не поставлено';
+  return `<div class="vc" data-vid="${vid}"><h3>${nb(v.title || 'Видео ' + vid)}</h3>
+  <video src="https://baza.serenkov.com${esc(v.src)}" controls playsinline preload="metadata"></video>
+  <p class="tst"><b>Пробник:</b> ${st}</p>
+  <div class="cov">${v.cover ? `<a href="https://baza.serenkov.com${esc(v.cover)}" target="_blank"><img src="https://baza.serenkov.com${esc(v.cover)}" alt="обложка"></a>` : ''}
+  <div class="cell">${v.caption ? `<div class="cv cap">${esc(v.caption)}</div><button type="button" data-copy>Копировать</button>` : ''}</div></div>
+  ${v.c ? `<p class="tags">Оригинал: <a href="https://www.instagram.com/reel/${esc(v.c)}/" target="_blank">открыть</a></p>` : ''}</div>`;
+}
+function drawTrials() {
+  const box = document.getElementById('trials'), g = {};
+  Object.entries(VD).filter(([, v]) => v.tab).sort((a, b) => (a[1].at || '').localeCompare(b[1].at || '')).forEach(e => (g[e[1].tab] = g[e[1].tab] || []).push(e));
+  const keys = Object.keys(g).sort((a, b) => (g[b][0][1].at || '').localeCompare(g[a][0][1].at || ''));
+  box.innerHTML = keys.map(k => `<div class="zone"><h2>${nb(k)} – ${g[k].length}</h2><div class="tg">${g[k].map(([i, v]) => tcard(i, v)).join('')}</div></div>`).join('') || '<p class="tags">Пока пусто.</p>';
+}
+document.getElementById('trials').addEventListener('click', e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  const t = b.closest('.cell').querySelector('.cv').innerText;
+  const ok = () => { b.textContent = 'Скопировано'; setTimeout(() => b.textContent = 'Копировать', 1500); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, () => {}); else { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); ok(); }
 });
 
 // ---- tab «Кодовые слова» (stage 3, msg 20172) ----
@@ -446,10 +475,11 @@ cwBox.addEventListener('click', async e => {
   } catch (err) { note.textContent = 'Не передалось: ' + err.message + '. Правки на экране сохранены, попробуйте ещё раз.'; sv.disabled = false; }
 });
 const tabs = document.getElementById('tabs');
-const showTab = t => { tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab == t)); document.getElementById('refs').hidden = t != 'refs'; document.getElementById('videos').hidden = t != 'videos'; cwBox.hidden = t != 'cw'; if (t == 'videos') drawVideos(); if (t == 'cw') cwLoad(); try { localStorage.setItem('panelTab', t); } catch (e) {} };
+const showTab = t => { tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab == t)); document.getElementById('refs').hidden = t != 'refs'; document.getElementById('videos').hidden = t != 'videos'; document.getElementById('trials').hidden = t != 'trials'; cwBox.hidden = t != 'cw'; if (t == 'videos') drawVideos(); if (t == 'trials') drawTrials(); if (t == 'cw') cwLoad(); try { localStorage.setItem('panelTab', t); } catch (e) {} };
 tabs.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); });
 setMe(ME); drawChips();
 stp.then(() => { draw(true); let t = 'refs'; try { t = localStorage.getItem('panelTab') || 'refs'; } catch (e) {}
   const qw = new URLSearchParams(location.search).get('w');  // direct link to one code word: ?w=<word>
-  if (qw) { showTab('cw'); cwLoad().then(() => cwOpen(qw.toLowerCase())); } else showTab(t); });
+  const qt = new URLSearchParams(location.search).get('tab');  // direct link to a tab: ?tab=trials
+  if (qw) { showTab('cw'); cwLoad().then(() => cwOpen(qw.toLowerCase())); } else showTab(qt && document.querySelector(`[data-tab="${qt}"]`) ? qt : t); });
 </script></body></html>
