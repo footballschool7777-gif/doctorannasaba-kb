@@ -99,7 +99,7 @@ let base='',editIdx=-1,fType='',fProg='',fCh=new Set();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // glue the last two words so a line never ends with a lone word
-const glue=s=>esc(s).replace(/(^| )(в|и|с|к|на|по|о|у|за|от|до|из)( )/gi,'$1$2'+NB).replace(/ ([^ ]+)$/,NB+'$1');
+const glue=s=>esc(s).replace(/(^| |«)(в|и|с|к|на|по|о|у|за|от|до|из)( )/gi,'$1$2'+NB).replace(/ ([^ ]+)$/,NB+'$1');
 const col=(list,n)=>(list.find(t=>t.name===n)||{}).color||'#777';
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
