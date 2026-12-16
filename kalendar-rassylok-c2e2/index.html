@@ -54,6 +54,7 @@ body.edit .ev.open .edit-ev{display:inline-block}
 .factions{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:16px}
 .ferr{color:#B3252D;font-size:14px;margin:8px 0 0;min-height:1em}
 .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#2b2420;color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;display:none;z-index:10;max-width:92vw;text-align:center}
+.ev b{display:block}
 .flt{font-size:12px;color:#9a7b5c;margin:0 0 4px 2px;text-transform:uppercase;letter-spacing:.04em}
 .chip.prog{background:#fffaf4;color:#2b2420;border:1px solid #d9c8b4}
 .chip.ch{background:#fffaf4;color:var(--c);border:1px solid var(--c)}
@@ -132,7 +133,7 @@ function render(){
         if(e.details)rows.push('<p>'+glue(e.details)+'</p>');
         if(e.link)rows.push('<p><a href="'+esc(e.link)+'" target="_blank" rel="noopener">Открыть рассылку</a></p>');
         rows.push('<span class="btn ghost edit-ev" role="button" data-i="'+data.events.indexOf(e)+'">Изменить</span>');
-        return '<button class="ev" style="--c:'+col(data.types,e.type)+'"><b>'+(e.time?esc(e.time)+' ':'')+glue(e.title)+'</b><br>'+
+        return '<button class="ev" style="--c:'+col(data.types,e.type)+'"><b>'+(e.time?esc(e.time)+' ':'')+glue(e.title)+'</b>'+
           '<span class="chip" style="--c:'+col(data.types,e.type)+'">'+esc(e.type)+'</span>'+
           (e.program?'<span class="chip prog">'+esc(e.program)+'</span>':'')+
           e.channels.map(c=>'<span class="chip ch" style="--c:'+col(data.channels,c)+'">'+esc(c)+'</span>').join('')+
