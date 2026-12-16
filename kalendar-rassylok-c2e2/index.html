@@ -55,6 +55,8 @@ body.edit .ev.open .edit-ev{display:inline-block}
 .ferr{color:#B3252D;font-size:14px;margin:8px 0 0;min-height:1em}
 .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#2b2420;color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;display:none;z-index:10;max-width:92vw;text-align:center}
 .ev b{display:block}
+.morebtn{display:inline-block;margin-top:6px;font-size:14px;color:#6b5a4c;border:1px solid #d9c8b4;border-radius:8px;padding:6px 12px;background:#fff}
+.ev.open .morebtn{display:none}
 .flt{font-size:12px;color:#9a7b5c;margin:0 0 4px 2px;text-transform:uppercase;letter-spacing:.04em}
 .chip.prog{background:#fffaf4;color:#2b2420;border:1px solid #d9c8b4}
 .chip.ch{background:#fffaf4;color:var(--c);border:1px solid var(--c)}
@@ -70,7 +72,7 @@ body.edit .ev.open .edit-ev{display:inline-block}
 <p class="flt">Тип</p><div class="tags" id="f1"></div>
 <p class="flt">Канал</p><div class="tags" id="f2"></div>
 <div class="days" id="days"></div>
-<p class="hint" id="hint">Нажмите на рассылку, чтобы увидеть подробности. Фильтры можно выбрать несколько.</p>
+<p class="hint" id="hint">Сегмент, описание и ссылка на рассылку – по кнопке «Подробнее». Фильтры можно выбрать несколько.</p>
 </main>
 <div class="modal" id="modal"><form class="form" id="form" autocomplete="off">
 <h3 id="ftitle">Рассылка</h3>
@@ -126,9 +128,6 @@ function render(){
     html+='<div class="day'+(we?' we':'')+(k===today?' today':'')+'"><div class="d">'+i+'<small>'+WD[d.getDay()]+'</small></div><div class="ev-list">'+
       evs.map(e=>{
         const rows=[];
-        rows.push('<p>Когда: '+fmt(e.start)+(e.time?', '+esc(e.time):'')+'</p>');
-        rows.push('<p>Тип: '+esc(e.type)+(e.program?', программа «'+esc(e.program)+'»':'')+'</p>');
-        rows.push('<p>Каналы: '+e.channels.map(esc).join(', ')+'</p>');
         rows.push('<p>Сегмент: '+(e.segment?esc(e.segment):'не указан')+'</p>');
         if(e.details)rows.push('<p>'+glue(e.details)+'</p>');
         if(e.link)rows.push('<p><a href="'+esc(e.link)+'" target="_blank" rel="noopener">Открыть рассылку</a></p>');
@@ -137,7 +136,7 @@ function render(){
           '<span class="chip" style="--c:'+col(data.types,e.type)+'">'+esc(e.type)+'</span>'+
           (e.program?'<span class="chip prog">'+esc(e.program)+'</span>':'')+
           e.channels.map(c=>'<span class="chip ch" style="--c:'+col(data.channels,c)+'">'+esc(c)+'</span>').join('')+
-          '<div class="more">'+rows.join('')+'</div></button>';
+          '<span class="morebtn">Подробнее</span><div class="more">'+rows.join('')+'</div></button>';
       }).join('')+'</div></div>';
   }
   $('days').innerHTML=shown?html:'<div class="empty">В этом месяце нет рассылок с выбранными фильтрами</div>';
