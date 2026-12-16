@@ -84,6 +84,14 @@
       ],
       "details": "Черновик в ГетКурсе, дата отправки пока не назначена.",
       "link": "https://doctor-saba.com/notifications/control/mailings/update/id/24127232"
+    },
+    {
+      "start": "2026-12-17",
+      "title": "ПРОВЕРКА агента – удалить",
+      "type": "Техническая",
+      "channels": [
+        "Email"
+      ]
     }
   ]
 }
