@@ -1,0 +1,89 @@
+{
+  "types": [
+    {
+      "name": "Продажа",
+      "color": "#B3252D"
+    },
+    {
+      "name": "Контентная",
+      "color": "#1565C0"
+    },
+    {
+      "name": "Прогрев",
+      "color": "#EF6C00"
+    },
+    {
+      "name": "Техническая",
+      "color": "#546E7A"
+    },
+    {
+      "name": "Служба заботы",
+      "color": "#2E7D32"
+    }
+  ],
+  "programs": [
+    {
+      "name": "Родовая расстановка"
+    },
+    {
+      "name": "Результат"
+    },
+    {
+      "name": "ПКТ"
+    },
+    {
+      "name": "Мастер-группа"
+    }
+  ],
+  "channels": [
+    {
+      "name": "Email",
+      "color": "#6D4C41"
+    },
+    {
+      "name": "Telegram-бот",
+      "color": "#229ED9"
+    },
+    {
+      "name": "MAX-бот",
+      "color": "#6A4BFF"
+    },
+    {
+      "name": "Telegram-канал",
+      "color": "#0B7DB8"
+    }
+  ],
+  "events": [
+    {
+      "start": "2026-12-16",
+      "title": "Родовая расстановка 20 декабря",
+      "type": "Продажа",
+      "program": "Родовая расстановка",
+      "channels": [
+        "Email"
+      ],
+      "details": "Черновик в ГетКурсе, дата отправки пока не назначена.",
+      "link": "https://doctor-saba.com/notifications/control/mailings/update/id/24127082"
+    },
+    {
+      "start": "2026-12-16",
+      "title": "Цели к Новому году, «с нагайкой или в кайф»",
+      "type": "Контентная",
+      "channels": [
+        "Email"
+      ],
+      "details": "Черновик в ГетКурсе, дата отправки пока не назначена.",
+      "link": "https://doctor-saba.com/notifications/control/mailings/update/id/24127224"
+    },
+    {
+      "start": "2026-12-16",
+      "title": "Диагностика за 990 ₽",
+      "type": "Продажа",
+      "channels": [
+        "Email"
+      ],
+      "details": "Черновик в ГетКурсе, дата отправки пока не назначена.",
+      "link": "https://doctor-saba.com/notifications/control/mailings/update/id/24127232"
+    }
+  ]
+}
