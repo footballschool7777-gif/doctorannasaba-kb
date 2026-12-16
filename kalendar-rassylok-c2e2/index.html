@@ -55,8 +55,9 @@ body.edit .ev.open .edit-ev{display:inline-block}
 .ferr{color:#B3252D;font-size:14px;margin:8px 0 0;min-height:1em}
 .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#2b2420;color:#fff;border-radius:10px;padding:10px 16px;font-size:14px;display:none;z-index:10;max-width:92vw;text-align:center}
 .ev b{display:block}
-.morebtn{display:table;margin-top:8px;font-size:14px;color:#6b5a4c;border:1px solid #d9c8b4;border-radius:8px;padding:6px 12px;background:#fff}
-.ev.open .morebtn{display:none}
+.morebtn{display:table;margin-top:6px;color:#2563eb;font-size:15px;font-weight:600;padding:2px 0}
+.morebtn::after{content:" ▾"}
+.ev.open .morebtn::after{content:" ▴"}
 .flt{font-size:12px;color:#9a7b5c;margin:0 0 4px 2px;text-transform:uppercase;letter-spacing:.04em}
 .chip.prog{background:#fffaf4;color:#2b2420;border:1px solid #d9c8b4}
 .chip.ch{background:#fffaf4;color:var(--c);border:1px solid var(--c)}
