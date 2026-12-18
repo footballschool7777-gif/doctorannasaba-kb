@@ -1199,6 +1199,48 @@ window.MRT = (function(){
 
 <style>
 .hero-bonuses{gap:.3rem}.hero-bonuses .hb{padding:.38rem .85rem}
+.sticky-cta:not(.show){box-shadow:none;visibility:hidden}
+.e26 .hero-foot,.e26 .hb-t{text-wrap:balance}
+.e26 .hero-grid>*{min-width:0}
+@media(max-width:360px){.e26 h1{font-size:1.42rem}.e26 .hero-cta .btn{white-space:normal;font-size:.86rem;padding:.9rem .8rem}.e26 .hero-date{flex-wrap:wrap}}
+@media(min-width:901px){
+  /* desktop: whole first screen fits the window, portrait as tall as the screen allows */
+  section.e26.hero{min-height:calc(100svh - var(--topbar-h,56px));display:flex;align-items:center;padding:clamp(.6rem,1.8vh,1.4rem) 0}
+  section.e26.hero>.wrap{width:100%}
+  .e26 .hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.4rem,3vw,3rem)}
+  .e26 .hero-tag{margin-bottom:clamp(.4rem,1.2vh,.85rem);padding:.35rem .9rem}
+  .e26 h1{font-size:clamp(1.5rem,min(3.3vw,5.2vh),2.6rem)}
+  .e26 .hero-sub{font-size:clamp(.95rem,min(1.6vw,2.6vh),1.3rem);margin-top:clamp(.35rem,1vh,.7rem)}
+  .e26 .pacer.lg{margin-top:clamp(.4rem,1.2vh,.9rem)}
+  .e26 .hero-foot{margin-top:clamp(.35rem,1vh,.7rem);font-size:clamp(.78rem,1.6vh,.88rem)}
+  .e26 .hero-date{margin-top:clamp(.4rem,1.2vh,.85rem);padding:clamp(.4rem,1vh,.6rem) 1.1rem}
+  .e26 .hero-bonuses{margin-top:clamp(.45rem,1.3vh,.95rem);grid-template-columns:1fr 1fr;max-width:none;gap:.4rem}
+  .e26 .hero-bonuses .cap{grid-column:1/-1}
+  .e26 .hero-bonuses .hb{font-size:clamp(.78rem,1.65vh,.9rem);line-height:1.35;padding:clamp(.3rem,.9vh,.5rem) .75rem;align-items:center}
+  .e26 .hero-cta{margin-top:clamp(.5rem,1.5vh,1rem)}
+  .e26 .btn{padding:clamp(.75rem,1.9vh,1.05rem) 2rem}
+  .e26 .hero-price{margin-top:clamp(.3rem,.8vh,.55rem)}
+  .e26 .hero-right{align-self:stretch;align-items:center}
+  .e26 .portrait{max-width:none;width:auto;height:min(calc(100svh - var(--topbar-h,56px) - 3rem),880px);aspect-ratio:4/5}
+}
+@media(min-width:901px) and (max-height:800px){
+  .e26 .pacer.lg{display:none}
+  .e26 h1{font-size:clamp(1.4rem,4.6vh,2.2rem)}
+  .e26 .hero-foot{font-size:.76rem;line-height:1.4;margin-top:.3rem}
+  .e26 .hero-tag{margin-bottom:.35rem}
+}
+@media(max-width:900px){
+  /* phone: button and price right after the dates, bonus list below them */
+  .e26 .hero-left{display:flex;flex-direction:column;align-items:flex-start}
+  .e26 .hero-left>*{order:1}
+  .e26 .hero-cta,.e26 .hero-price{order:2}
+  .e26 .hero-bonuses{order:3;width:100%;margin-top:1.1rem}
+  .e26 .hero-cta{width:100%}
+  .e26 .hero-left>.pacer{align-self:stretch}
+  .e26 .hero-left>*{max-width:100%}
+  .e26 .hero-price{width:100%;text-wrap:balance}
+  .e26 .hero-cta .btn{width:100%}
+}
 .bonus-grid .bcard-wide{grid-column:1/-1}
 .pgifts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
 .pgifts .pg{font-size:.97rem;line-height:1.5;color:var(--ink);background:var(--e-card,#f3f6f5);border:1px solid var(--line,#dfe6e3);border-radius:12px;padding:.85rem 1rem;text-wrap:balance}
