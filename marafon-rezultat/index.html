@@ -1,0 +1,1913 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Трансформационный марафон «Выдающийся результат за 3 дня» · Анна Саба</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2EFE7;
+    --paper-2:#E9E5D7;
+    --pine:#173B2E;
+    --pine-2:#0E251D;
+    --pine-3:#1F4837;
+    --ink:#15211A;
+    --muted:#4A564E;
+    --brass:#8C6A28;      /* глубокое антично-золотое - на светлом фоне */
+    --gold:#E1C27A;       /* тёплое золото/шампань - на тёмном фоне */
+    --gold-2:#EBD8A6;     /* светлое золото - подсветка */
+    --amber:#D3A24E;      /* кнопки - металлик-золото */
+    --amber-2:#BC7F2C;
+    --gold-hi:#EFC77E;    /* блик на золотых кнопках */
+    --line:rgba(21,33,26,.14);
+    --line-2:rgba(21,33,26,.26);
+    --line-dark:rgba(225,194,122,.24);   /* золотая тонкая линия на тёмном */
+    --serif:'Prata',Georgia,'Times New Roman',serif;
+    --sans:'Manrope',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;font-family:var(--sans);}
+  body{
+    font-family:var(--sans);
+    font-size:16px;font-weight:400;
+    background:var(--paper);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* ===== ШАПКА ===== */
+  .topbar{
+    position:fixed;inset:0 0 auto 0;height:60px;z-index:50;
+    display:flex;align-items:center;gap:18px;
+    padding:0 clamp(16px,4vw,40px);
+    background:color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .brandline{
+    font-size:.64rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .brandline b{color:var(--brass);font-weight:800;}
+  .bl-mob{display:none;}
+  @media(max-width:640px){
+    .bl-desk{display:none;}
+    .bl-mob{display:inline;}
+  }
+  .top-cta{
+    margin-left:auto;flex:none;
+    background:var(--amber);color:var(--pine-2);
+    font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    padding:11px 20px;border-radius:999px;text-decoration:none;
+    transition:background .2s;
+    background:linear-gradient(100deg,var(--amber) 0%,#EFC77E 45%,var(--amber-2) 100%);
+    background-size:220% 100%;
+    animation:ctaFlow 4.5s linear infinite;
+  }
+  .top-cta:hover{background:var(--amber-2);}
+  .progress{position:fixed;top:60px;left:0;right:0;height:2px;background:var(--line);z-index:50;}
+  .progress .fill{
+    height:100%;width:0;
+    background:linear-gradient(90deg,var(--amber),var(--gold));
+    box-shadow:0 0 10px rgba(225,194,122,.7);
+  }
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;
+    background:var(--pine-2);
+    border-top:1px solid rgba(225,194,122,.3);
+    transform:translateY(110%);
+    transition:transform .4s cubic-bezier(.22,.61,.36,1);
+    box-shadow:0 -12px 30px rgba(15,35,29,.3);
+  }
+  .sticky-cta.show{transform:none;}
+  .sticky-inner{
+    max-width:1040px;margin:0 auto;
+    display:flex;align-items:center;gap:16px;
+    padding:12px clamp(16px,4vw,40px);
+  }
+  .sticky-txt{display:flex;flex-direction:column;line-height:1.3;}
+  .sticky-txt b{color:var(--paper);font-size:.98rem;font-weight:800;}
+  .sticky-txt span{color:#C4BFA8;font-size:.78rem;font-weight:600;}
+  .sticky-btn{
+    margin-left:auto;flex:none;
+    background:linear-gradient(100deg,var(--amber) 0%,#EFC77E 45%,var(--amber-2) 100%);
+    background-size:220% 100%;
+    color:var(--pine-2);
+    font-size:.82rem;font-weight:800;letter-spacing:.02em;
+    padding:14px 26px;border-radius:12px;text-decoration:none;
+    box-shadow:0 6px 18px rgba(205,136,31,.4);
+    animation:ctaFlow 4s linear infinite;
+  }
+  @media(max-width:560px){
+    .sticky-txt span{display:none;}
+    .sticky-btn{padding:13px 18px;font-size:.78rem;}
+  }
+  .trust{display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;margin-top:22px;}
+  .trust span{font-size:.78rem;font-weight:700;color:#C7C2AD;display:flex;align-items:center;gap:8px;}
+  .trust span::before{content:"✓";color:var(--gold);font-weight:800;}
+
+  /* ===== СЕКЦИИ ===== */
+  section{padding:clamp(64px,9vw,110px) clamp(18px,4.5vw,48px);}
+  .wrap{max-width:1040px;margin:0 auto;}
+  .dark{background:var(--pine-2);color:var(--paper);}
+
+  .eyebrow{
+    display:flex;align-items:center;gap:14px;
+    font-size:.68rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--brass);margin-bottom:24px;
+  }
+  .eyebrow::before{content:"";width:38px;height:1px;background:var(--brass);flex:none;}
+  .dark .eyebrow{color:var(--gold);}
+  .dark .eyebrow::before{background:var(--gold);}
+
+  h1,h2{font-family:var(--serif);font-weight:400;line-height:1.14;letter-spacing:.002em;text-wrap:balance;}
+  h3{text-wrap:balance;font-family:var(--serif);font-weight:400;}
+  p,li{text-wrap:pretty;}
+  .nb{white-space:nowrap;}
+  h1{font-size:clamp(2rem,5.6vw,3.5rem);}
+  h2{font-size:clamp(1.75rem,4.2vw,2.8rem);margin-bottom:24px;}
+  .acc{color:var(--brass);font-weight:400;}
+  .dark .acc{color:var(--gold);}
+  .lead{font-size:clamp(1.02rem,2vw,1.16rem);line-height:1.65;max-width:760px;color:var(--ink);font-weight:500;}
+  .dark .lead{color:#E7E3D5;}
+  .lead + .lead{margin-top:14px;}
+  .lead b{font-weight:800;color:var(--ink);}
+  .dark .lead b{color:#fff;}
+
+  /* подсветка ключевых слов - читаемая */
+  .hi{
+    font-weight:800;padding:0 4px;border-radius:3px;
+    background:rgba(225,194,122,.34);
+    box-decoration-break:clone;-webkit-box-decoration-break:clone;
+  }
+  .dark .hi{background:rgba(225,194,122,.22);color:#fff;}
+
+  /* ===== КНОПКА ===== */
+  .cta-btn{
+    display:inline-block;
+    background:linear-gradient(100deg,var(--amber) 0%,#EFC77E 20%,var(--amber-2) 45%,var(--amber) 70%,#EFC77E 100%);
+    background-size:250% 100%;
+    color:var(--pine-2);
+    font-size:clamp(.9rem,2vw,1.04rem);font-weight:800;letter-spacing:.01em;
+    padding:20px 44px;border-radius:10px;
+    text-decoration:none;cursor:pointer;
+    box-shadow:0 10px 26px rgba(205,136,31,.32);
+    position:relative;overflow:hidden;
+    transition:transform .18s ease,box-shadow .18s ease;
+    animation:ctaPulse 2.8s ease-out 1.4s infinite, ctaFlow 4s linear infinite;
+  }
+  .cta-btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(205,136,31,.42);}
+  .cta-btn .ar{margin-left:10px;}
+  .cta-btn::after{
+    content:"";position:absolute;top:0;left:-130%;
+    width:55%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+    transform:skewX(-20deg);
+    animation:ctaShine 5s ease-in-out 2.2s infinite;
+  }
+  @keyframes ctaPulse{
+    0%{box-shadow:0 10px 26px rgba(205,136,31,.32),0 0 0 0 rgba(228,162,60,.55);}
+    55%{box-shadow:0 10px 26px rgba(205,136,31,.32),0 0 0 16px rgba(228,162,60,0);}
+    100%{box-shadow:0 10px 26px rgba(205,136,31,.32),0 0 0 0 rgba(228,162,60,0);}
+  }
+  @keyframes ctaShine{0%{left:-130%;}22%{left:140%;}100%{left:140%;}}
+  @keyframes ctaFlow{0%{background-position:0% 0;}100%{background-position:250% 0;}}
+  .cta-cap{margin-top:14px;font-size:.92rem;color:var(--muted);font-weight:500;}
+  .dark .cta-cap{color:#C7C2AD;}
+  .cta-cap s{color:inherit;opacity:.75;}
+  .cta-cap b{color:var(--brass);font-weight:800;}
+  .dark .cta-cap b{color:var(--gold);}
+  .cta-cap .zero{color:#1E7A45;font-weight:800;}
+  .dark .cta-cap .zero{color:var(--gold);font-weight:800;}
+
+  /* плашка «подарки с подкаста» под кнопкой */
+  .gift-note{
+    margin-top:16px;display:inline-flex;align-items:center;gap:12px;
+    padding:13px 18px;border-radius:12px;
+    border:1px solid rgba(225,194,122,.42);
+    background:rgba(225,194,122,.12);
+    font-size:.95rem;line-height:1.4;font-weight:700;color:#F3EFE2;
+    text-align:left;max-width:480px;
+  }
+  .gift-note svg{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .gift-note b{color:var(--gold);font-weight:800;}
+  @media(max-width:560px){.gift-note{font-size:.88rem;padding:12px 14px;gap:10px;}}
+
+  /* ===== ГЕРОЙ ===== */
+  .hero{
+    min-height:100vh;min-height:100dvh;
+    display:flex;align-items:center;
+    padding-top:88px;padding-bottom:56px;
+    text-align:center;position:relative;
+  }
+  .hero-inner{
+    width:100%;max-width:1180px;margin:0 auto;position:relative;
+    display:grid;grid-template-columns:1fr clamp(260px,30vw,340px);gap:clamp(28px,4.5vw,60px);align-items:center;
+  }
+  .hero-inner::before{
+    content:"";position:absolute;top:-10%;left:34%;transform:translateX(-50%);
+    width:min(58vw,660px);aspect-ratio:1;
+    background:radial-gradient(circle,rgba(225,194,122,.14),transparent 62%);
+    animation:coverGlow 7s ease-in-out infinite;pointer-events:none;z-index:0;
+  }
+  .hero-text{position:relative;z-index:1;}
+  .hero .eyebrow{justify-content:center;margin-bottom:16px;}
+  .hero .eyebrow::after{content:"";width:34px;height:2px;background:var(--gold);flex:none;}
+  .hero-media{
+    position:relative;z-index:1;overflow:hidden;
+    border:none;border-radius:16px;
+    background:linear-gradient(160deg,#1C4636,var(--pine-2));
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+    color:var(--gold);text-align:center;
+  }
+  .hero-media svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.6;opacity:.9;}
+  .hero-media span{font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;opacity:.85;}
+  .hero-media--desk{aspect-ratio:9/16;width:100%;}
+  .hero-media--mob{display:none;}
+  @keyframes coverGlow{0%,100%{opacity:.5;}50%{opacity:1;}}
+  .datechip{
+    display:inline-block;margin-bottom:18px;
+    border:1.5px solid var(--gold);color:var(--gold);
+    font-size:.74rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+    padding:10px 22px;border-radius:999px;
+    animation:chipGlow 3.5s ease-in-out infinite;
+  }
+  @keyframes chipGlow{0%,100%{box-shadow:0 0 0 0 rgba(225,194,122,0);}50%{box-shadow:0 0 20px rgba(225,194,122,.32);}}
+  .hero h1{font-size:clamp(2rem,5.2vw,3.4rem);margin-bottom:20px;}
+  .hero h1 .h1-lead{display:block;}
+  .hero h1 .q{display:block;font-size:inherit;margin-top:8px;letter-spacing:-.015em;}
+  .hero-sub{
+    font-size:clamp(1.02rem,2.2vw,1.2rem);line-height:1.65;color:#E7E3D5;font-weight:500;
+    max-width:780px;margin:0 auto 14px;
+  }
+  .hero-sub b{color:#fff;font-weight:800;}
+  .sh-hl{font-weight:700;color:#fff;border-bottom:2px solid var(--gold);padding-bottom:1px;}
+  .sh-hl.key{color:var(--gold);border-bottom-color:transparent;font-weight:800;}
+  .hero-even{
+    font-size:clamp(.98rem,2vw,1.08rem);color:#CFCAB6;font-weight:500;
+    max-width:660px;margin:0 auto 28px;line-height:1.6;
+  }
+  .gift-label{
+    font-size:.68rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:12px;
+  }
+  .gift-list{
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    max-width:820px;margin:0 auto 28px;text-align:left;
+  }
+  .gift-list .gi{
+    display:flex;gap:14px;align-items:flex-start;
+    padding:16px 18px;border:1px solid var(--line-dark);border-radius:12px;
+    background:rgba(255,255,255,.03);
+  }
+  .gi .n{
+    flex:none;width:30px;height:30px;border-radius:8px;
+    display:grid;place-items:center;
+    background:var(--gold);color:var(--pine-2);
+    font-weight:800;font-size:.86rem;
+  }
+  .gi .t{font-weight:500;font-size:.92rem;color:#DDD9CB;line-height:1.5;}
+  .gi .t b{font-weight:800;color:var(--paper);}
+  @media(max-width:680px){.gift-list{grid-template-columns:1fr;}}
+  .formula{margin:30px auto 0;max-width:880px;}
+  .eq{display:flex;flex-wrap:wrap;gap:10px 12px;justify-content:center;align-items:center;}
+  .eq > *{
+    opacity:0;transform:scale(.55);
+    transition:opacity .5s cubic-bezier(.34,1.56,.64,1),transform .5s cubic-bezier(.34,1.56,.64,1);
+  }
+  .formula.in .eq > *{opacity:1;transform:none;}
+  .formula.in .eq > *:nth-child(1){transition-delay:.15s;}
+  .formula.in .eq > *:nth-child(2){transition-delay:.32s;}
+  .formula.in .eq > *:nth-child(3){transition-delay:.49s;}
+  .formula.in .eq > *:nth-child(4){transition-delay:.66s;}
+  .formula.in .eq > *:nth-child(5){transition-delay:.83s;}
+  .formula.in .eq > *:nth-child(6){transition-delay:1s;}
+  .formula.in .eq > *:nth-child(7){transition-delay:1.17s;}
+  .eq .term{
+    border:1px solid var(--line-dark);background:rgba(255,255,255,.05);
+    color:var(--paper);font-weight:800;border-radius:10px;
+    font-size:clamp(.82rem,1.8vw,.96rem);padding:13px 18px;
+  }
+  .eq .op{color:var(--gold);font-size:1.4rem;line-height:1;font-weight:800;}
+  .eq .res{
+    background:var(--gold);color:var(--pine-2);border-radius:10px;
+    font-weight:800;font-size:clamp(.9rem,2vw,1.02rem);
+    padding:13px 22px;text-align:left;line-height:1.3;
+    position:relative;overflow:hidden;
+  }
+  .eq .res small{display:block;font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.8;margin-top:3px;}
+  .formula.in .eq .res{animation:fGlow 3.4s ease-in-out 1.5s infinite;}
+  @keyframes fGlow{0%,100%{box-shadow:0 0 0 0 rgba(225,194,122,0);}50%{box-shadow:0 0 28px rgba(225,194,122,.34);}}
+  .fprice{display:flex;gap:18px;justify-content:center;align-items:baseline;margin-top:22px;}
+  .fprice .fwas{font-size:1.35rem;color:#B9B49F;font-weight:600;position:relative;}
+  .fprice .fwas::after{content:"";position:absolute;left:-4%;top:52%;height:2px;width:0;background:#B9B49F;transform:rotate(-4deg);transition:width .55s ease 1.3s;}
+  .formula.in .fprice .fwas::after{width:108%;}
+  .fprice .fnow{
+    font-size:2.2rem;color:var(--gold);line-height:1;font-weight:800;
+    opacity:0;transform:scale(.4);
+    transition:opacity .55s cubic-bezier(.34,1.56,.64,1) 1.5s,transform .55s cubic-bezier(.34,1.56,.64,1) 1.5s;
+  }
+  .formula.in .fprice .fnow{opacity:1;transform:none;}
+
+  /* ===== ИКОНКИ ===== */
+  .ic-chip{
+    flex:none;width:48px;height:48px;border-radius:13px;
+    display:grid;place-items:center;
+  }
+  .ic-chip svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* ===== ДЛЯ КОГО ===== */
+  .who-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;grid-auto-rows:1fr;}
+  @media(max-width:680px){.who-grid{grid-template-columns:1fr;grid-auto-rows:auto;}}
+  .who{
+    height:100%;border:1px solid var(--line-2);background:#fff;border-radius:10px;
+    padding:22px 24px;display:flex;gap:16px;align-items:flex-start;
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .who:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,29,23,.1);}
+  .who .ic-chip{background:var(--pine);color:var(--gold);}
+  .who p{font-size:.98rem;line-height:1.55;font-weight:600;color:var(--ink);padding-top:3px;}
+  .who p b{font-weight:800;color:var(--brass);}
+
+  /* ===== ЭФИРЫ ===== */
+  .lives{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch;}
+  @media(max-width:880px){.lives{grid-template-columns:1fr;}}
+  .live{
+    display:flex;flex-direction:column;height:100%;
+    background:var(--pine);color:var(--paper);
+    border:1px solid var(--pine-3);border-radius:11px;overflow:hidden;
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .live:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(14,37,29,.35);}
+  .live-top{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:18px 22px;
+    background:rgba(225,194,122,.07);
+    border-bottom:1px solid rgba(225,194,122,.2);
+  }
+  .live-day{display:flex;align-items:baseline;gap:8px;}
+  .live-day .dn{font-size:2rem;font-weight:800;color:var(--gold);line-height:1;letter-spacing:-.02em;}
+  .live-day .dl{font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#C7C2AD;}
+  .live-date{text-align:right;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C7C2AD;line-height:1.5;}
+  .live-date b{display:block;color:var(--gold);font-weight:800;}
+  .live-body{padding:22px;flex:1;}
+  .live-body h3{font-size:clamp(1.24rem,1.6vw,1.46rem);line-height:1.24;color:#fff;font-weight:400;margin-bottom:10px;letter-spacing:.005em;}
+  .live-tag{font-size:.96rem;line-height:1.45;color:var(--gold-2);font-weight:600;}
+  .live-res{
+    margin-top:auto;padding:22px;
+    background:rgba(0,0,0,.2);
+    border-top:1px solid rgba(225,194,122,.2);
+  }
+  .live-rl{
+    display:inline-block;margin-bottom:12px;
+    font-size:.62rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--pine-2);background:var(--gold);
+    padding:6px 12px;border-radius:6px;
+  }
+  .live-res p{font-size:.98rem;line-height:1.6;color:#EAE6D8;font-weight:500;}
+  .live-res p b{color:var(--gold);font-weight:800;}
+
+  .live-extras{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;grid-auto-rows:1fr;}
+  @media(max-width:680px){.live-extras{grid-template-columns:1fr;grid-auto-rows:auto;}}
+  .lx{height:100%;border:1px solid var(--line-2);background:#fff;border-radius:10px;padding:24px;display:flex;gap:16px;align-items:flex-start;}
+  .lx .ic-chip{background:var(--pine);color:var(--gold);}
+  .lx-body{flex:1;}
+  .lx .lxl{font-size:.62rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-bottom:8px;}
+  .lx b{display:block;font-size:1.04rem;font-weight:800;margin-bottom:6px;color:var(--pine);line-height:1.35;}
+  .lx p{font-size:.92rem;line-height:1.5;color:var(--muted);font-weight:500;}
+  .lx.hot{background:var(--pine);border-color:var(--pine-3);position:relative;overflow:hidden;}
+  .lx.hot .ic-chip{background:var(--gold);color:var(--pine-2);}
+  .lx.hot .lxl{color:var(--gold);}
+  .lx.hot b{color:#fff;}
+  .lx.hot p{color:#D8D4C6;}
+  .lx.hot::after{
+    content:"";position:absolute;top:0;left:-140%;width:50%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);
+    transform:skewX(-20deg);animation:goldSweep 6s ease-in-out 3s infinite;pointer-events:none;
+  }
+  .live-foot{margin-top:16px;text-align:center;font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+  @keyframes goldSweep{0%{left:-140%;}18%{left:150%;}100%{left:150%;}}
+
+  /* ===== РЕЗУЛЬТАТ ПОСЛЕ МАРАФОНА ===== */
+  .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;grid-auto-rows:1fr;margin-top:8px;}
+  @media(max-width:700px){.result-grid{grid-template-columns:1fr;grid-auto-rows:auto;}}
+  .rcard{
+    height:100%;display:flex;flex-direction:column;
+    padding:28px;border:1px solid var(--line-dark);border-radius:11px;
+    background:rgba(255,255,255,.035);
+    transition:transform .2s ease,background .2s ease;
+  }
+  .rcard:hover{transform:translateY(-4px);background:rgba(255,255,255,.06);}
+  .rcard .rhead{display:flex;align-items:center;gap:16px;margin-bottom:18px;}
+  .rcard .ic-chip{background:rgba(225,194,122,.12);border:1px solid rgba(225,194,122,.4);color:var(--gold);}
+  .rcat{font-size:.66rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
+  .rtitle{font-size:1.32rem;font-weight:800;color:#fff;margin-bottom:12px;letter-spacing:-.01em;}
+  .rcard p{font-size:1rem;line-height:1.6;color:#DDD9CB;font-weight:500;}
+  .rcard p b{color:var(--gold);font-weight:800;}
+
+  /* ===== БОНУСЫ ===== */
+  .bonus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;grid-auto-rows:1fr;}
+  @media(max-width:900px){.bonus-grid{grid-template-columns:1fr;grid-auto-rows:auto;}}
+  .bcard{
+    height:100%;display:flex;flex-direction:column;
+    border:1px solid var(--line-2);background:#fff;border-radius:11px;overflow:hidden;
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .bcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,29,23,.1);}
+  .bhead{display:flex;align-items:center;gap:16px;padding:20px 22px;background:var(--pine);}
+  .bhead .ic-chip{background:var(--gold);color:var(--pine-2);border-radius:12px;}
+  .bcat{font-size:.66rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);}
+  .bbody{padding:20px 22px 24px;flex:1;display:flex;flex-direction:column;}
+  .btitle{font-size:1.06rem;font-weight:800;line-height:1.35;color:var(--ink);margin-bottom:10px;}
+  .bbody p{font-size:.95rem;line-height:1.6;font-weight:500;color:var(--muted);}
+  .bbody p b{color:var(--ink);font-weight:800;}
+  .bonus-note{
+    margin-top:20px;padding:18px 22px;border:1px solid var(--line-2);border-radius:10px;
+    background:var(--paper-2);
+    display:flex;gap:14px;align-items:center;
+  }
+  .bonus-note .ic-chip{width:40px;height:40px;border-radius:10px;background:var(--pine);color:var(--gold);}
+  .bonus-note .ic-chip svg{width:22px;height:22px;}
+  .bonus-note .plabel{font-size:.62rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin-bottom:2px;}
+  .bonus-note .ptext{font-size:1.02rem;line-height:1.45;font-weight:700;color:var(--ink);}
+
+  /* ===== АВТОР ===== */
+  .author{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:34px;align-items:start;}
+  @media(max-width:760px){.author{grid-template-columns:1fr;}}
+  .aphoto{position:relative;}
+  .aphoto img{width:100%;display:block;border-radius:10px;border:1px solid var(--line-dark);}
+  .aphoto .acap{position:absolute;left:0;right:0;bottom:0;padding:22px;background:linear-gradient(transparent,rgba(14,37,29,.92));border-radius:0 0 14px 14px;}
+  .aphoto .al{font-size:.62rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+  .aphoto .an{font-size:1.85rem;color:#fff;font-weight:800;letter-spacing:-.01em;}
+  .afacts{list-style:none;}
+  .afacts > li{padding:16px 0;border-bottom:1px solid var(--line-dark);font-size:1.02rem;font-weight:700;color:var(--paper);line-height:1.6;}
+  .afacts > li:last-child{border-bottom:none;}
+  .afacts b{color:var(--gold);font-weight:800;}
+  .afacts .sub{list-style:none;margin-top:10px;}
+  .afacts .sub li{font-size:.92rem;font-weight:500;color:#C7C2AD;padding-left:20px;position:relative;line-height:1.55;}
+  .afacts .sub li + li{margin-top:8px;}
+  .afacts .sub li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold);}
+
+  /* ===== ОТЗЫВЫ ===== */
+  /* плитка одинаковых карточек: превью сверху, полный скриншот - по клику */
+  .reviews{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+  @media(max-width:1000px){.reviews{grid-template-columns:repeat(4,1fr);}}
+  @media(max-width:820px){.reviews{grid-template-columns:repeat(3,1fr);gap:12px;}}
+  @media(max-width:560px){.reviews{grid-template-columns:repeat(2,1fr);gap:10px;}}
+  .rev-item{
+    position:relative;display:block;width:100%;padding:0;
+    border:1px solid var(--line-2);background:#fff;border-radius:12px;overflow:hidden;
+    cursor:zoom-in;aspect-ratio:3/4;
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .rev-item img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;background:var(--paper-2);}
+  .rev-item::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:46%;
+    background:linear-gradient(transparent,rgba(21,33,26,.62));pointer-events:none;
+  }
+  .rev-item .zoom{
+    position:absolute;right:8px;bottom:8px;z-index:2;
+    display:flex;align-items:center;gap:6px;
+    background:rgba(14,37,29,.85);color:var(--gold);
+    font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    padding:7px 10px;border-radius:8px;
+  }
+  .rev-item .zoom svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;}
+  .rev-item:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,29,23,.16);border-color:var(--brass);}
+  .rev-item:focus-visible{outline:3px solid var(--brass);outline-offset:3px;}
+  .scroll-hint{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    font-size:.72rem;color:var(--muted);margin-top:18px;font-weight:800;
+    letter-spacing:.16em;text-transform:uppercase;
+  }
+
+  /* ===== ЛАЙТБОКС ОТЗЫВОВ ===== */
+  .lb{position:fixed;inset:0;z-index:200;display:none;background:rgba(9,20,16,.95);}
+  .lb.open{display:flex;flex-direction:column;}
+  .lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:60px 74px 10px;}
+  .lb-stage img{
+    max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;
+    border-radius:10px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5);
+  }
+  .lb-bar{
+    flex:none;display:flex;align-items:center;justify-content:center;gap:14px;
+    padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));
+    color:#C7C2AD;font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  }
+  .lb-btn{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:52px;height:52px;border-radius:50%;border:1px solid rgba(225,194,122,.34);
+    background:rgba(14,37,29,.8);color:var(--gold);
+    display:grid;place-items:center;cursor:pointer;transition:background .18s ease;
+  }
+  .lb-btn:hover{background:var(--pine-3);}
+  .lb-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
+  .lb-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+  .lb-prev{left:10px;}
+  .lb-next{right:10px;}
+  .lb-close{
+    position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;
+    border:1px solid rgba(241,239,231,.24);background:rgba(14,37,29,.8);color:#EDE9DC;
+    font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:3;
+  }
+  .lb-close:hover{background:var(--pine-3);color:#fff;}
+  .lb-close:focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
+  @media(max-width:680px){
+    .lb-stage{padding:58px 10px 6px;}
+    .lb-btn{width:46px;height:46px;bottom:14px;top:auto;transform:none;}
+    .lb-prev{left:auto;right:72px;}
+    .lb-next{right:14px;}
+    .lb-bar{justify-content:flex-start;padding-left:20px;padding-bottom:calc(26px + env(safe-area-inset-bottom,0px));}
+  }
+
+  /* ===== FAQ ===== */
+  .faq details{background:#fff;border:1px solid var(--line-2);border-radius:10px;margin-bottom:12px;}
+  .faq summary{cursor:pointer;list-style:none;padding:22px 26px;font-size:1.05rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:16px;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"+";font-size:1.5rem;font-weight:700;color:var(--brass);flex:none;line-height:1;}
+  .faq details[open] summary::after{content:"–";}
+  .faq .ans{padding:0 26px 22px;font-size:.96rem;line-height:1.65;color:var(--muted);font-weight:500;max-width:820px;}
+  .faq .ans b{color:var(--ink);font-weight:800;}
+
+  /* ===== ФИНАЛ ===== */
+  .final-card{
+    max-width:860px;margin:0 auto;background:#fff;
+    border-top:4px solid;border-image:linear-gradient(90deg,var(--pine),var(--amber)) 1;
+    border-radius:0 0 18px 18px;
+    box-shadow:0 20px 60px rgba(20,29,23,.12);
+    padding:clamp(36px,6vw,64px);text-align:center;
+  }
+  .final-card .fwas{font-size:1rem;color:var(--muted);margin-bottom:14px;font-weight:500;}
+  .final-card .fwas s{font-weight:700;}
+  .final-card h2{color:var(--pine);margin-bottom:28px;}
+  .promo-chip{display:inline-flex;align-items:center;gap:16px;background:var(--pine-2);color:var(--paper);border-radius:999px;padding:14px 26px;font-size:1rem;font-weight:700;margin-bottom:32px;}
+  .promo-chip .pc{color:var(--gold);font-weight:800;letter-spacing:.1em;}
+  .promo-chip button{background:none;border:none;border-left:1px solid rgba(241,239,231,.25);padding-left:16px;color:#C7C2AD;font-family:var(--sans);font-size:.85rem;font-weight:600;cursor:pointer;}
+  .promo-chip button:hover{color:#fff;}
+  @media(max-width:560px){
+    .promo-chip{gap:8px 12px;padding:12px 18px;font-size:.92rem;flex-wrap:wrap;justify-content:center;max-width:100%;}
+    .promo-chip .pc{letter-spacing:.05em;}
+    .promo-chip button{border-left:none;padding-left:0;width:100%;padding-top:8px;border-top:1px solid rgba(241,239,231,.22);}
+  }
+  .count{display:flex;gap:12px;justify-content:center;margin-bottom:14px;flex-wrap:wrap;}
+  .count .cbox{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;min-width:86px;padding:16px 12px;}
+  .count .cv{font-size:2rem;color:var(--pine);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+  .count .cl{font-size:.62rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+  .count-cap{font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--amber-2);margin-bottom:32px;}
+  .final-card .start{margin-top:16px;font-size:.95rem;color:var(--muted);font-weight:500;}
+  .final-card .start b{color:var(--ink);font-weight:800;}
+
+  /* ===== ТОСТ ===== */
+  .toast{
+    position:fixed;left:16px;bottom:16px;z-index:70;
+    display:flex;gap:12px;align-items:flex-start;background:#fff;
+    border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;
+    box-shadow:0 16px 44px rgba(20,29,23,.22);padding:13px 12px 13px 14px;
+    max-width:min(92vw,380px);transform:translateY(150%);opacity:0;
+    transition:transform .55s cubic-bezier(.22,.61,.36,1),opacity .55s ease;pointer-events:none;
+  }
+  .toast.show{transform:none;opacity:1;pointer-events:auto;}
+  .toast .tav{width:42px;height:42px;border-radius:50%;flex:none;background:var(--pine);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;margin-top:2px;}
+  .toast .tbody{flex:1;min-width:0;padding-right:2px;}
+  .toast .tt{font-size:.9rem;line-height:1.4;color:var(--ink);font-weight:500;}
+  .toast .tt b{font-weight:800;}
+  .toast .tm{font-size:.74rem;color:var(--muted);margin-top:2px;font-weight:600;}
+  .toast .tclose{
+    flex:none;background:none;border:none;cursor:pointer;color:var(--muted);
+    font-size:1.35rem;line-height:1;padding:2px 5px;margin:-2px -1px 0 2px;border-radius:6px;
+    transition:color .15s, background .15s;
+  }
+  .toast .tclose:hover{color:var(--ink);background:rgba(21,33,26,.06);}
+  @media(max-width:560px){
+    .toast{left:12px;right:12px;bottom:4px;max-width:none;}
+  }
+
+  /* ===== ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ ===== */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);}
+  .rv.in{opacity:1;transform:none;}
+  .rv.d1{transition-delay:.08s;}
+  .rv.d2{transition-delay:.16s;}
+  .rv.d3{transition-delay:.24s;}
+  .rv.d4{transition-delay:.32s;}
+  .rv.d5{transition-delay:.4s;}
+  .rv.d6{transition-delay:.48s;}
+  @media (prefers-reduced-motion: reduce){
+    .rv{opacity:1 !important;transform:none !important;transition:none !important;}
+    .cta-btn,.cta-btn::after,.hero .wrap::before,.top-cta,.formula.in,.datechip{animation:none !important;}
+    .toast{transition:none;}
+    .sticky-cta{transition:none;}
+    .sticky-btn{animation:none !important;}
+    .eq > *{opacity:1 !important;transform:none !important;transition:none !important;}
+    .formula.in .eq .res,.lx.hot::after{animation:none !important;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ===== МЕТОД · EMDR ===== */
+  .callout{
+    border-left:4px solid var(--gold);
+    background:color-mix(in srgb, var(--gold) 12%, var(--paper));
+    border-radius:0 12px 12px 0;
+    padding:20px 24px;margin:24px 0 28px;
+    font-size:clamp(1rem,1.9vw,1.12rem);line-height:1.6;font-weight:600;color:var(--ink);
+  }
+  .callout b{color:var(--brass);font-weight:800;}
+  .emdr-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;grid-auto-rows:1fr;}
+  @media(max-width:760px){.emdr-cards{grid-template-columns:1fr;grid-auto-rows:auto;}}
+  .ec{
+    background:#fff;border:1px solid var(--line);border-radius:11px;padding:26px 24px;
+    height:100%;box-shadow:0 8px 24px rgba(20,29,23,.05);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .ec:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,29,23,.1);}
+  .ec .ic-chip{background:var(--pine);color:var(--gold);margin-bottom:18px;}
+  .ec p{font-size:.99rem;line-height:1.55;font-weight:600;color:var(--ink);}
+  .ec p b{font-weight:800;color:var(--brass);}
+  .method-cta{margin-top:40px;display:flex;flex-direction:column;align-items:center;text-align:center;}
+
+  /* ===== АВТОРСКАЯ МЕТОДИКА-МИКС ===== */
+  .mix-cols{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:18px;border-top:1px solid var(--line);}
+  .mix-col{padding:30px 0;}
+  .mix-col.left{padding-right:44px;border-right:1px solid var(--line);}
+  .mix-col.right{padding-left:44px;}
+  @media(max-width:760px){
+    .mix-cols{grid-template-columns:1fr;}
+    .mix-col.left{padding:26px 0;border-right:none;border-bottom:1px solid var(--line);}
+    .mix-col.right{padding:26px 0;}
+  }
+  .mix-label{font-size:.66rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin-bottom:14px;}
+  .mix-col h3{font-size:clamp(1.5rem,3vw,1.9rem);font-weight:800;letter-spacing:-.01em;color:var(--ink);margin-bottom:14px;}
+  .mix-col p{font-size:1rem;line-height:1.6;color:var(--muted);font-weight:500;}
+  .mix-col p + p{margin-top:12px;}
+  .mix-col p b{color:var(--ink);font-weight:700;}
+  .proof{
+    margin-top:22px;background:#ECDFB6;border:1px solid rgba(140,92,11,.28);border-radius:12px;
+    padding:16px 18px;font-size:.74rem;font-weight:800;letter-spacing:.1em;line-height:1.75;text-transform:uppercase;color:#4A3A12;
+  }
+  .mix-why{margin-top:32px;background:var(--pine-2);color:var(--paper);border-radius:12px;padding:clamp(26px,4vw,42px);}
+  .mix-why .why-eye{font-size:.66rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;}
+  .mix-why p{font-size:1.02rem;line-height:1.65;color:#E7E3D5;font-weight:500;}
+  .mix-why p + p{margin-top:14px;}
+  .mix-why p b{color:#fff;font-weight:800;}
+  .mix-flow{
+    margin-top:26px;padding-top:24px;border-top:1px solid var(--line-dark);
+    display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;font-size:1.02rem;font-weight:700;color:var(--paper);
+  }
+  .mix-flow .fa{color:var(--gold);font-weight:800;font-size:1.25rem;line-height:1;}
+  .mix-flow .fx b{color:var(--gold);font-weight:800;}
+  .mix-note{
+    margin-top:28px;display:flex;align-items:center;gap:12px;padding:16px 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--pine);line-height:1.5;
+  }
+  .mix-note svg{width:20px;height:20px;stroke:var(--brass);fill:none;stroke-width:1.9;stroke-linecap:round;flex:none;}
+  .mix-tldr{margin-top:26px;display:flex;gap:24px;align-items:baseline;flex-wrap:wrap;}
+  .mix-tldr .tl{font-size:.66rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);flex:none;padding-top:5px;}
+  .mix-tldr .tx{font-size:clamp(1.1rem,2.2vw,1.42rem);font-weight:700;color:var(--ink);line-height:1.4;flex:1;min-width:260px;}
+  .mix-tldr .tx b{color:var(--brass);font-weight:800;}
+
+  /* ===== ПОЧЕМУ МАРАФОН · методы ===== */
+  .methods-intro{font-size:clamp(1.04rem,2vw,1.2rem);font-weight:700;color:var(--ink);margin:26px 0 4px;}
+  .methods{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;align-items:stretch;grid-auto-rows:1fr;}
+  @media(max-width:760px){.methods{grid-template-columns:1fr;grid-auto-rows:auto;}}
+  .method{
+    background:var(--pine);color:var(--paper);border:1px solid var(--pine-3);
+    border-radius:12px;padding:clamp(26px,3vw,34px) clamp(24px,2.6vw,30px);height:100%;
+    display:flex;flex-direction:column;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .method:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(14,37,29,.4);}
+  .method .m-tag{font-size:.64rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+  .method h3{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:400;color:#fff;margin-bottom:14px;letter-spacing:.01em;}
+  .method .m-sub{font-size:1rem;line-height:1.55;color:var(--gold-2);font-weight:600;margin-bottom:12px;}
+  .method p{font-size:1rem;line-height:1.6;color:#E7E3D5;font-weight:500;}
+  .m-proof{
+    margin-top:auto;padding-top:20px;
+    font-size:.72rem;font-weight:800;letter-spacing:.1em;line-height:1.75;text-transform:uppercase;color:var(--gold);
+    border-top:1px solid rgba(225,194,122,.28);
+  }
+  .method .m-spacer{margin-top:auto;padding-top:20px;border-top:1px solid var(--line-dark);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2);opacity:.85;}
+
+  /* ===== МОБИЛЬНЫЕ ФИКСЫ ===== */
+  @media(max-width:768px){
+    .topbar{display:none;}                 /* убираем верхний стик на мобилке */
+    .progress{top:0;}                      /* прогресс-полоса к самому верху */
+    .hero{
+      min-height:100vh;min-height:100svh;min-height:100dvh;
+      align-items:flex-start;              /* контент не обрезается сверху */
+      padding-top:32px;padding-bottom:44px;
+    }
+    .hero-inner{grid-template-columns:1fr;gap:0;}
+    .hero-media--desk{display:none;}       /* портрет 9:16 только на десктопе */
+    .hero-media--mob{display:flex;aspect-ratio:16/9;width:100%;margin:2px 0 22px;}
+    .hero h1{font-size:clamp(1.1rem,5.6vw,1.95rem);}   /* мельче + запас, чтобы не обрезалось на реальных телефонах */
+    .hero h1 .h1-lead{white-space:normal;overflow-wrap:break-word;}   /* переносится на 2 строки, если не влезает в 1 */
+  }
+
+  /* ===== УСИЛЕНИЯ: ДОВЕРИЕ, ПРОМОКОД, ФОКУС ===== */
+  .trust{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:26px;justify-content:center;}
+  .trust span{
+    display:flex;align-items:center;gap:9px;
+    font-size:.8rem;font-weight:700;color:#C7C2AD;
+  }
+  .trust span::before{content:"✓";color:var(--gold);font-weight:800;font-size:.9rem;}
+  .trust span b{color:var(--gold);font-weight:800;}
+  @media(min-width:769px){.trust{justify-content:flex-start;}}
+  @media(max-width:560px){.trust{gap:8px 18px;}.trust span{font-size:.74rem;}}
+
+  .cta-cap .zero{padding:1px 7px;border-radius:6px;background:rgba(30,122,69,.12);font-size:1.05em;}
+  .dark .cta-cap .zero{background:rgba(225,194,122,.16);}
+  .promo-inline{cursor:pointer;border-bottom:1px dashed currentColor;padding-bottom:1px;transition:opacity .15s;}
+  .promo-inline:hover{opacity:.78;}
+  .promo-inline:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px;}
+
+  .sticky-txt b .szero{color:var(--gold);}
+  .sticky-txt span s{opacity:.7;}
+  .sticky-txt span b{color:#EDE9DC;font-weight:800;font-size:inherit;}
+
+  /* видимый фокус для всех интерактивных элементов */
+  a:focus-visible,button:focus-visible,summary:focus-visible{
+    outline:3px solid var(--brass);outline-offset:3px;border-radius:6px;
+  }
+  .dark a:focus-visible,.dark button:focus-visible{outline-color:var(--gold);}
+  .sticky-btn,.top-cta{min-height:48px;display:inline-flex;align-items:center;justify-content:center;}
+  .cta-btn{min-height:56px;}
+  .faq summary{min-height:56px;}
+  @media(max-width:560px){#reg{padding-bottom:130px;}}
+
+  /* ===== ДЕСКТОП: левая колонка героя - выравнивание по левому краю ===== */
+  @media(min-width:769px){
+    .hero-text{text-align:left;}
+    .hero .eyebrow{justify-content:flex-start;}
+    .hero .eyebrow::after{display:none;}   /* хвостовая чёрточка не нужна при выравнивании слева */
+    .hero-sub{margin-left:0;margin-right:0;max-width:none;}
+    .hero-even{margin-left:0;margin-right:0;max-width:none;}
+    .hero h1{text-wrap:pretty;}
+  }
+
+
+/* ===================================================================
+   ПЕРВЫЙ ЭКРАН В СТИЛЕ EMDR_2026 (изолирован классом .e26)
+   =================================================================== */
+.e26{
+  --e-paper:#E7ECEC;
+  --e-paper-2:#F4F7F6;
+  --e-card:#FFFFFF;
+  --e-ink:#13192A;
+  --e-ink-soft:#535A6E;
+  --e-line:rgba(19,25,42,.12);
+  --e-line-soft:rgba(19,25,42,.07);
+  --e-green:#1F6A57;
+  --e-green-deep:#103A30;
+  --e-green-soft:#DCEAE4;
+  --e-amber:#DD8A2B;
+  --e-amber-2:#E9A53F;
+  --e-amber-soft:#F6E3C2;
+  --e-display:'Bricolage Grotesque',-apple-system,sans-serif;
+  --e-body:'Hanken Grotesk',-apple-system,sans-serif;
+  --e-serif:'Newsreader',Georgia,serif;
+  font-family:var(--e-body);
+  background:var(--e-paper);
+  color:var(--e-ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.e26 *{box-sizing:border-box;}
+.e26 .wrap{max-width:1140px;margin:0 auto;padding:0 24px;}
+.e26 img{max-width:100%;display:block;}
+
+/* sticky header */
+header.e26.bar{position:sticky;top:0;z-index:50;background:rgba(231,236,236,.85);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--e-line-soft);}
+.e26 .bar-in{display:flex;align-items:center;justify-content:center;gap:1rem;padding:.85rem 0;text-align:center;}
+.e26 .brand{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--e-display);font-weight:700;font-size:1rem;letter-spacing:-.01em;color:var(--e-ink);}
+.e26 .brand .mk{width:26px;height:26px;border-radius:7px;background:var(--e-green);display:grid;place-items:center;flex:0 0 auto;}
+.e26 .brand .mk svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2;}
+@media(max-width:680px){.e26 .brand{font-size:.88rem;}.e26 .brand .mk{width:24px;height:24px;}}
+
+/* hero */
+section.e26.hero{padding:clamp(1.1rem,2.6vw,1.9rem) 0 clamp(1.4rem,3vw,2.4rem);background:var(--e-paper);min-height:0;display:block;text-align:left;}
+.e26 .hero-grid{display:grid;grid-template-columns:1.5fr .85fr;gap:clamp(1.8rem,4vw,3.4rem);align-items:center;}
+.e26 .hero-tag{display:inline-flex;align-items:center;gap:.55rem;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--e-green);background:var(--e-card);border:1px solid var(--e-line);padding:.45rem .95rem;border-radius:30px;margin-bottom:.85rem;}
+.e26 .hero-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--e-amber);}
+.e26 h1{font-family:var(--e-display);font-weight:700;font-size:clamp(1.55rem,3.5vw,2.45rem);line-height:1.08;letter-spacing:-.018em;color:var(--e-ink);text-wrap:balance;max-width:24ch;margin:0;}
+.e26 h1 .hl{color:var(--e-green);font-weight:800;box-shadow:inset 0 -.32em 0 var(--e-green-soft);}
+.e26 .hero-sub{margin-top:.7rem;font-family:var(--e-body);font-weight:600;font-size:clamp(1.02rem,1.9vw,1.32rem);line-height:1.4;color:var(--e-ink);max-width:42ch;text-wrap:balance;}
+.e26 .pacer{position:relative;height:2px;background:var(--e-line);border-radius:2px;margin:.9rem 0 0;}
+.e26 .pacer::before{content:"";position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(31,106,87,.35),rgba(31,106,87,.35),transparent);}
+.e26 .pacer.lg{height:3px;max-width:360px;}
+.e26 .hero-foot{margin-top:.7rem;font-family:var(--e-serif);font-style:italic;font-size:.86rem;color:var(--e-ink-soft);line-height:1.5;max-width:60ch;padding-left:.9rem;border-left:2px solid var(--e-green-soft);}
+.e26 .hero-date{margin-top:.85rem;display:inline-flex;align-items:center;flex-wrap:wrap;gap:.35rem .6rem;color:#fff;background:var(--e-ink);border-radius:12px;padding:.6rem 1.1rem;font-weight:600;font-size:.92rem;}
+.e26 .hero-date svg{width:18px;height:18px;stroke:var(--e-amber-2);fill:none;stroke-width:1.9;}
+.e26 .hero-date .lbl{color:#aeb4c4;font-weight:500;}
+.e26 .hero-date .datechip{all:unset;font-family:var(--e-display);font-weight:700;color:#fff;}
+.e26 .hero-bonuses{margin-top:.95rem;display:grid;gap:.4rem;max-width:560px;}
+.e26 .hero-bonuses .cap{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--e-green);margin-bottom:.15rem;}
+.e26 .hb{display:flex;align-items:center;gap:.7rem;font-size:.92rem;color:var(--e-ink);background:var(--e-card);border:1px solid var(--e-line);border-radius:12px;padding:.5rem .85rem;transition:transform .25s,border-color .25s;}
+.e26 .hb:hover{transform:translateX(3px);border-color:var(--e-green);}
+.e26 .hb .g{font-size:1.1rem;line-height:1;flex:0 0 auto;}
+.e26 .hb-t{flex:1;min-width:0;}
+.e26 .hero-cta{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;}
+.e26 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.65rem;font-family:var(--e-body);font-weight:700;font-size:1rem;letter-spacing:.005em;color:#13192A !important;background:linear-gradient(180deg,#E9A53F 0%,#DD8A2B 100%) !important;padding:1.05rem 2rem;border-radius:14px;text-decoration:none !important;border:none;cursor:pointer;box-shadow:0 14px 30px -12px rgba(221,138,43,.7),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s;}
+.e26 .btn svg{width:19px;height:19px;stroke:#13192A !important;fill:none;stroke-width:2;}
+.e26 .btn:hover{transform:translateY(-2px);box-shadow:0 20px 40px -12px rgba(221,138,43,.85),inset 0 1px 0 rgba(255,255,255,.4);}
+.e26 .btn:focus-visible{outline:3px solid var(--e-green);outline-offset:3px;}
+@media(max-width:560px){.e26 .btn{font-size:.9rem;padding:.9rem 1rem;gap:.4rem;white-space:nowrap;}.e26 .btn svg{width:16px;height:16px;}}
+.e26 .hero-price{margin-top:.55rem;font-size:.9rem;color:var(--e-ink-soft);line-height:1.55;}
+.e26 .hero-price s{opacity:.7;}
+.e26 .hero-price b{color:var(--e-ink);font-weight:700;}
+.e26 .hero-price b.free{color:var(--e-green);font-weight:800;}
+
+/* плашка «подарки с подкаста» */
+.e26 .gift-note{margin-top:.9rem;display:inline-flex;align-items:center;gap:.7rem;max-width:560px;padding:.7rem 1rem;border-radius:12px;border:1px solid rgba(221,138,43,.45);background:var(--e-amber-soft);font-size:.9rem;line-height:1.4;font-weight:600;color:#5C3A0B;text-align:left;}
+.e26 .gift-note svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:var(--e-amber);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.e26 .gift-note b{color:#3F2705;font-weight:800;}
+
+/* портрет */
+.e26 .hero-right{display:flex;justify-content:center;}
+.e26 .portrait{position:relative;width:100%;max-width:420px;aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid var(--e-card);box-shadow:0 40px 70px -40px rgba(16,58,48,.5);}
+.e26 .portrait .frame{position:absolute;inset:12px;border:1.5px solid rgba(31,106,87,.3);border-radius:14px;pointer-events:none;z-index:3;}
+.e26 .portrait .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;}
+@media(max-width:900px){
+  .e26 .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .e26 h1{max-width:none;text-wrap:wrap;}
+  .e26 .hero-sub{max-width:none;}
+  .e26 .hero-right{display:none;}
+  .e26 .portrait{max-width:340px;aspect-ratio:3/2;}
+}
+
+/* trust strip */
+section.e26.trust-strip{background:var(--e-ink);color:#fff;padding:0;}
+.e26 .trust-in{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem 2.4rem;padding:1.4rem 24px;text-align:center;}
+.e26 .ti{display:inline-flex;align-items:center;gap:.6rem;font-size:.92rem;color:#dfe3ec;}
+.e26 .ti b{font-family:var(--e-display);font-weight:700;color:#fff;}
+.e26 .ti svg{width:18px;height:18px;stroke:var(--e-amber-2);fill:none;stroke-width:1.8;flex:0 0 auto;}
+.e26 .sep{width:1px;height:20px;background:rgba(255,255,255,.18);}
+@media(max-width:680px){.e26 .sep{display:none;}.e26 .trust-in{gap:.8rem 1.6rem;}.e26 .ti{font-size:.84rem;}}
+
+/* reveal */
+.e26 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);}
+.e26 .reveal.in{opacity:1;transform:none;}
+@media(prefers-reduced-motion:reduce){.e26 .reveal{opacity:1;transform:none;transition:none;}}
+
+/* прогресс-полоса под новым хедером */
+.progress{background:rgba(19,25,42,.08);}
+.progress .fill{background:linear-gradient(90deg,#1F6A57,#E9A53F);}
+
+/* ===================================================================
+   ОСТАЛЬНЫЕ БЛОКИ В СТИЛЕ EMDR_2026
+   =================================================================== */
+:root{
+  --paper:#E7ECEC;
+  --paper-2:#F4F7F6;
+  --pine:#1F6A57;
+  --pine-2:#13192A;
+  --pine-3:#103A30;
+  --ink:#13192A;
+  --muted:#535A6E;
+  --brass:#1F6A57;
+  --gold:#E9A53F;
+  --gold-2:#F6E3C2;
+  --amber:#E9A53F;
+  --amber-2:#DD8A2B;
+  --gold-hi:#F6E3C2;
+  --line:rgba(19,25,42,.12);
+  --line-2:rgba(19,25,42,.14);
+  --line-dark:rgba(233,165,63,.26);
+  --green-soft:#DCEAE4;
+  --amber-soft:#F6E3C2;
+  --serif:'Bricolage Grotesque',-apple-system,sans-serif;
+  --sans:'Hanken Grotesk',-apple-system,sans-serif;
+}
+
+/* сетка и ритм */
+section{padding:clamp(3.2rem,6.5vw,5.5rem) 24px;}
+.wrap{max-width:1140px;}
+
+/* типографика */
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.015em;line-height:1.1;}
+h2{font-size:clamp(1.55rem,3.6vw,2.5rem);margin-bottom:20px;}
+.acc{font-weight:800;}
+.lead{color:var(--muted);font-weight:500;}
+.dark .lead{color:#dfe3ec;}
+.hi{background:var(--amber-soft);color:var(--ink);font-weight:700;padding:.04em .3em;border-radius:.3em;}
+.dark .hi{background:rgba(233,165,63,.2);color:#fff;}
+
+/* надзаголовок */
+.eyebrow{gap:.55rem;font-size:.72rem;letter-spacing:.22em;margin-bottom:1.1rem;color:var(--brass);}
+.eyebrow::before{width:26px;height:2px;border-radius:2px;background:var(--brass);}
+.dark .eyebrow{color:var(--gold);}
+.dark .eyebrow::before{background:var(--gold);}
+
+/* тёмные секции - скруглённая карточка внутри светлой полосы */
+section.dark{background:var(--paper);color:var(--ink);}
+section.dark .wrap{
+  background:linear-gradient(160deg,var(--pine-3),var(--ink));
+  color:#fff;border-radius:26px;
+  padding:clamp(2.4rem,5vw,4rem) clamp(1.4rem,4vw,3rem);
+  overflow:hidden;
+}
+
+/* кнопка */
+.cta-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.65rem;
+  font-family:var(--sans);font-weight:700;font-size:1rem;letter-spacing:.005em;
+  color:#13192A;background:linear-gradient(180deg,#E9A53F 0%,#DD8A2B 100%);
+  background-size:auto;padding:1.05rem 2rem;border-radius:14px;
+  box-shadow:0 14px 30px -12px rgba(221,138,43,.7),inset 0 1px 0 rgba(255,255,255,.35);
+  animation:none;overflow:visible;
+  transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s;
+}
+.cta-btn::after{display:none;}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 20px 40px -12px rgba(221,138,43,.85),inset 0 1px 0 rgba(255,255,255,.4);}
+.cta-btn:focus-visible{outline:3px solid var(--pine);outline-offset:3px;}
+.cta-cap{color:var(--muted);font-size:.9rem;}
+.cta-cap b{color:var(--ink);font-weight:700;}
+.cta-cap .zero{color:var(--pine);font-weight:800;background:none;padding:0;}
+.dark .cta-cap{color:#aeb4c4;}
+.dark .cta-cap b{color:#fff;}
+.dark .cta-cap .zero{color:var(--gold);}
+@media(max-width:560px){.cta-btn{font-size:.9rem;padding:.9rem 1.1rem;}}
+
+/* иконки */
+.ic-chip{width:46px;height:46px;border-radius:12px;}
+.ic-chip svg{width:23px;height:23px;stroke-width:2;}
+
+/* бонусы */
+.bcard{border:1px solid var(--line);border-radius:18px;background:#fff;}
+.bcard:hover{transform:translateY(-5px);border-color:var(--pine);box-shadow:0 28px 50px -34px rgba(16,58,48,.5);}
+.bhead{background:transparent;padding:1.8rem 1.6rem 0;gap:14px;}
+.bhead .ic-chip{background:var(--green-soft);color:var(--pine);}
+.bcat{color:var(--muted);font-size:.72rem;letter-spacing:.18em;}
+.bbody{padding:1.1rem 1.6rem 1.8rem;}
+.btitle{font-family:var(--serif);font-weight:700;font-size:1.1rem;line-height:1.2;letter-spacing:-.01em;}
+.bbody p{color:var(--ink);font-size:.97rem;line-height:1.55;}
+.bbody p b{color:var(--ink);font-weight:800;}
+.bonus-note{border:1px solid var(--line);border-radius:16px;background:#fff;padding:1.15rem 1.35rem;}
+.bonus-note .ic-chip{background:var(--green-soft);color:var(--pine);}
+.bonus-note .plabel{color:var(--brass);}
+
+/* для кого */
+.who{border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.25rem;gap:.95rem;}
+.who:hover{transform:translateY(-3px);border-color:var(--pine);box-shadow:none;}
+.who .ic-chip{width:34px;height:34px;border-radius:9px;background:var(--green-soft);color:var(--pine);}
+.who .ic-chip svg{width:18px;height:18px;}
+.who p{font-weight:500;font-size:1rem;color:var(--ink);}
+.who p b{color:var(--ink);font-weight:800;}
+
+/* эфиры */
+.live{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;}
+.live:hover{transform:translateY(-5px);border-color:var(--pine);box-shadow:0 28px 50px -34px rgba(16,58,48,.5);}
+.live-top{background:var(--green-soft);border-bottom:1px solid rgba(31,106,87,.18);}
+.live-day .dn{color:var(--pine);font-family:var(--serif);}
+.live-day .dl{color:var(--muted);}
+.live-date{color:var(--muted);}
+.live-date b{color:var(--pine);}
+.live-body h3{font-weight:700;color:var(--ink);font-size:clamp(1.2rem,1.6vw,1.4rem);}
+.live-tag{color:var(--muted);font-weight:500;}
+.live-res{background:var(--paper-2);border-top:1px solid var(--line);}
+.live-rl{background:var(--green-soft);color:var(--pine);}
+.live-res p{color:var(--ink);}
+.live-res p b{color:var(--pine);font-weight:800;}
+.lx{border:1px solid var(--line);border-radius:16px;}
+.lx .ic-chip{background:var(--green-soft);color:var(--pine);}
+.lx b{color:var(--ink);}
+.lx.hot{background:var(--green-soft);border-color:rgba(31,106,87,.28);}
+.lx.hot .ic-chip{background:var(--pine);color:#fff;}
+.lx.hot .lxl{color:var(--pine);}
+.lx.hot b{color:var(--ink);}
+.lx.hot p{color:var(--muted);}
+.lx.hot::after{display:none;}
+.live-foot{color:var(--muted);}
+
+/* результат (внутри тёмной карточки) */
+.rcard{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  border-radius:14px;padding:1.4rem 1.5rem;
+}
+.rcard:hover{transform:translateY(-3px);background:rgba(255,255,255,.08);}
+.rcard .ic-chip{width:38px;height:38px;border-radius:10px;background:var(--amber);border:none;color:var(--ink);}
+.rcard .ic-chip svg{width:19px;height:19px;}
+.rcat{color:var(--gold);}
+.rtitle{font-family:var(--serif);font-weight:700;font-size:1.28rem;}
+.rcard p{color:#e7ecea;}
+.rcard p b{color:var(--gold);}
+
+/* методика */
+.methods-intro{color:var(--ink);}
+.method{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:18px;}
+.method:hover{transform:translateY(-5px);border-color:var(--pine);box-shadow:0 28px 50px -34px rgba(16,58,48,.5);}
+.method h3{font-weight:700;color:var(--pine);}
+.method .m-tag{color:var(--muted);}
+.method .m-sub{color:var(--muted);font-weight:600;}
+.method p{color:var(--ink);}
+.m-proof{color:var(--pine);border-top:1px solid var(--line);}
+.method .m-spacer{color:var(--muted);border-top:1px solid var(--line);}
+.mix-note{color:var(--pine);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.mix-note svg{stroke:var(--pine);}
+
+/* автор */
+.aphoto img{border-radius:18px;border:1px solid rgba(255,255,255,.12);}
+.aphoto .acap{background:linear-gradient(transparent,rgba(16,58,48,.9));border-radius:0 0 18px 18px;}
+.aphoto .an{font-family:var(--serif);font-weight:700;}
+.afacts > li{border-bottom:1px solid rgba(255,255,255,.1);color:#fff;font-weight:600;}
+.afacts b{color:var(--gold);}
+.afacts .sub li{color:#aeb4c4;}
+.afacts .sub li::before{background:var(--gold);}
+
+/* отзывы */
+.rev-item{border:1px solid var(--line);border-radius:16px;}
+.rev-item::after{background:linear-gradient(transparent,rgba(19,25,42,.6));}
+.rev-item .zoom{background:rgba(19,25,42,.85);color:var(--gold);}
+.rev-item:hover{transform:translateY(-4px);border-color:var(--pine);box-shadow:0 24px 44px -30px rgba(16,58,48,.6);}
+.rev-item:focus-visible{outline:3px solid var(--pine);}
+.scroll-hint{color:var(--muted);}
+
+/* лайтбокс */
+.lb{background:rgba(19,25,42,.95);}
+.lb-btn{background:rgba(19,25,42,.85);border-color:rgba(233,165,63,.34);color:var(--gold);}
+.lb-btn:hover{background:var(--pine-3);}
+.lb-close{background:rgba(19,25,42,.85);border-color:rgba(255,255,255,.24);}
+.lb-close:hover{background:var(--pine-3);}
+.lb-bar{color:#aeb4c4;}
+
+/* FAQ */
+.faq details{border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;}
+.faq summary{padding:1.15rem 1.3rem;font-size:1.02rem;font-weight:700;}
+.faq summary::after{color:var(--pine);font-weight:700;}
+.faq details[open] summary{color:var(--pine);}
+.faq .ans{padding:0 1.3rem 1.2rem;color:var(--muted);}
+
+/* финальная карточка */
+.final-card{border-radius:24px;border-top:none;border-image:none;position:relative;overflow:hidden;box-shadow:0 40px 80px -52px rgba(16,58,48,.5);border:1px solid var(--line);}
+.final-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--pine),var(--amber-2));}
+.final-card h2{color:var(--ink);}
+.promo-chip{background:var(--ink);color:#fff;}
+.promo-chip .pc{color:var(--gold);}
+.promo-chip button{color:#aeb4c4;font-family:var(--sans);}
+.count .cbox{background:var(--green-soft);border:1px solid rgba(31,106,87,.2);}
+.count .cv{color:var(--pine-3);font-family:var(--serif);}
+.count .cl{color:var(--muted);}
+.count-cap{color:var(--amber-2);}
+.final-card .start{color:var(--muted);}
+
+/* липкая панель */
+.sticky-cta{background:var(--ink);border-top:1px solid rgba(233,165,63,.28);}
+.sticky-inner{max-width:1140px;}
+.sticky-txt b{color:#fff;}
+.sticky-txt span{color:#aeb4c4;}
+.sticky-btn{
+  background:linear-gradient(180deg,#E9A53F 0%,#DD8A2B 100%);background-size:auto;
+  color:#13192A;border-radius:12px;animation:none;
+  box-shadow:0 12px 28px -10px rgba(221,138,43,.65);
+}
+.sticky-txt .szero{color:var(--gold);}
+
+/* тост */
+.toast{border:1px solid var(--line);border-left:4px solid var(--amber-2);border-radius:14px;}
+.toast .tav{background:var(--pine);color:#fff;}
+</style>
+<style>
+  /* Скрыть панель GetCourse для всех */
+  #gcAccountUserMenu,
+  #gcAccountRedesignedUserMenu { display: none !important; }
+  .gc-main-content,
+  .gc-both-main-content,
+  .gc-main-content.with-left-menu,
+  .gc-both-main-content.with-left-menu {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    width: 100% !important;
+  }
+  .lite-page.block-set { padding: 0 !important; }
+  .lt-block-wrapper { padding-left: 0 !important; padding-right: 0 !important; }
+</style>
+<style id="nowidow">p,li,h1,h2,h3,h4,summary,.ans,.btitle,.ptext,.pg,.hb-t,.cta-cap,.rtext,.sub,a,span,div:not(:has(*)){text-wrap:balance}#toastAct{display:block}</style>
+</head>
+<body>
+
+<!-- ===== ДАТЫ МАРАФОНА: старт всегда «завтра» (отсчёт по московскому времени) ===== -->
+<script>
+window.MRT = (function(){
+  var MONTH = ['января','февраля','марта','апреля','мая','июня',
+               'июля','августа','сентября','октября','ноября','декабря'];
+
+  /* «сегодня» по Москве (UTC+3) - независимо от часового пояса посетителя */
+  var now = new Date();
+  var msk = new Date(now.getTime() + now.getTimezoneOffset()*60000 + 3*3600000);
+
+  function shift(k){ return new Date(msk.getFullYear(), msk.getMonth(), msk.getDate() + k); }
+  var d1 = shift(1), d2 = shift(2), d3 = shift(3);   /* завтра, послезавтра, +3 */
+
+  function pad(x){ return (x < 10 ? '0' : '') + x; }
+  function full(d){ return d.getDate() + ' ' + MONTH[d.getMonth()]; }        /* «4 августа» */
+  function range(){                                                          /* «4–6 августа» или «31 августа - 2 сентября» */
+    return d1.getMonth() === d3.getMonth()
+      ? d1.getDate() + '–' + d3.getDate() + ' ' + MONTH[d3.getMonth()]
+      : full(d1) + ' - ' + full(d3);
+  }
+
+  /* момент старта: день 1 - для обратного отсчёта */
+  var start = new Date(d1.getFullYear() + '-' + pad(d1.getMonth()+1) + '-' + pad(d1.getDate()) + 'T18:00:00+03:00');
+
+  /* меняем только первую текстовую ноду, вложенный  не трогаем */
+  function setLead(el, text){
+    if (!el) return;
+    if (el.firstChild && el.firstChild.nodeType === 3) el.firstChild.nodeValue = text;
+    else el.insertBefore(document.createTextNode(text), el.firstChild);
+  }
+
+  function apply(){
+    var chip = document.querySelector('.datechip');
+    if (chip) chip.textContent = range() + ' · онлайн';
+
+    var lives = document.querySelectorAll('.live-date');
+    [d1, d2, d3].forEach(function(d, i){ setLead(lives[i], full(d)); });
+
+    var st = document.querySelector('.start b');
+    if (st) st.textContent = full(d1);
+
+    var badge = document.getElementById('tg-start-badge');
+    if (badge) badge.textContent = range() + ' · марафон онлайн';
+  }
+
+  document.addEventListener('DOMContentLoaded', apply);
+  return { d1:d1, d2:d2, d3:d3, start:start, full:full, range:range, apply:apply };
+})();
+</script>
+
+<!-- ===== 1. ПЕРВЫЙ ЭКРАН (стиль EMDR_2026) ===== -->
+<header class="e26 bar">
+  <div class="wrap bar-in">
+    <div class="brand">
+      <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"></path></svg></span>
+      <span>Школа ментального здоровья доктора Анны Саба</span>
+    </div>
+  </div>
+</header>
+<div class="progress"><div class="fill" id="fill"></div></div>
+
+<section class="e26 hero">
+  <div class="wrap hero-grid">
+    <div class="hero-left rv">
+      <span class="hero-tag"><span class="dot"></span>Онлайн-марафон</span>
+      <h1>Трансформационный марафон <span class="hl">«Выдающийся результат</span> <span class="hl">за 3 дня»</span></h1>
+      <p class="hero-sub">Через 3 дня вы поймёте, как быстро и просто получать желаемое в любой сфере: рост дохода, отношения, здоровье, предназначение</p>
+      <div class="pacer lg"><span class="node"></span></div>
+      <p class="hero-foot">Даже если вы уже проходили много программ, и они не дали результата, и вы больше не верите, что у вас получится</p>
+      <div class="hero-date">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M3 9h18M8 2v4M16 2v4"></path></svg>
+        <span class="lbl">Даты марафона:</span> <b class="datechip">14–16 июля · онлайн</b>
+      </div>
+      <div class="hero-bonuses">
+        <span class="cap">3 бонуса сразу после регистрации</span>
+        <div class="hb"><span class="g">🎁</span><span class="hb-t"><b>Демо-сессия ДПДГ</b> (EMDR 3.0): переработает травму, перепишет рефлексы, снимет тревогу и уберет негативный фон</span></div>
+        <div class="hb"><span class="g">🎁</span><span class="hb-t"><b>Расстановочная практика</b> «Как построить счастливые отношения, чтобы мужчина ухаживал, заботился и дарил подарки»</span></div>
+        <div class="hb"><span class="g">🎁</span><span class="hb-t"><b>Тест</b> «Где мой затык и что мешает выйти на новый уровень?» и расшифровка</span></div>
+      </div>
+      <div class="hero-cta">
+        <a href="#" data-reg onclick="openGCPopup(event)" class="btn">Зарегистрироваться на марафон
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </div>
+      <p class="hero-price">Участие в&nbsp;марафоне <b class="free">бесплатное</b></p>
+    </div>
+
+    <div class="hero-right rv d2">
+      <div class="portrait">
+        <span class="frame"></span>
+        <img class="photo" src="https://fs-thb02.getcourse.ru/fileservice/file/thumbnail/h/f47927bdd80dc5649c9714fb471c3255.jpg/s/s1200x/a/593217/sc/114" alt="Анна Саба">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="e26 trust-strip">
+  <div class="trust-in">
+    <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 2v20M2 12h20"></path></svg> <b>Врач-психиатр</b></span>
+    <span class="sep"></span>
+    <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l8 4v6c0 4-3.2 7-8 8-4.8-1-8-4-8-8V7z"></path></svg> <b>Психотерапевт</b></span>
+    <span class="sep"></span>
+    <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg> <b>10 лет</b> фактического опыта</span>
+    <span class="sep"></span>
+    <span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> Более <b>7000</b> клиентов</span>
+  </div>
+</section>
+<script>window.MRT && window.MRT.apply();</script><!-- проставляем дату в чипе до отрисовки -->
+
+<style>
+.hero-bonuses{gap:.3rem}.hero-bonuses .hb{padding:.38rem .85rem}
+.sticky-cta:not(.show){box-shadow:none;visibility:hidden}
+.e26 .hero-foot,.e26 .hb-t{text-wrap:balance}
+.e26 .hero-grid>*{min-width:0}
+@media(max-width:360px){.e26 h1{font-size:1.42rem}.e26 .hero-cta .btn{white-space:normal;font-size:.86rem;padding:.9rem .8rem}.e26 .hero-date{flex-wrap:wrap}}
+@media(min-width:901px){
+  /* desktop: whole first screen fits the window, portrait as tall as the screen allows */
+  section.e26.hero{min-height:calc(100svh - var(--topbar-h,56px));display:flex;align-items:center;padding:clamp(.6rem,1.8vh,1.4rem) 0}
+  section.e26.hero>.wrap{width:100%}
+  .e26 .hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.4rem,3vw,3rem)}
+  .e26 .hero-tag{margin-bottom:clamp(.4rem,1.2vh,.85rem);padding:.35rem .9rem}
+  .e26 h1{font-size:clamp(1.5rem,min(3.3vw,5.2vh),2.6rem)}
+  .e26 .hero-sub{font-size:clamp(.95rem,min(1.6vw,2.6vh),1.3rem);margin-top:clamp(.35rem,1vh,.7rem)}
+  .e26 .pacer.lg{margin-top:clamp(.4rem,1.2vh,.9rem)}
+  .e26 .hero-foot{margin-top:clamp(.35rem,1vh,.7rem);font-size:clamp(.78rem,1.6vh,.88rem)}
+  .e26 .hero-date{margin-top:clamp(.4rem,1.2vh,.85rem);padding:clamp(.4rem,1vh,.6rem) 1.1rem}
+  .e26 .hero-bonuses{margin-top:clamp(.45rem,1.3vh,.95rem);grid-template-columns:1fr 1fr;max-width:none;gap:.4rem}
+  .e26 .hero-bonuses .cap{grid-column:1/-1}
+  .e26 .hero-bonuses .hb{font-size:clamp(.78rem,1.65vh,.9rem);line-height:1.35;padding:clamp(.3rem,.9vh,.5rem) .75rem;align-items:center}
+  .e26 .hero-cta{margin-top:clamp(.5rem,1.5vh,1rem)}
+  .e26 .btn{padding:clamp(.75rem,1.9vh,1.05rem) 2rem}
+  .e26 .hero-price{margin-top:clamp(.3rem,.8vh,.55rem)}
+  .e26 .hero-right{align-self:stretch;align-items:center}
+  .e26 .portrait{max-width:none;width:auto;height:min(calc(100svh - var(--topbar-h,56px) - 3rem),880px);aspect-ratio:4/5}
+}
+@media(min-width:901px) and (max-height:800px){
+  .e26 .pacer.lg{display:none}
+  .e26 h1{font-size:clamp(1.4rem,4.6vh,2.2rem)}
+  .e26 .hero-foot{font-size:.76rem;line-height:1.4;margin-top:.3rem}
+  .e26 .hero-tag{margin-bottom:.35rem}
+}
+@media(max-width:900px){
+  /* phone: button and price right after the dates, bonus list below them */
+  .e26 .hero-left{display:flex;flex-direction:column;align-items:flex-start}
+  .e26 .hero-left>*{order:1}
+  .e26 .hero-cta,.e26 .hero-price{order:2}
+  .e26 .hero-bonuses{order:3;width:100%;margin-top:1.1rem}
+  .e26 .hero-cta{width:100%}
+  .e26 .hero-left>.pacer{align-self:stretch}
+  .e26 .hero-left>*{max-width:100%}
+  .e26 .hero-price{width:100%;text-wrap:balance}
+  .e26 .hero-cta .btn{width:100%}
+}
+.bonus-grid .bcard-wide{grid-column:1/-1}
+.pgifts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+.pgifts .pg{font-size:.97rem;line-height:1.5;color:var(--ink);background:var(--e-card,#f3f6f5);border:1px solid var(--line,#dfe6e3);border-radius:12px;padding:.85rem 1rem;text-wrap:balance}
+.pgifts .pg b{display:block;font-weight:800;margin-bottom:4px}
+@media(max-width:900px){.pgifts{grid-template-columns:1fr}}
+</style>
+<!-- ===== 2. БОНУСЫ ===== -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">Подарки участникам</div>
+    <h2 class="rv">3 бонуса <span class="acc">сразу после регистрации</span></h2>
+    <div class="bonus-grid">
+      <div class="bcard rv d1">
+        <div class="bhead">
+          <span class="ic-chip"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16" y1="16" x2="21" y2="21"></line></svg></span>
+          <span class="bcat">Тест-диагностика</span>
+        </div>
+        <div class="bbody">
+          <div class="btitle">Тест «Где мой затык и что мешает выйти на новый уровень?» + расшифровка</div>
+          <p>За несколько минут показывает, <b>какая установка держит вас на месте</b> и в какой сфере она сидит. Расшифровка объясняет, <b>что именно с этим делать</b>.</p>
+        </div>
+      </div>
+
+      <div class="bcard rv d2">
+        <div class="bhead">
+          <span class="ic-chip"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.4"></circle><circle cx="18" cy="7" r="2.4"></circle><circle cx="12" cy="18" r="2.4"></circle><path d="M8.4 7h7.2"></path><path d="M6.9 9.2 11 15.9"></path><path d="M17.1 9.2 13 15.9"></path></svg></span>
+          <span class="bcat">Практика · 20 минут</span>
+        </div>
+        <div class="bbody">
+          <div class="btitle">Расстановочная практика «Почему у меня до сих пор нет того, чего я хочу»</div>
+          <p>За 20 минут показывает <b>скрытые мотивы и настоящие причины</b>, из-за которых желаемое не приходит. Расстановка показывает картину целиком: что вам даёт нынешнее положение дел и <b>что мешает его отпустить</b>.</p>
+        </div>
+      </div>
+
+      <div class="bcard rv d3">
+        <div class="bhead">
+          <span class="ic-chip"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="2.6"></circle></svg></span>
+          <span class="bcat">Сессия · 40 минут</span>
+        </div>
+        <div class="bbody">
+          <div class="btitle">Демонстрационная сессия ДПДГ (EMDR 3.0)</div>
+          <p>За 40 минут помогает <b>переписать рефлексы</b>, снимает тревогу и негативный фон. ДПДГ работает <b>с реакцией тела</b>, а не с рассуждениями о проблеме, поэтому эффект чувствуется уже на сессии.</p>
+        </div>
+      </div>
+    </div>
+    <div class="bonus-note rv">
+      <span class="ic-chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><circle cx="12" cy="16.3" r="0.4" fill="currentColor" stroke="none"></circle></svg></span>
+      <div>
+        <div class="plabel">Важно</div>
+        <div class="ptext">Все бонусы приходят в бот сразу после регистрации.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. ДЛЯ КОГО ===== -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">Кому подойдёт</div>
+    <h2 class="rv">Марафон <span class="acc">для вас</span>, если:</h2>
+    <div class="who-grid">
+      <div class="who rv d1">
+        <span class="ic-chip"><svg viewBox="0 0 24 24"><line x1="3" y1="3" x2="21" y2="3"></line><path d="M12 21V9"></path><path d="M7 13l5-5 5 5"></path><line x1="4" y1="21" x2="20" y2="21"></line></svg></span>
+        <p>Застряли и <b>не можете перейти на новый уровень</b> (в финансах, отношениях, окружении)</p>
+      </div>
+      <div class="who rv d2">
+        <span class="ic-chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polygon points="15.5 8.5 12.5 12.5 8.5 15.5 11.5 11.5"></polygon></svg></span>
+        <p>Внутренне чувствуете, что <b>надо что-то менять</b>, но не знаете, как</p>
+      </div>
+      <div class="who rv d2">
+        <span class="ic-chip"><svg viewBox="0 0 24 24"><path d="M6 2h12"></path><path d="M6 22h12"></path><path d="M7 2v3c0 2.2 2.5 4.2 5 7 2.5-2.8 5-4.8 5-7V2"></path><path d="M7 22v-3c0-2.2 2.5-4.2 5-7 2.5 2.8 5 4.8 5 7v3"></path></svg></span>
+        <p>Понимаете, что время идёт, <b>личный потенциал до сих пор не раскрыт</b>, а своё <b>предназначение так и не нашли</b></p>
+      </div>
+      <div class="who rv d3">
+        <span class="ic-chip"><svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3"></path><path d="M4 12V9a3 3 0 0 1 3-3h13"></path><path d="M7 21l-3-3 3-3"></path><path d="M20 12v3a3 3 0 0 1-3 3H4"></path></svg></span>
+        <p>Вас словно <b>что-то сдерживает на месте</b>: <b>всё одно и то же</b>, ничего не меняется</p>
+      </div>
+      <div class="who rv d3">
+        <span class="ic-chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.5 3"></circle><circle cx="12" cy="12" r="3.5"></circle><circle cx="12" cy="12" r="0.6" fill="currentColor" stroke="none"></circle></svg></span>
+        <p>Есть внутреннее ощущение, что <b>«вот-вот получится»</b>, но это «вот-вот» никак не наступит</p>
+      </div>
+      <div class="who rv d4">
+        <span class="ic-chip"><svg viewBox="0 0 24 24"><path d="M9 14l-5-5 5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-5"></path></svg></span>
+        <p>Многое попробовали, но <b>откатывались назад</b></p>
+      </div>
+      <div class="who rv d4">
+        <span class="ic-chip"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.5"></rect><path d="M22 10.5v3"></path><rect x="4.5" y="9.5" width="3.2" height="5" rx="0.8" fill="currentColor" stroke="none"></rect></svg></span>
+        <p><b>Не хватает энергии</b>: просыпаетесь утром, а сил уже нет, ничего не хочется</p>
+      </div>
+      <div class="who rv d5">
+        <span class="ic-chip"><svg viewBox="0 0 24 24"><path d="M2.5 12h4l2-5.5 4 11 2-5.5h6.5"></path></svg></span>
+        <p><b>Проблемы со здоровьем не дают покоя</b>, весь ресурс уходит на их решение</p>
+      </div>
+    </div>
+    <div class="rv" style="text-align:center;margin-top:38px;">
+      <a class="cta-btn" href="#" data-reg onclick="openGCPopup(event)">Зарегистрироваться на марафон<span class="ar">→</span></a>
+      <div class="cta-cap">Участие <span class="zero">бесплатное</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. ЭФИРЫ ===== -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">Программа · 3 эфира</div>
+    <h2 class="rv">Что будет <span class="acc">на эфирах</span></h2>
+
+    <div class="lives">
+      <div class="live rv d1">
+        <div class="live-top">
+          <span class="live-day"><span class="dn">1</span><span class="dl">День</span></span>
+          <span class="live-date">14 июля</span>
+        </div>
+        <div class="live-body">
+          <h3>«Свобода от прошлого»</h3>
+          <p class="live-tag">Убираем то, что годами тормозило вас изнутри</p>
+        </div>
+        <div class="live-res">
+          <span class="live-rl">Результат эфира</span>
+          <p>Вы находите и убираете <b>тот самый затык</b>, который годами держал вас на месте, и <b>освобождаетесь от прошлого</b>.</p>
+        </div>
+      </div>
+
+      <div class="live rv d2">
+        <div class="live-top">
+          <span class="live-day"><span class="dn">2</span><span class="dl">День</span></span>
+          <span class="live-date">15 июля</span>
+        </div>
+        <div class="live-body">
+          <h3>«Энергия и уровень счастья»</h3>
+          <p class="live-tag">Возвращаем силу, которую вы теряете каждый день</p>
+        </div>
+        <div class="live-res">
+          <span class="live-rl">Результат эфира</span>
+          <p>Вы видите, <b>куда каждый день утекает ваш ресурс</b>, перекрываете эти утечки и <b>возвращаете себе энергию</b>.</p>
+        </div>
+      </div>
+
+      <div class="live rv d3">
+        <div class="live-top">
+          <span class="live-day"><span class="dn">3</span><span class="dl">День</span></span>
+          <span class="live-date">16 июля</span>
+        </div>
+        <div class="live-body">
+          <h3>«Как получать желаемое без откатов и саботажа»</h3>
+          <p class="live-tag">Прямой и самый короткий путь к вашей цели</p>
+        </div>
+        <div class="live-res">
+          <span class="live-rl">Результат эфира</span>
+          <p>Вы ставите <b>свою истинную цель</b>, получаете <b>пошаговый план</b> к ней и первые действия – без саботажа и отговорок.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="live-extras">
+      <div class="lx rv d1">
+        <span class="ic-chip"><svg viewBox="0 0 24 24"><path d="M9 11l2.5 2.5L16 8"></path><rect x="4" y="4" width="16" height="16" rx="3"></rect></svg></span>
+        <div class="lx-body">
+          <div class="lxl">На каждом эфире</div>
+          <b>Домашние задания и дополнительные материалы</b>
+          <p>Усилят и ускорят ваш эффект от марафона.</p>
+        </div>
+      </div>
+      <div class="lx hot rv d2">
+        <span class="ic-chip"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8z"></path></svg></span>
+        <div class="lx-body">
+          <div class="lxl">На 3-м эфире</div>
+          <b>Розыгрыш ценных призов от Анны Саба</b>
+          <p>Победить сможет каждый.</p>
+        </div>
+      </div>
+    </div>
+    <div class="live-foot rv d3">Вся подробная информация – в боте после регистрации</div>
+  </div>
+</section>
+
+<!-- ===== 4. ВАШ РЕЗУЛЬТАТ ПОСЛЕ МАРАФОНА ===== -->
+<section class="dark">
+  <div class="wrap">
+    <div class="eyebrow rv">Результат</div>
+    <h2 class="rv">Ваш результат <span class="acc">после марафона</span></h2>
+    <p class="lead rv d1">Вы получите <b>пошаговый план действий</b>, как достичь своего выдающегося результата в выбранной вами сфере.</p>
+
+    <div class="result-grid">
+      <div class="rcard rv d1">
+        <div class="rhead">
+          <span class="ic-chip"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 3.5 3.5L20 7"></path><path d="M15 7h5v5"></path></svg></span>
+          <span class="rcat">Финансы</span>
+        </div>
+        <div class="rtitle">Рост дохода</div>
+        <p>Поднимаете чек, пишете клиентам о новых ценах, идёте к руководителю за повышением – без страха и сомнений. <b>И доход растёт.</b></p>
+      </div>
+
+      <div class="rcard rv d2">
+        <div class="rhead">
+          <span class="ic-chip"><svg viewBox="0 0 24 24"><path d="M12 20.5l-1.3-1.2C5.6 14.7 2.5 11.8 2.5 8.2 2.5 5.6 4.5 3.6 7 3.6c1.7 0 3.3.9 4.2 2.3l.8 1.2.8-1.2C13.7 4.5 15.3 3.6 17 3.6c2.5 0 4.5 2 4.5 4.6 0 3.6-3.1 6.5-8.2 11.1z"></path></svg></span>
+          <span class="rcat">Отношения</span>
+        </div>
+        <div class="rtitle">Счастливые отношения</div>
+        <p>Одна вы сейчас или в паре: стыд, вина и «меня не выберут» перестают решать за вас – и <b>вы строите отношения, которые хотите.</b></p>
+      </div>
+
+      <div class="rcard rv d3">
+        <div class="rhead">
+          <span class="ic-chip"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11l-1 8.5L19 10.5h-6.5z"></path></svg></span>
+          <span class="rcat">Здоровье</span>
+        </div>
+        <div class="rtitle">Энергия и самочувствие</div>
+        <p>Тело перестаёт жить в постоянной тревоге и зажиме. <b>Появляются силы</b> – на себя и свою жизнь.</p>
+      </div>
+
+      <div class="rcard rv d4">
+        <div class="rhead">
+          <span class="ic-chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><polygon points="12 6 13.6 12 12 18 10.4 12"></polygon><polygon points="6 12 12 10.4 18 12 12 13.6"></polygon></svg></span>
+          <span class="rcat">Реализация</span>
+        </div>
+        <div class="rtitle">Предназначение</div>
+        <p>Вы понимаете свою истинную цель и миссию – и <b>начинаете действовать</b>, а не откладывать.</p>
+      </div>
+    </div>
+    <div class="rv" style="text-align:center;margin-top:40px;">
+      <a class="cta-btn" href="#" data-reg onclick="openGCPopup(event)">Зарегистрироваться на марафон<span class="ar">→</span></a>
+      <div class="cta-cap">Участие <span class="zero">бесплатное</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. ПОЧЕМУ МАРАФОН ТАК ЭФФЕКТИВЕН ===== -->
+<section style="background:var(--paper-2);">
+  <div class="wrap">
+    <div class="eyebrow rv">Методика</div>
+    <h2 class="rv">Почему марафон <span class="acc">так эффективен?</span></h2>
+    <p class="lead rv d1">Связка 2-х методов, которая работает быстрее всего из существующего. Вы получаете <b>самый короткий путь к результату.</b></p>
+    <p class="methods-intro rv d1">В основе марафона лежит 2 самых эффективных метода:</p>
+
+    <div class="methods rv d1">
+      <div class="method">
+        <h3>КПТ</h3>
+        <p class="m-sub">Когнитивно-поведенческая терапия. Самый изученный метод психотерапии в мире.</p>
+        <p>Находит точную причину: какие убеждения управляют вами и откуда они взялись.</p>
+      </div>
+      <div class="method">
+        <h3>EMDR 3.0 · ДПДГ</h3>
+        <p class="m-sub">Десенсибилизация и переработка движением глаз.</p>
+        <p>Убирает саму реакцию: страх, тревогу, зажим. Рефлекс просто перестаёт срабатывать.</p>
+        <div class="m-proof">Научно доказанный метод · рекомендован ВОЗ · до 97% результативности · самый эффективный и быстрый метод из существующих</div>
+      </div>
+    </div>
+
+    <div class="mix-note rv d2">
+      <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"></path></svg>
+      Авторский протокол Анны Саба · этих схем нет на YouTube и других курсах
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. АВТОР ===== -->
+<section class="dark">
+  <div class="wrap">
+    <div class="eyebrow rv">Автор марафона</div>
+    <div class="author">
+      <div class="aphoto rv">
+        <img src="https://fs.getcourse.ru/fileservice/file/download/a/593217/sc/21/h/4ea3ebfccdbce4eccf9454634be86c4c.jpg" alt="Анна Саба">
+        <div class="acap">
+          <div class="al">Автор марафона</div>
+          <div class="an">Анна Саба</div>
+        </div>
+      </div>
+      <ul class="afacts rv d2">
+        <li>Врач-психиатр</li>
+        <li>Психотерапевт</li>
+        <li>Образование
+          <ul class="sub">
+            <li>Московская Медицинская Академия им. И.М. Сеченова (ныне первый медицинский университет)</li>
+            <li>Национальный медицинский исследовательский центр психиатрии и наркологии имени В.П. Сербского</li>
+            <li>Факультет непрерывного медицинского образования РУДН</li>
+          </ul>
+        </li>
+        <li><b>10 лет</b> фактического опыта</li>
+        <li>Более <b>7000</b> клиентов</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. ОТЗЫВЫ ===== -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">Результаты участников</div>
+    <h2 class="rv">Отзывы <span class="acc">участников</span></h2>
+    <div class="reviews rv" id="reviews"></div>
+    <div class="scroll-hint">Нажмите на отзыв, чтобы прочитать целиком</div>
+  </div>
+</section>
+
+<!-- ===== 8. ВОПРОСЫ ===== -->
+<section style="background:var(--paper-2);">
+  <div class="wrap">
+    <div class="eyebrow rv">Частые вопросы</div>
+    <h2 class="rv">Отвечаем на вопросы <span class="acc">перед записью</span></h2>
+    <div class="faq rv">
+      <details open>
+        <summary>Точно ли участие бесплатное и что в него входит?</summary>
+        <div class="ans">Да, участие <b>бесплатное</b>. Внутри: <b>3 эфира, 3 домашних задания, практики</b>, дополнительные материалы и <b>3 бонуса при регистрации</b>.</div>
+      </details>
+      <details>
+        <summary>Нужен ли опыт в психологии, чтобы участвовать?</summary>
+        <div class="ans">Нет, марафон подходит для всех.</div>
+      </details>
+      <details>
+        <summary>Как и когда я получу бонусы и доступ?</summary>
+        <div class="ans">После регистрации вам будет предложено 2 варианта, где пройти марафон и забрать бонусы (в Телеграм или Макс). После перехода в мессенджер вы <b>сразу же получите бонусы</b>.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9. ФИНАЛЬНАЯ РЕГИСТРАЦИЯ ===== -->
+<section id="reg">
+  <div class="final-card rv">
+    <h2>Участие в&nbsp;марафоне <span class="acc">бесплатное</span></h2>
+    <div class="count" id="count">
+      <div class="cbox"><div class="cv" id="cd">00</div><div class="cl">дней</div></div>
+      <div class="cbox"><div class="cv" id="ch">00</div><div class="cl">часов</div></div>
+      <div class="cbox"><div class="cv" id="cm">00</div><div class="cl">минут</div></div>
+      <div class="cbox"><div class="cv" id="cs">00</div><div class="cl">секунд</div></div>
+    </div>
+    <div class="count-cap">До старта марафона</div>
+    <div>
+      <a class="cta-btn" href="#" data-reg onclick="openGCPopup(event)">Записаться на&nbsp;марафон<span class="ar">→</span></a>
+    </div>
+    <div class="start">Старт: <b>14 июля</b></div>
+  </div>
+</section>
+
+<!-- ===== ЛИПКАЯ ПАНЕЛЬ С КНОПКОЙ ===== -->
+<div class="sticky-cta" id="stickyCta">
+  <div class="sticky-inner">
+    <div class="sticky-txt">
+      <b>Участие <span class="szero">бесплатное</span></b>
+      <span>Старт <b class="sticky-date">завтра</b></span>
+    </div>
+    <a class="sticky-btn" href="#" data-reg onclick="openGCPopup(event)">Зарегистрироваться</a>
+  </div>
+</div>
+
+<!-- ===== ЛАЙТБОКС ОТЗЫВОВ ===== -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Отзыв участницы марафона">
+  <button class="lb-close" type="button" id="lbClose" aria-label="Закрыть">×</button>
+  <div class="lb-stage"><img id="lbImg" src="" alt="Отзыв участницы марафона"></div>
+  <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Предыдущий отзыв"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
+  <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Следующий отзыв"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+  <div class="lb-bar"><span id="lbCount">1 / 10</span></div>
+</div>
+
+<div class="toast" id="toast" aria-live="polite">
+  <div class="tav" id="toastAv">О</div>
+  <div class="tbody">
+    <div class="tt"><b id="toastName">Ольга К.</b> <span id="toastAct">зарегистрировалась на марафон</span></div>
+    <div class="tm">только что</div>
+  </div>
+  <button class="tclose" id="toastClose" aria-label="Закрыть уведомление" type="button">×</button>
+</div>
+
+<script>
+(function(){
+  /* --- Регистрация через попап-форму GetCourse (b-b8537) --- */
+  /* Запасная ссылка на случай, если попап GetCourse недоступен (например, превью вне GetCourse). При желании впишите сюда реальный URL. */
+  var REG_URL = '#';
+  document.querySelectorAll('[data-reg]').forEach(function(a){ a.href = REG_URL; });
+
+  /* Открытие попап-формы GetCourse */
+  function openGCPopup(e) {
+    if (e) { 
+      e.preventDefault(); 
+      e.stopPropagation(); 
+    }
+    var m = document.getElementById('mreg');
+    if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; var em = m.querySelector('input[type=email]'); if (em) setTimeout(function(){ em.focus(); }, 60); }
+  }
+  window.openGCPopup = openGCPopup;
+
+  /* Верхняя кнопка «Записаться», если она добавлена в шаблон GetCourse */
+  document.querySelectorAll('.top-cta').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      if (typeof ltShowModalBlock === 'function'){
+        window.openGCPopup(ev);      // на GetCourse откроется попап-форма
+      }
+      /* иначе клик отработает штатно по href (запасная ссылка / скролл к секции) */
+    });
+  });
+
+  /* --- Прогресс скролла --- */
+  var fill = document.getElementById('fill');
+  function onScroll(){
+    var h = document.documentElement;
+    var p = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+    fill.style.width = p + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* --- Появление при скролле --- */
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* --- Обратный отсчёт до старта марафона: день 1 (всегда завтра).
+         Дата считается в блоке window.MRT в начале <body> --- */
+  var START = (window.MRT && window.MRT.start) || new Date(Date.now() + 864e5);
+  function two(n){ return String(n).padStart(2, '0'); }
+  var cd = document.getElementById('cd'), ch = document.getElementById('ch'),
+      cm = document.getElementById('cm'), cs = document.getElementById('cs');
+  function tick(){
+    var ms = START - new Date();
+    if (ms < 0) ms = 0;
+    var s = Math.floor(ms / 1000);
+    cd.textContent = two(Math.floor(s / 86400));
+    ch.textContent = two(Math.floor(s % 86400 / 3600));
+    cm.textContent = two(Math.floor(s % 3600 / 60));
+    cs.textContent = two(s % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* --- Тост «только что зарегистрировалась» (раз в 40 сек, не на 1-м экране, с крестиком и свайпом) --- */
+  var NAMES = ['Ольга К.','Мария С.','Анна В.','Екатерина Л.','Наталья П.','Ирина М.','Светлана Д.','Юлия Р.','Елена Т.','Дарья Н.','Алия С.','Виктория Б.','Татьяна Ж.','Ксения А.','Марина Ф.','Оксана Г.','Полина Е.','Надежда И.','Алина Ш.','Галина У.'];
+  var ACTIONS = [
+    'зарегистрировалась на марафон',
+    'забрала демо-сессию ДПДГ (EMDR 3.0)',
+    'забрала расстановочную практику'
+  ];
+  var toast = document.getElementById('toast');
+  var toastName = document.getElementById('toastName');
+  var toastAv = document.getElementById('toastAv');
+  var toastAct = document.getElementById('toastAct');
+  var lastName = -1, lastAct = -1;
+  var hideTimer = null;
+  function pastFirstScreen(){ return window.scrollY > window.innerHeight * 0.85; }
+  function hideToast(){ clearTimeout(hideTimer); toast.classList.remove('show'); }
+  function showToast(){
+    if (!pastFirstScreen()) return;                 // на 1-м экране пуши не показываем
+    var idx;
+    do { idx = Math.floor(Math.random() * NAMES.length); } while (idx === lastName);
+    lastName = idx;
+    toastName.textContent = NAMES[idx];
+    toastAv.textContent = NAMES[idx].charAt(0);
+    var act;
+    do { act = Math.floor(Math.random() * ACTIONS.length); } while (act === lastAct);
+    lastAct = act;
+    toastAct.textContent = ACTIONS[act];
+    toast.classList.add('show');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(hideToast, 3000);
+  }
+  /* закрытие по крестику */
+  document.getElementById('toastClose').addEventListener('click', hideToast);
+  /* смахивание пальцем (свайп в сторону) */
+  var swX = 0, swY = 0;
+  toast.addEventListener('touchstart', function(e){ swX = e.changedTouches[0].clientX; swY = e.changedTouches[0].clientY; }, {passive:true});
+  toast.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - swX, dy = e.changedTouches[0].clientY - swY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) hideToast();
+  }, {passive:true});
+  /* цикл стартует только после ухода с 1-го экрана; далее раз в 40 секунд */
+  var toastStarted = false;
+  function startToastCycle(){
+    if (toastStarted) return;
+    toastStarted = true;
+    setTimeout(showToast, 6000);
+    setInterval(showToast, 40000);
+  }
+  window.addEventListener('scroll', function(){
+    if (!toastStarted && pastFirstScreen()) startToastCycle();
+  }, {passive:true});
+
+  /* --- Копирование промокода --- */
+  var PROMO = '';
+  function copyPromo(cb){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(PROMO).then(cb, cb);
+    } else {
+      var t = document.createElement('textarea');
+      t.value = PROMO; t.style.position='fixed'; t.style.opacity='0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(t); cb();
+    }
+  }
+  var copyBtn = document.getElementById('copyPromo');
+  if (copyBtn) copyBtn.addEventListener('click', function(){
+    copyPromo(function(){
+      copyBtn.textContent = 'скопировано ✓';
+      setTimeout(function(){ copyBtn.textContent = 'копировать'; }, 2000);
+    });
+  });
+  /* промокод в любой подписи под кнопкой тоже копируется по клику */
+  document.querySelectorAll('.cta-cap b').forEach(function(el){
+    if (el.textContent.trim() !== PROMO) return;
+    el.classList.add('promo-inline');
+    el.setAttribute('role','button');
+    el.setAttribute('tabindex','0');
+    el.setAttribute('title','Нажмите, чтобы скопировать промокод');
+    function fire(){
+      copyPromo(function(){
+        var old = el.textContent;
+        el.textContent = 'скопировано ✓';
+        setTimeout(function(){ el.textContent = old; }, 1600);
+      });
+    }
+    el.addEventListener('click', fire);
+    el.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fire(); } });
+  });
+
+  /* --- Липкая панель: появляется после первого экрана --- */
+  var sticky = document.getElementById('stickyCta');
+  function stickyToggle(){
+    if (!sticky) return;
+    var reg = document.getElementById('reg');
+    var atEnd = reg && reg.getBoundingClientRect().top < window.innerHeight * 0.9;
+    sticky.classList.toggle('show', window.scrollY > window.innerHeight * 0.85 && !atEnd);
+  }
+  document.addEventListener('scroll', stickyToggle, {passive:true});
+  stickyToggle();
+  var sDate = document.querySelector('.sticky-date');
+  if (sDate && window.MRT) sDate.textContent = window.MRT.full(window.MRT.d1);
+
+  /* --- Отзывы: плитка + лайтбокс --- */
+  var REVIEWS = [
+    '257/h/75d0426f80892eaddfeb47f356a92af7',
+    '375/h/882f8c6e1426afa832a41cdbe0faab4e',
+    '360/h/c19f7cfa3f7cf1f0829bf8d34993d5bf',
+    '30/h/9ff0f688544c440155f9b48212e6d889',
+    '121/h/82e4de397afab11c2052c150d505d250',
+    '142/h/81cd167aa45f6756b10513cef9c065c3',
+    '278/h/6960c382ed20ccd3d68acd171a26ac6c',
+    '141/h/809dac9079bc039155b1534bac0af865',
+    '24/h/daeec8dc5fd87b704fbebd6497c1e3ab',
+    '461/h/71809012254187029586ba1de9b5f2a2'
+  ].map(function(p){ return 'https://fs.getcourse.ru/fileservice/file/download/a/915354/sc/' + p + '.jpg'; });
+
+  var grid = document.getElementById('reviews');
+  if (grid) {
+    REVIEWS.forEach(function(src, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rev-item';
+      b.setAttribute('aria-label', 'Открыть отзыв ' + (i+1) + ' из ' + REVIEWS.length);
+      b.innerHTML =
+        '<img src="' + src + '" alt="Отзыв участницы марафона ' + (i+1) + '" loading="lazy">' +
+        '<span class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle>' +
+        '<path d="M16 16l5 5M11 8v6M8 11h6"></path></svg>Читать</span>';
+      b.addEventListener('click', function(){ openLb(i); });
+      grid.appendChild(b);
+    });
+  }
+
+  var lb = document.getElementById('lb'),
+      lbImg = document.getElementById('lbImg'),
+      lbCount = document.getElementById('lbCount'),
+      lbIdx = 0, lastFocus = null;
+
+  function renderLb(){
+    lbImg.src = REVIEWS[lbIdx];
+    lbImg.alt = 'Отзыв участницы марафона ' + (lbIdx+1);
+    lbCount.textContent = (lbIdx+1) + ' / ' + REVIEWS.length;
+  }
+  function openLb(i){
+    if (!lb) return;
+    lastFocus = document.activeElement;
+    lbIdx = i; renderLb();
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lbClose').focus();
+  }
+  function closeLb(){
+    if (!lb) return;
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function stepLb(d){ lbIdx = (lbIdx + d + REVIEWS.length) % REVIEWS.length; renderLb(); }
+
+  if (lb) {
+    document.getElementById('lbClose').addEventListener('click', closeLb);
+    document.getElementById('lbPrev').addEventListener('click', function(){ stepLb(-1); });
+    document.getElementById('lbNext').addEventListener('click', function(){ stepLb(1); });
+    lb.addEventListener('click', function(e){ if (e.target === lb || e.target.classList.contains('lb-stage')) closeLb(); });
+    document.addEventListener('keydown', function(e){
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      else if (e.key === 'ArrowLeft') stepLb(-1);
+      else if (e.key === 'ArrowRight') stepLb(1);
+    });
+    /* свайп по фото */
+    var lx = 0, ly = 0;
+    lb.addEventListener('touchstart', function(e){ lx = e.changedTouches[0].clientX; ly = e.changedTouches[0].clientY; }, {passive:true});
+    lb.addEventListener('touchend', function(e){
+      var dx = e.changedTouches[0].clientX - lx, dy = e.changedTouches[0].clientY - ly;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) stepLb(dx < 0 ? 1 : -1);
+    }, {passive:true});
+  }
+})();
+</script>
+
+
+<style>
+#mreg{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,16,26,.62);backdrop-filter:blur(4px)}
+#mreg.open{display:flex}
+#mreg .mb{position:relative;width:100%;max-width:440px;max-height:calc(100svh - 32px);overflow:auto;background:#fff;color:#13192A;border-radius:20px;padding:28px 22px 22px;box-shadow:0 30px 80px rgba(0,0,0,.35);font-family:inherit}
+#mreg h3{margin:0 0 6px;font-size:22px;line-height:1.25;text-wrap:balance}
+#mreg .sub{margin:0 0 16px;font-size:14px;color:#535A6E;text-wrap:balance}
+#mreg .sub b{color:#1F6A57}
+#mreg input[type=email],#mreg input[type=text],#mreg input[type=tel]{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:14px 14px;font:inherit;font-size:16px;border:1.5px solid #CFD8DA;border-radius:12px;background:#F7F9F9;color:#13192A}
+#mreg input:focus{outline:none;border-color:#1F6A57;background:#fff}
+#mreg .ck{display:flex;gap:8px;align-items:flex-start;margin:6px 0;font-size:12px;line-height:1.4;color:#535A6E}
+#mreg .ck input{margin-top:2px;flex:0 0 auto}
+#mreg .ck a{color:inherit;text-decoration:underline}
+#mreg button[type=submit]{display:block;width:100%;margin-top:14px;padding:16px;border:0;border-radius:14px;font:inherit;font-size:17px;font-weight:700;color:#13192A;background:linear-gradient(180deg,#F0B55A,#DD8A2B);box-shadow:0 10px 24px rgba(221,138,43,.35);cursor:pointer}
+#mreg button[aria-busy=true]{opacity:.6}
+#mreg .x{position:absolute;top:8px;right:10px;width:36px;height:36px;border:0;background:none;font-size:28px;line-height:1;color:#535A6E;cursor:pointer}
+</style>
+<div id="mreg"><div class="mb" role="dialog" aria-modal="true" aria-labelledby="mreg-t">
+<button type="button" class="x" aria-label="Закрыть">×</button>
+<form id="mregf" action="https://doctor-saba.com/pl/lite/block-public/process-html?id=2269969946" method="post" accept-charset="UTF-8">
+<h3 id="mreg-t">Регистрация на&nbsp;марафон</h3>
+<p class="sub">Участие бесплатное</p>
+<input type="hidden" name="formParams[setted_offer_id]" value="">
+<input type="hidden" name="__gc__internal__form__helper" id="mreg-loc" value="">
+<input type="hidden" name="__gc__internal__form__helper_ref" id="mreg-ref" value="">
+<input type="hidden" name="requestTime" value="1792414165">
+<input type="hidden" name="requestSimpleSign" value="e8c55248f71272eea73c01cb5f9d6ef5">
+<input type="hidden" name="isHtmlWidget" value="1">
+<input type="email" name="formParams[email]" maxlength="60" placeholder="Введите ваш e-mail" autocomplete="email" required>
+<input type="text" name="formParams[full_name]" maxlength="60" placeholder="Введите ваше имя" autocomplete="given-name" required>
+<input type="tel" name="formParams[phone]" id="mreg-phone" maxlength="24" inputmode="tel" placeholder="Введите ваш телефон" autocomplete="tel" required>
+<label class="ck"><input type="checkbox" name="pdpConfirmCheckbox" required><span>Я <a href="https://doctor-saba.com/doctor-saba-soglasie-na-opd" target="_blank" rel="noopener">согласен</a> на обработку моих персональных данных в соответствии с <a href="https://doctor-saba.com/doctor-saba-politika-opd" target="_blank" rel="noopener">Политикой обработки персональных данных</a></span></label>
+<label class="ck"><input type="checkbox" name="confirmMailingCheckbox"><span>Даю <a href="https://doctor-saba.com/doctor-saba-soglasie-na-reklamu" target="_blank" rel="noopener">согласие</a> на получение информационных и маркетинговых рассылок</span></label>
+<button type="submit" id="mreg-go">Зарегистрироваться</button>
+</form></div></div>
+<script>
+(function(){
+  var m=document.getElementById('mreg'),f=document.getElementById('mregf');
+  /* main funnel: page URL with its own utm tags goes to GetCourse as is */
+  var u=new URL(location.href);
+  document.getElementById('mreg-loc').value=u.toString(); document.getElementById('mreg-ref').value=document.referrer;
+  var ph=document.getElementById('mreg-phone');
+  function fmt(v){var d=v.replace(/\D/g,'').slice(0,15);if(!d)return '+';if(d[0]==='8')d='7'+d.slice(1);
+    if(d[0]==='7'){d=d.slice(0,11);var a=d.slice(1,4),b=d.slice(4,7),c=d.slice(7,9),e=d.slice(9,11);
+      return '+7'+(a?' ('+a:'')+(b?') '+b:'')+(c?'-'+c:'')+(e?'-'+e:'')}
+    return '+'+d}
+  ph.addEventListener('focus',function(){if(!ph.value)ph.value='+'});
+  ph.addEventListener('blur',function(){if(ph.value==='+')ph.value=''});
+  ph.addEventListener('input',function(){ph.value=fmt(ph.value);var n=ph.value.replace(/\D/g,'').length;ph.setCustomValidity(n>=10?'':'Введите телефон полностью, с кодом страны')});
+  var sent=false;f.addEventListener('submit',function(e){if(sent){e.preventDefault();return}sent=true;document.getElementById('mreg-go').setAttribute('aria-busy','true');setTimeout(function(){sent=false},6000)});
+  function close(){m.classList.remove('open');document.body.style.overflow=''}
+  m.querySelector('.x').addEventListener('click',close);m.addEventListener('click',function(e){if(e.target===m)close()});
+  addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  if(location.hash==='#reg')window.openGCPopup&&window.openGCPopup();
+})();
+</script>
+</body>
+</html>
