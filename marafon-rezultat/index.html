@@ -1918,8 +1918,8 @@ window.MRT = (function(){
 <script>
 (function(){
   var m=document.getElementById('mreg'),f=document.getElementById('mregf');
-  /* main funnel: page URL with its own utm tags goes to GetCourse as is */
-  var u=new URL(location.href);
+  /* own funnel branch: utm_term=rezultatsite is the GetCourse segment marker (37090084); other utm tags pass as is */
+  var u=new URL(location.href); u.searchParams.set('utm_term','rezultatsite');
   document.getElementById('mreg-loc').value=u.toString(); document.getElementById('mreg-ref').value=document.referrer;
   var ph=document.getElementById('mreg-phone');
   function fmt(v){var d=v.replace(/\D/g,'').slice(0,15);if(!d)return '+';if(d[0]==='8')d='7'+d.slice(1);
