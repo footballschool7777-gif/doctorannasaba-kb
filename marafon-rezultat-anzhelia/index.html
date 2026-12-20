@@ -1163,11 +1163,12 @@ window.MRT = (function(){
         <span class="lbl">Даты марафона:</span> <b class="datechip">14–16 июля · онлайн</b>
       </div>
       <div class="hero-bonuses">
-        <span class="cap">4 бонуса сразу после регистрации</span>
-        <div class="hb"><span class="g">🎁</span><span class="hb-t"><b>Демо-сессия ДПДГ</b> (EMDR 3.0): переработает травму, перепишет рефлексы, снимет тревогу и уберет негативный фон</span></div>
-        <div class="hb"><span class="g">🎁</span><span class="hb-t"><b>Расстановочная практика</b> «Как построить счастливые отношения, чтобы мужчина ухаживал, заботился и дарил подарки»</span></div>
-        <div class="hb"><span class="g">🎁</span><span class="hb-t"><b>Тест</b> «Где мой затык и что мешает выйти на новый уровень?» и расшифровка</span></div>
-        <div class="hb"><span class="g">🎁</span><span class="hb-t">Все обещанные на&nbsp;подкасте <b>Анжелиа</b> подарки</span></div>
+        <span class="cap">5 бонусов сразу после регистрации</span>
+        <div class="hb"><span class="g">🎁</span><span class="hb-t"><b>Гайд «36&nbsp;вопросов»</b> как влюбить в&nbsp;себя любого человека за&nbsp;45&nbsp;минут</span></div>
+        <div class="hb"><span class="g">🎁</span><span class="hb-t"><b>Практика «Деньги х2»</b> как пробить финансовый потолок и&nbsp;удвоить&nbsp;доход</span></div>
+        <div class="hb"><span class="g">🎁</span><span class="hb-t"><b>Терапевтическая сессия</b> «Убираем тревогу и&nbsp;выходим из&nbsp;недостаточности»</span></div>
+        <div class="hb"><span class="g">🎁</span><span class="hb-t"><b>Гайд «Волшебная женщина»</b> как построить счастливые отношения, чтобы мужчина заботился, дарил подарки и&nbsp;носил на&nbsp;руках</span></div>
+        <div class="hb"><span class="g">🎁</span><span class="hb-t"><b>Тест</b> «Где мой затык и&nbsp;что мешает выйти на&nbsp;новый уровень?» и&nbsp;расшифровка</span></div>
       </div>
       <div class="hero-cta">
         <a href="#" data-reg onclick="openGCPopup(event)" class="btn">Зарегистрироваться на марафон
@@ -1229,6 +1230,8 @@ window.MRT = (function(){
   .e26 h1{font-size:clamp(1.4rem,4.6vh,2.2rem)}
   .e26 .hero-foot{font-size:.76rem;line-height:1.4;margin-top:.3rem}
   .e26 .hero-tag{margin-bottom:.35rem}
+  .e26 .hero-bonuses{margin-top:.4rem;gap:.3rem}
+  .e26 .hero-bonuses .hb{padding:.26rem .7rem;line-height:1.3}
 }
 @media(max-width:900px){
   /* phone: button and price right after the dates, bonus list below them */
@@ -1243,6 +1246,10 @@ window.MRT = (function(){
   .e26 .hero-cta .btn{width:100%}
 }
 .bonus-grid .bcard-wide{grid-column:1/-1}
+.bonus-grid.b5{grid-template-columns:repeat(6,1fr)}
+.bonus-grid.b5>.bcard{grid-column:span 2}
+.bonus-grid.b5>.bcard:nth-child(n+4){grid-column:span 3}
+@media(max-width:900px){.bonus-grid.b5{grid-template-columns:1fr}.bonus-grid.b5>.bcard,.bonus-grid.b5>.bcard:nth-child(n+4){grid-column:auto}}
 .pgifts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
 .pgifts .pg{font-size:.97rem;line-height:1.5;color:var(--ink);background:var(--e-card,#f3f6f5);border:1px solid var(--line,#dfe6e3);border-radius:12px;padding:.85rem 1rem;text-wrap:balance}
 .pgifts .pg b{display:block;font-weight:800;margin-bottom:4px}
@@ -1252,9 +1259,49 @@ window.MRT = (function(){
 <section>
   <div class="wrap">
     <div class="eyebrow rv">Подарки участникам</div>
-    <h2 class="rv">4 бонуса <span class="acc">сразу после регистрации</span></h2>
-    <div class="bonus-grid">
+    <h2 class="rv">5 бонусов <span class="acc">сразу после регистрации</span></h2>
+        <div class="bonus-grid b5">
       <div class="bcard rv d1">
+        <div class="bhead">
+          <span class="ic-chip"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span>
+          <span class="bcat">Гайд</span>
+        </div>
+        <div class="bbody">
+          <div class="btitle">«36&nbsp;вопросов»</div>
+          <p>Как влюбить в&nbsp;себя любого человека за&nbsp;45&nbsp;минут.</p>
+        </div>
+      </div>
+      <div class="bcard rv d2">
+        <div class="bhead">
+          <span class="ic-chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 7.5v9M14.6 9.4c-.5-.8-1.5-1.2-2.6-1.2-1.5 0-2.6.8-2.6 1.9 0 2.6 5.4 1.4 5.4 4 0 1.1-1.2 1.9-2.8 1.9-1.2 0-2.2-.5-2.7-1.3"></path></svg></span>
+          <span class="bcat">Практика</span>
+        </div>
+        <div class="bbody">
+          <div class="btitle">«Деньги х2»</div>
+          <p>Как пробить финансовый потолок и&nbsp;удвоить&nbsp;доход.</p>
+        </div>
+      </div>
+      <div class="bcard rv d3">
+        <div class="bhead">
+          <span class="ic-chip"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"></path><path d="M5 19l7-7"></path></svg></span>
+          <span class="bcat">Терапевтическая сессия</span>
+        </div>
+        <div class="bbody">
+          <div class="btitle">«Убираем тревогу и&nbsp;выходим из&nbsp;недостаточности»</div>
+          <p>Можно проходить несколько&nbsp;раз.</p>
+        </div>
+      </div>
+      <div class="bcard rv d1">
+        <div class="bhead">
+          <span class="ic-chip"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span>
+          <span class="bcat">Гайд</span>
+        </div>
+        <div class="bbody">
+          <div class="btitle">«Волшебная женщина»</div>
+          <p>Как построить счастливые отношения, чтобы мужчина заботился, дарил подарки и&nbsp;носил на&nbsp;руках.</p>
+        </div>
+      </div>
+      <div class="bcard rv d2">
         <div class="bhead">
           <span class="ic-chip"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="16" y1="16" x2="21" y2="21"></line></svg></span>
           <span class="bcat">Тест-диагностика</span>
@@ -1264,48 +1311,12 @@ window.MRT = (function(){
           <p>За несколько минут показывает, <b>какая установка держит вас на месте</b> и в какой сфере она сидит. Расшифровка объясняет, <b>что именно с этим делать</b>.</p>
         </div>
       </div>
-
-      <div class="bcard rv d2">
-        <div class="bhead">
-          <span class="ic-chip"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.4"></circle><circle cx="18" cy="7" r="2.4"></circle><circle cx="12" cy="18" r="2.4"></circle><path d="M8.4 7h7.2"></path><path d="M6.9 9.2 11 15.9"></path><path d="M17.1 9.2 13 15.9"></path></svg></span>
-          <span class="bcat">Практика · 20 минут</span>
-        </div>
-        <div class="bbody">
-          <div class="btitle">Расстановочная практика «Почему у меня до сих пор нет того, чего я хочу»</div>
-          <p>За 20 минут показывает <b>скрытые мотивы и настоящие причины</b>, из-за которых желаемое не приходит. Расстановка показывает картину целиком: что вам даёт нынешнее положение дел и <b>что мешает его отпустить</b>.</p>
-        </div>
-      </div>
-
-      <div class="bcard rv d3">
-        <div class="bhead">
-          <span class="ic-chip"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="2.6"></circle></svg></span>
-          <span class="bcat">Сессия · 40 минут</span>
-        </div>
-        <div class="bbody">
-          <div class="btitle">Демонстрационная сессия ДПДГ (EMDR 3.0)</div>
-          <p>За 40 минут помогает <b>переписать рефлексы</b>, снимает тревогу и негативный фон. ДПДГ работает <b>с реакцией тела</b>, а не с рассуждениями о проблеме, поэтому эффект чувствуется уже на сессии.</p>
-        </div>
-      </div>
-      <div class="bcard bcard-wide rv d1">
-        <div class="bhead">
-          <span class="ic-chip"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="1.5"></rect><path d="M12 8v13M3 12h18"></path><path d="M12 8c-1.5-3.5-5.5-4-5.5-1.5S10 8 12 8zM12 8c1.5-3.5 5.5-4 5.5-1.5S14 8 12 8z"></path></svg></span>
-          <span class="bcat">Подарки с подкаста</span>
-        </div>
-        <div class="bbody">
-          <div class="btitle">Все обещанные на подкасте Анжелиа подарки:</div>
-          <div class="pgifts">
-            <div class="pg"><b>Гайд «36 вопросов»:</b> как влюбить в себя любого человека за 45 минут</div>
-            <div class="pg"><b>Аудиопрактика «Деньги х2»:</b> как пробить финансовый потолок и удвоить доход</div>
-            <div class="pg"><b>Гайд: «Волшебная женщина»</b> как построить счастливые отношения, чтобы мужчина заботился, дарил подарки и носил на руках</div>
-          </div>
-        </div>
-      </div>
     </div>
     <div class="bonus-note rv">
       <span class="ic-chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><circle cx="12" cy="16.3" r="0.4" fill="currentColor" stroke="none"></circle></svg></span>
       <div>
         <div class="plabel">Важно</div>
-        <div class="ptext">Все бонусы приходят в бот сразу после регистрации.</div>
+        <div class="ptext">Все бонусы, в&nbsp;том числе обещанные на&nbsp;подкасте Анжелиа подарки, приходят в&nbsp;бот сразу после&nbsp;регистрации.</div>
       </div>
     </div>
   </div>
@@ -1559,7 +1570,7 @@ window.MRT = (function(){
     <div class="faq rv">
       <details open>
         <summary>Точно ли участие бесплатное и что в него входит?</summary>
-        <div class="ans">Да, участие по промокоду АНЖЕЛИА <b>бесплатное</b>. Внутри: <b>3 эфира, 3 домашних задания, практики</b>, дополнительные материалы и <b>4 бонуса при регистрации</b>.</div>
+        <div class="ans">Да, участие по промокоду АНЖЕЛИА <b>бесплатное</b>. Внутри: <b>3 эфира, 3 домашних задания, практики</b>, дополнительные материалы и <b>5 бонусов при регистрации</b>.</div>
       </details>
       <details>
         <summary>Нужен ли опыт в психологии, чтобы участвовать?</summary>
@@ -1698,8 +1709,9 @@ window.MRT = (function(){
   var NAMES = ['Ольга К.','Мария С.','Анна В.','Екатерина Л.','Наталья П.','Ирина М.','Светлана Д.','Юлия Р.','Елена Т.','Дарья Н.','Алия С.','Виктория Б.','Татьяна Ж.','Ксения А.','Марина Ф.','Оксана Г.','Полина Е.','Надежда И.','Алина Ш.','Галина У.'];
   var ACTIONS = [
     'зарегистрировалась на марафон',
-    'забрала демо-сессию ДПДГ (EMDR 3.0)',
-    'забрала расстановочную практику'
+    'забрала гайд «36 вопросов»',
+    'забрала практику «Деньги х2»',
+    'забрала сессию «Убираем тревогу»'
   ];
   var toast = document.getElementById('toast');
   var toastName = document.getElementById('toastName');
