@@ -410,7 +410,7 @@ body.ipz-has-stick{padding-bottom:84px}
   <div class="ipz-wrap">
     <div>
       <h1>Повышение квалификации для&nbsp;психологов</h1>
-      <p class="ipz-sale">Скидка от&nbsp;30 до&nbsp;50% на&nbsp;всё</p>
+      <p class="ipz-sale">Новогодние скидки от&nbsp;30&nbsp;до&nbsp;50% на&nbsp;все&nbsp;программы</p>
       <p class="ipz-lead">Освойте новые методы работы с&nbsp;клиентами и&nbsp;получите удостоверение установленного&nbsp;образца</p>
       <ul class="ipz-hlist">
         <li>Сексология</li>
@@ -590,7 +590,7 @@ body.ipz-has-stick{padding-bottom:84px}
   <div class="ipz-wrap ipz-fw">
     <div>
       <p class="ipz-kick">Подбор&nbsp;программы</p>
-      <h2 class="ipz-h2">Поможем <em>выбрать программу</em></h2>
+      <h2 class="ipz-h2">Не&nbsp;знаете, какую <em>программу выбрать?</em></h2>
       <p class="ipz-lead">Оставьте контакты, мы&nbsp;свяжемся и&nbsp;подскажем программу под ваши запросы в&nbsp;практике.</p>
     </div>
     <div id="form" class="ipz-formcta"><a class="ipz-btn" href="#form">Оставить заявку</a></div>
@@ -711,5 +711,62 @@ box.innerHTML='<div class="ipz-gr"><span class="ipz-grb">Новогодняя с
 box.querySelector('.ipz-gra').addEventListener('click',function(e){if(location.pathname.replace(/\/$/,'')==='/institut'){e.preventDefault();close();var t=document.getElementById('programs');if(t)t.scrollIntoView({behavior:'smooth'})}else close()});
 mo.classList.add('on');document.documentElement.style.overflow='hidden'},10000);
 })();
-</script></body>
+</script><style>.ipz .ipz-sum .ipz-btn,.ipz .ipz-sum .ipz-btn:hover{color:var(--ac)!important}</style>
+<!-- NY2027 start: seasonal decoration (Алексей Дудко, msg 7119). Remove this block after the holidays. -->
+<style>
+.ipz .ipz-hero{position:relative;background:linear-gradient(180deg,#e3f0ed 0,#f4f9f8 55%,#fff 100%)}
+.ipz .ipz-hero>.ipz-wrap{position:relative;z-index:1}
+.ny-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.ny-branch{position:absolute;pointer-events:none;height:auto;z-index:2;filter:drop-shadow(0 8px 14px rgba(10,30,28,.22))}
+.ipz #about{position:relative;overflow:hidden}
+.ny-about-b{right:0;top:0;width:min(300px,24vw)}
+.ny-top{position:absolute;left:0;right:0;top:0;height:44px;overflow:hidden;display:flex;justify-content:center;pointer-events:none;z-index:2}
+.ny-top .ny-gar{position:relative;top:-9px;left:auto;flex:none;width:640px;transform:none}
+.ny-top .ny-gar:nth-child(even){transform:scaleX(-1)}
+@media (min-width:861px){.ipz .ipz-hero{padding-top:70px}}
+.ipz .ipz-hero .ipz-sale{background:#cfe6e1}
+.ny-hero-b{display:none}
+.ipz #programs{position:relative;overflow:hidden;padding-top:clamp(104px,14vw,220px)}
+.ny-gar{position:absolute;top:-6px;left:50%;width:max(100%,760px);transform:translateX(-50%);pointer-events:none;line-height:0}
+.ny-gar img{width:100%;height:auto}
+.ny-gar i{position:absolute;width:2.6%;aspect-ratio:1;margin:-1.3% 0 0 -1.3%;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.95) 0,rgba(255,205,90,.5) 35%,rgba(255,205,90,0) 70%);animation:ny-tw 2.8s ease-in-out infinite}
+@keyframes ny-tw{0%,100%{opacity:.15}50%{opacity:1}}
+.ipz .ipz-ft{position:relative;padding-top:92px;overflow:hidden}
+.ipz .ipz-ft>.ipz-wrap{position:relative;z-index:1}
+.ny-drift{position:absolute;left:0;top:-1px;width:100%;height:44px;z-index:1;pointer-events:none}
+.ipz-gr::before{content:"";position:absolute;left:0;top:0;width:min(128px,29%);aspect-ratio:640/528;background:url(/institut-assets/ny-branch.webp) 0 0/100% 100% no-repeat;transform:scaleX(-1);pointer-events:none}
+@media (max-width:480px){.ipz .ipz-hero .ipz-sale{max-width:292px}}
+@media (max-width:860px){.ny-top,.ny-about-b{display:none}.ny-hero-b{display:block;right:0;top:0;width:min(39vw,230px)}}
+@media (prefers-reduced-motion:reduce){.ny-gar i{animation:none;opacity:.7}}
+</style>
+<script>
+(function(){
+var A='/institut-assets/',hero=document.querySelector('.ipz-hero'),ft=document.querySelector('.ipz-ft'),pr=document.getElementById('programs');
+function el(t,c,p,first){var e=document.createElement(t);e.className=c;e.setAttribute('aria-hidden','true');first?p.insertBefore(e,p.firstChild):p.appendChild(e);return e}
+function branch(p,c){var i=el('img','ny-branch '+c,p);i.alt='';i.src=A+'ny-branch.webp';return i}
+function garland(p,first,line){var g=el('div','ny-gar',p,first);g.innerHTML='<img src="'+A+''+(line?'ny-garland-line.webp':'ny-garland.webp')+'" alt="" width="1600" height="'+(line?109:157)+'">';
+  (line?[[10.9,58],[21,51],[26,67],[34.9,49],[49,57],[63.1,49],[73.4,48],[78.6,62],[86.5,55],[95.5,39]]:[[10.9,44],[21,52],[26,69],[34.9,63.7],[49,73],[63.1,62],[73.4,54],[78.6,59],[86.5,47],[95.5,25]]).forEach(function(p,k){var i=document.createElement('i');i.style.cssText='left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:-'+(k*.73%2.8).toFixed(2)+'s';g.appendChild(i)})}
+var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+function snow(box,color,density){
+  var c=el('canvas','ny-snow',box,true),x=c.getContext('2d'),W,H,f=[],on=false,last=0,d=Math.min(window.devicePixelRatio||1,2);
+  function make(){return{x:Math.random()*W,y:Math.random()*H,r:1.2+Math.random()*2.6,v:14+Math.random()*24,s:Math.random()*6.3,a:.35+Math.random()*.55}}
+  function size(){W=box.clientWidth;H=box.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    var n=Math.min(90,Math.round(W*H/density));f=[];while(f.length<n)f.push(make());draw(0)}
+  function draw(dt){x.clearRect(0,0,W,H);x.fillStyle=color;f.forEach(function(p){p.y+=p.v*dt;p.s+=dt*.8;if(p.y>H+5){p.y=-5;p.x=Math.random()*W}
+    x.globalAlpha=p.a;x.beginPath();x.arc(p.x+Math.sin(p.s)*9,p.y,p.r,0,6.29);x.fill()})}
+  function tick(t){if(!on)return;draw(Math.min((t-last)/1000,.05));last=t;requestAnimationFrame(tick)}
+  size();var w0=W;addEventListener('resize',function(){if(box.clientWidth!==w0){w0=box.clientWidth;size()}});
+  if(calm||!('IntersectionObserver'in window))return;
+  new IntersectionObserver(function(e){var v=e[e.length-1].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(tick)}else if(!v)on=false}).observe(box);
+}
+if(hero){
+  var ab=document.getElementById('about');if(ab)branch(ab,'ny-about-b');var t=el('div','ny-top',hero);for(var q=0;q<7;q++)garland(t,false,true)
+  branch(hero,'ny-hero-b');snow(hero,'#b9d8d2',15000);
+}
+if(pr)garland(pr,true);
+if(ft){snow(ft,'#ffffff',13000);el('div','',ft,true).outerHTML='<svg class="ny-drift" aria-hidden="true" viewBox="0 0 1440 44" preserveAspectRatio="none"><path fill="#fff" d="M0 0H1440V20C1330 44 1230 40 1120 24S900 8 770 28 540 42 420 24 190 10 90 30 20 32 0 28Z"/></svg>'}
+})();
+</script>
+<!-- NY2027 end -->
+</body>
 </html>
