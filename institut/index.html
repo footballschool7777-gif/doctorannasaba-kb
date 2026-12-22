@@ -700,6 +700,11 @@ box.querySelector('.ipz-gra').addEventListener('click',function(e){if(location.p
 mo.classList.add('on');document.documentElement.style.overflow='hidden'},10000);
 })();
 </script><style>.ipz .ipz-sum .ipz-btn,.ipz .ipz-sum .ipz-btn:hover{color:var(--ac)!important}</style>
+<!-- Orange request buttons (Алексей Дудко, msg 7199) -->
+<style>
+.ipz .ipz-formcta .ipz-btn,.ipz .ipz-sum .ipz-btn,.ipz-mo .ipz-pb3{background:#f58a1f;border-color:#f58a1f;color:#16211f!important}
+.ipz .ipz-formcta .ipz-btn:hover,.ipz .ipz-sum .ipz-btn:hover,.ipz-mo .ipz-pb3:hover{background:#e97a0c;border-color:#e97a0c;color:#16211f!important}
+</style>
 <!-- Discount countdown start (Алексей Дудко, msg 7192). Deadline: 30 Jan 2027 23:59:59 MSK; timers hide themselves after it. -->
 <style>
 .ipz .ipz-till{display:block}
@@ -762,6 +767,11 @@ if(sk&&ac&&'IntersectionObserver' in window)new IntersectionObserver(function(e)
 <style>
 .ipz .ipz-hero{position:relative;background:linear-gradient(180deg,#e3f0ed 0,#f4f9f8 55%,#fff 100%)}
 .ipz .ipz-hero>.ipz-wrap{position:relative;z-index:1}
+.ipz .ipz-btn:not(.ipz-ghost),.ipz .ipz-stick,.ipz-mo .ipz-pb,.ipz-gr .ipz-gra{overflow:hidden}
+.ipz .ipz-btn:not(.ipz-ghost),.ipz-mo .ipz-pb,.ipz-gr .ipz-gra{position:relative}
+.ipz .ipz-btn:not(.ipz-ghost)::before,.ipz .ipz-stick::before,.ipz-mo .ipz-pb::before,.ipz-gr .ipz-gra::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 6% 28%,rgba(255,244,200,.95) 0,rgba(255,244,200,.45) 1.6px,transparent 4.16px),radial-gradient(circle at 22% 82%,rgba(255,244,200,.95) 0,rgba(255,244,200,.45) 1.3px,transparent 3.3800000000000003px),radial-gradient(circle at 48% 12%,rgba(255,244,200,.95) 0,rgba(255,244,200,.45) 1.4px,transparent 3.6399999999999997px),radial-gradient(circle at 71% 86%,rgba(255,244,200,.95) 0,rgba(255,244,200,.45) 1.6px,transparent 4.16px),radial-gradient(circle at 93% 34%,rgba(255,244,200,.95) 0,rgba(255,244,200,.45) 1.4px,transparent 3.6399999999999997px);animation:ny-tw 1.9s ease-in-out infinite}
+.ipz .ipz-btn:not(.ipz-ghost)::after,.ipz .ipz-stick::after,.ipz-mo .ipz-pb::after,.ipz-gr .ipz-gra::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 45%,rgba(255,255,255,.5) 50%,transparent 55%) no-repeat,radial-gradient(circle at 13% 74%,rgba(255,244,200,.95) 0,rgba(255,244,200,.45) 1.3px,transparent 3.3800000000000003px),radial-gradient(circle at 35% 16%,rgba(255,244,200,.95) 0,rgba(255,244,200,.45) 1.6px,transparent 4.16px),radial-gradient(circle at 60% 88%,rgba(255,244,200,.95) 0,rgba(255,244,200,.45) 1.3px,transparent 3.3800000000000003px),radial-gradient(circle at 83% 14%,rgba(255,244,200,.95) 0,rgba(255,244,200,.45) 1.7px,transparent 4.42px),radial-gradient(circle at 97% 76%,rgba(255,244,200,.95) 0,rgba(255,244,200,.45) 1.3px,transparent 3.3800000000000003px) no-repeat;background-size:300% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%;animation:ny-sweep 4.2s ease-in-out infinite}
+@keyframes ny-sweep{0%,55%{background-position:100% 0,0 0,0 0,0 0,0 0,0 0;opacity:.9}28%{opacity:.35}85%,100%{background-position:0% 0,0 0,0 0,0 0,0 0,0 0;opacity:.9}}
 .ny-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .ny-branch{position:absolute;pointer-events:none;height:auto;z-index:2;filter:drop-shadow(0 8px 14px rgba(10,30,28,.22))}
 .ipz #about{position:relative;overflow:hidden}
@@ -784,7 +794,7 @@ if(sk&&ac&&'IntersectionObserver' in window)new IntersectionObserver(function(e)
 .ipz-gr::before{content:"";position:absolute;left:0;top:0;width:min(128px,29%);aspect-ratio:640/528;background:url(/institut-assets/ny-branch.webp) 0 0/100% 100% no-repeat;transform:scaleX(-1);pointer-events:none}
 @media (max-width:480px){.ipz .ipz-hero .ipz-sale{max-width:292px}}
 @media (max-width:860px){.ny-top,.ny-about-b{display:none}.ny-hero-b{display:block;right:0;top:0;width:min(39vw,230px)}}
-@media (prefers-reduced-motion:reduce){.ny-gar i{animation:none;opacity:.7}}
+@media (prefers-reduced-motion:reduce){.ny-gar i{animation:none;opacity:.7}.ipz .ipz-btn:not(.ipz-ghost)::before,.ipz .ipz-stick::before,.ipz-mo .ipz-pb::before,.ipz-gr .ipz-gra::before{animation:none}.ipz .ipz-btn:not(.ipz-ghost)::after,.ipz .ipz-stick::after,.ipz-mo .ipz-pb::after,.ipz-gr .ipz-gra::after{display:none}}
 </style>
 <script>
 (function(){
