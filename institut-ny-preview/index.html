@@ -718,7 +718,12 @@ mo.classList.add('on');document.documentElement.style.overflow='hidden'},10000);
 .ipz .ipz-hero>.ipz-wrap{position:relative;z-index:1}
 .ny-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .ny-branch{position:absolute;pointer-events:none;height:auto;z-index:2;filter:drop-shadow(0 8px 14px rgba(10,30,28,.22))}
-.ipz .ipz-hero .ipz-ph>.ny-branch{left:0;top:0;right:auto;width:47%;height:auto;transform:scaleX(-1)}
+.ipz #about{position:relative;overflow:hidden}
+.ny-about-b{right:0;top:0;width:min(300px,24vw)}
+.ny-top{position:absolute;left:0;right:0;top:-5px;height:60px;overflow:hidden;display:flex;justify-content:center;pointer-events:none;z-index:2}
+.ny-top .ny-gar{position:relative;top:auto;left:auto;flex:none;width:520px;transform:none}
+.ny-top .ny-gar:nth-child(even){transform:scaleX(-1)}
+@media (min-width:861px){.ipz .ipz-hero{padding-top:70px}}
 .ipz .ipz-hero .ipz-sale{background:#cfe6e1}
 .ny-hero-b{display:none}
 .ipz #programs{position:relative;overflow:hidden;padding-top:clamp(104px,14vw,220px)}
@@ -731,7 +736,7 @@ mo.classList.add('on');document.documentElement.style.overflow='hidden'},10000);
 .ny-drift{position:absolute;left:0;top:-1px;width:100%;height:44px;z-index:1;pointer-events:none}
 .ipz-gr::before{content:"";position:absolute;left:0;top:0;width:min(128px,29%);aspect-ratio:640/528;background:url(/institut-assets/ny-branch.webp) 0 0/100% 100% no-repeat;transform:scaleX(-1);pointer-events:none}
 @media (max-width:480px){.ipz .ipz-hero .ipz-sale{max-width:292px}}
-@media (max-width:860px){.ny-hero-b{display:block;right:0;top:0;width:min(39vw,230px)}}
+@media (max-width:860px){.ny-top,.ny-about-b{display:none}.ny-hero-b{display:block;right:0;top:0;width:min(39vw,230px)}}
 @media (prefers-reduced-motion:reduce){.ny-gar i{animation:none;opacity:.7}}
 </style>
 <script>
@@ -739,6 +744,8 @@ mo.classList.add('on');document.documentElement.style.overflow='hidden'},10000);
 var A='/institut-assets/',hero=document.querySelector('.ipz-hero'),ft=document.querySelector('.ipz-ft'),pr=document.getElementById('programs');
 function el(t,c,p,first){var e=document.createElement(t);e.className=c;e.setAttribute('aria-hidden','true');first?p.insertBefore(e,p.firstChild):p.appendChild(e);return e}
 function branch(p,c){var i=el('img','ny-branch '+c,p);i.alt='';i.src=A+'ny-branch.webp';return i}
+function garland(p,first){var g=el('div','ny-gar',p,first);g.innerHTML='<img src="'+A+'ny-garland.webp" alt="" width="1600" height="157">';
+  [[10.9,44],[21,52],[26,69],[34.9,63.7],[49,73],[63.1,62],[73.4,54],[78.6,59],[86.5,47],[95.5,25]].forEach(function(p,k){var i=document.createElement('i');i.style.cssText='left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:-'+(k*.73%2.8).toFixed(2)+'s';g.appendChild(i)})}
 var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 function snow(box,color,density){
   var c=el('canvas','ny-snow',box,true),x=c.getContext('2d'),W,H,f=[],on=false,last=0,d=Math.min(window.devicePixelRatio||1,2);
@@ -753,12 +760,10 @@ function snow(box,color,density){
   new IntersectionObserver(function(e){var v=e[e.length-1].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(tick)}else if(!v)on=false}).observe(box);
 }
 if(hero){
-  var ph=hero.querySelector('.ipz-ph');
-  if(ph)branch(ph,'')
+  var ab=document.getElementById('about');if(ab)branch(ab,'ny-about-b');var t=el('div','ny-top',hero);for(var q=0;q<9;q++)garland(t)
   branch(hero,'ny-hero-b');snow(hero,'#b9d8d2',15000);
 }
-if(pr){var g=el('div','ny-gar',pr,true);g.innerHTML='<img src="'+A+'ny-garland.webp" alt="" width="1600" height="157">';
-  [[10.9,44],[21,52],[26,69],[34.9,63.7],[49,73],[63.1,62],[73.4,54],[78.6,59],[86.5,47],[95.5,25]].forEach(function(p,k){var i=document.createElement('i');i.style.cssText='left:'+p[0]+'%;top:'+p[1]+'%;animation-delay:-'+(k*.73%2.8).toFixed(2)+'s';g.appendChild(i)})}
+if(pr)garland(pr,true);
 if(ft){snow(ft,'#ffffff',13000);el('div','',ft,true).outerHTML='<svg class="ny-drift" aria-hidden="true" viewBox="0 0 1440 44" preserveAspectRatio="none"><path fill="#fff" d="M0 0H1440V20C1330 44 1230 40 1120 24S900 8 770 28 540 42 420 24 190 10 90 30 20 32 0 28Z"/></svg>'}
 })();
 </script>
