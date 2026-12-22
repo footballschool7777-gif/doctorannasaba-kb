@@ -1,861 +1,861 @@
 {
- "tags": [
-  {
-   "name": "Запуск ПКТ",
-   "color": "#B3252D"
-  },
-  {
-   "name": "Эфир",
-   "color": "#C2185B"
-  },
-  {
-   "name": "Практикум",
-   "color": "#2E7D32"
-  },
-  {
-   "name": "Марафон",
-   "color": "#00838F"
-  },
-  {
-   "name": "Расстановка",
-   "color": "#6D4C41"
-  },
-  {
-   "name": "Прогрев",
-   "color": "#EF6C00"
-  },
-  {
-   "name": "Рассылка",
-   "color": "#1565C0"
-  },
-  {
-   "name": "Продажа",
-   "color": "#AD1457"
-  },
-  {
-   "name": "Анна",
-   "color": "#5D4037"
-  },
-  {
-   "name": "Михаил",
-   "color": "#37474F"
-  },
-  {
-   "name": "Офлайн",
-   "color": "#9E9D24"
-  },
-  {
-   "name": "Google",
-   "color": "#4285F4"
-  }
- ],
- "events": [
-  {
-   "start": "2026-10-23",
-   "title": "Эфир 4",
-   "time": "18:00–19:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:igfd3inccfvo8tmoa7498i9rn4@google.com:2026-10-23"
-  },
-  {
-   "start": "2026-10-24",
-   "title": "Съемка ютуб",
-   "time": "15:00–18:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:ffjecu516vlfc6uu7d1ov33308@google.com:2026-10-24"
-  },
-  {
-   "start": "2026-10-26",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-10-26"
-  },
-  {
-   "start": "2026-10-26",
-   "title": "Эфир на мастер группу",
-   "time": "18:00–19:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:t261vbib1m5lf2ob4bdccqme44@google.com:2026-10-26"
-  },
-  {
-   "start": "2026-10-27",
-   "title": "Лекция ПКТ",
-   "time": "11:00–15:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-10-27"
-  },
-  {
-   "start": "2026-10-29",
-   "title": "Диагностические разборы в канале Терапия",
-   "time": "12:00–13:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:6pbcvjeuc9faff9mvj9laa43u8@google.com:2026-10-29"
-  },
-  {
-   "start": "2026-11-02",
-   "title": "Эфир для психологов Психолог в кармане — анонс",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:l4de2lnafondcsv5lvk6q6esv0@google.com:2026-11-02"
-  },
-  {
-   "start": "2026-11-02",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-11-02"
-  },
-  {
-   "start": "2026-11-03",
-   "title": "Лекция ПКТ",
-   "time": "11:00–15:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-11-03"
-  },
-  {
-   "start": "2026-11-04",
-   "title": "Эфир с Анжелией",
-   "time": "19:00–20:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:qefdiv37eaqdd7alepqg142de4@google.com:2026-11-04"
-  },
-  {
-   "start": "2026-11-08",
-   "title": "Тальпис Дубай",
-   "end": "2026-11-12",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:dnctboi431i22udui32npkpq9s@google.com:2026-11-08"
-  },
-  {
-   "start": "2026-11-09",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-11-09"
-  },
-  {
-   "start": "2026-11-10",
-   "title": "Лекция ПКТ",
-   "time": "11:00–15:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-11-10"
-  },
-  {
-   "start": "2026-11-16",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-11-16"
-  },
-  {
-   "start": "2026-11-17",
-   "title": "Лекция ПКТ",
-   "time": "11:00–15:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-11-17"
-  },
-  {
-   "start": "2026-11-18",
-   "title": "Съемки ютуб",
-   "time": "13:00–18:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:rl0r4jj3av1ropopr6sapjua94@google.com:2026-11-18"
-  },
-  {
-   "start": "2026-11-21",
-   "title": "? ТГ онлайн",
-   "end": "2026-11-22",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:38agaj4e9omjjt9846furj09oc@google.com:2026-11-21"
-  },
-  {
-   "start": "2026-11-23",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-11-23"
-  },
-  {
-   "start": "2026-11-24",
-   "title": "Лекция ПКТ",
-   "time": "11:00–15:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-11-24"
-  },
-  {
-   "start": "2026-11-25",
-   "title": "Вебинар",
-   "end": "2026-11-28",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:lq2k29hlcsrcmofb741u2s994k@google.com:2026-11-25"
-  },
-  {
-   "start": "2026-11-27",
-   "title": "Созвон с Гаридовой",
-   "time": "15:00–16:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:pum6lo9seo7schurtbqmvmli5k@google.com:2026-11-27"
-  },
-  {
-   "start": "2026-11-29",
-   "title": "Черная пятница",
-   "end": "2026-12-01",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:7l9dsa5j9un9lai05mfn72hndg@google.com:2026-11-29"
-  },
-  {
-   "start": "2026-11-30",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-11-30"
-  },
-  {
-   "start": "2026-12-01",
-   "title": "КУРС ВРЕМЯ ЧУДЕС",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:74lckdpupm0d9ofof2ht3k9jql@google.com:2026-12-01"
-  },
-  {
-   "start": "2026-12-01",
-   "title": "Лекция ПКТ",
-   "time": "11:00–15:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-12-01"
-  },
-  {
-   "start": "2026-12-02",
-   "title": "Созвон с юристом",
-   "time": "16:00–17:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:reeqndrnc7promi6fr4olhi5tc@google.com:2026-12-02"
-  },
-  {
-   "start": "2026-12-02",
-   "title": "Созвон ГЖ подкаст",
-   "time": "17:00–18:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:kied9k4ft7rgin940l9qjra2n0@google.com:2026-12-02"
-  },
-  {
-   "start": "2026-12-04",
-   "title": "Подкаст с Анжелией",
-   "time": "13:00–14:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:7b4ahgjipd0fhtpthjp1deqqf4@google.com:2026-12-04"
-  },
-  {
-   "start": "2026-12-05",
-   "title": "Терапия для ПКТ 3",
-   "time": "11:00–14:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:uukvose3s45cqssppjg17eing8@google.com:2026-12-05"
-  },
-  {
-   "start": "2026-12-06",
-   "title": "Сессия для МГ",
-   "time": "18:00–19:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:j631p7lpv46ko4vcaj12bd34m4@google.com:2026-12-06"
-  },
-  {
-   "start": "2026-12-07",
-   "title": "Рассылка по базе с пробным периодом",
-   "tags": [
-    "Рассылка",
-    "Запуск ПКТ"
-   ],
-   "link": "https://doctor-saba.com/probnaya_nedelya_pkt?v=11",
-   "buy": "https://ipzdas.ru/pkt_2.0"
-  },
-  {
-   "start": "2026-12-07",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-12-07"
-  },
-  {
-   "start": "2026-12-07",
-   "title": "Эфир результат Света",
-   "time": "18:00–19:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:27rn379h4bi73n7dl8gj8aeer2@google.com:2026-12-07"
-  },
-  {
-   "start": "2026-12-08",
-   "title": "Начало прогрева к эфиру 11 декабря",
-   "tags": [
-    "Прогрев",
-    "Запуск ПКТ"
-   ],
-   "link": "https://doctor-saba.com/probnaya_nedelya_pkt?v=11",
-   "buy": "https://ipzdas.ru/pkt_2.0"
-  },
-  {
-   "start": "2026-12-08",
-   "title": "Лекция ПКТ",
-   "time": "11:00–15:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-12-08"
-  },
-  {
-   "start": "2026-12-08",
-   "title": "Подкаст Глазами жизни",
-   "time": "13:00–14:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:21fglde89u1sb968gnva57k60c@google.com:2026-12-08"
-  },
-  {
-   "start": "2026-12-09",
-   "title": "Пробная неделя ПКТ: лекция «Как работает ваш мозг»",
-   "time": "11:00 МСК",
-   "tags": [
-    "Запуск ПКТ",
-    "Анна"
-   ],
-   "lead": "Анна Саба",
-   "details": "Бесплатная пробная неделя курса «Психолог краткосрочной терапии», регистрация за 0 ₽. После записи письмо на почту и приветствие в Telegram-боте школы. На лекции: как работает мозг и где зарождаются негативные эмоции, убеждения и чувства. Ссылку на Zoom присылаем 9 декабря в 10:45.",
-   "link": "https://doctor-saba.com/probnaya_nedelya_pkt?v=11",
-   "buy": "https://ipzdas.ru/pkt_2.0",
-   "format": "онлайн, Zoom"
-  },
-  {
-   "start": "2026-12-11",
-   "title": "Эфир с продажей ПКТ",
-   "tags": [
-    "Эфир",
-    "Продажа",
-    "Запуск ПКТ",
-    "Анна"
-   ],
-   "details": "Курс «Психолог краткосрочной терапии» за 350 000 ₽.",
-   "buy": "https://ipzdas.ru/pkt_2.0"
-  },
-  {
-   "start": "2026-12-11",
-   "title": "Эфир продающий",
-   "time": "18:00–19:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:ioam2ioms87705pemb5qkpug9s@google.com:2026-12-11"
-  },
-  {
-   "start": "2026-12-12",
-   "title": "Пробная неделя ПКТ: практика",
-   "time": "11:00 МСК",
-   "tags": [
-    "Запуск ПКТ"
-   ],
-   "details": "Бесплатная пробная неделя курса «Психолог краткосрочной терапии», регистрация за 0 ₽. Практика – терапевтическая сессия: убираем страхи, тревоги, сомнения – всё, что сдерживает на пути к результатам.",
-   "link": "https://doctor-saba.com/probnaya_nedelya_pkt?v=11",
-   "buy": "https://ipzdas.ru/pkt_2.0"
-  },
-  {
-   "start": "2026-12-12",
-   "title": "Терапия для ПКТ 3",
-   "time": "11:00–15:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:mfskq2l43ibhlmanu2c9qoavt0@google.com:2026-12-12"
-  },
-  {
-   "start": "2026-12-13",
-   "title": "Мастер группа",
-   "time": "12:00–13:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:2ijvadgg83eqad07s3u87skf5o@google.com:2026-12-13"
-  },
-  {
-   "start": "2026-12-14",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-12-14"
-  },
-  {
-   "start": "2026-12-16",
-   "title": "Практикум Анны, живой марафон",
-   "end": "2026-12-19",
-   "tags": [
-    "Практикум",
-    "Марафон",
-    "Анна"
-   ],
-   "lead": "Анна Саба",
-   "link": "https://doctorannasaba.ru/novaya-realnost-36/"
-  },
-  {
-   "start": "2026-12-16",
-   "title": "Лекция 3 поток",
-   "time": "11:00–15:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:og0adjk3ccpchlqs5mrhl5s9ms@google.com:2026-12-16"
-  },
-  {
-   "start": "2026-12-16",
-   "title": "Практикум Анна",
-   "time": "12:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:abam2iq26ogl4ajq59h5ahi3lk@google.com:2026-12-16"
-  },
-  {
-   "start": "2026-12-17",
-   "title": "Эфир в клубе",
-   "time": "18:00–19:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:m145dqvu0go6qqc5csbloq01i8@google.com:2026-12-17"
-  },
-  {
-   "start": "2026-12-20",
-   "title": "Родовая расстановка",
-   "time": "11:00 МСК",
-   "tags": [
-    "Расстановка",
-    "Офлайн",
-    "Анна"
-   ],
-   "lead": "Анна Саба",
-   "details": "Живая офлайн-встреча в Москве.",
-   "buy": "https://doctor-saba.com/rodovaya-rasstanovka"
-  },
-  {
-   "start": "2026-12-20",
-   "title": "Родовая расстановка",
-   "time": "11:00–16:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:j22i7tg14hof191trd2pde8fc8@google.com:2026-12-20"
-  },
-  {
-   "start": "2026-12-21",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-12-21"
-  },
-  {
-   "start": "2026-12-21",
-   "title": "Эфир результат Света",
-   "time": "18:00–19:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:7s46m934c8cledlhr9veurufmu@google.com:2026-12-21"
-  },
-  {
-   "start": "2026-12-22",
-   "title": "Лекция ПКТ",
-   "time": "11:00–15:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-12-22"
-  },
-  {
-   "start": "2026-12-22",
-   "title": "Практикум Михаила",
-   "time": "18:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:40c64d5ccmaa0vo46ehebmkof8@google.com:2026-12-22"
-  },
-  {
-   "start": "2026-12-23",
-   "title": "Живой марафон Михаила",
-   "end": "2026-12-25",
-   "tags": [
-    "Марафон",
-    "Михаил"
-   ],
-   "lead": "Михаил Саба",
-   "link": "https://doctorannasaba.ru/marafon-mikhail-saba/"
-  },
-  {
-   "start": "2026-12-23",
-   "title": "Лекция 3 поток",
-   "time": "11:00–13:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:cnnj0f9gf5jaufrg4ajb9gpic4@google.com:2026-12-23"
-  },
-  {
-   "start": "2026-12-26",
-   "title": "Расстановка «Мечты сбываются»",
-   "time": "18:00 МСК",
-   "tags": [
-    "Расстановка",
-    "Продажа",
-    "Анна"
-   ],
-   "lead": "Анна Саба",
-   "details": "6 900 ₽. Запись открыта до 17:00 в день встречи.",
-   "buy": "https://doctor-saba.com/mechty-2612",
-   "format": "Zoom"
-  },
-  {
-   "start": "2026-12-26",
-   "title": "Новогодняя расстановка на желания",
-   "time": "18:00–19:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:4qmo2nkd6htifgole8bqqm2gco@google.com:2026-12-26"
-  },
-  {
-   "start": "2026-12-27",
-   "title": "Мастер группа",
-   "time": "15:00–16:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:pjuuqe0as4sf9vsot6rb4ru55s@google.com:2026-12-27"
-  },
-  {
-   "start": "2026-12-28",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-12-28"
-  },
-  {
-   "start": "2026-12-28",
-   "title": "Встреча про желания на 2027 год",
-   "time": "18:00 МСК",
-   "tags": [
-    "Эфир",
-    "Продажа",
-    "Анна"
-   ],
-   "lead": "Анна Саба",
-   "details": "Участие 0 ₽. В конце магазин на диване с участием учеников.",
-   "format": "Онлайн"
-  },
-  {
-   "start": "2026-12-28",
-   "title": "Эфир",
-   "time": "18:00–19:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:8mkkr1tv0cf509dcvsgvuo2dis@google.com:2026-12-28"
-  },
-  {
-   "start": "2026-12-29",
-   "title": "Лекция ПКТ",
-   "time": "11:00–15:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-12-29"
-  },
-  {
-   "start": "2027-01-01",
-   "title": "КУРС ПРАЙМ ЭРА",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:03sqctqhsfkjm1t9t0v3qblbn2@google.com:2027-01-01"
-  },
-  {
-   "start": "2027-01-04",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-01-04"
-  },
-  {
-   "start": "2027-01-05",
-   "title": "Переработка довербальной травмы для 1 и 2 потока?",
-   "time": "18:00–19:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:uq4ok00tpo6543hm4p68revip8@google.com:2027-01-05"
-  },
-  {
-   "start": "2027-01-09",
-   "title": "Тренинг Перерождение?",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:dgukp2l31uf80d3e2j1n5hk9fk@google.com:2027-01-09"
-  },
-  {
-   "start": "2027-01-11",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-01-11"
-  },
-  {
-   "start": "2027-01-12",
-   "title": "Практикум новый",
-   "time": "18:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:lj3oml4cbi626cpdlcipk72smc@google.com:2027-01-12"
-  },
-  {
-   "start": "2027-01-18",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-01-18"
-  },
-  {
-   "start": "2027-01-25",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-01-25"
-  },
-  {
-   "start": "2027-01-27",
-   "title": "Платник",
-   "time": "18:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:6obf29para36i9olmp78d6056o@google.com:2027-01-27"
-  },
-  {
-   "start": "2027-02-01",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-02-01"
-  },
-  {
-   "start": "2027-02-05",
-   "title": "ДР Ксении",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:tiuclihuet9oppmpihtgfg9fas@google.com:2027-02-05"
-  },
-  {
-   "start": "2027-02-08",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-02-08"
-  },
-  {
-   "start": "2027-02-15",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-02-15"
-  },
-  {
-   "start": "2027-02-22",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-02-22"
-  },
-  {
-   "start": "2027-03-01",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-03-01"
-  },
-  {
-   "start": "2027-03-08",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-03-08"
-  },
-  {
-   "start": "2027-03-15",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-03-15"
-  },
-  {
-   "start": "2027-03-22",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-03-22"
-  },
-  {
-   "start": "2027-03-28",
-   "title": "Отпуск А.Т.",
-   "time": "15:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:3sbl15tjdaa99os9l6f13uaap8@google.com:2027-03-28"
-  },
-  {
-   "start": "2027-03-29",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-03-29"
-  },
-  {
-   "start": "2027-04-05",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-04-05"
-  },
-  {
-   "start": "2027-04-08",
-   "title": "Точка сборки Дубай",
-   "time": "12:00 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:ge6n3aso4tmunm1qqmdm842mcs@google.com:2027-04-08"
-  },
-  {
-   "start": "2027-04-12",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-04-12"
-  },
-  {
-   "start": "2027-04-19",
-   "title": "Зум с командой",
-   "time": "11:30–12:30 МСК",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-04-19"
-  },
-  {
-   "start": "2027-06-23",
-   "title": "ДР Лена",
-   "tags": [
-    "Google"
-   ],
-   "gid": "g:kollega:qji8ofs9jkf4l55qvp9gb3c9ds@google.com:2027-06-23"
-  }
- ]
+  "tags": [
+    {
+      "name": "Запуск ПКТ",
+      "color": "#B3252D"
+    },
+    {
+      "name": "Эфир",
+      "color": "#C2185B"
+    },
+    {
+      "name": "Практикум",
+      "color": "#2E7D32"
+    },
+    {
+      "name": "Марафон",
+      "color": "#00838F"
+    },
+    {
+      "name": "Расстановка",
+      "color": "#6D4C41"
+    },
+    {
+      "name": "Прогрев",
+      "color": "#EF6C00"
+    },
+    {
+      "name": "Рассылка",
+      "color": "#1565C0"
+    },
+    {
+      "name": "Продажа",
+      "color": "#AD1457"
+    },
+    {
+      "name": "Анна",
+      "color": "#5D4037"
+    },
+    {
+      "name": "Михаил",
+      "color": "#37474F"
+    },
+    {
+      "name": "Офлайн",
+      "color": "#9E9D24"
+    },
+    {
+      "name": "Google",
+      "color": "#4285F4"
+    }
+  ],
+  "events": [
+    {
+      "start": "2026-10-23",
+      "title": "Эфир 4",
+      "time": "18:00–19:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:igfd3inccfvo8tmoa7498i9rn4@google.com:2026-10-23"
+    },
+    {
+      "start": "2026-10-24",
+      "title": "Съемка ютуб",
+      "time": "15:00–18:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:ffjecu516vlfc6uu7d1ov33308@google.com:2026-10-24"
+    },
+    {
+      "start": "2026-10-26",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-10-26"
+    },
+    {
+      "start": "2026-10-26",
+      "title": "Эфир на мастер группу",
+      "time": "18:00–19:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:t261vbib1m5lf2ob4bdccqme44@google.com:2026-10-26"
+    },
+    {
+      "start": "2026-10-27",
+      "title": "Лекция ПКТ",
+      "time": "11:00–15:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-10-27"
+    },
+    {
+      "start": "2026-10-29",
+      "title": "Диагностические разборы в канале Терапия",
+      "time": "12:00–13:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:6pbcvjeuc9faff9mvj9laa43u8@google.com:2026-10-29"
+    },
+    {
+      "start": "2026-11-02",
+      "title": "Эфир для психологов Психолог в кармане — анонс",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:l4de2lnafondcsv5lvk6q6esv0@google.com:2026-11-02"
+    },
+    {
+      "start": "2026-11-02",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-11-02"
+    },
+    {
+      "start": "2026-11-03",
+      "title": "Лекция ПКТ",
+      "time": "11:00–15:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-11-03"
+    },
+    {
+      "start": "2026-11-04",
+      "title": "Эфир с Анжелией",
+      "time": "19:00–20:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:qefdiv37eaqdd7alepqg142de4@google.com:2026-11-04"
+    },
+    {
+      "start": "2026-11-08",
+      "title": "Тальпис Дубай",
+      "end": "2026-11-12",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:dnctboi431i22udui32npkpq9s@google.com:2026-11-08"
+    },
+    {
+      "start": "2026-11-09",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-11-09"
+    },
+    {
+      "start": "2026-11-10",
+      "title": "Лекция ПКТ",
+      "time": "11:00–15:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-11-10"
+    },
+    {
+      "start": "2026-11-16",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-11-16"
+    },
+    {
+      "start": "2026-11-17",
+      "title": "Лекция ПКТ",
+      "time": "11:00–15:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-11-17"
+    },
+    {
+      "start": "2026-11-18",
+      "title": "Съемки ютуб",
+      "time": "13:00–18:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:rl0r4jj3av1ropopr6sapjua94@google.com:2026-11-18"
+    },
+    {
+      "start": "2026-11-21",
+      "title": "? ТГ онлайн",
+      "end": "2026-11-22",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:38agaj4e9omjjt9846furj09oc@google.com:2026-11-21"
+    },
+    {
+      "start": "2026-11-23",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-11-23"
+    },
+    {
+      "start": "2026-11-24",
+      "title": "Лекция ПКТ",
+      "time": "11:00–15:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-11-24"
+    },
+    {
+      "start": "2026-11-25",
+      "title": "Вебинар",
+      "end": "2026-11-28",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:lq2k29hlcsrcmofb741u2s994k@google.com:2026-11-25"
+    },
+    {
+      "start": "2026-11-27",
+      "title": "Созвон с Гаридовой",
+      "time": "15:00–16:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:pum6lo9seo7schurtbqmvmli5k@google.com:2026-11-27"
+    },
+    {
+      "start": "2026-11-29",
+      "title": "Черная пятница",
+      "end": "2026-12-01",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:7l9dsa5j9un9lai05mfn72hndg@google.com:2026-11-29"
+    },
+    {
+      "start": "2026-11-30",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-11-30"
+    },
+    {
+      "start": "2026-12-01",
+      "title": "КУРС ВРЕМЯ ЧУДЕС",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:74lckdpupm0d9ofof2ht3k9jql@google.com:2026-12-01"
+    },
+    {
+      "start": "2026-12-01",
+      "title": "Лекция ПКТ",
+      "time": "11:00–15:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-12-01"
+    },
+    {
+      "start": "2026-12-02",
+      "title": "Созвон с юристом",
+      "time": "16:00–17:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:reeqndrnc7promi6fr4olhi5tc@google.com:2026-12-02"
+    },
+    {
+      "start": "2026-12-02",
+      "title": "Созвон ГЖ подкаст",
+      "time": "17:00–18:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:kied9k4ft7rgin940l9qjra2n0@google.com:2026-12-02"
+    },
+    {
+      "start": "2026-12-04",
+      "title": "Подкаст с Анжелией",
+      "time": "13:00–14:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:7b4ahgjipd0fhtpthjp1deqqf4@google.com:2026-12-04"
+    },
+    {
+      "start": "2026-12-05",
+      "title": "Терапия для ПКТ 3",
+      "time": "11:00–14:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:uukvose3s45cqssppjg17eing8@google.com:2026-12-05"
+    },
+    {
+      "start": "2026-12-06",
+      "title": "Сессия для МГ",
+      "time": "18:00–19:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:j631p7lpv46ko4vcaj12bd34m4@google.com:2026-12-06"
+    },
+    {
+      "start": "2026-12-07",
+      "title": "Рассылка по базе с пробным периодом",
+      "tags": [
+        "Рассылка",
+        "Запуск ПКТ"
+      ],
+      "link": "https://doctor-saba.com/probnaya_nedelya_pkt?v=11",
+      "buy": "https://ipzdas.ru/pkt_2.0"
+    },
+    {
+      "start": "2026-12-07",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-12-07"
+    },
+    {
+      "start": "2026-12-07",
+      "title": "Эфир результат Света",
+      "time": "18:00–19:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:27rn379h4bi73n7dl8gj8aeer2@google.com:2026-12-07"
+    },
+    {
+      "start": "2026-12-08",
+      "title": "Начало прогрева к эфиру 11 декабря",
+      "tags": [
+        "Прогрев",
+        "Запуск ПКТ"
+      ],
+      "link": "https://doctor-saba.com/probnaya_nedelya_pkt?v=11",
+      "buy": "https://ipzdas.ru/pkt_2.0"
+    },
+    {
+      "start": "2026-12-08",
+      "title": "Лекция ПКТ",
+      "time": "11:00–15:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-12-08"
+    },
+    {
+      "start": "2026-12-08",
+      "title": "Подкаст Глазами жизни",
+      "time": "13:00–14:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:21fglde89u1sb968gnva57k60c@google.com:2026-12-08"
+    },
+    {
+      "start": "2026-12-09",
+      "title": "Пробная неделя ПКТ: лекция «Как работает ваш мозг»",
+      "time": "11:00 МСК",
+      "tags": [
+        "Запуск ПКТ",
+        "Анна"
+      ],
+      "lead": "Анна Саба",
+      "details": "Бесплатная пробная неделя курса «Психолог краткосрочной терапии», регистрация за 0 ₽. После записи письмо на почту и приветствие в Telegram-боте школы. На лекции: как работает мозг и где зарождаются негативные эмоции, убеждения и чувства. Ссылку на Zoom присылаем 9 декабря в 10:45.",
+      "link": "https://doctor-saba.com/probnaya_nedelya_pkt?v=11",
+      "buy": "https://ipzdas.ru/pkt_2.0",
+      "format": "онлайн, Zoom"
+    },
+    {
+      "start": "2026-12-11",
+      "title": "Эфир с продажей ПКТ",
+      "tags": [
+        "Эфир",
+        "Продажа",
+        "Запуск ПКТ",
+        "Анна"
+      ],
+      "details": "Курс «Психолог краткосрочной терапии» за 350 000 ₽.",
+      "buy": "https://ipzdas.ru/pkt_2.0"
+    },
+    {
+      "start": "2026-12-11",
+      "title": "Эфир продающий",
+      "time": "18:00–19:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:ioam2ioms87705pemb5qkpug9s@google.com:2026-12-11"
+    },
+    {
+      "start": "2026-12-12",
+      "title": "Пробная неделя ПКТ: практика",
+      "time": "11:00 МСК",
+      "tags": [
+        "Запуск ПКТ"
+      ],
+      "details": "Бесплатная пробная неделя курса «Психолог краткосрочной терапии», регистрация за 0 ₽. Практика – терапевтическая сессия: убираем страхи, тревоги, сомнения – всё, что сдерживает на пути к результатам.",
+      "link": "https://doctor-saba.com/probnaya_nedelya_pkt?v=11",
+      "buy": "https://ipzdas.ru/pkt_2.0"
+    },
+    {
+      "start": "2026-12-12",
+      "title": "Терапия для ПКТ 3",
+      "time": "11:00–15:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:mfskq2l43ibhlmanu2c9qoavt0@google.com:2026-12-12"
+    },
+    {
+      "start": "2026-12-13",
+      "title": "Мастер группа",
+      "time": "12:00–13:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:2ijvadgg83eqad07s3u87skf5o@google.com:2026-12-13"
+    },
+    {
+      "start": "2026-12-14",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-12-14"
+    },
+    {
+      "start": "2026-12-16",
+      "title": "Практикум Анны, живой марафон",
+      "end": "2026-12-19",
+      "tags": [
+        "Практикум",
+        "Марафон",
+        "Анна"
+      ],
+      "lead": "Анна Саба",
+      "link": "https://doctorannasaba.ru/novaya-realnost-36/"
+    },
+    {
+      "start": "2026-12-16",
+      "title": "Лекция 3 поток",
+      "time": "11:00–15:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:og0adjk3ccpchlqs5mrhl5s9ms@google.com:2026-12-16"
+    },
+    {
+      "start": "2026-12-16",
+      "title": "Практикум Анна",
+      "time": "12:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:abam2iq26ogl4ajq59h5ahi3lk@google.com:2026-12-16"
+    },
+    {
+      "start": "2026-12-17",
+      "title": "Эфир в клубе",
+      "time": "18:00–19:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:m145dqvu0go6qqc5csbloq01i8@google.com:2026-12-17"
+    },
+    {
+      "start": "2026-12-20",
+      "title": "Родовая расстановка",
+      "time": "11:00 МСК",
+      "tags": [
+        "Расстановка",
+        "Офлайн",
+        "Анна"
+      ],
+      "lead": "Анна Саба",
+      "details": "Живая офлайн-встреча в Москве.",
+      "buy": "https://doctor-saba.com/rodovaya-rasstanovka"
+    },
+    {
+      "start": "2026-12-20",
+      "title": "Родовая расстановка",
+      "time": "11:00–16:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:j22i7tg14hof191trd2pde8fc8@google.com:2026-12-20"
+    },
+    {
+      "start": "2026-12-21",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-12-21"
+    },
+    {
+      "start": "2026-12-21",
+      "title": "Эфир результат Света",
+      "time": "18:00–19:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:7s46m934c8cledlhr9veurufmu@google.com:2026-12-21"
+    },
+    {
+      "start": "2026-12-22",
+      "title": "Лекция ПКТ",
+      "time": "11:00–15:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-12-22"
+    },
+    {
+      "start": "2026-12-22",
+      "title": "Практикум Михаила",
+      "time": "18:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:40c64d5ccmaa0vo46ehebmkof8@google.com:2026-12-22"
+    },
+    {
+      "start": "2026-12-23",
+      "title": "Живой марафон Михаила",
+      "end": "2026-12-25",
+      "tags": [
+        "Марафон",
+        "Михаил"
+      ],
+      "lead": "Михаил Саба",
+      "link": "https://doctorannasaba.ru/marafon-mikhail-saba/"
+    },
+    {
+      "start": "2026-12-23",
+      "title": "Лекция 3 поток",
+      "time": "11:00–13:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:cnnj0f9gf5jaufrg4ajb9gpic4@google.com:2026-12-23"
+    },
+    {
+      "start": "2026-12-26",
+      "title": "Расстановка «Мечты сбываются»",
+      "time": "18:00 МСК",
+      "tags": [
+        "Расстановка",
+        "Продажа",
+        "Анна"
+      ],
+      "lead": "Анна Саба",
+      "details": "6 900 ₽. Запись открыта до 17:00 в день встречи.",
+      "buy": "https://doctor-saba.com/mechty-2612",
+      "format": "Zoom"
+    },
+    {
+      "start": "2026-12-26",
+      "title": "Новогодняя расстановка на желания",
+      "time": "18:00–19:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:4qmo2nkd6htifgole8bqqm2gco@google.com:2026-12-26"
+    },
+    {
+      "start": "2026-12-27",
+      "title": "Мастер группа",
+      "time": "15:00–16:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:pjuuqe0as4sf9vsot6rb4ru55s@google.com:2026-12-27"
+    },
+    {
+      "start": "2026-12-28",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-12-28"
+    },
+    {
+      "start": "2026-12-28",
+      "title": "Встреча про желания на 2027 год",
+      "time": "18:00 МСК",
+      "tags": [
+        "Эфир",
+        "Продажа",
+        "Анна"
+      ],
+      "lead": "Анна Саба",
+      "details": "Участие 0 ₽. В конце магазин на диване с участием учеников.",
+      "format": "Онлайн"
+    },
+    {
+      "start": "2026-12-28",
+      "title": "Эфир",
+      "time": "18:00–19:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:8mkkr1tv0cf509dcvsgvuo2dis@google.com:2026-12-28"
+    },
+    {
+      "start": "2026-12-29",
+      "title": "Лекция ПКТ",
+      "time": "11:00–15:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:3efm0clj3136t950hpf6e9i36k@google.com:2026-12-29"
+    },
+    {
+      "start": "2027-01-01",
+      "title": "КУРС ПРАЙМ ЭРА",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:03sqctqhsfkjm1t9t0v3qblbn2@google.com:2027-01-01"
+    },
+    {
+      "start": "2027-01-04",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-01-04"
+    },
+    {
+      "start": "2027-01-05",
+      "title": "Переработка довербальной травмы для 1 и 2 потока?",
+      "time": "18:00–19:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:uq4ok00tpo6543hm4p68revip8@google.com:2027-01-05"
+    },
+    {
+      "start": "2027-01-09",
+      "title": "Тренинг Перерождение?",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:dgukp2l31uf80d3e2j1n5hk9fk@google.com:2027-01-09"
+    },
+    {
+      "start": "2027-01-11",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-01-11"
+    },
+    {
+      "start": "2027-01-12",
+      "title": "Практикум новый",
+      "time": "18:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:lj3oml4cbi626cpdlcipk72smc@google.com:2027-01-12"
+    },
+    {
+      "start": "2027-01-18",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-01-18"
+    },
+    {
+      "start": "2027-01-25",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-01-25"
+    },
+    {
+      "start": "2027-01-27",
+      "title": "Платник",
+      "time": "18:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:6obf29para36i9olmp78d6056o@google.com:2027-01-27"
+    },
+    {
+      "start": "2027-02-01",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-02-01"
+    },
+    {
+      "start": "2027-02-05",
+      "title": "ДР Ксении",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:tiuclihuet9oppmpihtgfg9fas@google.com:2027-02-05"
+    },
+    {
+      "start": "2027-02-08",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-02-08"
+    },
+    {
+      "start": "2027-02-15",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-02-15"
+    },
+    {
+      "start": "2027-02-22",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-02-22"
+    },
+    {
+      "start": "2027-03-01",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-03-01"
+    },
+    {
+      "start": "2027-03-08",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-03-08"
+    },
+    {
+      "start": "2027-03-15",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-03-15"
+    },
+    {
+      "start": "2027-03-22",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-03-22"
+    },
+    {
+      "start": "2027-03-28",
+      "title": "Отпуск А.Т.",
+      "time": "15:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:3sbl15tjdaa99os9l6f13uaap8@google.com:2027-03-28"
+    },
+    {
+      "start": "2027-03-29",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-03-29"
+    },
+    {
+      "start": "2027-04-05",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-04-05"
+    },
+    {
+      "start": "2027-04-08",
+      "title": "Точка сборки Дубай",
+      "time": "12:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:ge6n3aso4tmunm1qqmdm842mcs@google.com:2027-04-08"
+    },
+    {
+      "start": "2027-04-12",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-04-12"
+    },
+    {
+      "start": "2027-04-19",
+      "title": "Зум с командой",
+      "time": "11:30–12:30 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2027-04-19"
+    },
+    {
+      "start": "2027-06-23",
+      "title": "ДР Лена",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:qji8ofs9jkf4l55qvp9gb3c9ds@google.com:2027-06-23"
+    }
+  ]
 }
