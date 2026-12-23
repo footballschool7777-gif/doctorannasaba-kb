@@ -861,7 +861,7 @@ html.js:not(.p-end) img[data-src].ok{opacity:1}
       <div class="dm-sum">
         <div class="dm-c"><small>Курсов</small><b id="dmN">0</b></div>
         <div class="dm-c dm-old"><small>Без&nbsp;скидки</small><b id="dmOld">0&nbsp;₽</b></div>
-        <div class="dm-c dm-pay"><small>К&nbsp;оплате</small><b id="dmPay">0&nbsp;₽</b></div>
+        <div class="dm-c dm-pay"><small>Со&nbsp;скидкой</small><b id="dmPay">0&nbsp;₽</b></div>
         <div class="dm-c dm-pc"><small>Скидка</small><b id="dmPct">–</b></div>
       </div>
       <span class="cur" id="dmCur"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5v17.2l4.6-4.3 3 6.6 3-1.4-3-6.4h6.2z" fill="#fff" stroke="#0b1a14" stroke-width="1.4" stroke-linejoin="round"></path></svg></span>
@@ -1146,18 +1146,18 @@ html.js:not(.p-end) img[data-src].ok{opacity:1}
  <div class="bar-in">
   <span class="b-box" id="bBox" aria-hidden="true"><span class="bb-lid"></span><span class="bb-body"><span class="bb-gems" id="bGems"></span></span></span>
   <div class="b-mid"><button type="button" class="b-cnt" id="bCnt" aria-expanded="false">В&nbsp;корзине: <span id="bN">0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button><span class="b-step" id="bStep"></span></div>
-  <div class="b-sums"><div class="b-s"><small>Сумма</small><s id="bSum"></s></div><div class="b-p"><small>К&nbsp;оплате</small><b id="bPay"></b></div></div>
+  <div class="b-sums"><div class="b-s"><small>Сумма</small><s id="bSum"></s></div><div class="b-p"><small>Со&nbsp;скидкой</small><b id="bPay"></b></div></div>
   <p class="b-hint" id="bHint"></p>
-  <a href="#" class="btn b-go" data-pay="cart">Оформить заказ<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+  <a href="#" class="btn b-go" data-pay="cart">Оставить заявку<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
  </div>
 </div>
 
-<div class="md" id="md" role="dialog" aria-modal="true" aria-label="К оплате">
+<div class="md" id="md" role="dialog" aria-modal="true" aria-label="Заявка">
  <div class="md-box">
   <img class="md-gem" src="img/g-emerald.webp" alt="" width="226" height="290" aria-hidden="true">
   <button type="button" class="md-x" id="mdX" aria-label="Закрыть">✕</button>
   <ul class="md-order" id="mdOrder"></ul>
-  <div class="md-total"><span>К&nbsp;оплате</span><b id="mdTotal"></b></div>
+  <div class="md-total"><span>Со&nbsp;скидкой</span><b id="mdTotal"></b></div>
   <p class="md-save" id="mdSave" hidden></p>
   <p class="ins" id="mdIns" hidden></p>
   <form action="" method="post" data-todo="gc-offer" id="mdForm">
@@ -1169,7 +1169,7 @@ html.js:not(.p-end) img[data-src].ok{opacity:1}
    <label class="c"><input type="checkbox" required=""><span>Я&nbsp;<a href="https://doctor-saba.com/doctor-saba-soglasie-na-opd" target="_blank" rel="noopener">согласен</a> на&nbsp;обработку моих персональных данных в&nbsp;соответствии с&nbsp;<a href="https://doctor-saba.com/doctor-saba-politika-opd" target="_blank" rel="noopener">Политикой обработки персональных&nbsp;данных</a></span></label>
    <label class="c"><input type="checkbox" name="mailing"><span>Даю <a href="https://doctor-saba.com/doctor-saba-soglasie-na-reklamu" target="_blank" rel="noopener">согласие</a> на&nbsp;получение информационных и&nbsp;маркетинговых рассылок (можно отказаться в&nbsp;любой момент в&nbsp;личном&nbsp;кабинете)</span></label>
    <p class="md-err" id="mdErr" hidden></p>
-   <button type="submit" class="btn">Перейти к&nbsp;оплате<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+   <button type="submit" class="btn">Оставить заявку<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
   </form>
  </div>
 </div>
@@ -1420,11 +1420,11 @@ document.getElementById('mdForm').addEventListener('submit',function(e){e.preven
  var q={key:key,name:f['OrderForm[full_name]'].value,email:f['OrderForm[email]'].value,phone:f['OrderForm[phone]'].value,
   mailing:f.mailing.checked,part:false,ref:location.href};
  if(key==='cart'){q.items=cart.slice();q.auto_key=KEY}else if(key.indexOf('gift')===0)q.gift=gift;
- b.disabled=true;er.hidden=true;var bt=b.firstChild.textContent;b.firstChild.textContent='Создаём заказ…';
+ b.disabled=true;er.hidden=true;var bt=b.firstChild.textContent;b.firstChild.textContent='Отправляем заявку…';
  fetch('https://baza.serenkov.com/bf-pay/api/order',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(q)})
   .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw j;location.href='/bf-anna/v5b/spasibo/'})})
   .catch(function(j){b.disabled=false;b.firstChild.textContent=bt;er.hidden=false;
-   er.textContent=j&&j.error==='fields'?'Проверьте имя, email и\u00a0телефон':'Не\u00a0получилось создать заказ. Попробуйте ещё раз через минуту'})});
+   er.textContent=j&&j.error==='fields'?'Проверьте имя, email и\u00a0телефон':'Не\u00a0получилось отправить заявку. Попробуйте ещё раз через\u00a0минуту'})});
 if(Q.get('modal'))openPay(Q.get('modal'));
 if(Q.get('open')){document.querySelectorAll('details').forEach(function(d){d.open=true});if(cart.length)bar.classList.add('open')}
 
