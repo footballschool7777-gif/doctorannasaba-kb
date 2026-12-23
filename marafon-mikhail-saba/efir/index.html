@@ -45,12 +45,12 @@ body{font-family:Manrope,Arial,sans-serif;min-height:100vh;min-height:100svh;ove
 .in{width:58%;padding:4vh 0 4vh 6vw}
 .k{font-weight:700;font-size:clamp(15px,1.5vw,24px);line-height:1.4;text-wrap:balance}
 h1{font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(30px,min(3.7vw,6.6vh),64px);line-height:1.18;margin:.45em 0 .6em;text-wrap:balance}
-.d{font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(23px,min(2.6vw,4.8vh),44px);line-height:1.25;color:#ffbf70}
+.d{text-wrap:balance;font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(23px,min(2.6vw,4.8vh),44px);line-height:1.25;color:#ffbf70}
 .l{font-weight:700;font-size:clamp(15px,1.5vw,24px);line-height:1.4;margin-top:1.5em}
 .timer{display:flex;margin-top:.5em;font-variant-numeric:tabular-nums}
 .c{min-width:0}
 .c:not([hidden])~.c{margin-left:clamp(18px,2.6vw,48px)}
-.c b{display:block;font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(56px,min(7.6vw,14vh),136px);line-height:1.1;min-width:1.12em}
+.c b{display:block;font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(56px,min(9vw,17vh),176px);line-height:1.1;min-width:1.12em}
 .c span{display:block;font-weight:700;font-size:clamp(15px,1.5vw,24px);line-height:1.4;color:#e9ddcf}
 [hidden]{display:none!important}
 @media (max-width:820px),(orientation:portrait){
@@ -67,10 +67,10 @@ h1{font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(30px,min(
 </style></head><body>
 <main class="page"><div class="bg" role="img" aria-label="Михаил Саба"></div>
 <div class="in">
-<p class="k">Трансформационный марафон Михаила&nbsp;Саба</p>
+<p class="k">Трансформационный марафон Михаила&nbsp;Саба, 23–25&nbsp;декабря</p>
 <h1>Как формировать вокруг себя лучшую реальность, в&nbsp;которой есть изобилие, любовь и&nbsp;счастье</h1>
-<p class="d">23–25&nbsp;декабря в&nbsp;19:00 по&nbsp;МСК</p>
-<p class="l" id="l">До&nbsp;начала эфира</p>
+<p class="d" id="day">Эфир начнётся в&nbsp;19:00 по&nbsp;МСК</p>
+<p class="l" id="l">Ожидаем начала, осталось:</p>
 <div class="timer" id="t" role="timer">
 <div class="c" id="cd" hidden><b id="d">0</b><span id="dw">дней</span></div>
 <div class="c"><b id="h">00</b><span id="hw">часов</span></div>
@@ -88,9 +88,11 @@ h1{font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:clamp(30px,min(
  function tick(){
   var now=Date.now()+shift,t=null,i;
   for(i=0;i<starts.length;i++)if(now<starts[i]+LIVE){t=starts[i];break}
-  if(t===null){$('l').textContent='Марафон завершён';$('t').hidden=true;return}
+  if(t===null){$('l').textContent='Марафон завершён';$('day').hidden=true;$('t').hidden=true;return}
   var r=Math.max(0,Math.ceil((t-now)/1000));
-  $('l').textContent=r?'До\u00a0начала эфира':'Эфир начался';$('t').hidden=!r;
+  $('l').textContent=r?'Ожидаем начала, осталось:':'Начинаем!';$('t').hidden=!r;
+  var o=108e5,same=Math.floor((now+o)/864e5)===Math.floor((t+o)/864e5),N='\u00a0';
+  $('day').textContent='Эфир начнётся '+(same?'сегодня':(23+i)+N+'декабря')+' в'+N+'19:00 по'+N+'МСК';$('day').hidden=!r;
   var d=Math.floor(r/86400),h=Math.floor(r%86400/3600),m=Math.floor(r%3600/60),s=r%60;
   $('cd').hidden=!d;$('d').textContent=d;$('h').textContent=p(h);$('m').textContent=p(m);$('s').textContent=p(s);
   $('dw').textContent=w(d,['день','дня','дней']);$('hw').textContent=w(h,['час','часа','часов']);
