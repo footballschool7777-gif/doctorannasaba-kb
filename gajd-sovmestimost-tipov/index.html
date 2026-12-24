@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<script src="/utm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Совместимость типов личности</title>
+<meta name="description" content="Как найти подход к мужу или партнёру, родителям и ребёнку, чтобы вас слышали с первого раза и дома стало меньше ссор">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Совместимость типов личности">
+<meta property="og:description" content="Как найти подход к мужу или партнёру, родителям и ребёнку, чтобы вас слышали с первого раза и дома стало меньше ссор">
+<meta property="og:image" content="https://doctorannasaba.ru/gajd-sovmestimost-tipov/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6efe4">
+<link rel="preload" href="img/nu-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="img/pf-700.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:"PF";src:url(img/pf-700.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"NU";src:url(img/nu-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"NU";src:url(img/nu-800.woff) format("woff");font-weight:800;font-display:swap}
+:root{
+  --bg:#f6efe4;--card:#fffaf2;--ink:#2d241e;--mut:#584a3f;--line:#e2d3bf;
+  --acc:#a3412a;--acc2:#7a2c19;--me:#f0bf2a;--ot:#6f94c6;--med:#b88a10;--otd:#45699b;
+  --f1:16px;--f2:18px;--f3:21px;--f4:clamp(28px,7.4vw,42px);--f5:clamp(36px,9.6vw,62px);
+  --r:22px;--pad:20px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--f2)/1.55 "NU",system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(60vmax 50vmax at 110% -10%,color-mix(in srgb,var(--me) 16%,transparent),transparent 70%),
+   radial-gradient(60vmax 50vmax at -10% 110%,color-mix(in srgb,var(--ot) 16%,transparent),transparent 70%),
+   repeating-linear-gradient(0deg,rgba(110,80,50,.035) 0 1px,transparent 1px 4px),
+   repeating-linear-gradient(90deg,rgba(110,80,50,.03) 0 1px,transparent 1px 5px);
+  transition:background 1s}
+h1,h2,h3,p,li,.opt-t,.ty-d,.tag,.btn{text-wrap:balance}
+p,li{text-wrap:pretty}
+p,li,.ty-d,.lvl-w{text-wrap:balance}
+h1,h2{font-family:"PF",Georgia,serif;font-weight:700;letter-spacing:-.01em;margin:0}
+h1{font-size:var(--f5);line-height:1.04}
+h2{font-size:var(--f4);line-height:1.12;margin-bottom:22px}
+h3{font-size:var(--f3);line-height:1.25;margin:0;font-weight:800}
+p{margin:0 0 14px}
+b,strong{font-weight:800}
+.nw{white-space:nowrap}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1140px;margin:0 auto;padding:0 var(--pad)}
+a{color:inherit}
+:focus-visible{outline:3px solid #1e5157;outline-offset:3px;border-radius:10px}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 30px;border-radius:999px;border:0;
+  font:800 var(--f2)/1.2 "NU",system-ui,sans-serif;color:#fff;text-decoration:none;cursor:pointer;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--acc),#c0572f 55%,var(--acc));background-size:200% 100%;
+  box-shadow:0 10px 24px -10px rgba(122,44,25,.7),inset 0 -3px 0 rgba(0,0,0,.15);transition:transform .15s,box-shadow .15s,filter .2s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(122,44,25,.8),inset 0 -3px 0 rgba(0,0,0,.15)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{filter:grayscale(.6) opacity(.55);cursor:default;transform:none}
+.btn[disabled]::after{display:none}
+@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.btn-soft{background:var(--card);color:var(--ink);border:2px solid var(--ink);box-shadow:0 6px 16px -10px rgba(0,0,0,.4)}
+.btn-soft::after{display:none}
+.chip{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid var(--ink);background:var(--card);
+  font:800 var(--f1)/1.2 "NU",system-ui,sans-serif;color:var(--ink);cursor:pointer;gap:8px}
+.chip:hover{background:#fff}
+.chip svg{width:18px;height:18px}
+
+/* первый экран */
+.hx-in{min-height:100svh;display:flex;flex-direction:column;max-width:1140px;margin:0 auto}
+.hx-img{flex:10 1 0;min-height:150px;max-height:88vw;position:relative;overflow:hidden;
+  -webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.hx-img img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hx-txt{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding:6px var(--pad) 18px;gap:0}
+.eyebrow{font-size:var(--f1);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);margin:0 0 8px}
+.hero-yarn{width:100%;max-width:520px;height:30px;margin:10px 0 10px;overflow:visible}
+.lead{font-size:var(--f3);line-height:1.38;margin:0 0 18px;font-weight:400}
+.hx-acts .btn{width:100%}
+.author{font-size:var(--f1);color:var(--mut);margin:14px 0 0;text-align:center}
+
+/* вступление */
+.intro{padding-top:56px;padding-bottom:40px;display:grid;gap:24px}
+.intro-fig{margin:0;border-radius:var(--r);overflow:hidden;box-shadow:0 20px 40px -26px rgba(60,40,20,.5)}
+.intro-fig img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.me-line{font-weight:800;padding-left:16px;border-left:4px solid var(--acc)}
+
+/* выбор */
+.pick{padding:48px 0 56px}
+.pick h2{margin-bottom:12px}
+.dots{display:flex;gap:8px;margin:0 0 18px}
+.dots i{width:34px;height:6px;border-radius:6px;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--acc)}
+.step-top{display:flex;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.step-h{margin-bottom:12px}
+.step-top .step-h{margin:0}
+.back{min-height:44px;min-width:44px;padding:8px 16px 8px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);font:800 var(--f1)/1 "NU",sans-serif;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.back::before{content:"";width:9px;height:9px;border-left:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);margin-left:4px}
+.back:hover{border-color:var(--ink)}
+.hint{color:var(--mut);font-size:var(--f1);margin:6px 0 14px}
+.opt{font:inherit;color:inherit;text-align:left;cursor:pointer;border:2px solid var(--line);background:var(--card);border-radius:var(--r);padding:0;
+  box-shadow:0 8px 20px -16px rgba(60,40,20,.6);transition:transform .15s,border-color .15s,box-shadow .15s}
+.opt:hover{border-color:var(--ink);transform:translateY(-2px)}
+.opt.sel{border-color:var(--ink);box-shadow:0 0 0 3px var(--ink) inset,0 10px 24px -14px rgba(0,0,0,.6)}
+.opt-t{font-weight:800;font-size:var(--f3);line-height:1.2}
+.who-list{display:grid;gap:12px;position:relative}
+.who{display:grid;grid-template-columns:44% 1fr;align-items:center;overflow:hidden}
+.who img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.who .opt-t{padding:12px 16px;position:relative;padding-right:40px}
+.who .opt-t::after,.ty .ty-b::after{content:"";position:absolute;right:16px;top:50%;width:10px;height:10px;border-right:3px solid var(--acc);border-top:3px solid var(--acc);transform:translateY(-50%) rotate(45deg)}
+.ty-list{display:grid;gap:10px}
+.ty{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:12px;padding:10px 12px 10px 10px;position:relative;border-left:8px solid var(--c)}
+.ty img{width:76px;height:76px;border-radius:50%;object-fit:cover}
+.ty-b{display:flex;flex-direction:column;gap:2px;padding-right:26px;position:relative}
+.ty-b::after{right:2px!important}
+.ty-d{font-size:var(--f1);line-height:1.42;color:var(--mut)}
+.test{margin-top:18px;width:100%}
+.go-bar{position:sticky;bottom:10px;margin-top:16px;z-index:3}
+.go-bar .btn{width:100%}
+.hand{position:absolute;right:8%;top:56px;width:54px;height:68px;pointer-events:none;z-index:4;filter:drop-shadow(0 6px 8px rgba(60,40,20,.35));animation:tap 1.8s ease-in-out infinite}
+.hand svg{width:100%;height:100%;overflow:visible}
+.hand-p{fill:#fff4ea;stroke:#6b4a35;stroke-width:2.4;stroke-linejoin:round}
+.ring{fill:none;stroke:var(--acc);stroke-width:3;transform-origin:22px 10px;animation:ring 1.8s ease-out infinite}
+@keyframes tap{0%,100%{transform:translate(0,0)}45%{transform:translate(-4px,-8px)}55%{transform:translate(0,0)}}
+@keyframes ring{0%,40%{opacity:0;transform:scale(.3)}55%{opacity:1}100%{opacity:0;transform:scale(1.8)}}
+.hand.off{display:none}
+
+/* разбор */
+.res,.res-g{display:grid;gap:18px}
+.res+.res{margin-top:56px;padding-top:40px;border-top:2px dashed var(--line)}
+.child0{background:var(--card);border-radius:16px;padding:14px 16px;font-weight:800;border:2px solid var(--line);margin:0}
+.stage{background:var(--card);border-radius:var(--r);padding:16px 14px 18px;box-shadow:0 18px 40px -28px rgba(60,40,20,.6);border:1px solid var(--line)}
+.pair-n{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.pn{display:flex;align-items:center;gap:8px;min-height:48px;font:800 var(--f1)/1.2 "NU",sans-serif;background:none;border:0;padding:4px;color:var(--ink);cursor:pointer;border-radius:12px;text-align:left}
+.pn img{width:44px;height:44px;border-radius:50%;flex:none}
+.pn:hover{background:rgba(0,0,0,.04)}
+.pn.r{flex-direction:row-reverse;text-align:right}
+.stage-svg{width:100%;height:auto;aspect-ratio:640/200;display:block;margin:6px 0 4px;overflow:visible}
+.lvl{display:flex;align-items:baseline;gap:12px;justify-content:center;flex-wrap:wrap}
+.lvl-w{font:700 var(--f4)/1.1 "PF",Georgia,serif;margin:0}
+.lvl-scale{display:flex;gap:6px;align-self:center}
+.lvl-scale i{width:28px;height:8px;border-radius:8px;background:var(--line)}
+.lvl-scale i.on{background:var(--ink)}
+.blk{background:var(--card);border-radius:var(--r);padding:18px 18px 6px;border:1px solid var(--line)}
+.blk h3{margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.blk h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c,var(--me));flex:none}
+.blk.bad h3::before{background:var(--ot)}
+.blk.do{background:#2d241e;color:#fff;border:0;padding:20px 20px 10px;box-shadow:0 22px 44px -24px rgba(45,36,30,.9)}
+.blk.do h3{font-size:var(--f4);font-family:"PF",Georgia,serif;font-weight:700}
+.blk.do h3::before{display:none}
+.blk.do p{font-size:var(--f3);line-height:1.45}
+.do-svg{width:100%;height:auto;aspect-ratio:640/120;display:block;margin:0 0 6px}
+.res .talk{margin:0}
+.res-talk-h{font-size:var(--f3);margin:8px 0 -4px}
+.blk.rl ol{margin:0 0 12px;padding-left:0;list-style:none;counter-reset:n}
+.names{font-size:var(--f1);color:var(--mut);margin:0}
+.warn{display:grid;grid-template-columns:28px 1fr;gap:12px;background:#e9f0ee;border:2px solid #1e5157;border-radius:16px;padding:14px 16px;margin:0}
+.warn svg{width:28px;height:28px;color:#1e5157}
+.warn p{margin:0;font-size:var(--f1);line-height:1.5}
+.res-acts{display:flex;gap:10px;flex-wrap:wrap}
+
+/* как говорить */
+.talks{padding:56px 0 40px}
+.talk-grid{display:grid;gap:14px}
+.talk{background:var(--card);border-radius:var(--r);padding:16px 18px 6px;border:1px solid var(--line);border-top:8px solid var(--c)}
+.talk-h{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.talk-h img{width:52px;height:52px;border-radius:50%}
+.tag{display:inline-block;font-size:var(--f1);font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-right:8px}
+.talk .no .tag{color:#7a2c19}
+.talk .no{padding-left:14px;border-left:3px solid #d9c3a8}
+.talk .say .tag{display:block;margin-bottom:6px;color:var(--d)}
+.bub{display:block;background:color-mix(in srgb,var(--c) 16%,#fff);border-radius:16px 16px 16px 4px;padding:12px 14px;font-weight:800}
+
+/* правила */
+.rules{padding:40px 0 40px}
+.rule-grid{display:grid;gap:16px}
+.rule{background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.rule img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.rule-b{padding:16px 18px 4px}
+.rule h3{margin-bottom:10px}
+ol{margin:0 0 12px;padding:0;list-style:none;counter-reset:n}
+ol li{counter-increment:n;position:relative;padding-left:40px;margin-bottom:12px}
+ol li::before{content:counter(n);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font:800 var(--f1)/28px "NU",sans-serif;text-align:center}
+
+/* финал */
+.next{padding:40px 0 40px}
+.next-card{background:linear-gradient(160deg,#fff6ea,#f7e2cf);border-radius:28px;padding:28px 22px 30px;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(122,44,25,.6);text-align:center}
+.next-card .btn{width:100%;max-width:420px}
+.next-yarn{width:100%;max-width:460px;height:30px;margin:0 auto 16px;display:block;overflow:visible}
+.price{font-weight:800;font-size:var(--f3)}
+.foot{text-align:center;color:var(--mut);font-size:var(--f1);margin:26px 0 0}
+
+/* появление */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.js .rv.in{opacity:1;transform:none}
+
+@media (min-width:700px){
+  .ty-list{grid-template-columns:1fr 1fr}
+  .talk-grid{grid-template-columns:1fr 1fr}
+  .who-list{grid-template-columns:repeat(3,1fr)}
+  .who{grid-template-columns:1fr}
+  .who .opt-t{padding:16px 40px 18px 18px}
+  .rule-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:900px){
+  :root{--pad:40px}
+  .hx-in{flex-direction:row-reverse;align-items:center;min-height:100svh;padding:0 var(--pad);gap:40px}
+  .hx-img{flex:0 0 54%;max-height:none;height:min(78svh,calc(54vw * .667));align-self:center;border-radius:28px;
+    -webkit-mask:radial-gradient(120% 120% at 50% 45%,#000 60%,transparent 72%);mask:radial-gradient(120% 120% at 50% 45%,#000 60%,transparent 72%)}
+  .hx-txt{flex:1 1 0;padding:0}
+  .hx-acts .btn{width:auto;min-width:300px}
+  .author{text-align:left}
+  .intro{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px;padding-top:80px}
+  .talk-grid{grid-template-columns:repeat(4,1fr)}
+  .res-g{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start;gap:20px 40px}
+  .res-g>.stage{grid-column:1;grid-row:1 / span 20;position:sticky;top:20px}
+  .res-g>*:not(.stage){grid-column:2}
+  .go-bar{max-width:420px;margin-left:auto;margin-right:auto}
+  .test{width:auto}
+  .next-card{padding:48px 60px}
+  .pick,.talks{padding-top:80px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
+.intro,.who-list,.ty-list,.talk-grid,.rule-grid,.res,.res-g{grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){.ty-list,.talk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.who-list,.rule-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.who{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:900px){.intro{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.talk-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.res-g{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+.who{grid-template-columns:44% minmax(0,1fr)}
+@media (min-width:700px){.who{grid-template-columns:minmax(0,1fr)}}
+.ty{grid-template-columns:76px minmax(0,1fr)}
+.hero-yarn,.next-yarn,.stage-svg,.do-svg{overflow:hidden}
+:root{--f5:clamp(30px,9.6vw,62px)}
+.pn{min-width:0;flex:1 1 0}
+.pn span{min-width:0}
+.ty .opt-t{font-size:var(--f2)}
+@media (max-width:374px){.ty{grid-template-columns:56px minmax(0,1fr);gap:10px}.ty img{width:56px;height:56px}.ty-b{padding-right:18px}}
+@media (max-width:374px){.ty-b{padding-right:0}.ty-b::after{display:none}.ty{padding-right:8px}.blk.do{padding:18px 14px 8px}.blk.do p{font-size:var(--f2)}.blk{padding-left:14px;padding-right:14px}}
+.pair-n{flex-direction:column;gap:2px}
+.pn{flex:0 1 auto}
+.pn.r{align-self:flex-end}
+.hand{right:auto;left:24%;top:44px}
+.ty-list .hand{left:40px;top:40px}
+.talk-h h3{min-width:0}
+.rule-grid{align-items:start}
+@media (min-width:900px) and (max-width:1199px){.talk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:700px){.hand{left:22%;top:60px}}
+.talk .say .tag{color:var(--ink)}
+.blk h3{display:block}
+.blk h3::before{display:inline-block;margin-right:10px;vertical-align:.08em}
+@media (min-width:900px){.talk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="wool" x="-5%" y="-30%" width="110%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <linearGradient id="multi" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ee8466"/><stop offset=".33" stop-color="#f0bf2a"/><stop offset=".66" stop-color="#6f94c6"/><stop offset="1" stop-color="#b48bc9"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<main>
+<section class="hx" id="top">
+  <div class="hx-in">
+    <div class="hx-img">
+      <picture>
+        <source media="(min-width: 900px)" srcset="img/hero-1200.webp">
+        <img src="img/hero-800.webp" width="1200" height="800" alt="" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <div class="hx-txt">
+      <p class="eyebrow">Гайд</p>
+      <h1>Совместимость типов личности</h1>
+      <svg class="yarn hero-yarn" viewBox="0 0 640 60" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <p class="lead">Как найти подход к мужу или партнёру, родителям и ребёнку, чтобы вас слышали с первого раза и дома стало меньше ссор</p>
+      <div class="hx-acts"><a class="btn" href="#vybor">Выбрать типы</a></div>
+      <p class="author">Анна Саба, <span class="nw">врач-психотерапевт</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="intro wrap" id="intro">
+  <div class="intro-txt rv">
+    <h2>Почему вас не слышат</h2>
+    <p>Вы просите мужа помочь, а он молчит. Говорите маме, что справитесь сами, а она обижается. Зовёте ребёнка ужинать в пятый раз, а он не выходит из комнаты.</p>
+    <p>Часто причина в характере. Одному нужны прямые слова, другому – время подумать, третьему – похвала. Когда вы знаете тип человека, вы понимаете, какими словами с ним говорить.</p>
+    <p class="me-line">Я <span class="nw">врач-психотерапевт</span> и делю характеры на 8 типов. Выберите свой тип и тип близкого, и вы увидите, что у вас хорошо, <span class="nw">из-за</span> чего вы ссоритесь и что делать.</p>
+  </div>
+  <figure class="intro-fig rv"><img src="img/knot.webp" width="1000" height="563" alt="" loading="lazy" decoding="async"></figure>
+</section>
+
+<section class="pick" id="vybor">
+  <div class="wrap">
+    <h2 class="rv">Кто вы и кто ваш близкий</h2>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div class="step" id="s1" data-step="1">
+      <h3 class="step-h">С кем хотите меньше ссориться?</h3>
+      <div class="who-list">
+      <button class="opt who" type="button" data-who="partner">
+        <img src="img/partner.webp" width="720" height="480" alt="Муж или партнёр" loading="lazy" decoding="async">
+        <span class="opt-t">Муж или партнёр</span>
+      </button>
+      <button class="opt who" type="button" data-who="parent">
+        <img src="img/parent.webp" width="720" height="480" alt="Мама или папа" loading="lazy" decoding="async">
+        <span class="opt-t">Мама или папа</span>
+      </button>
+      <button class="opt who" type="button" data-who="child">
+        <img src="img/child.webp" width="720" height="480" alt="Ребёнок" loading="lazy" decoding="async">
+        <span class="opt-t">Ребёнок</span>
+      </button>
+        <span class="hand" aria-hidden="true"><svg viewBox="0 0 64 80"><circle class="ring" cx="22" cy="10" r="10"/><path class="hand-p" d="M18 12c0-4 7-4 7 0v24c1-3 7-3 7 1v3c1-3 7-3 7 1v3c1-3 7-3 7 1v12c0 9-6 17-16 17h-4c-7 0-11-4-14-9l-8-13c-2-4 3-7 6-4l8 8z"/></svg></span>
+      </div>
+    </div>
+
+    <div class="step" id="s2" data-step="2" hidden>
+      <div class="step-top"><button class="back" type="button" data-back>Назад</button><h3 class="step-h">Ваш тип</h3></div>
+      <p class="hint">Не знаете тип? Прочитайте описания и выберите то, которое подходит больше других.</p>
+      <div class="ty-list">
+        <button class="opt ty" type="button" data-me="C" style="--c:#f0bf2a">
+          <img src="img/ball-C.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="ty-b"><span class="opt-t">Солнышко</span><span class="ty-d">Любит людей, шутки и вкусную еду. То сил много, то хочется только спать.</span></span>
+        </button>
+        <button class="opt ty" type="button" data-me="E" style="--c:#a81f2a">
+          <img src="img/ball-E.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="ty-b"><span class="opt-t">Воительница</span><span class="ty-d">Говорит прямо, быстро решает, любит командовать. Может вспылить.</span></span>
+        </button>
+        <button class="opt ty" type="button" data-me="P" style="--c:#6f94c6">
+          <img src="img/ball-P.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="ty-b"><span class="opt-t">Чуткая душа</span><span class="ty-d">Много переживает, долго думает, боится ошибиться и обидеть.</span></span>
+        </button>
+        <button class="opt ty" type="button" data-me="A" style="--c:#e2899a">
+          <img src="img/ball-A.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="ty-b"><span class="opt-t">Чувствительная</span><span class="ty-d">С чужими стесняется, дома вспыхивает <span class="nw">из-за</span> мелочи и быстро остывает.</span></span>
+        </button>
+        <button class="opt ty" type="button" data-me="N" style="--c:#8aa679">
+          <img src="img/ball-N.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="ty-b"><span class="opt-t">Хранительница порядка</span><span class="ty-d">Любит порядок, план и точность. Нервничает, когда всё меняется.</span></span>
+        </button>
+        <button class="opt ty" type="button" data-me="S" style="--c:#1e5157">
+          <img src="img/ball-S.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="ty-b"><span class="opt-t">Философ</span><span class="ty-d">Любит тишину и свои занятия. Говорит мало, много думает.</span></span>
+        </button>
+        <button class="opt ty" type="button" data-me="I" style="--c:#1b8a4d">
+          <img src="img/ball-I.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="ty-b"><span class="opt-t">Звезда</span><span class="ty-d">Любит быть на виду и слышать похвалу. Обижается, если внимания не хватает.</span></span>
+        </button>
+        <button class="opt ty" type="button" data-me="M" style="--c:#ee8466">
+          <img src="img/ball-M.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="ty-b"><span class="opt-t">Многогранная</span><span class="ty-d">Каждый день <span class="nw">по-разному</span>: вчера тянуло в гости, сегодня нужна тишина.</span></span>
+        </button>
+      </div>
+      <a class="btn btn-soft test" href="https://doctorannasaba.ru/gajd-tipy-lichnosti/">Узнать свой тип за 12 вопросов</a>
+    </div>
+
+    <div class="step" id="s3" data-step="3" hidden>
+      <div class="step-top"><button class="back" type="button" data-back>Назад</button><h3 class="step-h">Тип близкого</h3></div>
+      <div class="ty-list">
+        <button class="opt ty" type="button" data-other="C" style="--c:#f0bf2a">
+          <img src="img/ball-C.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="ty-b"><span class="opt-t">Солнышко</span><span class="ty-d">Любит людей, шутки и вкусную еду. То сил много, то хочется только спать.</span></span>
+        </button>
+        <button class="opt ty" type="button" data-other="E" style="--c:#a81f2a">
+          <img src="img/ball-E.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="ty-b"><span class="opt-t">Воин</span><span class="ty-d">Говорит прямо, быстро решает, любит командовать. Может вспылить.</span></span>
+        </button>
+        <button class="opt ty" type="button" data-other="P" style="--c:#6f94c6">
+          <img src="img/ball-P.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="ty-b"><span class="opt-t">Чуткая душа</span><span class="ty-d">Много переживает, долго думает, боится ошибиться и обидеть.</span></span>
+        </button>
+        <button class="opt ty" type="button" data-other="A" style="--c:#e2899a">
+          <img src="img/ball-A.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="ty-b"><span class="opt-t">Чувствительный</span><span class="ty-d">С чужими стесняется, дома вспыхивает <span class="nw">из-за</span> мелочи и быстро остывает.</span></span>
+        </button>
+        <button class="opt ty" type="button" data-other="N" style="--c:#8aa679">
+          <img src="img/ball-N.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="ty-b"><span class="opt-t">Хранитель порядка</span><span class="ty-d">Любит порядок, план и точность. Нервничает, когда всё меняется.</span></span>
+        </button>
+        <button class="opt ty" type="button" data-other="S" style="--c:#1e5157">
+          <img src="img/ball-S.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="ty-b"><span class="opt-t">Философ</span><span class="ty-d">Любит тишину и свои занятия. Говорит мало, много думает.</span></span>
+        </button>
+        <button class="opt ty" type="button" data-other="I" style="--c:#1b8a4d">
+          <img src="img/ball-I.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="ty-b"><span class="opt-t">Звезда</span><span class="ty-d">Любит быть на виду и слышать похвалу. Обижается, если внимания не хватает.</span></span>
+        </button>
+        <button class="opt ty" type="button" data-other="M" style="--c:#ee8466">
+          <img src="img/ball-M.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <span class="ty-b"><span class="opt-t">Многогранный</span><span class="ty-d">Каждый день <span class="nw">по-разному</span>: вчера тянуло в гости, сегодня нужна тишина.</span></span>
+        </button>
+      </div>
+      <div class="go-bar"><button class="btn" type="button" id="go" disabled>Показать разбор</button></div>
+    </div>
+
+    <div class="res-wrap" id="res" hidden></div>
+  </div>
+</section>
+
+<section class="talks" id="talk">
+  <div class="wrap">
+    <h2 class="rv">Как говорить, чтобы вас услышали</h2>
+    <div class="talk-grid">
+      <article class="talk rv" style="--c:#f0bf2a;--d:#b88a10">
+        <div class="talk-h"><img src="img/ball-C.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Солнышко</h3></div>
+        <p>С «Солнышком» говорите тепло и <span class="nw">по-доброму</span> шутите. Важный разговор начинайте, когда у него есть силы.</p>
+        <p class="no"><span class="tag">Не надо</span>Не требуйте веселья, когда сил нет.</p>
+        <p class="say"><span class="tag">Скажите так</span><span class="bub">«Вижу, сегодня тебе нужен отдых. Поговорим завтра после завтрака».</span></p>
+      </article>
+      <article class="talk rv" style="--c:#a81f2a;--d:#6d1219">
+        <div class="talk-h"><img src="img/ball-E.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Воин</h3></div>
+        <p>С «Воином» говорите коротко и прямо: что случилось и что вам нужно.</p>
+        <p class="no"><span class="tag">Не надо</span>Не спорьте, пока он кипит. Подождите, пока остынет.</p>
+        <p class="say"><span class="tag">Скажите так</span><span class="bub">«Мне нужна твоя помощь. Разбери, пожалуйста, этот шкаф до субботы».</span></p>
+      </article>
+      <article class="talk rv" style="--c:#6f94c6;--d:#45699b">
+        <div class="talk-h"><img src="img/ball-P.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Чуткая душа</h3></div>
+        <p>С «Чуткой душой» говорите мягко и давайте время подумать.</p>
+        <p class="no"><span class="tag">Не надо</span>Не торопите и не говорите «не выдумывай».</p>
+        <p class="say"><span class="tag">Скажите так</span><span class="bub">«Мне важно, что ты думаешь. Можно ответить не сразу».</span></p>
+      </article>
+      <article class="talk rv" style="--c:#e2899a;--d:#b65a6c">
+        <div class="talk-h"><img src="img/ball-A.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Чувствительный</h3></div>
+        <p>С «Чувствительным» сначала обнимите его или возьмите за руку, потом говорите.</p>
+        <p class="no"><span class="tag">Не надо</span>Не отвечайте криком. Если он кричит, выйдите в другую комнату.</p>
+        <p class="say"><span class="tag">Скажите так</span><span class="bub">«Вижу, что сил нет. Отдохни, а потом вместе поужинаем».</span></p>
+      </article>
+      <article class="talk rv" style="--c:#8aa679;--d:#5f7a50">
+        <div class="talk-h"><img src="img/ball-N.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Хранитель порядка</h3></div>
+        <p>С «Хранителем порядка» говорите по пунктам и предупреждайте заранее.</p>
+        <p class="no"><span class="tag">Не надо</span>Не меняйте план в последний момент.</p>
+        <p class="say"><span class="tag">Скажите так</span><span class="bub">«В субботу в 12:00 едем в магазин, вернёмся к 18:00. Тебе так удобно?»</span></p>
+      </article>
+      <article class="talk rv" style="--c:#1e5157;--d:#0f3135">
+        <div class="talk-h"><img src="img/ball-S.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Философ</h3></div>
+        <p>С «Философом» говорите спокойно и по делу. Скажите словами, что вы чувствуете: сам он может не заметить.</p>
+        <p class="no"><span class="tag">Не надо</span>Не ждите, что он догадается, и не мешайте, когда он хочет побыть один.</p>
+        <p class="say"><span class="tag">Скажите так</span><span class="bub">«Я по тебе соскучилась. Посиди со мной 10 минут».</span></p>
+      </article>
+      <article class="talk rv" style="--c:#1b8a4d;--d:#0f5c32">
+        <div class="talk-h"><img src="img/ball-I.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Звезда</h3></div>
+        <p>Со «Звездой» начните с похвалы за то, что у него действительно получилось.</p>
+        <p class="no"><span class="tag">Не надо</span>Не критикуйте при людях.</p>
+        <p class="say"><span class="tag">Скажите так</span><span class="bub">«Твой вчерашний рассказ всех рассмешил. Помоги мне, пожалуйста, с посудой».</span></p>
+      </article>
+      <article class="talk rv" style="--c:#ee8466;--d:#6f86c9">
+        <div class="talk-h"><img src="img/ball-M.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Многогранный</h3></div>
+        <p>«Многогранного» спросите, чего он хочет сегодня.</p>
+        <p class="no"><span class="tag">Не надо</span>Не говорите «а вчера было <span class="nw">по-другому</span>».</p>
+        <p class="say"><span class="tag">Скажите так</span><span class="bub">«Тебе сегодня хочется в гости или побыть дома?»</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="rules" id="rules">
+  <div class="wrap">
+    <h2 class="rv">Что ещё важно знать</h2>
+    <div class="rule-grid">
+      <article class="rule rv">
+        <img src="img/partner.webp" width="720" height="480" alt="Муж или партнёр" loading="lazy" decoding="async">
+        <div class="rule-b"><h3>Муж или партнёр</h3><ol><li>Переделать характер другого человека нельзя. Но можно <span class="nw">по-другому</span> говорить, и тогда ответ тоже меняется.</li><li>Самое трудное обсуждайте, когда оба сыты и выспались. Говорите об одном деле за раз.</li></ol></div>
+      </article>
+      <article class="rule rv">
+        <img src="img/parent.webp" width="720" height="480" alt="Мама или папа" loading="lazy" decoding="async">
+        <div class="rule-b"><h3>Мама или папа</h3><ol><li>Вы взрослая и решаете сами. Мама и папа могут обидеться или не согласиться, это их право. Это не значит, что вы их не любите.</li><li>Говорите спокойно и коротко: «Мам, я тебя люблю. Это я решу сама». Если мама или папа обиделись, не оправдывайтесь и позвоните завтра как обычно.</li></ol></div>
+      </article>
+      <article class="rule rv">
+        <img src="img/child.webp" width="720" height="480" alt="Ребёнок" loading="lazy" decoding="async">
+        <div class="rule-b"><h3>Ребёнок</h3><ol><li>Советы из разбора делайте вы. Ребёнок учится, глядя на вас.</li><li>Злиться на ребёнка можно, а обижаться не стоит. Вы взрослая и любите его <span class="nw">по-прежнему</span>, что бы он ни сделал.</li><li>Объясняйте, что вы чувствуете: «Я злюсь, когда ты уходишь и не предупреждаешь». И называйте его чувства: «Тебе грустно, потому что мы уходим».</li><li>Введите не больше 3 строгих запретов. Соблюдают их все в доме: и дети, и взрослые. Например: никого не бить, за столом без телефонов.</li><li>Наказания не помогают. Маленький ребёнок пугается и не понимает, за что. Подросток отдаляется. Помогают разговор и правила, которые вы сами соблюдаете.</li></ol></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="next" id="next">
+  <div class="wrap">
+    <div class="next-card rv">
+      <svg class="yarn next-yarn" viewBox="0 0 640 60" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <h2>Хотите перемен в доходе, отношениях и здоровье?</h2>
+      <p>Приходите на мой <span class="nw">онлайн-марафон</span> «Выдающийся результат за 3 дня». За 3 дня вы поймёте, как быстро и просто получать желаемое в любой сфере: рост дохода, счастливые отношения, здоровье и энергия, предназначение.</p>
+      <p class="price">Обычная цена 4 990 ₽. По промокоду РЕЗУЛЬТАТ участие 0 ₽.</p>
+      <a class="btn" href="https://doctor-saba.com/rezult_marafon">Записаться на марафон</a>
+    </div>
+    <p class="foot">Этот гайд рассказывает о характере и не ставит диагнозов.</p>
+  </div>
+</section>
+</main>
+<script>
+const D={"types": {"C": {"name": "Солнышко", "fem": "Солнышко", "desc": "Любит людей, шутки и вкусную еду. То сил много, то хочется только спать.", "col": "#f0bf2a", "dark": "#b88a10", "talk": ["С «Солнышком» говорите тепло и по-доброму шутите. Важный разговор начинайте, когда у него есть силы.", "Не требуйте веселья, когда сил нет.", "«Вижу, сегодня тебе нужен отдых. Поговорим завтра после завтрака»."]}, "E": {"name": "Воин", "fem": "Воительница", "desc": "Говорит прямо, быстро решает, любит командовать. Может вспылить.", "col": "#a81f2a", "dark": "#6d1219", "talk": ["С «Воином» говорите коротко и прямо: что случилось и что вам нужно.", "Не спорьте, пока он кипит. Подождите, пока остынет.", "«Мне нужна твоя помощь. Разбери, пожалуйста, этот шкаф до субботы»."]}, "P": {"name": "Чуткая душа", "fem": "Чуткая душа", "desc": "Много переживает, долго думает, боится ошибиться и обидеть.", "col": "#6f94c6", "dark": "#45699b", "talk": ["С «Чуткой душой» говорите мягко и давайте время подумать.", "Не торопите и не говорите «не выдумывай».", "«Мне важно, что ты думаешь. Можно ответить не сразу»."]}, "A": {"name": "Чувствительный", "fem": "Чувствительная", "desc": "С чужими стесняется, дома вспыхивает из-за мелочи и быстро остывает.", "col": "#e2899a", "dark": "#b65a6c", "talk": ["С «Чувствительным» сначала обнимите его или возьмите за руку, потом говорите.", "Не отвечайте криком. Если он кричит, выйдите в другую комнату.", "«Вижу, что сил нет. Отдохни, а потом вместе поужинаем»."]}, "N": {"name": "Хранитель порядка", "fem": "Хранительница порядка", "desc": "Любит порядок, план и точность. Нервничает, когда всё меняется.", "col": "#8aa679", "dark": "#5f7a50", "talk": ["С «Хранителем порядка» говорите по пунктам и предупреждайте заранее.", "Не меняйте план в последний момент.", "«В субботу в 12:00 едем в магазин, вернёмся к 18:00. Тебе так удобно?»"]}, "S": {"name": "Философ", "fem": "Философ", "desc": "Любит тишину и свои занятия. Говорит мало, много думает.", "col": "#1e5157", "dark": "#0f3135", "talk": ["С «Философом» говорите спокойно и по делу. Скажите словами, что вы чувствуете: сам он может не заметить.", "Не ждите, что он догадается, и не мешайте, когда он хочет побыть один.", "«Я по тебе соскучилась. Посиди со мной 10 минут»."]}, "I": {"name": "Звезда", "fem": "Звезда", "desc": "Любит быть на виду и слышать похвалу. Обижается, если внимания не хватает.", "col": "#1b8a4d", "dark": "#0f5c32", "talk": ["Со «Звездой» начните с похвалы за то, что у него действительно получилось.", "Не критикуйте при людях.", "«Твой вчерашний рассказ всех рассмешил. Помоги мне, пожалуйста, с посудой»."]}, "M": {"name": "Многогранный", "fem": "Многогранная", "desc": "Каждый день по-разному: вчера тянуло в гости, сегодня нужна тишина.", "col": "#ee8466", "dark": "#6f86c9", "talk": ["«Многогранного» спросите, чего он хочет сегодня.", "Не говорите «а вчера было по-другому».", "«Тебе сегодня хочется в гости или побыть дома?»"]}}, "pairs": {"CC": ["По-разному", "Вам весело и тепло вместе, вы быстро замечаете настроение друг друга.", "Когда силы кончаются у обоих сразу, поддержать некому.", "Заранее решите, кто вам поможет, когда сил нет у обоих. И оставьте только самые нужные дела."], "CE": ["Легко", "«Воин» заботится и решает, «Солнышко» принимает его таким, какой он есть. Скучно вам не бывает.", "«Воин» вспыхивает. Если у «Солнышка» в этот день нет сил, получается громкая ссора.", "Когда оба остынете, спокойно скажите, что вас задело. Тот, кто кричал, пусть извинится."], "CP": ["Легко", "Рядом с «Солнышком» «Чуткая душа» меньше тревожится, а в ответ заботится и остаётся верной.", "«Солнышко» устаёт и хочет тишины, а «Чуткая душа» думает, что это из-за неё.", "Пусть «Солнышко» прямо скажет: «Мне нужно отдохнуть. Ты тут ни при чём»."], "CA": ["Легко", "«Солнышко» даёт спокойствие, «Чувствительный» даёт заботу и преданность.", "«Чувствительный» вечером срывается из-за мелочи.", "Пусть «Солнышко» не кричит в ответ и выйдет в другую комнату. А «Чувствительный», когда остынет, пусть попросит прощения."], "CN": ["Легко", "«Солнышко» успокаивает, «Хранитель порядка» следит, чтобы всё было сделано.", "«Солнышко» бросает вещи где попало, «Хранитель порядка» раздражается.", "Договоритесь, где порядок обязателен, а где можно жить как хочется."], "CS": ["Легко", "«Философ» надёжный и не давит. «Солнышко» знакомит его с людьми и поддерживает.", "«Солнышко» хочет разговоров, а «Философ» уходит в свои мысли.", "Пусть «Солнышко» наговорится и с друзьями. А «Философ» каждый день хотя бы 15 минут побудет рядом."], "CI": ["По-разному", "Вам интересно вместе: оба любите людей и праздники.", "«Звезде» всё время нужно внимание, и «Солнышко» от этого устаёт.", "Пусть у «Звезды» будет дело, где её хвалят другие. А в дни без сил дайте «Солнышку» отдохнуть."], "CM": ["Легко", "«Солнышко» даёт спокойствие, «Многогранный» придумывает новое.", "Настроение и планы меняются у обоих, и договориться заранее трудно.", "Утром спрашивайте друг друга: чего хочется сегодня?"], "EE": ["Непросто", "Вы сильные люди и вдвоём справитесь с трудным делом.", "Каждый хочет командовать, и спор идёт до последнего слова.", "Заранее решите, за кем в каком деле последнее слово. Ребёнку дайте выбирать в простом: что надеть, во что играть."], "EP": ["По-разному", "«Воин» даёт силу и защиту, «Чуткая душа» – заботу и поддержку.", "«Воин» говорит резко, а «Чуткая душа» обижается и долго об этом думает.", "Пусть «Воин» говорит тише и извиняется за резкие слова. А «Чуткая душа» пусть скажет: «Мне обидно, когда на меня кричат»."], "EA": ["По-разному", "Рядом с «Воином» «Чувствительный» чувствует защиту.", "Голос повышают оба. «Воин» кричит громче, и «Чувствительный» начинает его бояться.", "Пусть «Воин» первым перестанет кричать и 10 минут помолчит. Если от этого крика вам страшно, тип ни при чём: просите помощи."], "EN": ["По-разному", "Вы держите слово, на вас можно положиться.", "Каждый стоит на своём и не хочет уступать.", "Запишите общие правила дома и в споре говорите только о деле."], "ES": ["Легко", "«Философ» спокоен и не спорит из-за мелочей, а «Воин» берётся за трудные дела.", "«Воин» решает за двоих, не спросив, или спорит с тем, что для «Философа» очень важно.", "Пусть «Воин» спрашивает: «Что ты об этом думаешь?» И уважает ответ."], "EI": ["По-разному", "Вместе вам шумно и весело.", "Ссоры громкие, и остановиться трудно.", "Договоритесь о слове, после которого вы 10 минут молчите."], "EM": ["Непросто", "«Воин» твёрдо стоит на своём, «Многогранный» видит то, чего другие не замечают.", "«Воин» не понимает, почему вчера хотелось одного, а сегодня другого, и решает за двоих.", "Пусть «Воин» спрашивает и не приказывает. А «Многогранный» пусть сразу говорит, что планы поменялись."], "PP": ["Непросто", "Вы тонко чувствуете друг друга и стараетесь не ранить словами.", "Один начал тревожиться, второй подхватил, и успокоить некому.", "Когда один боится, другой не добавляет своих страхов. Спросите: «Что сделаем первым?» И сделайте это."], "PA": ["Непросто", "Вы умеете любить и понимаете чужую обиду.", "Один вспыхнул, второй расстроился на весь вечер.", "Когда успокоитесь, пусть тот, кто вспылил, обнимет и скажет: «Прости. Я тебя люблю»."], "PN": ["Легко", "«Хранитель порядка» составляет план, и «Чуткой душе» становится спокойнее.", "Когда «Чуткая душа» плачет или долго переживает вслух, «Хранитель порядка» теряется.", "Пусть «Чуткая душа» сразу скажет, что ей нужно: совет или чтобы с ней побыли."], "PS": ["Непросто", "«Философ» умеет спокойно думать, когда «Чуткая душа» волнуется.", "«Чуткой душе» нужны тёплые слова, а «Философ» считает её волнение пустяком.", "Пусть «Философ» просто скажет: «Я вижу, что тебе тяжело, я рядом». А «Чуткая душа» пусть прямо просит о поддержке."], "PI": ["Непросто", "«Звезда» приносит праздник, «Чуткая душа» умеет искренне восхищаться.", "Внимание почти всегда достаётся «Звезде», а «Чуткой душе» не хватает поддержки.", "Пусть «Чуткая душа» скажет: «Послушай меня сегодня, мне это очень нужно». Хорошо, когда есть ещё кто-то, кто её выслушает."], "PM": ["По-разному", "Вы тонко чувствуете людей, вам есть о чём поговорить.", "«Многогранный» меняется, и «Чуткая душа» не знает, чего ждать.", "Договоритесь о том, что не меняется никогда. Например, по воскресеньям вы пьёте чай вдвоём."], "AA": ["Непросто", "Вы любите всем сердцем и умеете быть нежными.", "Вы быстро устаёте и срываетесь друг на друга.", "Кто устал, тому дайте полчаса спокойно посидеть. Важное обсуждайте, когда оба отдохнули."], "AN": ["Легко", "У «Хранителя порядка» всё понятно и по плану, «Чувствительному» рядом с ним спокойно.", "Вспышки «Чувствительного» пугают «Хранителя порядка».", "Когда «Чувствительный» закипает, пусть уйдёт в другую комнату, умоется и вернётся."], "AS": ["Непросто", "«Философ» спокоен и на крик криком не отвечает.", "«Чувствительный» ждёт объятий и тепла, а «Философ» кажется холодным.", "Пусть «Чувствительный» попросит: «Обними меня». А «Философ» пусть обнимет, даже если непонятно, что случилось."], "AI": ["Непросто", "Со «Звездой» ярко и весело, а «Чувствительный» умеет искренне любить.", "«Чувствительному» нужна опора, а «Звезда» сама ждёт внимания.", "Выделите каждому свой вечер: сегодня слушаем одного, завтра другого."], "AM": ["По-разному", "Вам интересно вместе, вы замечаете то, что другие пропускают.", "«Чувствительному» нужен надёжный и понятный человек, а «Многогранный» часто меняется.", "Пусть «Многогранный» предупреждает о переменах. А «Чувствительный» пусть прямо спрашивает, что случилось."], "NN": ["Легко", "Вам спокойно вместе: всё на местах и вовремя.", "Порядок у каждого свой, и вы спорите, чей правильный.", "Поделите дом и дела: где чей порядок. И не переделывайте друг за другом."], "NS": ["Легко", "Вы не любите шум и уважаете дела друг друга.", "Если взгляды на важное разные, ни один не уступает.", "Найдите общее дело или цель. О том, в чём не сходитесь, договоритесь не спорить."], "NI": ["Непросто", "«Звезда» приносит в дом праздник, «Хранитель порядка» следит, чтобы всё получилось.", "«Звезда» зовёт гостей без предупреждения, «Хранитель порядка» тревожится.", "О гостях и поездках предупреждайте за несколько дней. И пусть будут дни без гостей и поездок."], "NM": ["По-разному", "«Хранитель порядка» даёт опору, «Многогранный» – свежие идеи.", "Планы у «Многогранного» меняются, а «Хранителю порядка» от этого тревожно.", "Запишите 2–3 твёрдых правила. Всё остальное можно менять, если предупредить."], "SS": ["По-разному", "У вас общие интересы, и вы не мешаете друг другу.", "Каждый ушёл в своё, и вы неделями почти не разговариваете.", "Назначьте время для двоих, хотя бы один вечер в неделю. И чаще встречайтесь с людьми."], "SI": ["По-разному", "«Философ» занят своим делом, «Звезда» умеет красиво о нём рассказать.", "«Звезда» ждёт внимания, а «Философ» этого не замечает.", "Пусть «Звезда» прямо попросит: «Похвали меня». А «Философ» пусть хвалит вслух хотя бы раз в день."], "SM": ["По-разному", "Вам часто интересно друг с другом.", "«Философ» живёт одной идеей, а «Многогранный» увлекается то одним, то другим.", "Делайте вместе то, что интересно обоим, и не заставляйте друг друга любить всё остальное."], "II": ["Непросто", "Вы яркие люди и умеете устроить праздник.", "Каждый хочет быть в центре, и вы соревнуетесь за внимание.", "Пусть у каждого будет своё дело и свои друзья. И чаще хвалите друг друга вслух."], "IM": ["По-разному", "Вы любите придумывать новое, вам не скучно.", "«Звезда» обижается, когда хвалят не её.", "Делайте что-то вместе: праздник, танцы, ремонт. И радуйтесь успеху друг друга вслух."], "MM": ["По-разному", "Вы знаете, как это, когда настроение каждый день другое.", "Сегодня вам хорошо вместе, завтра вы хотите разного.", "Не требуйте, чтобы завтра было как вчера. Раз в неделю договаривайтесь, что важно обоим."]}, "levels": ["Легко", "По-разному", "Непросто"], "labels": ["Что у вас хорошо", "Из-за чего ссоритесь", "Что делать"], "order": "CEPANSIM", "rules": {"partner": ["Переделать характер другого человека нельзя. Но можно по-другому говорить, и тогда ответ тоже меняется.", "Самое трудное обсуждайте, когда оба сыты и выспались. Говорите об одном деле за раз."], "parent": ["Вы взрослая и решаете сами. Мама и папа могут обидеться или не согласиться, это их право. Это не значит, что вы их не любите.", "Говорите спокойно и коротко: «Мам, я тебя люблю. Это я решу сама». Если мама или папа обиделись, не оправдывайтесь и позвоните завтра как обычно."], "child": ["Злиться на ребёнка можно, а обижаться не стоит. Вы взрослая и любите его по-прежнему, что бы он ни сделал.", "Объясняйте, что вы чувствуете: «Я злюсь, когда ты уходишь и не предупреждаешь». И называйте его чувства: «Тебе грустно, потому что мы уходим».", "Введите не больше 3 строгих запретов. Соблюдают их все в доме: и дети, и взрослые. Например: никого не бить, за столом без телефонов.", "Наказания не помогают. Маленький ребёнок пугается и не понимает, за что. Подросток отдаляется. Помогают разговор и правила, которые вы сами соблюдаете."]}, "h3": {"partner": "Муж или партнёр", "parent": "Мама или папа", "child": "Ребёнок"}, "who": {"partner": "Муж или партнёр", "parent": "Мама или папа", "child": "Ребёнок"}, "child0": "Советы из разбора делайте вы. Ребёнок учится, глядя на вас.", "warn": "Если дома бьют вас или ребёнка, унижают, запугивают или кричат так, что вам страшно, тип личности ни при чём. Не ищите подход к такому человеку. Просите помощи у тех, кому доверяете, и у специалистов. Если вам опасно прямо сейчас, звоните 112.", "names": "В разборах названия общие для всех: «Воин» – это и «Воительница», «Чувствительный» – и «Чувствительная», «Хранитель порядка» – и «Хранительница», «Многогранный» – и «Многогранная».", "talkH": "Как говорить, чтобы вас услышали"};
+(function(){
+'use strict';
+var doc=document.documentElement;doc.classList.add('js');
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var T=D.types,O=D.order,NS='http://www.w3.org/2000/svg';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/([А-Яа-яЁё]+-[А-Яа-яЁё]+)/g,'<span class="nw">$1</span>')}
+function key(a,b){return O.indexOf(a)<=O.indexOf(b)?a+b:b+a}
+function kind(level){var i=D.levels.indexOf(level);return i===0?'easy':i===1?'loops':'knot'}
+function ss(a,b,t){t=Math.min(1,Math.max(0,(t-a)/(b-a)));return t*t*(3-2*t)}
+
+/* ---------- нити ---------- */
+function threadPts(g,kd,k){
+  var N=260,A=[],B=[];
+  for(var i=0;i<=N;i++){
+    var t=i/N,x=g.x0+t*(g.x1-g.x0),c=ss(0,.34,t);
+    var ya=g.ya+(g.ym-g.ya)*c,yb=g.yb+(g.ym-g.yb)*c,xa=x,xb=x;
+    var tw=ss(.26,.42,t)*g.r*Math.sin(t*Math.PI*2*g.w);
+    ya+=tw;yb-=tw;
+    if(kd==='loops'&&k>0){
+      var R=g.R*k,u,f;
+      if(t>.42&&t<.58){u=(t-.42)/.16;f=Math.PI*2*u;xa-=R*Math.sin(f);ya-=R*(1-Math.cos(f))}
+      if(t>.6&&t<.76){u=(t-.6)/.16;f=Math.PI*2*u;xb-=R*Math.sin(f);yb+=R*(1-Math.cos(f))}
+    }
+    if(kd==='knot'&&k>0){
+      var R2=g.R*.86*k,u2,f2;
+      if(t>.44&&t<.66){u2=(t-.44)/.22;f2=Math.PI*4*u2;xa-=R2*Math.sin(f2);ya+=R2*.85*(1-Math.cos(f2))}
+      if(t>.47&&t<.69){u2=(t-.47)/.22;f2=Math.PI*4*u2;xb-=R2*Math.sin(f2);yb-=R2*.85*(1-Math.cos(f2))}
+    }
+    A.push(xa.toFixed(1)+','+ya.toFixed(1));B.push(xb.toFixed(1)+','+yb.toFixed(1));
+  }
+  return ['M'+A.join('L'),'M'+B.join('L')];
+}
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function yarn(svg,col,dark,sw){
+  var g=el('g',{filter:'url(#wool)'},svg),ps=[];
+  ps.push(el('path',{fill:'none',stroke:'rgba(60,40,20,.16)','stroke-width':sw,'stroke-linecap':'round','stroke-linejoin':'round',transform:'translate(0,'+(sw*.35)+')'},g));
+  ps.push(el('path',{fill:'none',stroke:col,'stroke-width':sw,'stroke-linecap':'round','stroke-linejoin':'round'},g));
+  ps.push(el('path',{fill:'none',stroke:dark,'stroke-opacity':'.32','stroke-width':sw,'stroke-dasharray':'1.6 4.4','stroke-linejoin':'round'},g));
+  ps.push(el('path',{fill:'none',stroke:'#fff','stroke-opacity':'.38','stroke-width':sw*.22,'stroke-linecap':'round','stroke-linejoin':'round',transform:'translate(0,'+(-sw*.2)+')'},g));
+  return function(d){ps.forEach(function(p){p.setAttribute('d',d)})};
+}
+function colOf(t){return t==='M'?'url(#multi)':T[t].col}
+function Threads(svg,g,me,ot,kd,k,sw,balls){
+  while(svg.firstChild)svg.removeChild(svg.firstChild);
+  var setB=yarn(svg,colOf(ot),T[ot].dark,sw),setA=yarn(svg,colOf(me),T[me].dark,sw);
+  if(balls){
+    el('image',{href:'img/ball-'+me+'.webp',x:-4,y:g.ya-34,width:68,height:68},svg);
+    el('image',{href:'img/ball-'+ot+'.webp',x:-4,y:g.yb-34,width:68,height:68},svg);
+  }
+  var cur=k;
+  function draw(v){cur=v;var d=threadPts(g,kd,v);setA(d[0]);setB(d[1])}
+  draw(k);
+  return {k:function(){return cur},to:function(v,ms,done){
+    if(RM||!ms){draw(v);done&&done();return}
+    var a=cur,t0=null;function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/ms),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;draw(a+(v-a)*e);if(p<1)requestAnimationFrame(f);else done&&done()}
+    requestAnimationFrame(f)}};
+}
+var GS={x0:6,x1:636,ya:40,yb:160,ym:100,r:6.5,w:9,R:30};
+var GD={x0:10,x1:630,ya:22,yb:98,ym:60,r:5,w:11,R:22};
+var GH={x0:6,x1:634,ya:8,yb:52,ym:30,r:4.2,w:10,R:0};
+
+function reveal(svg){
+  if(RM)return;var id='cl'+Math.random().toString(36).slice(2,7);
+  var cp=el('clipPath',{id:id},svg),r=el('rect',{x:-20,y:-40,width:0,height:200},cp);
+  $$('g',svg).forEach(function(g){var w=el('g',{'clip-path':'url(#'+id+')'});svg.insertBefore(w,g);w.appendChild(g)});
+  var t0=null;function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1700);r.setAttribute('width',(1-Math.pow(1-p,3))*700);if(p<1)requestAnimationFrame(f)}
+  requestAnimationFrame(f);
+}
+function heroYarn(){var s=$('.hero-yarn');Threads(s,GH,'C','P','easy',0,9);reveal(s)}
+function nextYarn(me,ot){var s=$('.next-yarn');if(s)Threads(s,GH,me||'C',ot||'P','easy',0,9)}
+
+/* ---------- состояние ---------- */
+var st={who:'',me:'',ot:''},navCount=0;
+function parse(h){
+  h=(h||'').replace(/^[#?]/,'');var m=h.split('-');
+  if(!/^(partner|parent|child|kto)$/.test(m[0]))return null;
+  var s={who:m[0]==='kto'?'':m[0],me:'',ot:''};
+  if(m[1]&&T[m[1]])s.me=m[1];
+  if(m[2]&&T[m[2]])s.ot=m[2];
+  return s;
+}
+function build(who,me,ot){var h=who||'kto';if(me||ot)h+='-'+(me||'_');if(ot)h+='-'+ot;return h}
+function go(h){navCount++;if(location.hash==='#'+h)render(parse(h),true);else location.hash=h}
+function setColors(me,ot,node){
+  node=node||doc;
+  if(me){node.style.setProperty('--me',T[me].col);node.style.setProperty('--med',T[me].dark)}
+  if(ot){node.style.setProperty('--ot',T[ot].col);node.style.setProperty('--otd',T[ot].dark)}
+}
+function show(n){
+  ['s1','s2','s3'].forEach(function(id,i){$('#'+id).hidden=(i+1!==n)});
+  $('#res').hidden=(n!==4);
+  $$('.dots i').forEach(function(d,i){d.classList.toggle('on',i<Math.min(n,3))});
+}
+function mark(){
+  $$('.who').forEach(function(b){b.classList.toggle('sel',b.dataset.who===st.who);b.setAttribute('aria-pressed',b.dataset.who===st.who)});
+  $$('[data-me]').forEach(function(b){b.classList.toggle('sel',b.dataset.me===st.me);b.setAttribute('aria-pressed',b.dataset.me===st.me)});
+  $$('[data-other]').forEach(function(b){b.classList.toggle('sel',b.dataset.other===st.ot);b.setAttribute('aria-pressed',b.dataset.other===st.ot)});
+  $('#go').disabled=!st.ot;
+}
+var WARN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M12 8v5"/><path d="M12 16.5v.1"/></svg>';
+function resHTML(who,me,ot){
+  var p=D.pairs[key(me,ot)],tk=T[ot].talk,h='';
+  h+='<div class="res" data-k="'+who+'-'+me+'-'+ot+'" style="--me:'+T[me].col+';--ot:'+T[ot].col+'">';
+  if(who==='child')h+='<p class="child0">'+esc(D.child0)+'</p>';
+  h+='<div class="res-g"><div class="stage">'+
+     '<div class="pair-n"><button class="pn" type="button" data-act="me"><img src="img/ball-'+me+'.webp" alt="" width="240" height="240">'+esc(T[me].fem)+'</button>'+
+     '<button class="pn r" type="button" data-act="ot"><img src="img/ball-'+ot+'.webp" alt="" width="240" height="240">'+esc(T[ot].name)+'</button></div>'+
+     '<svg class="stage-svg" viewBox="0 0 640 200" aria-hidden="true"></svg>'+
+     '<div class="lvl"><p class="lvl-w">'+esc(p[0])+'</p></div></div>';
+  h+='<div class="blk good"><h3>'+esc(D.labels[0])+'</h3><p>'+esc(p[1])+'</p></div>';
+  h+='<div class="blk bad"><h3>'+esc(D.labels[1])+'</h3><p>'+esc(p[2])+'</p></div>';
+  h+='<div class="blk do"><svg class="do-svg" viewBox="0 0 640 120" aria-hidden="true"></svg><h3>'+esc(D.labels[2])+'</h3><p>'+esc(p[3])+'</p></div>';
+  h+='<h3 class="res-talk-h">'+esc(D.talkH)+'</h3>';
+  h+='<article class="talk" style="--c:'+T[ot].col+';--d:'+T[ot].dark+'"><div class="talk-h"><img src="img/ball-'+ot+'.webp" alt="" width="240" height="240"><h3>'+esc(T[ot].name)+'</h3></div>'+
+     '<p>'+esc(tk[0])+'</p><p class="no"><span class="tag">Не надо</span>'+esc(tk[1])+'</p><p class="say"><span class="tag">Скажите так</span><span class="bub">'+esc(tk[2])+'</span></p></article>';
+  h+='<div class="blk rl"><h3>'+esc(D.h3[who])+'</h3><ol>'+D.rules[who].map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ol></div>';
+  h+='<p class="names">'+esc(D.names)+'</p>';
+  h+='<div class="warn">'+WARN+'<p>'+esc(D.warn)+'</p></div>';
+  h+='<div class="res-acts"><button class="chip" type="button" data-act="type">Другой тип</button><button class="chip" type="button" data-act="who">Другой близкий</button></div>';
+  return h+'</div></div>';
+}
+var io2=null;
+function wireRes(box){
+  $$('.res',box).forEach(function(r){
+    var m=r.dataset.k.split('-'),me=m[1],ot=m[2],kd=kind(D.pairs[key(me,ot)][0]);
+    var a=Threads($('.stage-svg',r),GS,me,ot,kd,kd==='easy'?0:1,13,false);
+    var b=Threads($('.do-svg',r),GD,me,ot,kd,kd==='easy'?0:1,11,false);
+    var doB=$('.blk.do',r);doB._t=[a,b];
+    if(kd!=='easy'&&io2)io2.observe(doB);
+  });
+}
+if('IntersectionObserver' in window){
+  io2=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&e.target._t){var ts=e.target._t;e.target._t=null;io2.unobserve(e.target);
+      setTimeout(function(){ts.forEach(function(t){t.to(0,2200)})},RM?0:1500)}
+  })},{threshold:.85});
+}
+function scrollToPick(inst){
+  var y=$('#vybor').getBoundingClientRect().top+scrollY-8;
+  window.scrollTo({top:y,behavior:(inst||RM)?'auto':'smooth'});
+}
+function render(s,scroll,inst){
+  if(!s)return;st=s;setColors(s.me,s.ot);nextYarn(s.me,s.ot);
+  var n=!s.who?1:!s.me?2:!s.ot?3:4;
+  show(n);mark();
+  if(n===4){var box=$('#res');box.innerHTML=resHTML(s.who,s.me,s.ot);wireRes(box)}
+  if(scroll)scrollToPick(inst);
+}
+
+/* ---------- события ---------- */
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest('button,a');if(!b)return;
+  var grp=b.closest('.who-list,.ty-list');if(grp){var hd=$('.hand',grp);if(hd)hd.classList.add('off')}
+  if(b.dataset.who){go(build(b.dataset.who,st.me,st.ot));return}
+  if(b.dataset.me){go(build(st.who,b.dataset.me,st.ot));return}
+  if(b.dataset.other){st.ot=b.dataset.other;setColors(null,st.ot);mark();nextYarn(st.me,st.ot);
+    var gb=$('#go');if(gb.getBoundingClientRect().bottom>innerHeight)gb.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});return}
+  if(b.id==='go'&&st.ot){go(build(st.who,st.me,st.ot));return}
+  if(b.hasAttribute('data-back')){
+    if(navCount>0){navCount--;history.back();return}
+    var n=!st.who?1:!st.me?2:!st.ot?3:4;
+    if(n===3)go(build(st.who,'',''));else if(n===2)go(build('','',''));return}
+  var a=b.dataset.act;if(!a)return;
+  var r=b.closest('.res'),m=r.dataset.k.split('-');
+  if(a==='me')go(build(m[0],'',m[2]));
+  if(a==='ot'||a==='type'){st={who:m[0],me:m[1],ot:m[2]};go(m[0]+'-'+m[1]);}
+  if(a==='who')go(build('',m[1],m[2]));
+});
+window.addEventListener('hashchange',function(){
+  var s=parse(location.hash);if(!s)return;
+  // «Другой тип»: близкий уже выбран раньше – подсвечиваем его
+  if(!s.ot&&st.ot&&s.me&&st.me===s.me&&st.who===s.who){s.ot=st.ot;show(3);st=s;mark();setColors(s.me,s.ot);scrollToPick();return}
+  render(s,true);
+});
+
+/* ---------- старт ---------- */
+heroYarn();nextYarn();
+var q=new URLSearchParams(location.search).get('state');
+if(q&&/^all-(partner|parent|child)$/.test(q)){
+  var who=q.slice(4),h='';O.split('').forEach(function(a,i){O.split('').slice(i).forEach(function(b){h+=resHTML(who,a,b)})});
+  show(4);var box=$('#res');box.innerHTML=h;wireRes(box);
+}else if(q&&parse(q)){render(parse(q),true,true)}
+else if(parse(location.hash)){render(parse(location.hash),true,true)}
+// подсказка-рука на каждой группе выбора
+$$('#s2 .ty-list,#s3 .ty-list').forEach(function(l){var h=$('#s1 .hand').cloneNode(true);l.style.position='relative';l.appendChild(h)});
+// появление блоков
+var rv=$$('.rv');
+if('IntersectionObserver' in window&&!RM){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  rv.forEach(function(e){io.observe(e)});
+}else rv.forEach(function(e){e.classList.add('in')});
+setTimeout(function(){rv.forEach(function(e){if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in')})},50);
+})();
+
+</script>
+</body>
+</html>
