@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <title>Михаил Саба. Обучение «Истинная Свобода Души»</title>
 <meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>document.documentElement.classList.add('js')</script>
+
 <style>
 @font-face{font-family:"Onest";src:url(assets/Onest.ttf) format("truetype");font-weight:100 900;font-style:normal;font-display:block}
 :root{--ink:#0a0a0a;--g1:#4a4a4a;--g2:#767676;--g3:#cdcdcd;--w2:#c6c6c6;--e:cubic-bezier(.2,.75,.2,1)}
@@ -403,23 +403,239 @@ body.lpe-on>section,body.lpe-on>section *,body.lpe-on>section *::before,body.lpe
 #deck-nav #deck-hint{grid-column:1/4;grid-row:2;text-align:center;font-size:min(16px,4vw);font-weight:500;line-height:1.4;color:var(--g1)}
 @media (hover:none){#deck-nav #deck-full{display:none}}
 
-/* sign-up bar: full width, always on screen */
-#cta{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:.5em;
-  height:calc(clamp(52px,10vh,92px) + env(safe-area-inset-bottom,0px));padding:0 16px env(safe-area-inset-bottom,0px);
-  background:var(--ink);color:#fff;border-top:2px solid #fff;text-decoration:none;white-space:nowrap;
-  font:800 clamp(18px,min(4.2vh,6vw),36px)/1 "Onest",system-ui,sans-serif;letter-spacing:-.025em;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .2s}
-#cta svg{width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:ctago 1.6s ease-in-out infinite alternate}
-#cta:hover,#cta:active{background:#333}
-#cta:focus-visible{outline:3px solid #fff;outline-offset:-8px}
-html:not(.js) body{padding-bottom:110px}
+html.ph{--p:calc(var(--u)*20px)}
+html.ph body{touch-action:pan-y}
+html.ph:not(#a) body>section{width:100%;height:var(--sh);padding:calc(var(--u)*24px) max(var(--p),calc((100vw - var(--u)*520px)/2)) calc(var(--u)*30px);overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none;
+  font-size:calc(var(--u)*19px);line-height:1.36;flex-direction:column;display:flex;
+  transform:translateX(calc(var(--o,1)*var(--step,100vw) + var(--dx,0px)))}
+html.ph:not(#a) body>section::-webkit-scrollbar{display:none}
+html.ph:not(#a) body>section>*{flex:none;position:static;width:auto}
+html.ph:not(#a) body>section>:first-child{margin-top:auto}
+html.ph:not(#a) body>section>:last-child{margin-bottom:auto}
+html.ph:not(#a) body>section h2{position:static;white-space:normal;font-size:calc(var(--u)*38px);line-height:1.04;margin-left:0}
+html.ph #more{position:fixed;z-index:40;left:0;right:0;top:calc(var(--sh) - 56px);height:56px;background:linear-gradient(rgba(255,255,255,0),#fff);opacity:0;transition:opacity .2s;pointer-events:none}
+html.ph.more #more{opacity:1}
+
+#deck-nav.ph{left:var(--cm);right:var(--cm);top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:none;opacity:1;transition:none;height:var(--ns);display:grid;grid-template-columns:auto 1fr auto;gap:8px}
+#deck-nav.ph button{border-width:2px}
+#deck-nav.ph #deck-count{border:0;font-size:20px;font-weight:700;min-width:0;padding:0;background:none}
+#deck-nav.ph #deck-next{width:auto;min-width:168px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px 0 24px;border-radius:99px;font-size:21px;font-weight:700}
+#deck-nav.ph #deck-next:not(:disabled){background:#fff;color:var(--ink)}
+#deck-nav.ph #deck-next svg{width:26px;height:26px;stroke-width:2.6;transition:transform .2s}
+html.more #deck-nav.ph #deck-next svg{transform:rotate(90deg)}
+#deck-nav.ph #deck-full{display:none}
+html.ph.low #cta{right:calc(50vw + 6px)}
+html.ph.low #deck-nav.ph{left:calc(50vw + 6px)}
+
+/* s3 */
+html.ph:not(#a) #s3 .in{display:contents}
+html.ph:not(#a) #s3 .bdg{order:0;margin-top:auto}
+html.ph:not(#a) #s3 .badge{font-size:calc(var(--u)*19px);gap:.6em}
+html.ph:not(#a) #s3 .badge::before{width:.6em;height:.6em}
+html.ph:not(#a) #s3 h1{order:1;font-size:calc(var(--u)*64px);line-height:.96;margin:calc(var(--u)*12px) 0 0 -3px}
+html.ph:not(#a) #s3 .trib{order:2;position:relative;width:900px;height:900px;margin:calc(var(--u)*10px) auto auto;left:auto;top:auto;zoom:var(--z9)}
+html.ph:not(#a) #s3 .trib p{font-size:74px}
+html.ph:not(#a) #s3 .trib{height:830px}
+/* s4 */
+html.ph:not(#a) #s4 .cols{display:block;margin-top:calc(var(--u)*14px)}
+html.ph:not(#a) #s4 .who,html.ph:not(#a) #s4 .who+.who{padding:0;border:0}
+html.ph:not(#a) #s4 .who+.who{border-top:2px solid var(--ink);margin-top:calc(var(--u)*26px);padding-top:calc(var(--u)*10px)}
+html.ph:not(#a) #s4 .il{width:calc(var(--u)*270px);height:calc(var(--u)*118px)}
+html.ph:not(#a) #s4 h3{font-size:calc(var(--u)*28px);margin-top:calc(var(--u)*12px)}
+html.ph:not(#a) #s4 .who p{font-size:calc(var(--u)*19px);margin-top:calc(var(--u)*10px)}
+/* s4m */
+html.ph:not(#a) #s4m h2{transform:none}
+html.ph:not(#a) #s4m .dial{position:relative;left:auto;top:auto;width:800px;height:800px;margin:70px auto auto;zoom:var(--z8)}
+html.ph:not(#a) #s4m .plate{font-size:58px}
+/* s5: stairs going up */
+html.ph:not(#a) #s5 h2{font-size:calc(var(--u)*50px)}
+html.ph:not(#a) #s5 .stairs{display:flex;flex-direction:column-reverse;margin-top:calc(var(--u)*18px)}
+html.ph:not(#a) #s5 .sp{height:auto;min-height:calc(var(--u)*62px);margin-left:calc(var(--s)*6.4%);display:flex;align-items:center;gap:calc(var(--u)*14px);padding:calc(var(--u)*7px) calc(var(--u)*12px)}
+html.ph:not(#a) #s5 .sp+.sp{box-shadow:inset 0 -1px 0 #555}
+html.ph:not(#a) #s5 .sp::after{display:none}
+html.ph:not(#a) #s5 .num,html.ph:not(#a) #s5 .nm{position:static;margin:0}
+html.ph:not(#a) #s5 .num{font-size:calc(var(--u)*42px);min-width:.62em}
+html.ph:not(#a) #s5 .nm{color:#fff;font-size:calc(var(--u)*19px);line-height:1.15}
+/* s6 */
+html.ph:not(#a) #s6 .sub{font-size:calc(var(--u)*18px);margin-top:calc(var(--u)*8px)}
+html.ph:not(#a) #s6 .meet{margin-top:calc(var(--u)*18px)}
+html.ph:not(#a) #s6 .mh{display:block;height:auto}
+html.ph:not(#a) #s6 .mh>div{align-items:center;gap:calc(var(--u)*14px);padding:calc(var(--u)*8px) 0;border-bottom-width:2px}
+html.ph:not(#a) #s6 .k2{border-bottom-width:4px!important}
+html.ph:not(#a) #s6 .mh b{font-size:calc(var(--u)*56px);line-height:1;min-width:.62em}
+html.ph:not(#a) #s6 .k1 p,html.ph:not(#a) #s6 .k2 .w{font-size:calc(var(--u)*25px)}
+html.ph:not(#a) #s6 .k2 .w{margin-bottom:4px}
+html.ph:not(#a) #s6 .k2 p{font-size:calc(var(--u)*17px);line-height:1.2}
+html.ph:not(#a) #s6 .mr{grid-template-columns:calc(var(--u)*26px) 1fr auto;column-gap:4px;height:auto;padding:calc(var(--u)*11px) 0}
+html.ph:not(#a) #s6 .mr .num,html.ph:not(#a) #s6 .chat li .num{font-size:calc(var(--u)*18px)}
+html.ph:not(#a) #s6 .tl{font-size:calc(var(--u)*20px)}
+html.ph:not(#a) #s6 .cap{font-size:calc(var(--u)*17px);line-height:1.2;margin-top:3px}
+html.ph:not(#a) #s6 .au{grid-column:3;width:calc(var(--u)*92px);gap:7px;overflow:hidden}
+html.ph:not(#a) #s6 .au i{width:34px;height:34px}
+html.ph:not(#a) #s6 .au i::after{left:13px;top:9px;border-width:8px;border-left-width:12px;border-right:0}
+html.ph:not(#a) #s6 .wave{flex:none;width:200px;height:33px}
+html.ph:not(#a) #s6 .chat{margin-top:calc(var(--u)*28px)}
+html.ph:not(#a) #s6 .ct{height:auto;padding-bottom:calc(var(--u)*12px);border-bottom-width:4px}
+html.ph:not(#a) #s6 .ct b{font-size:calc(var(--u)*46px)}
+html.ph:not(#a) #s6 .ct p{font-size:calc(var(--u)*18px)}
+html.ph:not(#a) #s6 .bub{width:60px;height:48px}
+html.ph:not(#a) #s6 .chat li{grid-template-columns:calc(var(--u)*26px) 1fr;height:auto;padding:calc(var(--u)*11px) 0}
+html.ph:not(#a) #s6 .chat li p{font-size:calc(var(--u)*20px)}
+html.ph:not(#a) #s6 .plate{margin-top:calc(var(--u)*18px)}
+html.ph:not(#a) #s6 .plate span{font-size:calc(var(--u)*28px)}
+html.ph:not(#a) #s6 .days{height:28px;margin-top:10px}
+html.ph:not(#a) #s6 .days i{width:5px;height:22px}
+html.ph:not(#a) #s6 .res{display:block;height:auto;margin-top:calc(var(--u)*26px);padding:calc(var(--u)*20px);border-radius:14px}
+html.ph:not(#a) #s6 .res h3{display:block;height:auto;border:0;font-size:calc(var(--u)*26px)}
+html.ph:not(#a) #s6 .res blockquote{font-size:calc(var(--u)*20px);line-height:1.3;margin-top:calc(var(--u)*10px)}
+/* s11 */
+html.ph:not(#a) #s11 .path{display:block;margin-top:calc(var(--u)*18px)}
+html.ph:not(#a) #s11 .card{grid-template-columns:calc(var(--u)*50px) 1fr;padding:calc(var(--u)*13px) 0 calc(var(--u)*15px);align-items:start}
+html.ph:not(#a) #s11 .dig{font-size:calc(var(--u)*52px);line-height:.95}
+html.ph:not(#a) #s11 .lab{font-size:calc(var(--u)*16px)}
+html.ph:not(#a) #s11 h3{font-size:calc(var(--u)*24px);margin-top:3px}
+html.ph:not(#a) #s11 .ar,html.ph:not(#a) #s11 .ah{display:none}
+html.ph:not(#a) #s11 .rs{grid-column:2;padding:0;margin-top:calc(var(--u)*7px);font-size:calc(var(--u)*19px);line-height:1.3;color:#1f1f1f}
+/* tariffs */
+html.ph .t3 .tar{display:block;height:auto;margin-top:calc(var(--u)*16px)}
+html.ph .t3 .card,html.ph .t3 .card.main{padding:calc(var(--u)*18px) calc(var(--u)*18px) calc(var(--u)*20px);border:2px solid var(--ink);border-radius:16px}
+html.ph .t3 .card+.card{margin-top:calc(var(--u)*16px)}
+html.ph .t3 .per{font-size:calc(var(--u)*27px)}
+html.ph .t3 .sts{margin-top:calc(var(--u)*12px);gap:5px}
+html.ph .t3 .sts p{font-size:calc(var(--u)*18px);line-height:1.28;white-space:normal;letter-spacing:0}
+html.ph .t3 ul{margin-top:calc(var(--u)*14px)}
+html.ph .t3 li{font-size:calc(var(--u)*18px);line-height:1.28;gap:10px}
+html.ph .t3 li .ck{width:21px;height:21px}
+html.ph .t3 .pb{height:auto;margin-top:calc(var(--u)*16px);padding-top:calc(var(--u)*14px)}
+html.ph .t3 .r2 .v{font-size:calc(var(--u)*50px)}
+html.ph .t3 .r2 .u{font-size:calc(var(--u)*24px)}
+html.ph .t3 .r2 .cr{font-size:calc(var(--u)*18px)}
+html.ph .t3 .r1{margin-top:calc(var(--u)*9px);gap:12px}
+html.ph .t3 .r1 b{font-size:calc(var(--u)*24px)}
+html.ph .t3 .r1 em{font-size:calc(var(--u)*16px)}
+html.ph .t3 .ask{margin-top:calc(var(--u)*24px)}
+html.ph .t3 .ask p{font-size:calc(var(--u)*31px)}
+/* s14a */
+html.ph:not(#a) #s14a .tri{position:absolute;margin:0;left:32%;top:auto;bottom:-24%;width:100vw;height:100vw}
+html.ph:not(#a) #s14a .in{position:relative;display:block;padding:0;margin:auto 0}
+html.ph:not(#a) #s14a h2{font-size:calc(var(--u)*68px);line-height:.98}
+html.ph:not(#a) #s14a p{font-size:calc(var(--u)*26px);line-height:1.3;margin-top:calc(var(--u)*24px)}
+/* met */
+html.ph .met .sub{font-size:calc(var(--u)*19px);margin-top:calc(var(--u)*8px)}
+html.ph .met .two{display:block;margin-top:calc(var(--u)*18px)}
+html.ph .met .card{border-top-width:4px;padding-top:calc(var(--u)*14px)}
+html.ph .met .card+.card{margin-top:calc(var(--u)*24px)}
+html.ph .met .plate{font-size:calc(var(--u)*17px)}
+html.ph .met h3{font-size:calc(var(--u)*28px);margin-top:4px}
+html.ph .met .stp h3{min-height:0}
+html.ph .met ul{margin-top:calc(var(--u)*12px)}
+html.ph .met .card+.card ul{columns:auto}
+html.ph .met li{font-size:calc(var(--u)*20px);padding:calc(var(--u)*9px) 0;gap:12px}
+html.ph .met li i{width:9px;height:9px;margin-top:.45em}
+html.ph .met .cost{display:block;padding:calc(var(--u)*20px);margin-top:calc(var(--u)*22px);border-radius:16px}
+html.ph .met .cost p{display:block}
+html.ph .met .cost .v{font-size:calc(var(--u)*54px)}
+html.ph .met .cost .u{font-size:calc(var(--u)*25px)}
+html.ph .met .cost .cr{display:block;font-size:calc(var(--u)*18px);margin-top:4px}
+html.ph .met .cost>b{display:block;font-size:calc(var(--u)*26px);margin-top:calc(var(--u)*9px)}
+/* s16t */
+html.ph:not(#a) #s16t .in{order:0;display:flex;gap:calc(var(--u)*16px);margin:auto 0 0}
+html.ph:not(#a) #s16t .d{font-size:calc(var(--u)*20px)}
+html.ph:not(#a) #s16t h2{font-size:calc(var(--u)*46px)}
+html.ph:not(#a) #s16t .plate{font-size:calc(var(--u)*34px);padding:.3em .55em .38em}
+html.ph:not(#a) #s16t .art{order:1;position:relative;left:auto;top:auto;width:760px;height:640px;margin:-20px auto auto;zoom:var(--z7)}
+html.ph:not(#a) #s16t .art svg,html.ph:not(#a) #s16t .art p{translate:0 -100px}
+/* s16c */
+html.ph:not(#a) #s16c .tb{display:grid;height:auto;margin-top:calc(var(--u)*18px);grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;column-gap:8px}
+html.ph:not(#a) #s16c .c2{grid-column:1}html.ph:not(#a) #s16c .c3{grid-column:2}html.ph:not(#a) #s16c .c4{grid-column:3}
+html.ph:not(#a) #s16c h3{font-size:calc(var(--u)*20px);padding-bottom:calc(var(--u)*10px)}
+html.ph:not(#a) #s16c .rl{grid-column:1/-1;font-size:calc(var(--u)*16px);padding:calc(var(--u)*9px) 0 0}
+html.ph:not(#a) #s16c .v{border:0!important;font-size:calc(var(--u)*18px);line-height:1.2;white-space:normal;padding:2px 0 calc(var(--u)*10px)}
+html.ph:not(#a) #s16c .v .ck{width:26px;height:26px}
+html.ph:not(#a) #s16c .rl[style*="row:2"]{grid-row:2!important}html.ph:not(#a) #s16c .v[style*="row:2"]{grid-row:3!important}
+html.ph:not(#a) #s16c .rl[style*="row:3"]{grid-row:4!important}html.ph:not(#a) #s16c .v[style*="row:3"]{grid-row:5!important}
+html.ph:not(#a) #s16c .rl[style*="row:4"]{grid-row:6!important}html.ph:not(#a) #s16c .v[style*="row:4"]{grid-row:7!important}
+html.ph:not(#a) #s16c .rl[style*="row:5"]{grid-row:8!important}html.ph:not(#a) #s16c .v[style*="row:5"]{grid-row:9!important}
+html.ph:not(#a) #s16c .rl[style*="row:6"]{grid-row:10!important}
+html.ph:not(#a) #s16c .cs{grid-row:11;border:0;gap:5px;justify-content:flex-start;padding:4px 0 calc(var(--u)*22px)}
+html.ph:not(#a) #s16c .pv{font-size:calc(var(--u)*25px)}
+html.ph:not(#a) #s16c .pu{display:block;font-size:calc(var(--u)*17px);margin:3px 0 0}
+html.ph:not(#a) #s16c .cs b{font-size:calc(var(--u)*17px)}
+html.ph:not(#a) #s16c .col{grid-column:1/-1;grid-row:12/15;margin:0;border-radius:16px}
+html.ph:not(#a) #s16c .c5{grid-column:1/-1;margin:0 calc(var(--u)*18px)}
+html.ph:not(#a) #s16c h3.c5{grid-row:12;font-size:calc(var(--u)*28px);padding:calc(var(--u)*18px) 0 calc(var(--u)*12px)}
+html.ph:not(#a) #s16c .mt{grid-row:13;gap:calc(var(--u)*12px);padding:calc(var(--u)*14px) 0}
+html.ph:not(#a) #s16c .mt li{font-size:calc(var(--u)*20px);gap:12px}
+html.ph:not(#a) #s16c .mt .ck{width:23px;height:23px;margin-top:2px}
+html.ph:not(#a) #s16c .gp{font-size:calc(var(--u)*18px);margin-top:4px}
+html.ph:not(#a) #s16c .gp b{font-size:calc(var(--u)*28px)}
+html.ph:not(#a) #s16c .cs.c5{grid-row:14;border-top:2px solid #6a6a6a;padding:calc(var(--u)*14px) 0 calc(var(--u)*20px)}
+html.ph:not(#a) #s16c .cs.c5 .pv{font-size:calc(var(--u)*50px)}
+html.ph:not(#a) #s16c .cs.c5 .pu{display:inline;font-size:calc(var(--u)*24px)}
+html.ph:not(#a) #s16c .cs.c5 b{font-size:calc(var(--u)*24px)}
+/* s20n */
+html.ph:not(#a) #s20n h2{font-size:calc(var(--u)*46px)}
+html.ph:not(#a) #s20n .road{display:none}
+html.ph:not(#a) #s20n .fl{display:block;margin-top:calc(var(--u)*22px)}
+html.ph:not(#a) #s20n .card{position:relative;display:flex;gap:calc(var(--u)*16px);align-items:center;min-height:calc(var(--u)*58px)}
+html.ph:not(#a) #s20n .card+.card{margin-top:calc(var(--u)*24px)}
+html.ph:not(#a) #s20n .card:not(:last-child)::before{content:"";position:absolute;left:calc(var(--u)*28px);top:50%;height:calc(100% + var(--u)*24px);width:3px;background:var(--ink)}
+html.ph:not(#a) #s20n .num{position:relative;flex:none;width:calc(var(--u)*58px);height:calc(var(--u)*58px);font-size:calc(var(--u)*30px);box-shadow:0 0 0 5px #fff}
+html.ph:not(#a) #s20n .card p{margin:0;font-size:calc(var(--u)*24px)}
+html.ph:not(#a) #s20n .card p b{font-size:calc(var(--u)*40px);margin-top:4px}
+html.ph:not(#a) #s20n .card:last-child p{font-size:calc(var(--u)*19px)}
+/* phone fixes */
+html.ph #cta{font-size:min(calc(var(--ch)*.42),6vw)}
+html.ph.low #cta{font-size:min(22px,2.7vw)}
+html.ph:not(#a) #s5 .stairs{align-items:stretch}
+html.ph:not(#a) #s4m h2{font-size:calc(var(--u)*36px)}
+html.ph:not(#a) #s4m .dial{margin-top:50px}
+html.ph:not(#a) #s14a{overflow:hidden}
+html.ph:not(#a) #s14a .in{left:0;right:0}
+html.ph:not(#a) #s16c .v{font-size:calc(var(--u)*16.5px);letter-spacing:-.045em}
+html.ph:not(#a) #s3 .trib{margin-top:calc(var(--u)*40px)}
+/* viktor-7930: one page scrolled down like a landing */
+html{overflow-x:hidden}
+body{overflow-x:clip;padding-bottom:calc(var(--ch) + 60px)}
+html.ds body>section{zoom:var(--z);transform:none;margin:0 auto}
+html.ph:not(#a) body>section{margin:0;height:auto;transform:none;overflow:hidden;touch-action:auto;padding-top:calc(var(--u)*34px);padding-bottom:calc(var(--u)*34px)}
+html.ph body{touch-action:auto}
+html.ph:not(#a) body>section+section{border-top:1.5px solid var(--g3)}
+html.ph:not(#a) body>section#s14a,html.ph:not(#a) body>section#s14a+section{border:0}
+html.ph:not(#a) body>section#s14a{padding-top:calc(var(--u)*80px);padding-bottom:calc(var(--u)*110px)}
+html.ph:not(#a) body>section#s3{padding-top:calc(var(--u)*26px)}
+html.ph:not(#a) #s3 .trib{order:4;margin-top:calc(var(--u)*26px)}
+/* buttons */
+.cta{position:relative;display:flex;align-items:center;justify-content:center;gap:.5em;overflow:hidden;background:var(--ink);color:#fff;text-decoration:none;white-space:nowrap;
+  font:800 1em/1 "Onest",system-ui,sans-serif;letter-spacing:-.025em;-webkit-tap-highlight-color:transparent;transition:background .2s,opacity .25s,transform .25s}
+.cta svg{flex:none;width:1.05em;height:1.05em;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:ctago 1.6s ease-in-out infinite alternate}
+.cta::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.34),transparent);transform:translateX(-110%);animation:ctashine 3.6s ease-in-out infinite}
+.cta:hover,.cta:active{background:#333}
+.cta:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
 @keyframes ctago{to{transform:translateX(.3em)}}
-@media (prefers-reduced-motion:reduce){#cta svg{animation:none}}
+@keyframes ctashine{0%,45%{transform:translateX(-110%)}85%,100%{transform:translateX(410%)}}
+#cta{position:fixed;z-index:60;left:50%;width:min(calc(100vw - 32px),620px);bottom:calc(var(--cb) + env(safe-area-inset-bottom,0px));height:var(--ch);transform:translateX(-50%);
+  border:3px solid #fff;border-radius:calc(var(--ch)*.3);font-size:min(calc(var(--ch)*.38),5.7vw);box-shadow:0 10px 30px rgba(0,0,0,.38)}
+#cta.off{opacity:0;transform:translate(-50%,140%);pointer-events:none}
+.cta.in-flow{height:130px;width:800px;border-radius:36px;font-size:54px}
+#s3 h1+.cta{margin-top:44px}
+html.ds #s3 .in{justify-content:flex-start}html.ds #s3 h1{margin-top:auto}
+.go{padding:20px 96px 100px;display:flex;justify-content:center;background:#fff}
+html.ds .go{zoom:var(--z)}
+html.ph .go{padding:0 max(calc(var(--u)*20px),calc((100vw - var(--u)*520px)/2)) calc(var(--u)*40px)}
+html.ph .cta.in-flow{width:100%;height:calc(var(--u)*68px);border-radius:calc(var(--u)*20px);font-size:calc(var(--u)*22.5px)}
+html.ph:not(#a) #s3 h1+.cta{order:3;margin-top:calc(var(--u)*24px)}
+@media (prefers-reduced-motion:reduce){.cta svg,.cta::after{animation:none!important}}
+html.ds #s3 .cta.in-flow{width:730px;font-size:50px}
+html.ds .go{padding-top:64px}
+@media (orientation:landscape) and (max-height:500px){html.ph:not(#a) #s3 h1{font-size:46px}html.ph:not(#a) #s3 h1+.cta{height:60px;margin-top:16px}}
+html.ds #s6 .chat li p{font-size:27px;letter-spacing:-.02em}
 </style>
 </head>
 <body>
 
 <section id="s3" aria-label="Программа обучения «Истинная Свобода Души»">
-  <div class="in"><div class="bdg"><span class="badge">Программа обучения</span></div><h1><span>Истинная</span> <span>Свобода</span> <span>Души</span></h1></div>
+  <div class="in"><div class="bdg"><span class="badge">Программа обучения</span></div><h1><span>Истинная</span> <span>Свобода</span> <span>Души</span></h1><a class="cta in-flow" href="https://doctor-saba.com/triada">Записаться на&nbsp;обучение<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a></div>
   <div class="trib"><svg class="tri" viewBox="0 0 900 900" aria-hidden="true"><g class="wh" data-cx="450" data-cy="500" data-r="400"><polygon style="--n:0" points="450.0,100.0 796.4,700.0 103.6,700.0"></polygon><polygon style="--n:1" points="490.5,170.1 715.4,700.0 144.1,629.9"></polygon><polygon style="--n:2" points="516.8,232.1 648.6,691.8 184.6,576.1"></polygon><polygon style="--n:3" points="532.2,285.8 594.4,678.3 223.4,535.9"></polygon><polygon style="--n:4" points="539.5,331.7 551.0,661.6 259.5,506.7"></polygon><polygon style="--n:5" points="540.8,370.3 516.9,643.5 292.3,486.2"></polygon><polygon style="--n:6" points="538.0,402.2 490.7,625.1 321.3,472.6"></polygon><polygon style="--n:7" points="532.5,428.3 470.9,607.3 346.7,464.4"></polygon><polygon style="--n:8" points="525.3,449.2 456.3,590.6 368.4,460.2"></polygon><polygon style="--n:9" points="517.2,465.7 446.1,575.3 386.7,458.9"></polygon><polygon style="--n:10" points="508.9,478.6 439.1,561.7 402.0,459.7"></polygon><polygon style="--n:11" points="500.7,488.3 434.8,549.8 414.5,461.9"></polygon><polygon style="--n:12" points="493.0,495.5 432.4,539.5 424.6,465.0"></polygon><polygon style="--n:13" points="485.9,500.6 431.5,530.8 432.6,468.6"></polygon><polygon style="--n:14" points="479.6,504.2 431.6,523.5 438.8,472.3"></polygon><polygon style="--n:15" points="474.0,506.4 432.5,517.5 443.6,476.0"></polygon><polygon style="--n:16" points="469.1,507.7 433.8,512.7 447.1,479.6"></polygon><polygon style="--n:17" points="465.0,508.3 435.3,508.8 449.7,482.9"></polygon><polygon style="--n:18" points="461.5,508.4 437.0,505.8 451.5,485.8"></polygon><polygon style="--n:19" points="458.6,508.1 438.7,503.5 452.7,488.5"></polygon><polygon style="--n:20" points="456.3,507.5 440.3,501.7 453.4,490.8"></polygon><polygon style="--n:21" points="454.4,506.8 441.9,500.4 453.7,492.7"></polygon><polygon style="--n:22" points="453.0,506.1 443.2,499.5 453.8,494.4"></polygon><polygon style="--n:23" points="451.8,505.3 444.5,498.9 453.7,495.7"></polygon><polygon style="--n:24" points="451.0,504.6 445.5,498.6 453.5,496.9"></polygon><polygon style="--n:25" points="450.3,503.9 446.5,498.4 453.2,497.8"></polygon><polygon style="--n:26" points="449.9,503.2 447.3,498.3 452.9,498.5"></polygon><polygon style="--n:27" points="449.6,502.7 447.9,498.3 452.5,499.0"></polygon><polygon style="--n:28" points="449.4,502.1 448.5,498.4 452.2,499.5"></polygon><polygon style="--n:29" points="449.3,501.7 448.9,498.5 451.8,499.8"></polygon></g><g class="vx"><circle cx="450" cy="100" r="11"></circle><circle cx="103.6" cy="700" r="11"></circle><circle cx="796.4" cy="700" r="11"></circle></g></svg><p class="v1">Бог</p><p class="v2">Душа</p><p class="v3">Разум</p></div>
 </section>
 
@@ -482,30 +698,22 @@ html:not(.js) body{padding-bottom:110px}
   <div class="path"><div class="card" style="--r:0"><div class="dig">2</div><div class="nm"><p class="lab">Ступень&nbsp;2</p><h3>Благодарность за&nbsp;всё</h3></div><i class="ar"></i><svg class="ah" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l14 9-14 9"></path></svg><p class="rs"><span>Состояние благодарности позволяет идти вперёд, не&nbsp;оглядываясь на&nbsp;прошлое</span></p></div><div class="card" style="--r:1"><div class="dig">3</div><div class="nm"><p class="lab">Ступень&nbsp;3</p><h3>Принятие даров мира и&nbsp;изобилия</h3></div><i class="ar"></i><svg class="ah" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l14 9-14 9"></path></svg><p class="rs"><span>Состояние принятия и&nbsp;материального, и&nbsp;духовного вне&nbsp;ограничений</span></p></div><div class="card" style="--r:2"><div class="dig">4</div><div class="nm"><p class="lab">Ступень&nbsp;4</p><h3>Постоянная наполненность</h3></div><i class="ar"></i><svg class="ah" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l14 9-14 9"></path></svg><p class="rs"><span>Завершение траты энергии впустую, лёгкое восстановление наполненности</span></p></div><div class="card" style="--r:3"><div class="dig">5</div><div class="nm"><p class="lab">Ступень&nbsp;5</p><h3>Абсолютное счастье</h3></div><i class="ar"></i><svg class="ah" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l14 9-14 9"></path></svg><p class="rs"><span>Истинное счастье даёт свободу выбора, формирование своей реальности</span></p></div><div class="card" style="--r:4"><div class="dig">6</div><div class="nm"><p class="lab">Ступень&nbsp;6</p><h3>Слияние со своей лучшей реальностью</h3></div><i class="ar"></i><svg class="ah" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l14 9-14 9"></path></svg><p class="rs"><span>В&nbsp;абсолютной синхронизации возможность формировать свою лучшую реальность</span></p></div></div>
 </section>
 
-<section id="s13" class="t3" aria-label="Тарифы">
-  <h2>Истинная Свобода Души</h2>
-  <div class="tar"><div class="card" style="--c:0"><p class="per">Тариф «Месяц»</p><div class="sts"><p><b>Ступень&nbsp;1:</b> <span>Возвращение к&nbsp;истокам</span></p></div><ul><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>5&nbsp;онлайн-встреч с&nbsp;разборами и&nbsp;практиками</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>4&nbsp;аудиопрактики на&nbsp;30&nbsp;дней</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>Личная обратная связь от&nbsp;Михаила&nbsp;Саба</span></li></ul><div class="pb" aria-hidden="true"></div></div><div class="card" style="--c:1"><p class="per">Тариф «3&nbsp;месяца»</p><div class="sts"><p><b>Ступень&nbsp;1:</b> <span>Возвращение к&nbsp;истокам</span></p><p><b>Ступень&nbsp;2:</b> <span>Благодарность за&nbsp;всё</span></p><p><b>Ступень&nbsp;3:</b> <span>Принятие даров мира и&nbsp;изобилия</span></p></div><ul><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>15&nbsp;онлайн-встреч с&nbsp;разборами и&nbsp;практиками</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>12&nbsp;аудиопрактик на&nbsp;90&nbsp;дней</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>Личная обратная связь от&nbsp;Михаила&nbsp;Саба</span></li></ul><div class="pb" aria-hidden="true"></div></div><div class="card main" style="--c:2"><p class="per">Тариф «6&nbsp;месяцев»</p><div class="sts"><p><b>Ступень&nbsp;1:</b> <span>Возвращение к&nbsp;истокам</span></p><p><b>Ступень&nbsp;2:</b> <span>Благодарность за&nbsp;всё</span></p><p><b>Ступень&nbsp;3:</b> <span>Принятие даров мира и&nbsp;изобилия</span></p><p><b>Ступень&nbsp;4:</b> <span>Постоянная наполненность</span></p><p><b>Ступень&nbsp;5:</b> <span>Абсолютное счастье</span></p><p><b>Ступень&nbsp;6:</b> <span>Слияние со своей лучшей реальностью</span></p></div><ul><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>30&nbsp;онлайн-встреч с&nbsp;разборами и&nbsp;практиками</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>24&nbsp;аудиопрактики на&nbsp;180&nbsp;дней</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>Личная обратная связь от&nbsp;Михаила&nbsp;Саба</span></li></ul><div class="pb" aria-hidden="true"></div></div></div>
-  <div class="ask"><p>Какой тариф выбираете?</p></div>
-</section>
-
-<section id="s13p" class="t3" aria-label="Тарифы и цены">
+<section id="s13p" data-go="1" class="t3" aria-label="Тарифы и цены">
   <h2>Тарифы</h2>
   <div class="tar"><div class="card" style="--c:0"><p class="per">Тариф «Месяц»</p><div class="sts"><p><b>Ступень&nbsp;1:</b> <span>Возвращение к&nbsp;истокам</span></p></div><ul><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>5&nbsp;онлайн-встреч с&nbsp;разборами и&nbsp;практиками</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>4&nbsp;аудиопрактики на&nbsp;30&nbsp;дней</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>Личная обратная связь от&nbsp;Михаила&nbsp;Саба</span></li></ul><div class="pb"><div class="r2"><strong><span class="v">3&nbsp;333&nbsp;₽</span><span class="u">/мес</span></strong> <span class="cr">в&nbsp;рассрочку на&nbsp;12&nbsp;мес</span></div><div class="r1"><b>39&nbsp;999&nbsp;₽</b></div></div></div><div class="card" style="--c:1"><p class="per">Тариф «3&nbsp;месяца»</p><div class="sts"><p><b>Ступень&nbsp;1:</b> <span>Возвращение к&nbsp;истокам</span></p><p><b>Ступень&nbsp;2:</b> <span>Благодарность за&nbsp;всё</span></p><p><b>Ступень&nbsp;3:</b> <span>Принятие даров мира и&nbsp;изобилия</span></p></div><ul><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>15&nbsp;онлайн-встреч с&nbsp;разборами и&nbsp;практиками</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>12&nbsp;аудиопрактик на&nbsp;90&nbsp;дней</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>Личная обратная связь от&nbsp;Михаила&nbsp;Саба</span></li></ul><div class="pb"><div class="r2"><strong><span class="v">7&nbsp;407&nbsp;₽</span><span class="u">/мес</span></strong> <span class="cr">в&nbsp;рассрочку на&nbsp;12&nbsp;мес</span></div><div class="r1"><b>88&nbsp;888&nbsp;₽</b><em>выгода 26%</em></div></div></div><div class="card main" style="--c:2"><p class="per">Тариф «6&nbsp;месяцев»</p><div class="sts"><p><b>Ступень&nbsp;1:</b> <span>Возвращение к&nbsp;истокам</span></p><p><b>Ступень&nbsp;2:</b> <span>Благодарность за&nbsp;всё</span></p><p><b>Ступень&nbsp;3:</b> <span>Принятие даров мира и&nbsp;изобилия</span></p><p><b>Ступень&nbsp;4:</b> <span>Постоянная наполненность</span></p><p><b>Ступень&nbsp;5:</b> <span>Абсолютное счастье</span></p><p><b>Ступень&nbsp;6:</b> <span>Слияние со своей лучшей реальностью</span></p></div><ul><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>30&nbsp;онлайн-встреч с&nbsp;разборами и&nbsp;практиками</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>24&nbsp;аудиопрактики на&nbsp;180&nbsp;дней</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>Личная обратная связь от&nbsp;Михаила&nbsp;Саба</span></li></ul><div class="pb"><div class="r2"><strong><span class="v">12&nbsp;500&nbsp;₽</span><span class="u">/мес</span></strong> <span class="cr">в&nbsp;рассрочку на&nbsp;12&nbsp;мес</span></div><div class="r1"><b>150&nbsp;000&nbsp;₽</b><em>выгода 38%</em></div></div></div></div>
   <div class="ask"><p>Какой тариф выбираете?</p></div>
 </section>
+<div class="go"><a class="cta in-flow" href="https://doctor-saba.com/triada">Записаться на&nbsp;обучение<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a></div>
 
 <section id="s14a" aria-label="Спец. тариф">
   <svg class="tri" viewBox="0 0 900 900" aria-hidden="true"><g class="wh" data-cx="450" data-cy="500" data-r="430"><polygon style="--n:0" points="450.0,70.0 822.4,715.0 77.6,715.0"></polygon><polygon style="--n:1" points="493.5,145.4 735.3,715.0 121.1,639.6"></polygon><polygon style="--n:2" points="521.8,212.0 663.5,706.2 164.7,581.8"></polygon><polygon style="--n:3" points="538.4,269.8 605.2,691.6 206.4,538.6"></polygon><polygon style="--n:4" points="546.2,319.1 558.6,673.7 245.2,507.2"></polygon><polygon style="--n:5" points="547.6,360.6 521.9,654.3 280.4,485.2"></polygon><polygon style="--n:6" points="544.6,394.9 493.7,634.5 311.7,470.6"></polygon><polygon style="--n:7" points="538.7,422.9 472.4,615.3 338.9,461.7"></polygon><polygon style="--n:8" points="530.9,445.4 456.8,597.4 362.3,457.2"></polygon><polygon style="--n:9" points="522.3,463.2 445.8,581.0 382.0,455.8"></polygon><polygon style="--n:10" points="513.3,477.0 438.3,566.4 398.4,456.7"></polygon><polygon style="--n:11" points="504.5,487.4 433.6,553.5 411.8,459.1"></polygon><polygon style="--n:12" points="496.3,495.1 431.1,542.5 422.7,462.4"></polygon><polygon style="--n:13" points="488.6,500.7 430.1,533.1 431.3,466.2"></polygon><polygon style="--n:14" points="481.8,504.5 430.2,525.3 438.0,470.2"></polygon><polygon style="--n:15" points="475.8,506.9 431.1,518.9 443.1,474.2"></polygon><polygon style="--n:16" points="470.5,508.3 432.5,513.6 446.9,478.1"></polygon><polygon style="--n:17" points="466.1,508.9 434.2,509.5 449.7,481.6"></polygon><polygon style="--n:18" points="462.4,509.0 436.0,506.2 451.6,484.8"></polygon><polygon style="--n:19" points="459.3,508.7 437.8,503.7 452.9,487.6"></polygon><polygon style="--n:20" points="456.8,508.1 439.6,501.8 453.6,490.1"></polygon><polygon style="--n:21" points="454.8,507.4 441.2,500.5 454.0,492.2"></polygon><polygon style="--n:22" points="453.2,506.6 442.7,499.5 454.1,494.0"></polygon><polygon style="--n:23" points="452.0,505.7 444.1,498.8 454.0,495.4"></polygon><polygon style="--n:24" points="451.0,504.9 445.2,498.4 453.7,496.6"></polygon><polygon style="--n:25" points="450.4,504.2 446.2,498.2 453.4,497.6"></polygon><polygon style="--n:26" points="449.9,503.5 447.1,498.2 453.1,498.4"></polygon><polygon style="--n:27" points="449.5,502.8 447.8,498.2 452.7,499.0"></polygon><polygon style="--n:28" points="449.3,502.3 448.3,498.3 452.3,499.4"></polygon><polygon style="--n:29" points="449.2,501.8 448.8,498.4 452.0,499.8"></polygon></g></svg>
   <div class="in"><h2>И&nbsp;спец. тариф</h2><p><span>для&nbsp;тех, кто хочет не&nbsp;только проработать себя, но&nbsp;и&nbsp;</span><b>освоить метод</b><span> для&nbsp;работы с&nbsp;собой и&nbsp;другими</span></p></div>
 </section>
 
-<section id="s14b" class="met" aria-label="Тариф «Освоение метода»">
-  <div class="hd"><h2><span>Тариф</span> <span>«Освоение&nbsp;метода»</span></h2><p class="sub">Как построена программа</p></div><div class="two"><div class="card"><div class="stp"><span class="plate">1&nbsp;шаг</span><h3>Личная работа с&nbsp;Михаилом&nbsp;Саба</h3></div><ul><li><i></i><span>Полная трансформация и&nbsp;очищение (тонкий&nbsp;план)</span></li><li><i></i><span>Угнетающие чувства, борьба, отсутствие синхронизации</span></li></ul></div><div class="card"><div class="stp"><span class="plate">2&nbsp;шаг</span><h3>Передача знаний</h3></div><ul><li><i></i><span>Триггеры</span></li><li><i></i><span>Работа с&nbsp;РОДом</span></li><li><i></i><span>Отключение от&nbsp;эгрегоров, систем, связей, триггеров прошлых воплощений</span></li><li><i></i><span>Работа с&nbsp;тонким&nbsp;планом</span></li><li><i></i><span>Работа с&nbsp;собой: как&nbsp;защищаться, куда&nbsp;не&nbsp;лезть</span></li><li><i></i><span>Работа с&nbsp;полем</span></li><li><i></i><span>Работа с&nbsp;домом, полем&nbsp;семьи</span></li><li><i></i><span>Диагностика, легализации</span></li></ul></div></div><div class="base" aria-hidden="true"></div>
-</section>
-
-<section id="s14c" class="met wp" aria-label="Тариф «Освоение метода», стоимость">
+<section id="s14c" data-go="1" class="met wp" aria-label="Тариф «Освоение метода», стоимость">
   <div class="hd"><h2><span>Тариф</span> <span>«Освоение&nbsp;метода»</span></h2><p class="sub">Как построена программа</p></div><div class="two"><div class="card"><div class="stp"><span class="plate">1&nbsp;шаг</span><h3>Личная работа с&nbsp;Михаилом&nbsp;Саба</h3></div><ul><li><i></i><span>Полная трансформация и&nbsp;очищение (тонкий&nbsp;план)</span></li><li><i></i><span>Угнетающие чувства, борьба, отсутствие синхронизации</span></li></ul></div><div class="card"><div class="stp"><span class="plate">2&nbsp;шаг</span><h3>Передача знаний</h3></div><ul><li><i></i><span>Триггеры</span></li><li><i></i><span>Работа с&nbsp;РОДом</span></li><li><i></i><span>Отключение от&nbsp;эгрегоров, систем, связей, триггеров прошлых воплощений</span></li><li><i></i><span>Работа с&nbsp;тонким&nbsp;планом</span></li><li><i></i><span>Работа с&nbsp;собой: как&nbsp;защищаться, куда&nbsp;не&nbsp;лезть</span></li><li><i></i><span>Работа с&nbsp;полем</span></li><li><i></i><span>Работа с&nbsp;домом, полем&nbsp;семьи</span></li><li><i></i><span>Диагностика, легализации</span></li></ul></div></div><div class="base" aria-hidden="true"></div><div class="cost"><p><strong><span class="v">55&nbsp;555&nbsp;₽</span><span class="u">/мес</span></strong> <span class="cr">в&nbsp;рассрочку на&nbsp;12&nbsp;мес</span></p><b>666&nbsp;666&nbsp;₽</b></div>
 </section>
+<div class="go"><a class="cta in-flow" href="https://doctor-saba.com/triada">Записаться на&nbsp;обучение<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a></div>
 
 <section id="s16t" aria-label="Курс «Истинная Свобода Души» в подарок">
   <div class="art"><svg viewBox="0 0 760 800" aria-hidden="true">
@@ -524,7 +732,7 @@ html:not(.js) body{padding-bottom:110px}
   <div class="tb"><div class="col" aria-hidden="true"></div><h3 class="c2">Месяц</h3><h3 class="c3">3&nbsp;месяца</h3><h3 class="c4">6&nbsp;месяцев</h3><h3 class="c5">Освоение метода</h3><p class="rl" style="grid-row:2">Ступени</p><p class="v c2" style="grid-row:2">1&nbsp;ступень</p><p class="v c3" style="grid-row:2">3&nbsp;ступени</p><p class="v c4" style="grid-row:2">6&nbsp;ступеней</p><p class="rl" style="grid-row:3">Онлайн-встречи</p><p class="v c2" style="grid-row:3">5</p><p class="v c3" style="grid-row:3">15</p><p class="v c4" style="grid-row:3">30</p><p class="rl" style="grid-row:4">Аудиопрактики</p><p class="v c2" style="grid-row:4">4&nbsp;на&nbsp;30&nbsp;дней</p><p class="v c3" style="grid-row:4">12&nbsp;на&nbsp;90&nbsp;дней</p><p class="v c4" style="grid-row:4">24&nbsp;на&nbsp;180&nbsp;дней</p><p class="rl" style="grid-row:5">Обратная связь от&nbsp;Михаила</p><p class="v c2" style="grid-row:5"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg></p><p class="v c3" style="grid-row:5"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg></p><p class="v c4" style="grid-row:5"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg></p><ul class="c5 mt"><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>Личная работа с&nbsp;Михаилом&nbsp;Саба</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>Погружение в&nbsp;8&nbsp;тем&nbsp;метода</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span><span>Курс <span class="nb">«Истинная</span> <span class="nb">Свобода Души»</span> в&nbsp;подарок</span> <em class="gp"><b>0&nbsp;₽</b> <span>вместо&nbsp;150&nbsp;000&nbsp;₽</span></em></span></li></ul><p class="rl" style="grid-row:6">Цена</p><div class="cs c2"><span><span class="pv">3&nbsp;333&nbsp;₽</span><span class="pu">/мес</span></span><b>39&nbsp;999&nbsp;₽</b></div><div class="cs c3"><span><span class="pv">7&nbsp;407&nbsp;₽</span><span class="pu">/мес</span></span><b>88&nbsp;888&nbsp;₽</b></div><div class="cs c4"><span><span class="pv">12&nbsp;500&nbsp;₽</span><span class="pu">/мес</span></span><b>150&nbsp;000&nbsp;₽</b></div><div class="cs c5"><span><span class="pv">55&nbsp;555&nbsp;₽</span><span class="pu">/мес</span></span><b>666&nbsp;666&nbsp;₽</b></div></div>
 </section>
 
-<section id="s20n" aria-label="Как записаться">
+<section id="s20n" data-go="1" aria-label="Как записаться">
   <h2><span>Как</span> <span>записаться?</span></h2>
   <svg class="road" viewBox="0 0 1728 60" aria-hidden="true"><path class="l" pathLength="1" d="M0 30H1712"></path><path class="hd" d="M1694 12l26 18-26 18"></path><circle class="run" r="10" cx="0" cy="30"></circle></svg>
   <div class="fl">
@@ -534,151 +742,37 @@ html:not(.js) body{padding-bottom:110px}
     <div class="card" style="--c:3"><div class="num">4</div><p>Далее с&nbsp;вами свяжется отдел заботы и&nbsp;поможет оплатить полностью или&nbsp;в&nbsp;рассрочку и&nbsp;ответит на&nbsp;все&nbsp;вопросы</p></div>
   </div>
 </section>
+<div class="go"><a class="cta in-flow" href="https://doctor-saba.com/triada">Записаться на&nbsp;обучение<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a></div>
 
-<a id="cta" href="https://doctor-saba.com/triada" draggable="false">Записаться на&nbsp;обучение<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
-<nav id="deck-nav" aria-label="Листание слайдов">
-  <button type="button" id="deck-prev" aria-label="Предыдущий слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"></path></svg></button>
-  <span id="deck-count" aria-label="Номер слайда">1 / 14</span>
-  <button type="button" id="deck-next" aria-label="Следующий слайд"><span>Дальше</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"></path></svg></button>
-  <p id="deck-hint">Листайте пальцем или кнопкой «Дальше».<br>Поверните телефон, и&nbsp;текст станет крупнее</p>
-  <button type="button" id="deck-full" aria-label="Во весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"></path></svg></button>
-</nav>
-<script id="deck-js">
+<a id="cta" class="cta off" href="https://doctor-saba.com/triada">Записаться на&nbsp;обучение<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"></path></svg></a>
+<script>
 (()=>{
-const R=document.documentElement,B=document.body;
-try{
-const S=[...document.querySelectorAll('body>section')],N=S.length;
-const nav=document.getElementById('deck-nav'),cnt=document.getElementById('deck-count');
-const still=matchMedia('(prefers-reduced-motion: reduce)');
-let i=0,k=1,W=0,H=0,tmr=0,idle=0;
-const ed=()=>B.classList.contains('lpe-on');
-const clamp=n=>Math.max(0,Math.min(N-1,n));
-const px=(n,v)=>R.style.setProperty(n,v+'px');
-
-/* сцена 1920×1080 вписывается в окно; сверху оставляем место под панель редактора */
+const R=document.documentElement,set=(n,v)=>R.style.setProperty(n,v);
 function fit(){
-  const cta=document.getElementById('cta').offsetHeight;
-  W=R.clientWidth;H=window.innerHeight-cta;
-  const side=W>H,m=side?Math.max(56,Math.min(96,W*.05)):0;
-  k=Math.min((W-2*m)/1920,H/1080);
-  const w=1920*k,h=1080*k,x=(W-w)/2,y=side?(H-h)/2:Math.max(0,(H-h-170)/2);
-  R.style.setProperty('--k',k);px('--x',x);px('--y',y);px('--step',Math.max(W,w)+24);
-  px('--ns',side?Math.min(64,x-12):64);px('--nx',side?(x-Math.min(64,x-12))/2:0);
-  px('--ny',side?H/2:y+h+22);
-  nav.classList.toggle('side',side);nav.classList.toggle('row',!side);
+  const W=R.clientWidth,V=window.innerHeight,ph=W<1000||W<=V*1.05;
+  R.classList.toggle('ph',ph);R.classList.toggle('ds',!ph);
+  const u=ph?(W>V?1.25:Math.max(.82,Math.min(1.7,W/390))):1,box=Math.min(W-40*u,520*u);
+  set('--u',u);set('--z',W/1920);
+  set('--z9',box*.94/900);set('--z8',box/800);set('--z7',box/760);
+  set('--ch',(ph?Math.min(80,66*u):Math.max(64,Math.min(84,V*.085)))+'px');set('--cb',(ph?22:28)+'px');
 }
-function mark(){
-  cnt.textContent=(i+1)+' / '+N;
-  document.getElementById('deck-prev').disabled=i===0;document.getElementById('deck-next').disabled=i===N-1;
-  if(location.hash!=='#'+(i+1))try{history.replaceState(null,'','#'+(i+1))}catch(e){}
-}
-/* переход вбок: новый слайд ставится сбоку без анимации, затем оба едут */
-function go(n,o){
-  n=clamp(n);o=o||{};
-  if(n===i){R.classList.add('anim');px('--dx',0);clearTimeout(tmr);tmr=setTimeout(()=>{S.forEach((s,j)=>{if(j!==i)s.classList.remove('on')});R.classList.remove('anim')},700);return}
-  const d=n>i?1:-1,a=S[i],b=S[n];
-  if(!o.kept){R.classList.remove('anim');S.forEach(s=>{if(s!==a)s.classList.remove('on')});b.style.setProperty('--o',d);b.classList.add('on');void b.offsetWidth}
-  R.classList.add('anim');px('--dx',0);
-  a.style.setProperty('--o',-d);b.style.setProperty('--o',0);
-  a.classList.remove('now','enter');b.classList.add('now');b.classList.toggle('enter',!o.kept);
-  i=n;mark();clearTimeout(tmr);
-  tmr=setTimeout(()=>{S.forEach((s,j)=>{if(j!==i)s.classList.remove('on')});R.classList.remove('anim')},700);
-}
-function init(){
-  const h=parseInt(location.hash.slice(1),10);i=clamp(h>0?h-1:0);
-  S.forEach((s,j)=>{s.style.setProperty('--o',j<i?-1:j>i?1:0);s.classList.toggle('on',j===i)});
-  S[i].classList.add('now','enter');fit();mark();
-}
-
-/* клавиши */
-addEventListener('keydown',e=>{
-  const t=e.target;
-  if(ed()||e.ctrlKey||e.metaKey||e.altKey||(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||(t.closest&&t.closest('#lpe-bar')))))return;
-  const key=e.key;let n=null;
-  if(key==='ArrowRight'||key==='ArrowDown'||key==='PageDown'||(key===' '&&!e.shiftKey))n=i+1;
-  else if(key==='ArrowLeft'||key==='ArrowUp'||key==='PageUp'||(key===' '&&e.shiftKey))n=i-1;
-  else if(key==='Home')n=0;else if(key==='End')n=N-1;
-  else if(e.code==='KeyF'){e.preventDefault();full();return}
-  if(n!==null){e.preventDefault();go(n);wake()}
-});
-
-/* колесо и тачпад: один жест = один слайд */
-let acc=0,lock=false,wt=0,la=0,lt=0;
-addEventListener('wheel',e=>{
-  if(ed())return;e.preventDefault();
-  const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY,a=Math.abs(d),now=performance.now();
-  clearTimeout(wt);wt=setTimeout(()=>{lock=false;acc=0;la=0},170);
-  if(lock){if(now-lt>500&&a>la*2&&a>40){lock=false;acc=0}else{la=a;return}}
-  acc+=d;la=a;
-  if(Math.abs(acc)>=40){go(i+(acc>0?1:-1));lock=true;lt=now;acc=0}
-},{passive:false});
-
-/* палец и мышь: слайд едет за указателем */
-let p=null,drag=false,moved=false;
-addEventListener('pointerdown',e=>{
-  if(ed()||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0)||e.target.closest('#deck-nav,#lpe-bar,#cta'))return;
-  p={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId};drag=false;moved=false;
-});
-addEventListener('pointermove',e=>{
-  wake();if(!p||e.pointerId!==p.id)return;
-  const dx=e.clientX-p.x,dy=e.clientY-p.y;
-  if(!drag){
-    if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;
-    drag=moved=true;clearTimeout(tmr);R.classList.remove('anim');
-    S.forEach((s,j)=>{const near=Math.abs(j-i)<=1;s.classList.toggle('on',near);if(near)s.style.setProperty('--o',j-i)});
-  }
-  const edge=(dx>0&&i===0)||(dx<0&&i===N-1);
-  px('--dx',edge?dx*.25:dx);
-});
-function up(e){
-  if(!p||e.pointerId!==p.id)return;
-  const dx=e.clientX-p.x,v=dx/Math.max(1,performance.now()-p.t),y0=p.y;p=null;
-  if(!drag){const dy=e.clientY-y0;if(e.type!=='pointercancel'&&e.pointerType!=='mouse'&&Math.abs(dy)>45&&Math.abs(dy)>Math.abs(dx)){moved=true;setTimeout(()=>{moved=false},350);go(i+(dy<0?1:-1))}return}drag=false;
-  const turn=e.type!=='pointercancel'&&(Math.abs(dx)>W*.18||Math.abs(v)>.45);
-  go(turn?i+(dx<0?1:-1):i,{kept:true});
-}
-addEventListener('pointerup',up);addEventListener('pointercancel',up);
-/* щелчок: правая часть вперёд, левая треть назад */
-addEventListener('click',e=>{
-  if(moved){moved=false;return}
-  if(ed()||e.target.closest('#deck-nav,#lpe-bar,a,button'))return;
-  go(i+(e.clientX<W*.3?-1:1));
-});
-document.getElementById('deck-prev').addEventListener('click',()=>go(i-1));
-document.getElementById('deck-next').addEventListener('click',()=>go(i+1));
-function full(){const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const f=R.requestFullscreen||R.webkitRequestFullscreen;if(f){const r=f.call(R);r&&r.catch&&r.catch(()=>{})}}}
-document.getElementById('deck-full').addEventListener('click',full);
-
-/* стрелки гаснут через 2 с без движения */
-function wake(){}
-addEventListener('touchstart',wake,{passive:true});
-
-addEventListener('hashchange',()=>{const h=parseInt(location.hash.slice(1),10);if(h>0&&clamp(h-1)!==i)go(h-1)});
-addEventListener('resize',fit);addEventListener('orientationchange',fit);
-document.addEventListener('fullscreenchange',fit);
-new MutationObserver(fit).observe(B,{childList:true,attributes:true,attributeFilter:['class']});
-
-/* живой треугольник: вложенные треугольники дышат; рисуем только на текущем слайде */
-const WH=[...document.querySelectorAll('g.wh')].map(g=>({g,sec:g.closest('section'),P:[...g.querySelectorAll('polygon')],cx:+g.dataset.cx,cy:+g.dataset.cy,r:+g.dataset.r}));
-function spin(ms){
-  requestAnimationFrame(spin);
-  if(still.matches||ed())return;
-  const t=ms/1000;
-  for(const w of WH){
-    if(w.sec!==S[i])continue;
-    const th=7+3.2*Math.sin(t*.42),s=.5/Math.cos((60-th)*Math.PI/180);
-    w.P.forEach((el,n)=>{
-      const r=w.r*Math.pow(s,n);let pts='';
-      for(const a of[-90,30,150]){const g=(a+th*n)*Math.PI/180;pts+=(w.cx+r*Math.cos(g)).toFixed(1)+','+(w.cy+r*Math.sin(g)).toFixed(1)+' '}
-      el.setAttribute('points',pts);
-    });
-  }
-}
-init();wake();requestAnimationFrame(spin);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-}catch(err){R.classList.remove('js');if(window.console)console.error(err)}
+fit();addEventListener('resize',fit);
+const still=matchMedia('(prefers-reduced-motion: reduce)'),bar=document.getElementById('cta');
+if(!('IntersectionObserver' in window)){bar.classList.remove('off');return}
+const io=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target.classList;c.toggle('now',e.isIntersecting);if(e.isIntersecting&&!e.target.dataset.seen){e.target.dataset.seen=1;c.add('enter')}}));
+document.querySelectorAll('body>section').forEach(x=>io.observe(x));
+/* floating button hides only while a button inside the page is on screen */
+const vis=new Set(),bo=new IntersectionObserver(es=>{es.forEach(e=>vis[e.isIntersecting?'add':'delete'](e.target));bar.classList.toggle('off',vis.size>0)},{threshold:.6});
+document.querySelectorAll('.cta.in-flow').forEach(x=>bo.observe(x));
+/* breathing nested triangles, drawn only while visible */
+const WH=[...document.querySelectorAll('g.wh')].map(g=>({sec:g.closest('section'),P:[...g.querySelectorAll('polygon')],cx:+g.dataset.cx,cy:+g.dataset.cy,r:+g.dataset.r}));
+(function spin(ms){
+  requestAnimationFrame(spin);if(still.matches)return;
+  for(const w of WH){if(!w.sec.classList.contains('now'))continue;
+    const th=7+3.2*Math.sin((ms||0)/1000*.42),q=.5/Math.cos((60-th)*Math.PI/180);
+    w.P.forEach((el,n)=>{const r=w.r*Math.pow(q,n);let pts='';for(const a of[-90,30,150]){const g=(a+th*n)*Math.PI/180;pts+=(w.cx+r*Math.cos(g)).toFixed(1)+','+(w.cy+r*Math.sin(g)).toFixed(1)+' '}el.setAttribute('points',pts)})}
 })();
-
+})();
 </script>
 
 </body></html>
