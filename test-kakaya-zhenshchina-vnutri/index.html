@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<script src="/utm.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Какая женщина живёт внутри вас</title>
+<meta name="description" content="Тест покажет ваш архетип, то есть ваш природный характер. Вы узнаете, какие мужчины, работа и образ жизни вам подходят, а где вы живёте чужой жизнью.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Какая женщина живёт внутри вас">
+<meta property="og:description" content="Тест покажет ваш архетип, то есть ваш природный характер. Вы узнаете, какие мужчины, работа и образ жизни вам подходят, а где вы живёте чужой жизнью.">
+<meta property="og:image" content="https://doctorannasaba.ru/test-kakaya-zhenshchina-vnutri/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4eee5">
+<link rel="preload" href="img/serif-500.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="img/sans-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image" fetchpriority="high">
+<style>
+@font-face{font-family:"PD";src:url(img/serif-500.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"ON";src:url(img/sans-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"ON";src:url(img/sans-600.woff) format("woff");font-weight:600;font-display:swap}
+:root{
+ --ink:#2a231c;--soft:#54483c;--bronze:#7a5523;--b1:#5c3d17;--b2:#8a6332;--b3:#c9a56c;
+ --wall:#f4eee5;--glass:rgba(255,253,249,.72);
+ --f1:16px;--f2:18px;--f3:clamp(20px,1.2vw + 15px,24px);--f4:clamp(25px,1.6vw + 19px,34px);--f5:clamp(34px,3.4vw + 22px,62px);
+ --pad:clamp(20px,5vw,56px);--ac:var(--bronze);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font:400 var(--f2)/1.5 "ON",system-ui,sans-serif;color:var(--ink);
+ background:
+  radial-gradient(120% 70% at 85% -10%,rgba(255,250,240,.95),rgba(255,250,240,0) 60%),
+  radial-gradient(90% 60% at -10% 110%,rgba(214,190,150,.35),rgba(214,190,150,0) 70%),
+  linear-gradient(180deg,#f7f2ea,#efe6da 900px,#f2eadf);
+ background-color:#f2eadf;background-repeat:no-repeat;min-height:100svh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main{position:relative;z-index:1}
+h1,h2,h3,p,li,button,a,span,figcaption{text-wrap:balance}
+h1,h2,.phrase,.an,.gn{font-family:"PD",Georgia,serif;font-weight:500;letter-spacing:-.005em}
+p{margin:0}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:14px 34px;border:0;border-radius:999px;
+ font:600 var(--f2)/1.2 "ON",system-ui,sans-serif;color:#fffaf1;text-decoration:none;cursor:pointer;overflow:hidden;
+ background:linear-gradient(100deg,var(--b1),var(--b2) 45%,#8d6534 52%,var(--b2) 60%,var(--b1));background-size:220% 100%;
+ box-shadow:0 10px 24px -10px rgba(92,61,23,.7),inset 0 1px 0 rgba(255,255,255,.35);animation:sheen 5s ease-in-out infinite;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)} .btn:active{transform:translateY(1px)}
+.btn::after{content:"→";font-weight:400}
+@keyframes sheen{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border-radius:999px;border:1.5px solid var(--bronze);
+ background:var(--glass);color:var(--b1);font:600 var(--f1)/1.2 "ON",sans-serif;cursor:pointer;text-decoration:none}
+.btn-ghost:hover{background:#fff}
+
+/* ---------- hero ---------- */
+.hx{min-height:100svh}
+.hx-in{min-height:100svh;height:100svh;display:flex;flex-direction:column;padding:0 0 14px}
+.hx-fig{position:relative;flex:1 1 auto;min-height:150px;margin:0;overflow:hidden;
+ -webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.hx-fig img{width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.hx-fig .glare{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,252,240,.38) 47%,transparent 58%);
+ background-size:250% 100%;background-position:120% 0;animation:glare 7s ease-in-out 1s infinite;mix-blend-mode:soft-light}
+.hx-fig .mist{position:absolute;right:0;top:0;bottom:0;width:58%;background:radial-gradient(60% 45% at 50% 30%,rgba(255,255,255,.5),transparent 70%);animation:mist 6s ease-in-out infinite}
+@keyframes glare{0%{background-position:120% 0}45%,100%{background-position:-30% 0}}
+@keyframes mist{0%,100%{opacity:.55}50%{opacity:0}}
+.hx-txt{position:relative;padding:0 var(--pad);margin-top:-30px;display:flex;flex-direction:column;align-items:flex-start}
+.eyebrow{font:600 var(--f1)/1.2 "ON",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze);display:flex;align-items:center;gap:10px}
+.eyebrow::after{content:"";width:48px;height:1px;background:linear-gradient(90deg,var(--b3),transparent)}
+h1{font-size:var(--f5);line-height:1.04;margin:8px 0 12px;max-width:14ch}
+.lead{font-size:var(--f1);line-height:1.45;color:var(--soft);max-width:34em}
+.hx-acts{margin-top:16px;width:100%}
+.hx-acts .btn{width:100%}
+.author{margin:10px var(--pad) 0;font-size:var(--f1);color:var(--soft)}
+.author::before{content:"";display:inline-block;vertical-align:middle;width:22px;height:1px;margin-right:10px;background:var(--b3)}
+
+/* ---------- mirror ---------- */
+.mir-frame{margin:0;padding:7px;border-radius:200px 200px 22px 22px / 140px 140px 22px 22px;
+ background:linear-gradient(140deg,#6b4a22,#c9a56c 22%,#7d5a2c 45%,#d8b77e 63%,#6b4a22 85%,#a88352);box-shadow:0 22px 40px -22px rgba(60,40,15,.55)}
+.mir{position:relative;overflow:hidden;border-radius:194px 194px 16px 16px / 134px 134px 16px 16px;background:#e9e0d3;--blur:0px;--haze:0}
+.mir img{width:100%;height:100%;object-fit:cover;filter:blur(var(--blur)) saturate(calc(1 - var(--haze)*.5));transform:scale(1.04);transition:filter .7s ease}
+.mir .haze{position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 35%,rgba(252,248,240,.9),rgba(238,226,208,.78));opacity:var(--haze);transition:opacity .7s ease}
+.mir .glare{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 45%,transparent 56%);background-size:260% 100%;background-position:130% 0}
+.mir.go .glare{animation:glare 2.2s ease-out .6s 1 both}
+.mir.go img{animation:clear 2.4s cubic-bezier(.3,.6,.2,1) both}
+.mir.go .haze{animation:unhaze 2.4s cubic-bezier(.3,.6,.2,1) both}
+@keyframes clear{from{filter:blur(16px) saturate(.5)}to{filter:blur(0) saturate(1)}}
+@keyframes unhaze{from{opacity:.95}to{opacity:0}}
+
+/* ---------- test ---------- */
+.test{min-height:100svh;display:flex;flex-direction:column}
+.q{flex:1;display:flex;flex-direction:column;padding:10px var(--pad) 18px;max-width:640px;width:100%;margin:0 auto}
+.q-top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+.back{min-height:44px;min-width:44px;padding:8px 14px 8px 4px;border:0;background:none;color:var(--b1);font:600 var(--f1)/1 "ON",sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px;border-radius:999px}
+.back::before{content:"←";font-weight:400}
+.back:disabled{visibility:hidden}
+.cnt{font-size:var(--f1);color:var(--soft);font-variant-numeric:tabular-nums}
+.prog{height:3px;margin:0 var(--pad);border-radius:3px;background:rgba(122,85,35,.15);overflow:hidden;max-width:calc(640px - 2*var(--pad));width:calc(100% - 2*var(--pad));align-self:center}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b1),var(--b3));transition:width .4s ease}
+.tmir{flex:none;height:clamp(130px,calc(100svh - 480px),48vh);display:flex;justify-content:center;padding:12px 0 2px}
+.q[data-i="0"] .tmir{height:clamp(110px,calc(100svh - 590px),40vh)}
+.tmir .mir-frame{height:100%;aspect-ratio:3/4;max-width:100%}
+.tmir .mir{height:100%}
+.tmir .mir img{object-position:50% 8%}
+.qbox{display:flex;flex-direction:column}
+.intro{font-size:var(--f1);color:var(--soft);margin:10px 0 0;line-height:1.45}
+.phrase{font-size:var(--f4);line-height:1.2;margin:14px 0 18px;min-height:2.4em}
+.answers{display:grid;gap:10px}
+.ans{min-height:56px;padding:12px 20px;border-radius:16px;border:1.5px solid rgba(122,85,35,.55);background:var(--glass);color:var(--ink);
+ font:600 var(--f2)/1.2 "ON",sans-serif;cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:12px;
+ box-shadow:0 6px 16px -12px rgba(60,40,15,.5);transition:background .15s,border-color .15s,transform .1s}
+.ans::after{content:"";width:20px;height:20px;border-radius:50%;border:1.5px solid var(--b2);flex:none;background:#fff}
+.ans:hover{border-color:var(--b1);background:#fff}
+.ans:active{transform:scale(.99)}
+.ans[aria-pressed=true]{background:#fbf3e4;border-color:var(--b1)}
+.ans[aria-pressed=true]::after{background:radial-gradient(circle,var(--b1) 45%,#fff 50%)}
+.q.enter .phrase,.q.enter .answers{animation:fadein .35s ease both}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ---------- result ---------- */
+.res{padding:34px var(--pad) 10px;max-width:1180px;margin:0 auto}
+.rhead{text-align:center;margin-bottom:18px}
+.rl{font:600 var(--f1)/1.2 "ON",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze)}
+.tie-row{grid-column:1/-1;text-align:center;margin:-14px 0 4px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tie-row .chip{font:500 var(--f3)/1.2 "PD",serif;color:var(--ac2,var(--bronze));text-decoration:none;border-bottom:1.5px solid currentColor;padding:4px 2px;min-height:44px;display:inline-flex;align-items:center}
+.tie{font-size:var(--f1);color:var(--soft);max-width:30em}
+.arch .an{font-size:var(--f5);line-height:1.05;color:var(--ac);text-align:center;margin:6px 0 22px}
+#mainSlot .arch{display:grid;gap:26px}
+#mainSlot .arch .an{grid-column:1/-1;margin-top:-12px}
+.arch .mir-frame{width:min(100%,420px);margin:0 auto;align-self:start}
+.arch .mir{aspect-ratio:2/3}
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.part{position:relative;background:var(--glass);border:1px solid rgba(122,85,35,.18);border-radius:18px;padding:18px 20px 18px 54px;box-shadow:0 10px 26px -22px rgba(60,40,15,.6)}
+.part .orn{position:absolute;left:20px;top:22px;width:18px;height:18px;fill:var(--ac)}
+.part h3{margin:0 0 6px;font:600 var(--f1)/1.3 "ON",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ac)}
+.part p{font-size:var(--f2);line-height:1.5}
+.part .married{margin-top:12px;padding:10px 0 0 14px;border-left:2px solid var(--b3);font-size:var(--f1);color:var(--soft);line-height:1.45}
+.part.first-step{background:var(--tint);border-color:transparent}
+.second{margin:34px auto 0;max-width:760px}
+.sbtn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:14px 22px;border-radius:20px;cursor:pointer;
+ border:1.5px solid var(--ac2,var(--bronze));background:var(--glass);color:var(--ink);text-align:left;box-shadow:0 12px 30px -24px rgba(60,40,15,.7)}
+.sbtn .sl{display:block;font:600 var(--f1)/1.3 "ON",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.sbtn .sn{display:block;font:500 var(--f4)/1.15 "PD",serif;color:var(--ac2,var(--bronze));margin-top:4px}
+.sbtn .chev{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ac2,var(--bronze));color:#fff;transition:transform .3s;animation:pulse 2.4s ease-in-out infinite}
+.sbtn[aria-expanded=true] .chev{transform:rotate(180deg);animation:none}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(122,85,35,.35)}50%{box-shadow:0 0 0 10px rgba(122,85,35,0)}}
+#secondSlot{padding-top:18px}
+#secondSlot .arch .an{display:none}
+#secondSlot .arch{display:grid;gap:20px}
+#secondSlot .mir-frame{width:min(100%,320px)}
+.all{margin:52px auto 0;text-align:center}
+.all h2{font-size:var(--f4);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.grid .g:last-child{grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
+.gn .w{display:block}
+.nw{white-space:nowrap}
+.g{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--ac);border-radius:16px;padding:4px 2px 6px;min-height:44px}
+.gi{display:block;width:100%;padding:4px;border-radius:60px 60px 10px 10px / 44px 44px 10px 10px;background:linear-gradient(140deg,#6b4a22,#c9a56c 30%,#7d5a2c 55%,#d8b77e 75%,#6b4a22)}
+.gi img{width:100%;height:auto;aspect-ratio:1/1;object-position:50% 16%;object-fit:cover;border-radius:56px 56px 7px 7px / 40px 40px 7px 7px}
+.gn{font-size:var(--f2);line-height:1.15}
+@media (min-width:560px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.grid .g:last-child{grid-column:auto;width:auto}.gi img{aspect-ratio:2/3}}
+.g.cur .gi{outline:2px solid var(--ac);outline-offset:3px}
+.g:hover .gi img{filter:brightness(1.06)}
+.notes{max-width:720px;margin:34px auto 0;display:grid;gap:10px;font-size:var(--f1);color:var(--soft);text-align:center;line-height:1.5}
+.again{display:flex;justify-content:center;margin:26px 0 8px}
+.zero .all{margin-top:8px}
+
+/* ---------- next ---------- */
+.next{padding:30px var(--pad) 44px}
+.next-card{max-width:860px;margin:0 auto;border-radius:28px;padding:34px clamp(22px,4vw,56px);text-align:center;position:relative;overflow:hidden;
+ background:radial-gradient(120% 90% at 50% 0%,#fffaf1,#f1e5d2);border:1px solid rgba(122,85,35,.25);box-shadow:0 30px 60px -40px rgba(60,40,15,.7)}
+.next-card::before{content:"";position:absolute;inset:8px;border-radius:22px;border:1px solid rgba(201,165,108,.55);pointer-events:none}
+.next h2{font-size:var(--f4);line-height:1.15;margin:0 0 14px}
+.next p{font-size:var(--f2);color:var(--ink);max-width:36em;margin:0 auto}
+.next .price{margin-top:14px;font-size:var(--f1);color:var(--soft)}
+.next .price b{color:var(--b1);font-weight:600;letter-spacing:.04em}
+.next .btn{margin-top:22px;white-space:nowrap}
+@media (max-width:899px){.next .btn{width:100%;padding:14px 20px}}
+
+@media (min-width:900px){
+ .hx-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:1fr auto auto 1fr;align-items:center;column-gap:56px;
+   max-width:1240px;margin:0 auto;padding:clamp(24px,4vh,48px) 56px;height:100svh}
+ .hx-fig{grid-column:2;grid-row:1/5;height:calc(100svh - 2*clamp(24px,4vh,48px));aspect-ratio:2/3;justify-self:center;max-width:100%;
+   -webkit-mask-image:none;mask-image:none;padding:9px;border-radius:300px 300px 26px 26px/210px 210px 26px 26px;
+   background:linear-gradient(140deg,#6b4a22,#c9a56c 22%,#7d5a2c 45%,#d8b77e 63%,#6b4a22 85%,#a88352);box-shadow:0 30px 60px -30px rgba(60,40,15,.6)}
+ .hx-fig img,.hx-fig .glare,.hx-fig .mist{border-radius:291px 291px 18px 18px/201px 201px 18px 18px}
+ .hx-fig .glare,.hx-fig .mist{inset:9px;width:auto}
+ .hx-fig img{object-position:50% 50%}
+ .hx-txt{grid-column:1;grid-row:2;margin:0;padding:0}
+ .author{grid-column:1;grid-row:3;margin:22px 0 0}
+ h1{margin:16px 0 22px}
+ .lead{font-size:var(--f3);line-height:1.45}
+ .hx-acts{margin-top:30px;width:auto} .hx-acts .btn{width:auto;padding:16px 44px}
+ .test{justify-content:center}
+ .q{min-height:calc(100svh - 3px);align-content:center;max-width:1180px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto 1fr;column-gap:64px;padding:24px 56px 40px;align-items:center}
+ .q-top{grid-column:1/-1}
+ .tmir,.q[data-i="0"] .tmir{grid-column:1;grid-row:2;max-height:none;height:min(calc(100svh - 160px),640px);padding:0}
+ .qbox{grid-column:2;grid-row:2}
+ .prog{max-width:1068px}
+ .ans{min-height:64px;padding:14px 24px}
+ .answers{gap:12px;max-width:560px}
+ #mainSlot .arch{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:48px;align-items:start}
+ #mainSlot .arch .mir-frame{position:sticky;top:24px;width:100%;max-width:440px}
+ .parts{gap:14px}
+ #secondSlot .arch{grid-template-columns:300px 1fr;column-gap:32px;align-items:start}
+ #secondSlot .parts{grid-template-columns:1fr}
+ .gn{font-size:var(--f1)}
+ .next{padding:56px 56px 72px}
+}
+@media (min-width:1200px){.grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:16px}}
+@media (min-width:900px) and (max-height:800px){.hx-in{column-gap:40px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.tail{white-space:nowrap}
+@media (max-width:350px){.tail{white-space:normal}.next .btn{font-size:16px;padding-left:12px;padding-right:12px}.next .btn::after{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="hx" id="hero">
+ <div class="hx-in">
+  <figure class="hx-fig"><img src="img/hero.webp" width="800" height="1200" fetchpriority="high" alt=""><span class="mist"></span><span class="glare"></span></figure>
+  <div class="hx-txt">
+   <p class="eyebrow">Тест</p>
+   <h1>Какая женщина живёт внутри вас</h1>
+   <p class="lead">Тест покажет ваш архетип, то есть ваш природный характер. Вы узнаете, какие мужчины, работа и образ жизни вам подходят, а где вы живёте чужой жизнью.</p>
+   <div class="hx-acts"><a class="btn" id="start" href="#q1">Пройти тест</a></div>
+  </div>
+  <p class="author">Анна Саба, <span class="nw">врач-психотерапевт</span></p>
+ </div>
+</section>
+
+<section class="test" id="test" hidden>
+ <div class="prog" aria-hidden="true"><i></i></div>
+ <div class="qwrap">
+ <div class="q" data-i="0" data-k="H" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 1 из 21</span></div>
+  <p class="intro">Прочитайте 21 фразу и отметьте, насколько каждая про вас. Отвечайте как есть, даже если близкие ждут от вас другого. Если пары сейчас нет, вспомните, как было, когда рядом был мужчина.</p><p class="phrase">Если я <span class="nw">что-то</span> решила, я делаю это сама и ни у кого не спрашиваю разрешения.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="1" data-k="M" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 2 из 21</span></div>
+  <p class="phrase">Пока <span class="nw">кто-то</span> из близких болеет или не накормлен, я не могу отдыхать.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="2" data-k="L" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 3 из 21</span></div>
+  <p class="phrase">Я люблю нравиться: красивое платье, духи, взгляды.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="3" data-k="S" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 4 из 21</span></div>
+  <p class="phrase">Сначала я всё обдумаю и посчитаю, а потом решаю.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="4" data-k="K" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 5 из 21</span></div>
+  <p class="phrase">Лучший вечер для меня – дома, в тишине и без гостей.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="5" data-k="Q" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 6 из 21</span></div>
+  <p class="phrase">Быть замужем для меня очень важно: без пары мне <span class="nw">чего-то</span> не хватает.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="6" data-k="D" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 7 из 21</span></div>
+  <p class="phrase">Я много мечтаю и часто ухожу в свои фантазии.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="7" data-k="H" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 8 из 21</span></div>
+  <p class="phrase">Меня злит, когда меня опекают и контролируют.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="8" data-k="S" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 9 из 21</span></div>
+  <p class="phrase">В споре я говорю спокойно и привожу факты.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="9" data-k="Q" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 10 из 21</span></div>
+  <p class="phrase">Если с мужем или любимым разлад, меня ничего другое не радует.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="10" data-k="D" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 11 из 21</span></div>
+  <p class="phrase">Мне трудно выбирать, и я часто говорю: «Как скажешь».</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="11" data-k="M" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 12 из 21</span></div>
+  <p class="phrase">Я сразу замечаю, кому нужна помощь, и иду помогать.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="12" data-k="L" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 13 из 21</span></div>
+  <p class="phrase">Я легко загораюсь новым делом или знакомством и быстро остываю.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="13" data-k="K" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 14 из 21</span></div>
+  <p class="phrase">Мне нравится неторопливо приводить дом в порядок.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="14" data-k="S" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 15 из 21</span></div>
+  <p class="phrase">Мне нравится решать сложные задачи и давать советы.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="15" data-k="H" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 16 из 21</span></div>
+  <p class="phrase">Своя цель для меня важнее, чем одобрение мужчины.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="16" data-k="K" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 17 из 21</span></div>
+  <p class="phrase">Мне не нужно много людей рядом, хватает <span class="nw">двух-трёх</span> близких.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="17" data-k="M" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 18 из 21</span></div>
+  <p class="phrase">Кормить и угощать для меня – радость.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="18" data-k="D" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 19 из 21</span></div>
+  <p class="phrase">Я легко подстраиваюсь под человека, который мне дорог.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="19" data-k="Q" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 20 из 21</span></div>
+  <p class="phrase">Семейные традиции и годовщины для меня святое.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div><div class="q" data-i="20" data-k="L" hidden>
+  <div class="q-top"><button type="button" class="back">Назад</button><span class="cnt">Фраза 21 из 21</span></div>
+  <p class="phrase">Без красоты, музыки и новых впечатлений мне скучно.</p>
+  <div class="answers"><button type="button" class="ans" data-v="2">Да, это я</button><button type="button" class="ans" data-v="1">Иногда</button><button type="button" class="ans" data-v="0">Не про меня</button></div>
+</div>
+ </div>
+</section>
+
+<section class="res" id="res" hidden>
+ <div class="rhead" id="rhead">
+  <p class="rl">В вас живёт</p>
+  <div class="tie-row" id="tieRow" hidden><a class="chip" id="tieChip" href="#second"></a><p class="tie">Если несколько образов набрали поровну, прочитайте их все.</p></div>
+ </div>
+ <div id="mainSlot"></div>
+ <div class="second" id="second" hidden>
+  <button type="button" class="sbtn" id="sbtn" aria-expanded="false" aria-controls="secondSlot"><span><span class="sl">Ваш второй образ</span><span class="sn" id="sname"></span></span><span class="chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+  <div id="secondSlot" hidden></div>
+ </div>
+ <div class="again" id="againTop" hidden><button type="button" class="btn-ghost retake">Пройти ещё раз</button></div>
+ <section class="all"><h2>Все образы</h2><div class="grid"><a class="g" href="#H" data-k="H" style="--ac:#44532f"><span class="gi"><img src="img/H-s.webp" width="240" height="360" loading="lazy" decoding="async" alt=""></span><span class="gn"><span class="w">Охотница</span></span></a><a class="g" href="#S" data-k="S" style="--ac:#23345c"><span class="gi"><img src="img/S-s.webp" width="240" height="360" loading="lazy" decoding="async" alt=""></span><span class="gn"><span class="w">Советница</span></span></a><a class="g" href="#L" data-k="L" style="--ac:#8a2232"><span class="gi"><img src="img/L-s.webp" width="240" height="360" loading="lazy" decoding="async" alt=""></span><span class="gn"><span class="w">Возлюбленная</span></span></a><a class="g" href="#Q" data-k="Q" style="--ac:#74560f"><span class="gi"><img src="img/Q-s.webp" width="240" height="360" loading="lazy" decoding="async" alt=""></span><span class="gn"><span class="w">Верная</span> <span class="w">спутница</span></span></a><a class="g" href="#D" data-k="D" style="--ac:#5e4b8a"><span class="gi"><img src="img/D-s.webp" width="240" height="360" loading="lazy" decoding="async" alt=""></span><span class="gn"><span class="w">Мечтательница</span></span></a><a class="g" href="#M" data-k="M" style="--ac:#7f4f10"><span class="gi"><img src="img/M-s.webp" width="240" height="360" loading="lazy" decoding="async" alt=""></span><span class="gn"><span class="w">Заботливая</span></span></a><a class="g" href="#K" data-k="K" style="--ac:#3f5c46"><span class="gi"><img src="img/K-s.webp" width="240" height="360" loading="lazy" decoding="async" alt=""></span><span class="gn"><span class="w">Хранительница</span> <span class="w">дома</span></span></a></div></section>
+ <div class="notes"><p>В каждой женщине есть все 7 архетипов. Один обычно сильнее других, и с возрастом он может смениться.</p><p>Образы описала психиатр Джин Шинода Болен в книге «Богини в каждой женщине». Тест помогает лучше понять себя и не ставит диагнозов.</p></div>
+ <div class="again" id="againBottom"><button type="button" class="btn-ghost retake">Пройти ещё раз</button></div>
+ <div class="again" id="startArch" hidden><a class="btn" href="#q1">Пройти тест</a></div>
+</section>
+
+<section class="next" id="next" hidden>
+ <div class="next-card">
+  <h2>Хотите перемен в доходе, отношениях и здоровье?</h2>
+  <p>Приходите на мой <span class="nw">онлайн-марафон</span> «Выдающийся результат за 3 дня». За 3 дня вы поймёте, как быстро и просто получать желаемое в любой сфере: рост дохода, счастливые отношения, здоровье <span class="tail">и энергия, предназначение.</span></p>
+  <p class="price">Обычная цена 4 990 ₽. По промокоду <b>РЕЗУЛЬТАТ</b> участие 0 ₽.</p>
+  <a class="btn" href="https://doctor-saba.com/rezult_marafon">Записаться на марафон</a>
+ </div>
+</section>
+
+<div id="archStore" hidden>
+<article class="arch" id="a-H" data-k="H" style="--ac:#44532f;--tint:#e3e6d3" hidden>
+  <h2 class="an">Охотница</h2>
+  <figure class="mir-frame"><div class="mir reveal"><img src="img/H.webp" width="720" height="1080" loading="lazy" decoding="async" alt="Охотница"><span class="haze"></span><span class="glare"></span></div></figure>
+  <ol class="parts"><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Ваша сила</h3><p>Вы сами ставите цель и сами к ней идёте. Вам нужна свобода.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какой мужчина вам подходит</h3><p>Мужчина, у которого есть своё дело и который не ревнует вас к работе и увлечениям. Он идёт рядом и не командует.</p><p class="married">Если вы замужем, не сравнивайте мужа с этим описанием. Выберите из него одно и попросите мужа об этом. Если отношения вам сейчас не нужны, пропустите эту часть.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какая работа вам подходит</h3><p>Работа, где есть цель и видно результат: свой проект, продажи, спорт, помощь тем, кого нужно защитить.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какой образ жизни вам подходит</h3><p>Движение, природа, поездки, близкие подруги. И время, когда вы никому ничего не должны.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Где вы живёте чужой жизнью</h3><p>Когда каждый шаг приходится с <span class="nw">кем-то</span> согласовывать. Или когда вы тянете всё одна и отказываетесь от помощи, которую вам предлагают.</p></li><li class="part first-step"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Первый шаг на этой неделе</h3><p>Один раз попросите о помощи там, где справились бы сами. И не переделывайте за человеком.</p></li></ol>
+</article><article class="arch" id="a-S" data-k="S" style="--ac:#23345c;--tint:#dde2ee" hidden>
+  <h2 class="an">Советница</h2>
+  <figure class="mir-frame"><div class="mir reveal"><img src="img/S.webp" width="720" height="1080" loading="lazy" decoding="async" alt="Советница"><span class="haze"></span><span class="glare"></span></div></figure>
+  <ol class="parts"><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Ваша сила</h3><p>Вы видите, как устроено дело, находите решение и держите себя в руках.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какой мужчина вам подходит</h3><p>Умный и надёжный мужчина, с которым вы на равных. С ним можно обсудить планы и вместе их выполнить.</p><p class="married">Если вы замужем, не сравнивайте мужа с этим описанием. Выберите из него одно и попросите мужа об этом. Если отношения вам сейчас не нужны, пропустите эту часть.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какая работа вам подходит</h3><p>Работа, где нужно думать: финансы, право, управление, наука, обучение.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какой образ жизни вам подходит</h3><p>Понятный план, порядок в делах и время на учёбу. И хотя бы один вечер в неделю без задач.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Где вы живёте чужой жизнью</h3><p>Когда вы всё делаете правильно, а радости нет. Или молчите о том, что вам больно.</p></li><li class="part first-step"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Первый шаг на этой неделе</h3><p>Каждый вечер называйте одним словом, что вы сегодня почувствовали. Объяснять не нужно.</p></li></ol>
+</article><article class="arch" id="a-L" data-k="L" style="--ac:#8a2232;--tint:#f1dcdc" hidden>
+  <h2 class="an">Возлюбленная</h2>
+  <figure class="mir-frame"><div class="mir reveal"><img src="img/L.webp" width="720" height="1080" loading="lazy" decoding="async" alt="Возлюбленная"><span class="haze"></span><span class="glare"></span></div></figure>
+  <ol class="parts"><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Ваша сила</h3><p>Вы умеете влюблять, вдохновлять и радоваться жизни.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какой мужчина вам подходит</h3><p>Мужчина, который восхищается вами вслух и остаётся рядом, когда вы не в настроении.</p><p class="married">Если вы замужем, не сравнивайте мужа с этим описанием. Выберите из него одно и попросите мужа об этом. Если отношения вам сейчас не нужны, пропустите эту часть.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какая работа вам подходит</h3><p>Работа, где есть красота и люди: мода, дизайн, сцена, блог, косметология, праздники.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какой образ жизни вам подходит</h3><p>Красивые вещи, музыка, танцы, встречи, новые впечатления.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Где вы живёте чужой жизнью</h3><p>Когда вы носите серое, чтобы «не выделяться», или терпите мужчину, который вас не замечает. И когда считаете себя хорошей, только если вами восхищаются.</p></li><li class="part first-step"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Первый шаг на этой неделе</h3><p>Устройте одно свидание с собой: красивое платье, место, где вам хорошо, и ни одной фотографии для других.</p></li></ol>
+</article><article class="arch" id="a-Q" data-k="Q" style="--ac:#74560f;--tint:#efe3c4" hidden>
+  <h2 class="an">Верная спутница</h2>
+  <figure class="mir-frame"><div class="mir reveal"><img src="img/Q.webp" width="720" height="1080" loading="lazy" decoding="async" alt="Верная спутница"><span class="haze"></span><span class="glare"></span></div></figure>
+  <ol class="parts"><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Ваша сила</h3><p>Вы умеете строить семью, держать слово и быть рядом в радости и в беде.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какой мужчина вам подходит</h3><p>Верный мужчина, который хочет семью так же, как вы, и говорит об этом прямо.</p><p class="married">Если вы замужем, не сравнивайте мужа с этим описанием. Выберите из него одно и попросите мужа об этом. Если отношения вам сейчас не нужны, пропустите эту часть.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какая работа вам подходит</h3><p>Работа, где ценят верность и порядок: администратор, помощник руководителя, семейное дело, организация праздников.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какой образ жизни вам подходит</h3><p>Общие традиции, семейные ужины, дом, где вы с близкими заодно. И ещё <span class="nw">что-то</span> своё, кроме семьи.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Где вы живёте чужой жизнью</h3><p>Когда вы терпите больше, чем стоило бы, лишь бы сохранить пару. И на вопрос «чего хотите вы?» отвечаете: «Чтобы дома было хорошо».</p></li><li class="part first-step"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Первый шаг на этой неделе</h3><p>Запишите 3 вещи, которые важны лично вам. Сделайте одну из них.</p></li></ol>
+</article><article class="arch" id="a-D" data-k="D" style="--ac:#5e4b8a;--tint:#e7e1f0" hidden>
+  <h2 class="an">Мечтательница</h2>
+  <figure class="mir-frame"><div class="mir reveal"><img src="img/D.webp" width="720" height="1080" loading="lazy" decoding="async" alt="Мечтательница"><span class="haze"></span><span class="glare"></span></div></figure>
+  <ol class="parts"><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Ваша сила</h3><p>Вы тонко чувствуете людей и замечаете то, что другие пропускают.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какой мужчина вам подходит</h3><p>Добрый и спокойный мужчина. Он спрашивает, чего хотите вы, и ждёт ответа.</p><p class="married">Если вы замужем, не сравнивайте мужа с этим описанием. Выберите из него одно и попросите мужа об этом. Если отношения вам сейчас не нужны, пропустите эту часть.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какая работа вам подходит</h3><p>Работа, где нужны чуткость и воображение: психология, искусство, тексты, работа с детьми.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какой образ жизни вам подходит</h3><p>Тишина, творчество, книги, прогулки. Меньше спешки и людей, которые решают за вас.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Где вы живёте чужой жизнью</h3><p>Когда вы живёте так, как решили мама, муж или начальник, а потом грустите и не понимаете почему.</p></li><li class="part first-step"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Первый шаг на этой неделе</h3><p>Каждый день делайте один маленький выбор только по своему желанию: блюдо, фильм, дорога домой.</p></li></ol>
+</article><article class="arch" id="a-M" data-k="M" style="--ac:#7f4f10;--tint:#f2e3c9" hidden>
+  <h2 class="an">Заботливая</h2>
+  <figure class="mir-frame"><div class="mir reveal"><img src="img/M.webp" width="720" height="1080" loading="lazy" decoding="async" alt="Заботливая"><span class="haze"></span><span class="glare"></span></div></figure>
+  <ol class="parts"><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Ваша сила</h3><p>Рядом с вами тепло и сытно. Вы чувствуете, кому что нужно.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какой мужчина вам подходит</h3><p>Взрослый мужчина, который заботится о вас в ответ. С тем, кого нужно спасать, вы устанете.</p><p class="married">Если вы замужем, не сравнивайте мужа с этим описанием. Выберите из него одно и попросите мужа об этом. Если отношения вам сейчас не нужны, пропустите эту часть.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какая работа вам подходит</h3><p>Работа, где вы помогаете людям: медицина, обучение, работа с детьми, кулинария.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какой образ жизни вам подходит</h3><p>Дом, где вас благодарят, и дни, когда заботятся о вас.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Где вы живёте чужой жизнью</h3><p>Когда вы кормите всех, а себя в последнюю очередь. Или отдыхаете и чувствуете себя виноватой.</p></li><li class="part first-step"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Первый шаг на этой неделе</h3><p>Один раз позаботьтесь о себе так, как о близких: вкусно поешьте, вовремя лягте, скажите себе «ты молодец».</p></li></ol>
+</article><article class="arch" id="a-K" data-k="K" style="--ac:#3f5c46;--tint:#dee7dd" hidden>
+  <h2 class="an">Хранительница дома</h2>
+  <figure class="mir-frame"><div class="mir reveal"><img src="img/K.webp" width="720" height="1080" loading="lazy" decoding="async" alt="Хранительница дома"><span class="haze"></span><span class="glare"></span></div></figure>
+  <ol class="parts"><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Ваша сила</h3><p>Рядом с вами спокойно. Вы умеете создать дом, куда хочется вернуться.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какой мужчина вам подходит</h3><p>Спокойный мужчина, который ценит дом и замечает, сколько вы делаете.</p><p class="married">Если вы замужем, не сравнивайте мужа с этим описанием. Выберите из него одно и попросите мужа об этом. Если отношения вам сейчас не нужны, пропустите эту часть.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какая работа вам подходит</h3><p>Работа без спешки и лишнего шума: рукоделие, библиотека, архив, бухгалтерия, оформление квартир, любая работа из дома.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Какой образ жизни вам подходит</h3><p>Свой угол, тишина, простые дела и несколько близких людей.</p></li><li class="part"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Где вы живёте чужой жизнью</h3><p>Когда вы идёте «на люди» и «за успехом», потому что так велят, а вам хорошо дома. Или когда молчите о своих желаниях, и их никто не знает.</p></li><li class="part first-step"><svg class="orn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.6 4.6 5.4 8.4 10 10-4.6 1.6-8.4 5.4-10 10-1.6-4.6-5.4-8.4-10-10 4.6-1.6 8.4-5.4 10-10z"/></svg><h3>Первый шаг на этой неделе</h3><p>Скажите вслух одно своё желание человеку, которому доверяете.</p></li></ol>
+</article>
+</div>
+</main>
+<script>
+(function(){
+"use strict";
+var K="HSLQDMK", L="HMLSKQDHSQDMLKSHKMDQL", NAMES={"H": "Охотница", "S": "Советница", "L": "Возлюбленная", "Q": "Верная спутница", "D": "Мечтательница", "M": "Заботливая", "K": "Хранительница дома"}, N=L.length;
+var PAL={"H": "#44532f", "S": "#23345c", "L": "#8a2232", "Q": "#74560f", "D": "#5e4b8a", "M": "#7f4f10", "K": "#3f5c46"};
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var hero=$("#hero"),test=$("#test"),res=$("#res"),next=$("#next"),store=$("#archStore");
+var qs=$$(".q"),prog=$(".prog i");
+var ST=null; try{ST=window.localStorage}catch(e){}
+function load(k){try{return JSON.parse(ST.getItem(k))}catch(e){return null}}
+function save(k,v){try{ST.setItem(k,JSON.stringify(v))}catch(e){}}
+var ans=load("arh-ans"); if(!ans||ans.length!==N) ans=new Array(N).fill(null);
+var params=new URLSearchParams(location.search), FORCE=params.get("state");
+
+/* scoring: 2/1/0; ties broken by the later phrase answered 2, then by the later 1 */
+function score(a){
+ var s={},y={},m={};
+ for(var i=0;i<K.length;i++){s[K[i]]=0;y[K[i]]=-1;m[K[i]]=-1}
+ for(i=0;i<N;i++){var v=a[i]; if(v==null)continue; s[L[i]]+=v; if(v===2)y[L[i]]=i; if(v===1)m[L[i]]=i}
+ var o=K.split("").sort(function(p,q){return (s[q]-s[p])||(y[q]-y[p])||(m[q]-m[p])||(K.indexOf(p)-K.indexOf(q))});
+ if(s[o[0]]===0) return {zero:true,sums:s};
+ return {first:o[0],second:s[o[1]]>0?o[1]:null,tie:s[o[1]]===s[o[0]],sums:s,order:o};
+}
+window.__score=score;
+
+function show(which){
+ hero.hidden=which!=="hero"; test.hidden=which!=="test"; res.hidden=which!=="res"; next.hidden=which!=="res";
+}
+function clarity(i){
+ var p=i/N, m=$("#tmir .mir");
+ if(m){m.style.setProperty("--blur",(10*(1-p)).toFixed(1)+"px");m.style.setProperty("--haze",(0.78*(1-p)+0.04).toFixed(2))}
+}
+// test mirror is inserted once (shared by all phrases)
+var tm=document.createElement("div");tm.className="tmir";tm.id="tmir";
+tm.innerHTML='<figure class="mir-frame"><div class="mir"><img src="img/mirror.webp" width="380" height="1024" alt="" decoding="async"><span class="haze"></span><span class="glare"></span></div></figure>';
+qs.forEach(function(q){var box=document.createElement("div");box.className="qbox";[].slice.call(q.children,1).forEach(function(c){box.appendChild(c)});q.appendChild(box)});
+
+function showQ(i){
+ show("test");
+ qs.forEach(function(q,j){q.hidden=j!==i});
+ var q=qs[i]; q.insertBefore(tm,q.children[1]);
+ $(".back",q).disabled=false;
+ $$(".ans",q).forEach(function(b){b.setAttribute("aria-pressed",String(ans[i]===+b.dataset.v))});
+ prog.style.width=(100*i/N)+"%"; clarity(i);
+ if(!RM){q.classList.remove("enter");void q.offsetWidth;q.classList.add("enter")}
+ window.scrollTo(0,0);
+}
+qs.forEach(function(q,i){
+ $$(".ans",q).forEach(function(b){b.addEventListener("click",function(){
+  ans[i]=+b.dataset.v; if(!FORCE)save("arh-ans",ans);
+  if(i<N-1){go("#q"+(i+2))} else {
+   var r=score(ans); if(!FORCE)save("arh-res",{r:r,a:ans.slice()});
+   go(r.zero?"#zero":"#"+r.first);
+  }
+ })});
+ $(".back",q).addEventListener("click",function(){history.length>1&&location.hash?history.back():go(i?"#q"+i:"#")});
+});
+function go(h){ if(FORCE){route(h)} else if(location.hash===h){route(h)} else location.hash=h; }
+
+function putArch(k,slot){var a=$("#a-"+k);slot.appendChild(a);a.hidden=false;return a}
+function reset(){$("#rhead").appendChild($("#tieRow"));$$(".arch").forEach(function(a){a.hidden=true;store.appendChild(a)})}
+function reveal(a){var m=$(".mir",a); if(RM||!m)return; m.classList.remove("go");void m.offsetWidth;m.classList.add("go")}
+
+function showResult(k,r,own){
+ show("res"); reset(); res.classList.remove("zero");
+ var a=putArch(k,$("#mainSlot")); reveal(a);
+ $("#rhead").hidden=!own; $(".rl").hidden=!own;
+ var sec=own&&r&&r.second;
+ $("#second").hidden=!sec; $("#tieRow").hidden=!(own&&r&&r.tie&&r.second);
+ if(sec){
+  var s=r.second; res.style.setProperty("--ac2",PAL[s]);
+  $("#sname").textContent=NAMES[s]; $("#tieChip").textContent=NAMES[s];
+  putArch(s,$("#secondSlot")); setOpen(params.get("open")==="1");
+  var nm=$(".an",a); nm.parentNode.insertBefore($("#tieRow"),nm.nextSibling);
+ }
+ $("#againTop").hidden=true; $("#againBottom").hidden=!own; $("#startArch").hidden=own||!!load("arh-res");
+ $$(".g").forEach(function(g){g.classList.toggle("cur",g.dataset.k===k);g.setAttribute("aria-current",g.dataset.k===k?"true":"false")});
+ document.title=NAMES[k]+" – "+"Какая женщина живёт внутри вас";
+ window.scrollTo(0,0);
+}
+function showZero(){
+ show("res"); reset(); res.classList.add("zero");
+ $("#rhead").hidden=true; $("#second").hidden=true; $("#againTop").hidden=false; $("#againBottom").hidden=true; $("#startArch").hidden=true;
+ $$(".g").forEach(function(g){g.classList.remove("cur")});
+ window.scrollTo(0,0);
+}
+function setOpen(o){$("#sbtn").setAttribute("aria-expanded",String(o));$("#secondSlot").hidden=!o; if(o)reveal($("#secondSlot .arch"))}
+$("#sbtn").addEventListener("click",function(){setOpen($("#sbtn").getAttribute("aria-expanded")!=="true")});
+$("#tieChip").addEventListener("click",function(e){e.preventDefault();setOpen(true);$("#second").scrollIntoView({behavior:RM?"auto":"smooth"})});
+$$(".retake").forEach(function(b){b.addEventListener("click",function(){ans=new Array(N).fill(null);if(!FORCE){save("arh-ans",ans);try{ST.removeItem("arh-res")}catch(e){}}go("#q1")})});
+
+function route(h){
+ h=h||location.hash; var m;
+ if((m=/^#q(\d+)$/.exec(h))&&+m[1]>=1&&+m[1]<=N) return showQ(+m[1]-1);
+ if(h==="#zero") return showZero();
+ if((m=/^#([HSLQDMK])$/.exec(h))){var st=load("arh-res"),own=st&&st.r&&st.r.first===m[1];return showResult(m[1],own?st.r:null,!!own)}
+ document.title="Какая женщина живёт внутри вас"; show("hero");
+}
+
+if(FORCE){
+ // test states for screenshots and checks: ?state=q5, ?state=result-H, ?state=tie-H, ?state=zero, ?state=arch-H
+ var m=/^q(\d+)$/.exec(FORCE),mm;
+ if(m){for(var i=0;i<+m[1]-1;i++)ans[i]=[2,1,0][i%3]; showQ(+m[1]-1)}
+ else if((mm=/^(result|tie)-([HSLQDMK])$/.exec(FORCE))){
+  var k=mm[2],k2=K[(K.indexOf(k)+1)%7],a=new Array(N).fill(0);
+  for(var j=0;j<N;j++){if(L[j]===k)a[j]=2; else if(L[j]===k2)a[j]=(mm[1]==="tie"?2:1)}
+  var r=score(a); showResult(r.first,r,true);
+ }
+ else if(FORCE==="zero") showZero();
+ else if((mm=/^arch-([HSLQDMK])$/.exec(FORCE))) showResult(mm[1],null,false);
+ else show("hero");
+} else {
+ window.addEventListener("hashchange",function(){route()});
+ var st=load("arh-res");
+ if(!location.hash&&st&&st.r){history.replaceState(null,"",st.r.zero?"#zero":"#"+st.r.first)}
+ route();
+}
+})();
+</script>
+</body>
+</html>
