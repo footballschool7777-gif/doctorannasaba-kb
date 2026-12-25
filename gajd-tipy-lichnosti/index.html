@@ -303,6 +303,22 @@ a.mn:hover{text-decoration-thickness:3px}
 .zero{font-family:var(--serif);font-weight:500;font-size:var(--f2);line-height:1;color:var(--red);vertical-align:-.08em}
 .btn-big{min-height:64px;padding-inline:2.2em}
 @media (max-width:599px){.btn-big{width:100%}}
+
+.lst{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lst li{position:relative;padding-left:22px;text-wrap:balance}
+.lst li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.restore .lst{position:relative}.restore .lst li::before{background:#FFE3A6}
+.q-rule{margin:0 0 18px;font-size:var(--f5);line-height:1.45;color:var(--muted);text-wrap:balance}
+.r-rad{margin-top:12px;font-size:var(--f5);line-height:1.45;text-wrap:balance}
+.t-name,.pl-name,.tr-name,.r-name{overflow-wrap:break-word;hyphens:manual}
+@media (max-width:380px){.h-item .pl-name{font-size:14.5px!important;gap:4px}}
+#qBar{gap:3px}
+.ln{display:block}
+.tbl td{align-items:start}.tbl td,.tbl tbody th{vertical-align:top}
+.nw{white-space:nowrap}
+.pl-name .nw,.pl-desc .nw,.td-v .nw,.ln{white-space:normal}
+.h-item{min-width:0}.h-item .pl-name{font-size:clamp(17px,1.5vw,21px);overflow-wrap:break-word}
+@media (max-width:899px){.pl-name .nw,.tr-name .nw,.t-name .nw,.r-name .nw,.t-lead .nw,.ln,.ln .nw,.td-v .nw,.pl-desc .nw{white-space:normal}}
 </style>
 </head>
 <body>
@@ -321,16 +337,15 @@ a.mn:hover{text-decoration-thickness:3px}
 </section>
 <section class="intro" id="intro">
  <div class="wrap intro-grid">
-  <h2>Характер даётся от рождения</h2>
+  <h2>У каждой личности есть ядро</h2>
   <div class="diptych" aria-hidden="true">
    <div class="pic f-gold"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/C-480.webp" srcset="img/C-320.webp 320w, img/C-480.webp 480w" sizes="(min-width: 900px) 220px, 42vw" width="800" height="1000" alt="" loading="lazy" decoding="async"></div></div>
    <div class="pic f-walnut"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/S-480.webp" srcset="img/S-320.webp 320w, img/S-480.webp 480w" sizes="(min-width: 900px) 220px, 42vw" width="800" height="1000" alt="" loading="lazy" decoding="async"></div></div>
   </div>
   <div class="intro-text">
-   <p class="big">Одна женщина после тяжёлого дня зовёт подруг в гости. Другая выключает телефон и ложится с книгой. Обе отдыхают правильно: у них разный характер.</p>
-   <p>Я врач-психотерапевт и делю характеры на <b>8 типов</b>. Когда вы знаете свой тип, вам проще понять, какой мужчина вам подходит и как вам отдыхать.</p>
-   <p>Чистый тип встречается очень редко. Обычно один тип главный, а от других есть отдельные черты. Поэтому ищите тот, в котором узнаёте себя больше всего.</p>
-   <p class="men">У мужчин те же 8 типов. Только названия мужские: <b>«Воин»</b>, <b>«Хранитель порядка»</b>, <b>«Чувствительный»</b> и <b>«Многогранный»</b>. Остальные 4 названия такие же, как у женщин.</p>
+   <p class="big">Монотипы встречаются крайне редко. Все люди – это смесь радикалов, то есть черт разных характеров, которые нанизаны на ядро личности.</p>
+   <p>Я <span class="nw">врач-психотерапевт</span>. На своём <span class="nw">мастер-классе</span> я разбираю <b>8 типов личности</b>: внешность, особенности, энергию, любовь, работу и совместимость.</p>
+   <p>Самое главное – понять природу своей личности и перестать испытывать чувство вины.</p>
   </div>
  </div>
 </section>
@@ -338,24 +353,26 @@ a.mn:hover{text-decoration-thickness:3px}
  <div class="wrap">
   <div class="find-head">
    <h2>Найдите свой тип</h2>
-   <p class="find-lead">Есть 2 способа: ответить на 12 вопросов или выбрать описание, в котором вы узнали себя.</p>
+   <p class="find-lead">Есть 2 способа: пройти мой опросник из 28 утверждений или выбрать описание, в котором вы узнали себя.</p>
    <div class="find-acts">
-    <button class="btn" type="button" data-act="test">Ответить на 12 вопросов</button>
+    <button class="btn" type="button" data-act="test">Пройти опросник</button>
     <a class="btn btn-ghost" href="#gallery" data-act="list">Выбрать по описанию</a>
    </div>
   </div>
   <div class="stage" id="stage" hidden>
    <div class="quiz" id="quiz" hidden>
     <div class="q-top"><p class="q-count" id="qCount"></p><div class="q-bar" id="qBar" aria-hidden="true"></div></div>
+    <p class="q-rule">Соглашайтесь, только если согласны безоговорочно. Если не согласны хотя бы с одним словом, выбирайте «Не согласна».</p>
     <fieldset class="q-body"><legend class="q-text" id="qText"></legend><div class="q-opts" id="qOpts"></div></fieldset>
     <div class="q-nav"><button class="btn btn-ghost" type="button" id="qPrev">Назад</button><button class="btn" type="button" id="qNext">Дальше</button></div>
    </div>
    <div class="result" id="result" hidden>
     <div class="r-art"><div class="pic pic-big" id="rPic"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame" id="rFrame"></div></div></div>
     <div class="r-text">
-     <p class="r-label">Ваш тип</p>
+     <p class="r-label">Ваше ядро личности</p>
      <h3 class="r-name" id="rName"></h3>
      <p class="r-desc" id="rDesc"></p>
+     <p class="r-rad" id="rRad" hidden></p>
      <div class="r-acts"><a class="btn" id="rGo" href="#C">Читать про свой тип</a><button class="btn btn-ghost" type="button" id="rAgain">Пройти ещё раз</button></div>
     </div>
    </div>
@@ -363,7 +380,7 @@ a.mn:hover{text-decoration-thickness:3px}
  </div>
 </section>
 <section class="gallery" id="gallery">
- <div class="wrap"><nav class="hall" id="hall" aria-label="Найдите свой тип"><a class="h-item" href="#C" data-k="C" style="--wall:#F4E6C6;--acc:#74490C"><span class="pic f-gold"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><span class="frame"><img src="img/C-320.webp" srcset="img/C-200.webp 200w, img/C-320.webp 320w, img/C-480.webp 480w, img/C-720.webp 720w, img/C-960.webp 960w" sizes="(min-width: 900px) 22vw, (min-width: 600px) 30vw, 36vw" width="800" height="1000" alt="Солнышко" loading="lazy" decoding="async"></span><span class="hand" aria-hidden="true"><i class="ring"></i><svg viewBox="0 0 24 24" width="44" height="44"><path d="M10 9.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.8 2.8l3.6 3.6C6.7 20.3 8.4 22 11.2 22H13a8 8 0 0 0 8-8v-3a2 2 0 0 0-4 0v-1a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0z" fill="#F6D9C0" stroke="#7A4E2E" stroke-width="1.3" stroke-linejoin="round"/><path d="M14 10v2M18 11v2M10 9.5V12" stroke="#7A4E2E" stroke-width="1.1" stroke-linecap="round" fill="none"/></svg></span></span><span class="plaque"><span class="pl-name">Солнышко</span><span class="pl-desc">Вы любите вкусно поесть, посмеяться и собрать всех за столом. То сил много, то они резко кончаются.</span></span></a><a class="h-item" href="#E" data-k="E" style="--wall:#F3DDD6;--acc:#8C2A20"><span class="pic f-walnut"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><span class="frame"><img src="img/E-320.webp" srcset="img/E-200.webp 200w, img/E-320.webp 320w, img/E-480.webp 480w, img/E-720.webp 720w, img/E-960.webp 960w" sizes="(min-width: 900px) 22vw, (min-width: 600px) 30vw, 36vw" width="800" height="1000" alt="Воительница" loading="lazy" decoding="async"></span></span><span class="plaque"><span class="pl-name">Воительница</span><span class="pl-desc">В трудную минуту вы не теряетесь и быстро решаете, что делать. Говорите прямо и ведёте за собой других.</span></span></a><a class="h-item" href="#P" data-k="P" style="--wall:#E0E7EF;--acc:#33506E"><span class="pic f-silver"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><span class="frame"><img src="img/P-320.webp" srcset="img/P-200.webp 200w, img/P-320.webp 320w, img/P-480.webp 480w, img/P-720.webp 720w, img/P-960.webp 960w" sizes="(min-width: 900px) 22vw, (min-width: 600px) 30vw, 36vw" width="800" height="1000" alt="Чуткая душа" loading="lazy" decoding="async"></span></span><span class="plaque"><span class="pl-name">Чуткая душа</span><span class="pl-desc">Вы долго думаете перед решением и часто сомневаетесь в себе. Сразу замечаете, что человеку рядом плохо.</span></span></a><a class="h-item" href="#A" data-k="A" style="--wall:#F2DEE5;--acc:#813357"><span class="pic f-gold"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><span class="frame"><img src="img/A-320.webp" srcset="img/A-200.webp 200w, img/A-320.webp 320w, img/A-480.webp 480w, img/A-720.webp 720w, img/A-960.webp 960w" sizes="(min-width: 900px) 22vw, (min-width: 600px) 30vw, 36vw" width="800" height="1000" alt="Чувствительная" loading="lazy" decoding="async"></span></span><span class="plaque"><span class="pl-name">Чувствительная</span><span class="pl-desc">Вы преданная и ранимая. С чужими сдерживаетесь, а дома можете вспылить из-за мелочи и быстро остыть.</span></span></a><a class="h-item" href="#N" data-k="N" style="--wall:#E2E9DE;--acc:#405D3B"><span class="pic f-silver"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><span class="frame"><img src="img/N-320.webp" srcset="img/N-200.webp 200w, img/N-320.webp 320w, img/N-480.webp 480w, img/N-720.webp 720w, img/N-960.webp 960w" sizes="(min-width: 900px) 22vw, (min-width: 600px) 30vw, 36vw" width="800" height="1000" alt="Хранительница порядка" loading="lazy" decoding="async"></span></span><span class="plaque"><span class="pl-name">Хранительница порядка</span><span class="pl-desc">Вы любите, когда всё лежит на местах и сделано вовремя. Вам проще сделать самой, чем поручить другому.</span></span></a><a class="h-item" href="#S" data-k="S" style="--wall:#E3E2EC;--acc:#23524E"><span class="pic f-walnut"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><span class="frame"><img src="img/S-320.webp" srcset="img/S-200.webp 200w, img/S-320.webp 320w, img/S-480.webp 480w, img/S-720.webp 720w, img/S-960.webp 960w" sizes="(min-width: 900px) 22vw, (min-width: 600px) 30vw, 36vw" width="800" height="1000" alt="Философ" loading="lazy" decoding="async"></span></span><span class="plaque"><span class="pl-name">Философ</span><span class="pl-desc">Вам хорошо одной, со своими мыслями и книгами. Близкие иногда говорят, что вы холодная.</span></span></a><a class="h-item" href="#I" data-k="I" style="--wall:#F3E2D8;--acc:#16603E"><span class="pic f-gold"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><span class="frame"><img src="img/I-320.webp" srcset="img/I-200.webp 200w, img/I-320.webp 320w, img/I-480.webp 480w, img/I-720.webp 720w, img/I-960.webp 960w" sizes="(min-width: 900px) 22vw, (min-width: 600px) 30vw, 36vw" width="800" height="1000" alt="Звезда" loading="lazy" decoding="async"></span></span><span class="plaque"><span class="pl-name">Звезда</span><span class="pl-desc">Вы яркая, любите красивые наряды и внимание. Когда вас не замечают, вам грустно и обидно.</span></span></a><a class="h-item" href="#M" data-k="M" style="--wall:#DCE8EE;--acc:#2A5D78"><span class="pic f-walnut"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><span class="frame"><img src="img/M-320.webp" srcset="img/M-200.webp 200w, img/M-320.webp 320w, img/M-480.webp 480w, img/M-720.webp 720w, img/M-960.webp 960w" sizes="(min-width: 900px) 22vw, (min-width: 600px) 30vw, 36vw" width="800" height="1000" alt="Многогранная" loading="lazy" decoding="async"></span></span><span class="plaque"><span class="pl-name">Многогранная</span><span class="pl-desc">Вы бываете очень разной: сегодня хочется шумной компании, завтра тишины. Вас трудно описать одним словом.</span></span></a></nav><div class="types">
+ <div class="wrap"><nav class="hall" id="hall" aria-label="Найдите свой тип"><a class="h-item" href="#C" data-k="C" style="--wall:#F4E6C6;--acc:#74490C"><span class="pic f-gold"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><span class="frame"><img src="img/C-320.webp" srcset="img/C-200.webp 200w, img/C-320.webp 320w, img/C-480.webp 480w, img/C-720.webp 720w, img/C-960.webp 960w" sizes="(min-width: 900px) 22vw, (min-width: 600px) 30vw, 36vw" width="800" height="1000" alt="Синтонный характер" loading="lazy" decoding="async"></span><span class="hand" aria-hidden="true"><i class="ring"></i><svg viewBox="0 0 24 24" width="44" height="44"><path d="M10 9.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.8 2.8l3.6 3.6C6.7 20.3 8.4 22 11.2 22H13a8 8 0 0 0 8-8v-3a2 2 0 0 0-4 0v-1a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0z" fill="#F6D9C0" stroke="#7A4E2E" stroke-width="1.3" stroke-linejoin="round"/><path d="M14 10v2M18 11v2M10 9.5V12" stroke="#7A4E2E" stroke-width="1.1" stroke-linecap="round" fill="none"/></svg></span></span><span class="plaque"><span class="pl-name">Синтонный</span><span class="pl-desc"><span class="nw">Человек-солнышко</span>: эмоциональная теплота, жизнелюбие, открытые эмоции. Энергия то на подъёме, то на спаде.</span></span></a><a class="h-item" href="#E" data-k="E" style="--wall:#F3DDD6;--acc:#8C2A20"><span class="pic f-walnut"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><span class="frame"><img src="img/E-320.webp" srcset="img/E-200.webp 200w, img/E-320.webp 320w, img/E-480.webp 480w, img/E-720.webp 720w, img/E-960.webp 960w" sizes="(min-width: 900px) 22vw, (min-width: 600px) 30vw, 36vw" width="800" height="1000" alt="Напряжённо-авторитарный характер" loading="lazy" decoding="async"></span></span><span class="plaque"><span class="pl-name"><span class="nw">Напряжённо-авторитарный</span></span><span class="pl-desc">Человек действия: прямолинейность, уверенность, ответственность, умение вести за собой.</span></span></a><a class="h-item" href="#P" data-k="P" style="--wall:#E0E7EF;--acc:#33506E"><span class="pic f-silver"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><span class="frame"><img src="img/P-320.webp" srcset="img/P-200.webp 200w, img/P-320.webp 320w, img/P-480.webp 480w, img/P-720.webp 720w, img/P-960.webp 960w" sizes="(min-width: 900px) 22vw, (min-width: 600px) 30vw, 36vw" width="800" height="1000" alt="Тревожно-мнительный характер" loading="lazy" decoding="async"></span></span><span class="plaque"><span class="pl-name"><span class="nw">Тревожно-мнительный</span></span><span class="pl-desc">Природная тревожность и неуверенность, высокая эмпатичность. Любит копаться в себе.</span></span></a><a class="h-item" href="#A" data-k="A" style="--wall:#F2DEE5;--acc:#813357"><span class="pic f-gold"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><span class="frame"><img src="img/A-320.webp" srcset="img/A-200.webp 200w, img/A-320.webp 320w, img/A-480.webp 480w, img/A-720.webp 720w, img/A-960.webp 960w" sizes="(min-width: 900px) 22vw, (min-width: 600px) 30vw, 36vw" width="800" height="1000" alt="Застенчиво-раздражительный характер" loading="lazy" decoding="async"></span></span><span class="plaque"><span class="pl-name"><span class="nw">Застенчиво-раздражительный</span></span><span class="pl-desc">Высокая душевная ранимость. С чужими застенчив, на близкого срывается по пустяку, а остыв, снова тёплый и преданный.</span></span></a><a class="h-item" href="#N" data-k="N" style="--wall:#E2E9DE;--acc:#405D3B"><span class="pic f-silver"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><span class="frame"><img src="img/N-320.webp" srcset="img/N-200.webp 200w, img/N-320.webp 320w, img/N-480.webp 480w, img/N-720.webp 720w, img/N-960.webp 960w" sizes="(min-width: 900px) 22vw, (min-width: 600px) 30vw, 36vw" width="800" height="1000" alt="Педантичный характер" loading="lazy" decoding="async"></span></span><span class="plaque"><span class="pl-name">Педантичный</span><span class="pl-desc">Перфекционизм, точность, аккуратность. Всякое отступление от формы тревожит.</span></span></a><a class="h-item" href="#S" data-k="S" style="--wall:#E3E2EC;--acc:#23524E"><span class="pic f-walnut"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><span class="frame"><img src="img/S-320.webp" srcset="img/S-200.webp 200w, img/S-320.webp 320w, img/S-480.webp 480w, img/S-720.webp 720w, img/S-960.webp 960w" sizes="(min-width: 900px) 22vw, (min-width: 600px) 30vw, 36vw" width="800" height="1000" alt="Замкнуто-углублённый характер" loading="lazy" decoding="async"></span></span><span class="plaque"><span class="pl-name"><span class="nw">Замкнуто-углублённый</span></span><span class="pl-desc">Самостоятельность и независимость. Увлечён своим внутренним миром, со стороны кажется холодным.</span></span></a><a class="h-item" href="#I" data-k="I" style="--wall:#F3E2D8;--acc:#16603E"><span class="pic f-gold"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><span class="frame"><img src="img/I-320.webp" srcset="img/I-200.webp 200w, img/I-320.webp 320w, img/I-480.webp 480w, img/I-720.webp 720w, img/I-960.webp 960w" sizes="(min-width: 900px) 22vw, (min-width: 600px) 30vw, 36vw" width="800" height="1000" alt="Демонстративный характер" loading="lazy" decoding="async"></span></span><span class="plaque"><span class="pl-name">Демонстративный</span><span class="pl-desc">Красочная образность, живость ума, желание быть на виду. Чем больше восхищения, тем добродушнее.</span></span></a><a class="h-item" href="#M" data-k="M" style="--wall:#DCE8EE;--acc:#2A5D78"><span class="pic f-walnut"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><span class="frame"><img src="img/M-320.webp" srcset="img/M-200.webp 200w, img/M-320.webp 320w, img/M-480.webp 480w, img/M-720.webp 720w, img/M-960.webp 960w" sizes="(min-width: 900px) 22vw, (min-width: 600px) 30vw, 36vw" width="800" height="1000" alt="Мозаичный характер" loading="lazy" decoding="async"></span></span><span class="plaque"><span class="pl-name">Мозаичный</span><span class="pl-desc">Смешиваются ядра разных характеров. На первый план выходит то один, то другой.</span></span></a></nav><div class="types">
 <article class="type" id="C" data-k="C" style="--wall:#F4E6C6;--acc:#74490C" aria-labelledby="n-C">
  <div class="t-nav">
   <a class="btn btn-ghost btn-s" href="#M" rel="prev">Назад</a>
@@ -371,20 +388,20 @@ a.mn:hover{text-decoration-thickness:3px}
   <a class="btn btn-ghost btn-s" href="#E" rel="next">Дальше</a>
  </div>
  <div class="t-grid">
-  <figure class="t-art"><div class="pic pic-big f-gold"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/C-720.webp" srcset="img/C-480.webp 480w, img/C-720.webp 720w, img/C-960.webp 960w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="1000" alt="Солнышко" loading="lazy" decoding="async"></div></div></figure>
+  <figure class="t-art"><div class="pic pic-big f-gold"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/C-720.webp" srcset="img/C-480.webp 480w, img/C-720.webp 720w, img/C-960.webp 960w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="1000" alt="Синтонный характер" loading="lazy" decoding="async"></div></div></figure>
   <div class="t-body">
-   <h2 class="t-name" id="n-C">Солнышко</h2>
-   <p class="t-lead">Рядом с вами людям тепло.</p>
-   <p class="t-about">Вы радуетесь простым вещам: вкусной еде, встрече с друзьями, шутке. Сил у вас то много, то совсем мало. Когда вам грустно, вы этого не прячете.</p>
-   <div class="part"><h3>Как вы любите</h3><p>Вы любите ласково. Мужчине не нужно заслуживать вашу любовь. Вы легко обнимаете, хвалите и заботитесь.</p></div>
+   <h2 class="t-name" id="n-C">Синтонный характер</h2>
+   <p class="t-lead">Сангвинический</p>
+   <p class="t-about"><span class="nw">Человек-солнышко</span>. Ему характерны эмоциональная теплота, земные удовольствия, жизнелюбие, миротворчество. Эмоции открытые: радостно радуется и печально печалится. Юмор всегда тёплый: смеёмся вместе.</p>
+   <div class="part"><h3>Энергия</h3><p>Для других такой человек – источник тепла и энергии. У энергии бывают подъёмы (<span class="nw">цикл-плюс</span>) и спады (<span class="nw">цикл-минус</span>). В <span class="nw">цикл-минус</span> важно восстановиться в одиночестве.</p></div>
+   <div class="part"><h3>Любовь</h3><p>Любовь тёплая, естественная, непосредственная, то есть ничем не обусловленная.</p></div>
    <div class="pair">
-    <div class="part"><h3>С кем легко</h3><p>Легко с мужчинами типов <a class="mn" href="#P">«Чуткая душа»</a> и <a class="mn" href="#A">«Чувствительный»</a>. Рядом с вами они меньше тревожатся, а вы получаете заботу и преданность. Хорошо складывается и с <a class="mn" href="#E">«Воином»</a>, <a class="mn" href="#S">«Философом»</a>, <a class="mn" href="#M">«Многогранным»</a>.</p></div>
-    <div class="part"><h3>С кем тяжело</h3><p>Тяжело с мужчиной типа <a class="mn" href="#I">«Звезда»</a>, если всё внимание он ждёт только от вас. Сначала с ним очень интересно, а потом вы устаёте от его жизни напоказ.</p></div>
+    <div class="part"><h3>С кем хорошо</h3><p>С <span class="nw">тревожно-мнительным</span> и <span class="nw">застенчиво-раздражительным</span> отличная пара: они получают уверенность и спокойствие, а синтонный – заботу и преданность. Хорошо сочетается и с мозаичным, педантичным, <span class="nw">замкнуто-углублённым</span>, <span class="nw">напряжённо-авторитарным</span>.</p></div>
+    <div class="part"><h3>С кем сложно</h3><p>С демонстративным вначале может быть очень интересно, но его внимание к себе в итоге раздражает. С таким же синтонным лучше дружить, чем строить любовные отношения.</p></div>
    </div>
-   <p class="drain"><b>Силы забирают:</b> недосып, кофе и сладкое вместо отдыха, чувство вины за дни, когда ничего не хочется.</p>
-   <div class="restore"><svg class="r-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30h32M14 30a10 10 0 0 1 20 0M24 10v5M11 17l3.5 3.5M37 17l-3.5 3.5M5 30h3M40 30h3M16 37h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <p><b>Как быстро восстановиться:</b> побудьте одна. Выключите телефон, отложите соцсети и лягте спать до полуночи.</p></div>
-   <p class="week"><b>На этой неделе:</b> выберите один вечер без звонков и гостей и не ругайте себя за отдых. У вас всегда будут подъёмы и спады, это ваша природа.</p>
+   <div class="part"><h3>Работа</h3><p>Любая, где есть человеческий контакт, работа с людьми. Очень важно отдавать.</p></div>
+   <div class="part more"><h3>Полезно знать</h3><ul class="lst"><li>Тревогу ему помогает снять дело: занялся <span class="nw">чем-то</span>, и отпустило.</li><li>Когда он приуныл, расскажите интересную новость или похвалите. Он быстро оживает.</li><li>Вспыхивает от души, а зла долго не держит.</li></ul></div>
+   <div class="restore"><b>Что делать</b><ul class="lst"><li>Не раскачивать настроение, находиться в максимально возможном нейтрале.</li><li>Не переусердствовать с кофе и углеводами.</li><li>Соблюдать режим: очень важно спать ночью.</li><li>В период спада отключать соцсети и телефон. Так быстрее происходит смена цикла на активный.</li><li>Понять, что это природа личности, и перестать испытывать чувство вины.</li></ul></div>
   </div>
  </div>
 </article>
@@ -395,20 +412,20 @@ a.mn:hover{text-decoration-thickness:3px}
   <a class="btn btn-ghost btn-s" href="#P" rel="next">Дальше</a>
  </div>
  <div class="t-grid">
-  <figure class="t-art"><div class="pic pic-big f-walnut"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/E-720.webp" srcset="img/E-480.webp 480w, img/E-720.webp 720w, img/E-960.webp 960w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="1000" alt="Воительница" loading="lazy" decoding="async"></div></div></figure>
+  <figure class="t-art"><div class="pic pic-big f-walnut"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/E-720.webp" srcset="img/E-480.webp 480w, img/E-720.webp 720w, img/E-960.webp 960w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="1000" alt="Напряжённо-авторитарный характер" loading="lazy" decoding="async"></div></div></figure>
   <div class="t-body">
-   <h2 class="t-name" id="n-E">Воительница</h2>
-   <p class="t-lead">Вы человек действия.</p>
-   <p class="t-about">Когда другие растерялись, вы уже знаете, что делать. На вас можно положиться: вы держите слово и отвечаете за своих.</p>
-   <div class="part"><h3>Как вы любите</h3><p>Вы любите горячо и ради семьи готовы на всё. Иногда вы решаете за мужчину, как ему лучше, и он начинает спорить.</p></div>
+   <h2 class="t-name" id="n-E"><span class="nw">Напряжённо-авторитарный</span> характер</h2>
+   <p class="t-lead">Холерик</p>
+   <p class="t-about">Люди действия: прямолинейность, уверенность, ответственность, умение вести за собой. При стрессе всегда знают, что делать, и делают это быстро. Этот характер любит власть.</p>
+   <div class="part"><h3>Энергия</h3><p>Энергия бесперебойная, её много. Если её не тратить, излишек уходит в напряжение, которое разрешается через агрессию. Проблем с восстановлением обычно нет, если есть здоровый сон.</p></div>
+   <div class="part"><h3>Любовь</h3><p>Страстная, горячая, земная. Ради семьи и любимых людей готов на всё. Ощущает себя хозяином, поэтому важно развивать осознанность и умение слышать партнёра.</p></div>
    <div class="pair">
-    <div class="part"><h3>С кем легко</h3><p>Легко с мужчиной типа <a class="mn" href="#C">«Солнышко»</a>. Он быстро забывает ссоры и принимает вас такой, какая вы есть. Хорошо складывается и с <a class="mn" href="#S">«Философом»</a>: он спокойно даёт вам решать всё по дому.</p></div>
-    <div class="part"><h3>С кем тяжело</h3><p>Тяжело с мужчиной вашего же типа – <a class="mn" href="#E">«Воином»</a>. Сначала между вами много страсти, а потом вы спорите, кто главный. С <a class="mn" href="#M">«Многогранным»</a> тоже бывает трудно: вам сложно его понять.</p></div>
+    <div class="part"><h3>С кем хорошо</h3><p>С синтонным отлично ладит: такая пара может прожить вместе всю жизнь. С <span class="nw">замкнуто-углублённым</span> шансы тоже неплохие: он может просто не заметить сброса напряжения.</p></div>
+    <div class="part"><h3>С кем сложно</h3><p>С таким же <span class="nw">напряжённо-авторитарным</span> сходится сложно: это два вулкана, между ними борьба за власть. С мозаичным тоже сложно: часто не понимает его тонкий мир.</p></div>
    </div>
-   <p class="drain"><b>Силы забирают:</b> жизнь без движения, работа, где всё решают за вас, злость, которую вы долго держите в себе.</p>
-   <div class="restore"><svg class="r-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30h32M14 30a10 10 0 0 1 20 0M24 10v5M11 17l3.5 3.5M37 17l-3.5 3.5M5 30h3M40 30h3M16 37h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <p><b>Как быстро восстановиться:</b> подвигайтесь. Подойдут спорт, плавание, быстрая ходьба или работа руками. А потом выспитесь.</p></div>
-   <p class="week"><b>На этой неделе:</b> двигайтесь каждый день хотя бы 20 минут. В споре с мужчиной сначала дослушайте его до конца, потом отвечайте.</p>
+   <div class="part"><h3>Работа</h3><p>Любая чёткая структура, где можно построить карьеру: армия, корпорация, госслужба. Создан руководить и вести за собой людей.</p></div>
+   <div class="part more"><h3>Полезно знать</h3><ul class="lst"><li>Приказного тона и пренебрежения не выносит. Говорите с ним как с равным.</li><li>В отношениях ему помогает простой навык: выслушать и показать, что чужое мнение ценно.</li><li>Он деятельный, страстный и настойчивый. Если взялся за дело, то не отступит.</li></ul></div>
+   <div class="restore"><b>Что делать</b><ul class="lst"><li>Много спорта или физической нагрузки: важно экологично сливать излишек энергии.</li><li>Строить карьеру и достигать, не запирать энергию.</li><li>Внимательно относиться к здоровью и вовремя обращаться за помощью.</li><li>Растить осознанность: только так можно выработать эмпатию.</li></ul></div>
   </div>
  </div>
 </article>
@@ -419,20 +436,20 @@ a.mn:hover{text-decoration-thickness:3px}
   <a class="btn btn-ghost btn-s" href="#A" rel="next">Дальше</a>
  </div>
  <div class="t-grid">
-  <figure class="t-art"><div class="pic pic-big f-silver"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/P-720.webp" srcset="img/P-480.webp 480w, img/P-720.webp 720w, img/P-960.webp 960w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="1000" alt="Чуткая душа" loading="lazy" decoding="async"></div></div></figure>
+  <figure class="t-art"><div class="pic pic-big f-silver"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/P-720.webp" srcset="img/P-480.webp 480w, img/P-720.webp 720w, img/P-960.webp 960w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="1000" alt="Тревожно-мнительный характер" loading="lazy" decoding="async"></div></div></figure>
   <div class="t-body">
-   <h2 class="t-name" id="n-P">Чуткая душа</h2>
-   <p class="t-lead">Вы тонко чувствуете людей.</p>
-   <p class="t-about">Вы замечаете, когда человеку плохо, и сразу хотите помочь. Вам можно доверить важное дело: вы всё проверите и перепроверите.</p>
-   <div class="part"><h3>Как вы любите</h3><p>Вам важно, чтобы у вас с мужчиной были похожие взгляды. Вы отдаёте себя целиком и иногда забываете о себе.</p></div>
+   <h2 class="t-name" id="n-P"><span class="nw">Тревожно-мнительный</span> характер</h2>
+   <p class="t-lead">Меланхолик</p>
+   <p class="t-about">Природная тревожность и неуверенность, высокая эмпатичность и постоянное беспокойство. Не нравится быть в центре внимания. Любит копаться в себе, склонен к чувству вины.</p>
+   <div class="part"><h3>Энергия</h3><p>Часто устаёт от себя же. В новых обстоятельствах проходит приличное время, прежде чем становится комфортно.</p></div>
+   <div class="part"><h3>Любовь</h3><p>Ищет духовного, личностного совпадения. Любовь отдающая, тревожная, часто выражается в самопожертвовании и в растворении в партнёре.</p></div>
    <div class="pair">
-    <div class="part"><h3>С кем легко</h3><p>Легко с мужчиной типа <a class="mn" href="#C">«Солнышко»</a>. Рядом с ним вы меньше тревожитесь, меньше сомневаетесь и больше делаете. Хорошо складывается и с <a class="mn" href="#N">«Хранителем порядка»</a>: у него всё понятно и по плану.</p></div>
-    <div class="part"><h3>С кем тяжело</h3><p>Тяжело с <a class="mn" href="#S">«Философом»</a>. Вы ждёте тёплых слов, а он редко показывает чувства и кажется вам холодным.</p></div>
+    <div class="part"><h3>С кем хорошо</h3><p>Идеальная пара – синтонный: рядом с ним тревожный снижает свою тревогу и больше действует. С педантичным тоже хорошо: он снимает тревогу через систему.</p></div>
+    <div class="part"><h3>С кем сложно</h3><p>С <span class="nw">замкнуто-углублённым</span> тяжело: он кажется холодным. С демонстративным не хватает поддержки. С таким же <span class="nw">тревожно-мнительным</span> или <span class="nw">застенчиво-раздражительным</span> тревога раскачивается.</p></div>
    </div>
-   <p class="drain"><b>Силы забирают:</b> срочные решения, ответственность за многих людей, мысли по кругу «а вдруг я ошиблась».</p>
-   <div class="restore"><svg class="r-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30h32M14 30a10 10 0 0 1 20 0M24 10v5M11 17l3.5 3.5M37 17l-3.5 3.5M5 30h3M40 30h3M16 37h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <p><b>Как быстро восстановиться:</b> проведите день без спешки, рядом с человеком, с которым вам спокойно. Ничего важного в этот день не решайте.</p></div>
-   <p class="week"><b>На этой неделе:</b> вспомните решение, которое вы давно откладываете. Запишите 3 маленьких шага к нему и сделайте первый.</p>
+   <div class="part"><h3>Работа</h3><p>Спокойный труд, где есть время подумать, проверить и перепроверить: цифры, документы, недвижимость. Подходит и работа с людьми в качестве партнёра или ведомого.</p></div>
+   <div class="part more"><h3>Полезно знать</h3><ul class="lst"><li>Ему правда помогают спокойные слова: «Всё в порядке, волноваться не о чем».</li><li>Жёсткие сроки его тревожат: он заранее боится не успеть. Лучше не торопить.</li><li>Радостные дни стоит записывать и фотографировать: так они ярче остаются в душе.</li><li>Ему часто легче написать, чем говорить при встрече.</li></ul></div>
+   <div class="restore"><b>Что делать</b><ul class="lst"><li>Чем меньше нужно принимать быстрых и сложных решений, тем лучше.</li><li>Противопоказана работа в стрессовых условиях и руководство большим количеством людей.</li><li>В любви очень важно найти баланс и развивать осознанность.</li></ul></div>
   </div>
  </div>
 </article>
@@ -443,20 +460,20 @@ a.mn:hover{text-decoration-thickness:3px}
   <a class="btn btn-ghost btn-s" href="#N" rel="next">Дальше</a>
  </div>
  <div class="t-grid">
-  <figure class="t-art"><div class="pic pic-big f-gold"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/A-720.webp" srcset="img/A-480.webp 480w, img/A-720.webp 720w, img/A-960.webp 960w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="1000" alt="Чувствительная" loading="lazy" decoding="async"></div></div></figure>
+  <figure class="t-art"><div class="pic pic-big f-gold"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/A-720.webp" srcset="img/A-480.webp 480w, img/A-720.webp 720w, img/A-960.webp 960w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="1000" alt="Застенчиво-раздражительный характер" loading="lazy" decoding="async"></div></div></figure>
   <div class="t-body">
-   <h2 class="t-name" id="n-A">Чувствительная</h2>
-   <p class="t-lead">Вы очень преданный человек.</p>
-   <p class="t-about">Если вы любите, то всем сердцем и надолго. Вы долго помните и добро, и обиды, даже детские. Дома можете вспылить из-за мелочи и быстро остыть.</p>
-   <div class="part"><h3>Как вы любите</h3><p>Вам важны объятия, прикосновения, его рука в вашей. Рядом с сильным мужчиной вам спокойнее.</p></div>
+   <h2 class="t-name" id="n-A"><span class="nw">Застенчиво-раздражительный</span> характер</h2>
+   <p class="t-lead">Астеник</p>
+   <p class="t-about">Преобладает раздражительная слабость. Высокая душевная ранимость: обида из детства может саднить до старости. Тяжело расстаётся с <span class="nw">чем-то</span> или <span class="nw">кем-то</span>.</p>
+   <div class="part"><h3>Энергия</h3><p>С сослуживцами и знакомыми напрягается от застенчивости, а с домашними часто не способен сдерживаться и срывается по пустяку. Отдохнул – и снова милый, тёплый и преданный.</p></div>
+   <div class="part"><h3>Любовь</h3><p>Нуждается в более стабильном партнёре, рядом с которым ощущает опору. Телесные тёплые проявления очень важны. В свою очередь может подарить безусловную преданность.</p></div>
    <div class="pair">
-    <div class="part"><h3>С кем легко</h3><p>Легко с мужчиной типа <a class="mn" href="#C">«Солнышко»</a>. Ваши вспышки он не принимает близко к сердцу. Хорошо складывается и с <a class="mn" href="#N">«Хранителем порядка»</a>, если вы не срываетесь на крик.</p></div>
-    <div class="part"><h3>С кем тяжело</h3><p>Тяжело с <a class="mn" href="#S">«Философом»</a>. Вам нужны тепло и поддержка, а ему ваши переживания кажутся пустяком.</p></div>
+    <div class="part"><h3>С кем хорошо</h3><p>Идеальная пара – синтонный: он часто не замечает раздражения болезненно, скорее относится с сочувствием. С педантичным тоже хорошо, если не пугать его эмоциями.</p></div>
+    <div class="part"><h3>С кем сложно</h3><p>С <span class="nw">замкнуто-углублённым</span> тяжело: он кажется холодным. С демонстративным тревога и раздражительность растут. С таким же или с <span class="nw">тревожно-мнительным</span> не могут друг друга подпитывать.</p></div>
    </div>
-   <p class="drain"><b>Силы забирают:</b> весь день сдерживаться с чужими людьми, прятать злость, вспоминать старые обиды.</p>
-   <div class="restore"><svg class="r-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30h32M14 30a10 10 0 0 1 20 0M24 10v5M11 17l3.5 3.5M37 17l-3.5 3.5M5 30h3M40 30h3M16 37h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <p><b>Как быстро восстановиться:</b> выпустите раздражение, когда рядом никого нет. Потанцуйте под громкую музыку, покричите в машине или поднимитесь пешком по лестнице.</p></div>
-   <p class="week"><b>На этой неделе:</b> если чувствуете, что сейчас сорвётесь на близкого, уйдите в другую комнату на 10 минут. Потом вернитесь и скажите спокойно, что вас задело.</p>
+   <div class="part"><h3>Работа</h3><p>Спокойный труд, где есть время подумать, проверить и перепроверить: цифры, документы, недвижимость. Чем меньше быстрых и сложных решений, тем лучше.</p></div>
+   <div class="part more"><h3>Полезно знать</h3><ul class="lst"><li>Это нежный, тонко чувствующий человек. Грубость ранит его особенно сильно.</li><li>Собраться с делами помогают план и режим, даже если выполнить всё не получается.</li><li>Забота о слабом животном помогает ему почувствовать себя увереннее.</li><li>От <span class="nw">тревожно-мнительного</span> его отличает то, что он больше чувствует и меньше разбирает всё умом.</li></ul></div>
+   <div class="restore"><b>Что делать</b><ul class="lst"><li>Работать над сдерживанием раздражительности к близким: никто не имеет права незаслуженно обидеть человека.</li><li>Вылить раздражительность в одиночестве: покричать в лесу или автомобиле, потанцевать под громкую музыку, подняться пешком на 10-й этаж.</li><li>Принимать свою злость, быть с ней в контакте.</li></ul></div>
   </div>
  </div>
 </article>
@@ -467,20 +484,20 @@ a.mn:hover{text-decoration-thickness:3px}
   <a class="btn btn-ghost btn-s" href="#S" rel="next">Дальше</a>
  </div>
  <div class="t-grid">
-  <figure class="t-art"><div class="pic pic-big f-silver"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/N-720.webp" srcset="img/N-480.webp 480w, img/N-720.webp 720w, img/N-960.webp 960w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="1000" alt="Хранительница порядка" loading="lazy" decoding="async"></div></div></figure>
+  <figure class="t-art"><div class="pic pic-big f-silver"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/N-720.webp" srcset="img/N-480.webp 480w, img/N-720.webp 720w, img/N-960.webp 960w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="1000" alt="Педантичный характер" loading="lazy" decoding="async"></div></div></figure>
   <div class="t-body">
-   <h2 class="t-name" id="n-N">Хранительница порядка</h2>
-   <p class="t-lead">Вы человек слова и порядка.</p>
-   <p class="t-about">Вы делаете всё точно, аккуратно и доводите до конца. Когда всё идёт не по плану, вы тревожитесь. Поэтому чужой беспорядок вас так задевает.</p>
-   <div class="part"><h3>Как вы любите</h3><p>Для вас любовь – это верность и надёжность. Свою заботу вы показываете делами. Мужчине иногда кажется, что вы его проверяете.</p></div>
+   <h2 class="t-name" id="n-N">Педантичный характер</h2>
+   <p class="t-lead">Ананкастный</p>
+   <p class="t-about">Перфекционизм, озабоченность деталями, правилами и графиками, отказ передавать свои обязанности другим. Это корректные, серьёзные люди, подтянутые и аккуратные в одежде.</p>
+   <div class="part"><h3>Энергия</h3><p>Внутреннюю тревогу перерабатывает в ритуалы. Всякий пустяк, всякое отступление от формы тревожит. Больше сомневается в других, чем в себе.</p></div>
+   <div class="part"><h3>Любовь</h3><p>Любовь всегда должна быть социально одобряемой. Любое отступление от общепринятых устоев неприемлемо.</p></div>
    <div class="pair">
-    <div class="part"><h3>С кем легко</h3><p>Легко с мужчиной типа <a class="mn" href="#C">«Солнышко»</a>: рядом с ним вы меньше тревожитесь. Хорошо складывается с <a class="mn" href="#P">«Чуткой душой»</a>, с <a class="mn" href="#A">«Чувствительным»</a> и с таким же <a class="mn" href="#N">«Хранителем порядка»</a>: обоим нравится, когда всё на местах.</p></div>
-    <div class="part"><h3>С кем тяжело</h3><p>Тяжело с мужчиной типа <a class="mn" href="#I">«Звезда»</a>. Он любит жить на виду, часто меняет планы, и рядом с ним ваша тревога растёт.</p></div>
+    <div class="part"><h3>С кем хорошо</h3><p>С синтонным шансы очень хороши: рядом с ним базовая тревога снижается. Хорошо совместим с <span class="nw">тревожно-мнительным</span>, <span class="nw">застенчиво-раздражительным</span> и <span class="nw">замкнуто-углублённым</span>. С педантичным тоже комфортно.</p></div>
+    <div class="part"><h3>С кем сложно</h3><p>С демонстративным плохо совместимы: он невольно разрушает порядок и систему, и тревога очень быстро растёт.</p></div>
    </div>
-   <p class="drain"><b>Силы забирают:</b> делать всё самой, по 3 раза перепроверять готовое, жить в беспорядке.</p>
-   <div class="restore"><svg class="r-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30h32M14 30a10 10 0 0 1 20 0M24 10v5M11 17l3.5 3.5M37 17l-3.5 3.5M5 30h3M40 30h3M16 37h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <p><b>Как быстро восстановиться:</b> смените обстановку. Съездите туда, где вы ещё не были, или займитесь любимым делом.</p></div>
-   <p class="week"><b>На этой неделе:</b> поручите одно дело другому человеку и не переделывайте за ним. И запишите в календарь отдых: день и место.</p>
+   <div class="part"><h3>Работа</h3><p>Любая деятельность, где нужна точность, аккуратность: строительство, ювелирное дело, архитектура, дизайн, мода, ресторанный бизнес.</p></div>
+   <div class="part more"><h3>Полезно знать</h3><ul class="lst"><li>Он не может просто отмахнуться от сомнения, поэтому долго решается. Это не каприз.</li><li>Ему легче, когда правила ясные и не нужно долго выбирать.</li><li>Кропотливое увлечение отвлекает его от навязчивых мыслей.</li><li>Люди знают, что на него можно положиться.</li></ul></div>
+   <div class="restore"><b>Что делать</b><ul class="lst"><li>Увлечённость жизнью, профессией, влюблённость или путешествие оживляют настроение и нередко смягчают навязчивости.</li><li>Применять педантичность в тех полезных делах, в которых она именно требуется.</li></ul></div>
   </div>
  </div>
 </article>
@@ -491,20 +508,20 @@ a.mn:hover{text-decoration-thickness:3px}
   <a class="btn btn-ghost btn-s" href="#I" rel="next">Дальше</a>
  </div>
  <div class="t-grid">
-  <figure class="t-art"><div class="pic pic-big f-walnut"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/S-720.webp" srcset="img/S-480.webp 480w, img/S-720.webp 720w, img/S-960.webp 960w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="1000" alt="Философ" loading="lazy" decoding="async"></div></div></figure>
+  <figure class="t-art"><div class="pic pic-big f-walnut"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/S-720.webp" srcset="img/S-480.webp 480w, img/S-720.webp 720w, img/S-960.webp 960w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="1000" alt="Замкнуто-углублённый характер" loading="lazy" decoding="async"></div></div></figure>
   <div class="t-body">
-   <h2 class="t-name" id="n-S">Философ</h2>
-   <p class="t-lead">Вам интересно понять, как всё устроено.</p>
-   <p class="t-about">Вы делаете выводы сами и мало зависите от чужого мнения. Вам хорошо наедине с собой.</p>
-   <div class="part"><h3>Как вы любите</h3><p>Любовь у вас начинается с общих мыслей и взглядов. Чувства вы показываете редко, и близкие думают, что вам всё равно.</p></div>
+   <h2 class="t-name" id="n-S"><span class="nw">Замкнуто-углублённый</span> характер</h2>
+   <p class="t-lead">Флегматик</p>
+   <p class="t-about">Природная самостоятельность, независимость от внешних воздействий. С детства присуща аккуратность. Эмпатия не очень свойственна, если это не касается близких людей.</p>
+   <div class="part"><h3>Энергия</h3><p>Абсолют самодостаточности. Настолько увлечён своим внутренним миром и идеей, что спокойно может игнорировать земные радости, комфорт, выгоду.</p></div>
+   <div class="part"><h3>Любовь</h3><p>Любит через идею, поэтому со стороны кажется холодным и неэмоциональным. Очень важно духовное общение с любимым человеком.</p></div>
    <div class="pair">
-    <div class="part"><h3>С кем легко</h3><p>Легко с мужчиной типа <a class="mn" href="#C">«Солнышко»</a>. Он тёплый, сам находит себе занятие и не требует внимания каждую минуту. Хорошо складывается и с <a class="mn" href="#E">«Воином»</a>: он берёт на себя решения и дела.</p></div>
-    <div class="part"><h3>С кем тяжело</h3><p>Тяжело с мужчиной типа <a class="mn" href="#P">«Чуткая душа»</a>. Ему всё время нужна поддержка, а вам его переживания кажутся пустяком.</p></div>
+    <div class="part"><h3>С кем хорошо</h3><p>С синтонным идеальная пара: он помогает общаться с внешним миром и не нуждается в постоянном внимании. Хорошо и с <span class="nw">напряжённо-авторитарным</span>, и с педантичным, если у них одна система ценностей.</p></div>
+    <div class="part"><h3>С кем сложно</h3><p>С <span class="nw">тревожно-мнительным</span> и <span class="nw">застенчиво-раздражительным</span> крайне неуютно: их надо поддерживать и подпитывать, а <span class="nw">замкнуто-углублённый</span> считает это ерундой.</p></div>
    </div>
-   <p class="drain"><b>Силы забирают:</b> разговоры ни о чём, дело, в котором вы не видите смысла, упрёки близких, что вы холодная.</p>
-   <div class="restore"><svg class="r-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30h32M14 30a10 10 0 0 1 20 0M24 10v5M11 17l3.5 3.5M37 17l-3.5 3.5M5 30h3M40 30h3M16 37h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <p><b>Как быстро восстановиться:</b> побудьте в тишине. Почитайте, погуляйте одна или займитесь тем, что вам интересно.</p></div>
-   <p class="week"><b>На этой неделе:</b> один раз скажите близкому вслух, что вы его любите и за что. По вам этого часто не видно.</p>
+   <div class="part"><h3>Работа</h3><p>Любая, где есть сверхидея и <span class="nw">что-то</span> большее, чем просто работа: наука, спорт, медицина, судебная система, творчество.</p></div>
+   <div class="part more"><h3>Полезно знать</h3><ul class="lst"><li>Не требуйте от него того, чего в нём нет по природе. Замечайте его внутреннее богатство.</li><li>Когда у него есть свобода и своё дело, он способен на большие и необычные достижения.</li><li>Ему бывает хорошо наедине с природой: там легче почувствовать себя собой.</li><li>Он тонко чувствует красоту и многим готов жертвовать ради своих принципов.</li></ul></div>
+   <div class="restore"><b>Что делать</b><ul class="lst"><li>Принимать свою природу.</li><li>Принимать отличную от своей природу других людей. Прощать людям их несовершенства.</li></ul></div>
   </div>
  </div>
 </article>
@@ -515,20 +532,20 @@ a.mn:hover{text-decoration-thickness:3px}
   <a class="btn btn-ghost btn-s" href="#M" rel="next">Дальше</a>
  </div>
  <div class="t-grid">
-  <figure class="t-art"><div class="pic pic-big f-gold"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/I-720.webp" srcset="img/I-480.webp 480w, img/I-720.webp 720w, img/I-960.webp 960w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="1000" alt="Звезда" loading="lazy" decoding="async"></div></div></figure>
+  <figure class="t-art"><div class="pic pic-big f-gold"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/I-720.webp" srcset="img/I-480.webp 480w, img/I-720.webp 720w, img/I-960.webp 960w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="1000" alt="Демонстративный характер" loading="lazy" decoding="async"></div></div></figure>
   <div class="t-body">
-   <h2 class="t-name" id="n-I">Звезда</h2>
-   <p class="t-lead">Вы яркая, и вас трудно не заметить.</p>
-   <p class="t-about">Вы красиво рассказываете, и рядом с вами людям интересно. Из обычного вечера вы умеете сделать праздник.</p>
-   <div class="part"><h3>Как вы любите</h3><p>Вам важно, чтобы мужчина вами восхищался. Тогда вы становитесь щедрой и доброй. А если он вас не замечает, вы обижаетесь.</p></div>
+   <h2 class="t-name" id="n-I">Демонстративный характер</h2>
+   <p class="t-lead"><span class="nw">Красочно-образный</span>, театральный</p>
+   <p class="t-about">Красочная образность, поэтичность, стремление привлекать к себе внимание. Чем больше обожания и восхищения, тем добродушнее и великодушнее. Если не в центре внимания, появляются обидчивость и завистливость.</p>
+   <div class="part"><h3>Энергия</h3><p>Чувствует свою живость только через отражение в глазах других людей. Один на один с собой ощущает, что в этот момент не живёт.</p></div>
+   <div class="part"><h3>Любовь</h3><p>Эмоционально отстранённый, позволяет себя любить. Если семейная жизнь на виду, способен на незаурядное самопожертвование.</p></div>
    <div class="pair">
-    <div class="part"><h3>С кем легко</h3><p>Легко с мужчиной типа <a class="mn" href="#C">«Солнышко»</a>, если у вас есть своё дело, где вами восхищаются. Он вас поддержит и не станет спорить с вами за внимание. Когда у него нет сил, дайте ему отдохнуть.</p></div>
-    <div class="part"><h3>С кем тяжело</h3><p>Тяжело с <a class="mn" href="#N">«Хранителем порядка»</a>: он любит порядок и план, а вы – праздник. С мужчиной вашего же типа тоже сложно: внимание нужно вам обоим.</p></div>
+    <div class="part"><h3>С кем хорошо</h3><p>Вполне совместим с синтонным, особенно если есть деятельность, где он получает внимание и восхищение. Важно не требовать внимания в <span class="nw">минус-цикл</span> синтонного.</p></div>
+    <div class="part"><h3>С кем сложно</h3><p>С педантичным плохо совместимы. С <span class="nw">тревожно-мнительным</span> и <span class="nw">застенчиво-раздражительным</span> растёт их тревога. С таким же демонстративным вечная борьба за внимание.</p></div>
    </div>
-   <p class="drain"><b>Силы забирают:</b> долго сидеть дома, быть незаметной, стараться и не услышать ни одного доброго слова.</p>
-   <div class="restore"><svg class="r-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30h32M14 30a10 10 0 0 1 20 0M24 10v5M11 17l3.5 3.5M37 17l-3.5 3.5M5 30h3M40 30h3M16 37h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <p><b>Как быстро восстановиться:</b> выйдите к людям. Наденьте то, что вам идёт, встретьтесь с подругами или выложите видео в блог.</p></div>
-   <p class="week"><b>На этой неделе:</b> найдите одно место, где вас увидят и услышат. Например, запишитесь на танцы, в хор или начните блог.</p>
+   <div class="part"><h3>Работа</h3><p>Всё, что может компенсировать стремление быть на виду, на публике: артисты, актёры, ведущие, учителя, блогеры.</p></div>
+   <div class="part more"><h3>Полезно знать</h3><ul class="lst"><li>У него богатая фантазия. Это настоящий подарок для творчества.</li><li>Дайте ему яркую роль: он может вдохновить людей и повести за собой.</li><li>Неприятное он легко выбрасывает из головы, а педантичный долго с ним возится. По этому признаку их можно различить.</li></ul></div>
+   <div class="restore"><b>Что делать</b><ul class="lst"><li>Компенсировать своё желание быть в центре внимания.</li><li>Осознавать собственную поверхностность.</li><li>Максимально использовать живость ума, красочность восприятия и желание быть на виду.</li></ul></div>
   </div>
  </div>
 </article>
@@ -539,20 +556,20 @@ a.mn:hover{text-decoration-thickness:3px}
   <a class="btn btn-ghost btn-s" href="#C" rel="next">Дальше</a>
  </div>
  <div class="t-grid">
-  <figure class="t-art"><div class="pic pic-big f-walnut"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/M-720.webp" srcset="img/M-480.webp 480w, img/M-720.webp 720w, img/M-960.webp 960w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="1000" alt="Многогранная" loading="lazy" decoding="async"></div></div></figure>
+  <figure class="t-art"><div class="pic pic-big f-walnut"><i class="lamp" aria-hidden="true"><i class="lamp-arm"></i><i class="lamp-bar"></i><i class="lamp-beam"></i></i><div class="frame"><img src="img/M-720.webp" srcset="img/M-480.webp 480w, img/M-720.webp 720w, img/M-960.webp 960w" sizes="(min-width: 900px) 40vw, 92vw" width="800" height="1000" alt="Мозаичный характер" loading="lazy" decoding="async"></div></div></figure>
   <div class="t-body">
-   <h2 class="t-name" id="n-M">Многогранная</h2>
-   <p class="t-lead">В вас одинаково сильны черты двух типов.</p>
-   <p class="t-about">Поэтому вы бываете разной и часто находите решение, до которого другие не додумались.</p>
-   <div class="part"><h3>Как вы любите</h3><p>Мужчине бывает трудно понять, чего вы хотите сегодня. Говорите ему об этом прямо.</p></div>
+   <h2 class="t-name" id="n-M">Мозаичный характер</h2>
+   <p class="t-lead">Смешанный</p>
+   <p class="t-about">Смешиваются кусками сами ядра характеров. Есть 3 подтипа: грубоватый, эндокринный и полифонический.</p>
+   <div class="part"><h3>Энергия</h3><p>У грубоватого энергии много, и она не истощается. У эндокринного – тонкое чувствование прекрасного, высокая эмпатия, креативность. У полифонического движется сама структура характера, это дарит творческие горизонты.</p></div>
+   <div class="part"><h3>Любовь</h3><p>У грубоватого полярная. У эндокринного сильно развита чувственность. У полифонического многообразная и нелогичная.</p></div>
    <div class="pair">
-    <div class="part"><h3>С кем легко</h3><p>Легко с мужчиной типа <a class="mn" href="#C">«Солнышко»</a>. Рядом с ним вам спокойно, а ему с вами интересно.</p></div>
-    <div class="part"><h3>С кем тяжело</h3><p>Тяжело с <a class="mn" href="#E">«Воином»</a>. Он привык решать сам и не понимает, почему вчера вы хотели одного, а сегодня другого.</p></div>
+    <div class="part"><h3>С кем хорошо</h3><p>Хорошо сочетается с синтонным: тот получает вдохновение и интерес, а мозаичный – устойчивость и стабильность.</p></div>
+    <div class="part"><h3>С кем сложно</h3><p>С <span class="nw">напряжённо-авторитарным</span> сходится сложно: может быть борьба за власть, и победа всегда остаётся за ним.</p></div>
    </div>
-   <p class="drain"><b>Силы забирают:</b> каждый день делать одно и то же, ругать себя за перемены, слышать «будь всегда одинаковой».</p>
-   <div class="restore"><svg class="r-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30h32M14 30a10 10 0 0 1 20 0M24 10v5M11 17l3.5 3.5M37 17l-3.5 3.5M5 30h3M40 30h3M16 37h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-    <p><b>Как быстро восстановиться:</b> добавьте разнообразия. Сходите в новое место, порисуйте, займитесь за день несколькими разными делами.</p></div>
-   <p class="week"><b>На этой неделе:</b> каждое утро спрашивайте себя, чего вам хочется сегодня: компании или тишины. И выбирайте дела под этот ответ.</p>
+   <div class="part"><h3>Работа</h3><p>Грубоватому – где есть практическая смекалка и мастеровая ловкость рук. Эндокринному – любой вид творчества и общение с людьми. Полифоническому – где необходим нестандартный взгляд на вещи.</p></div>
+   <div class="part more"><h3>Полезно знать</h3><ul class="lst"><li>Чистые типы встречаются редко. В одном человеке почти всегда умещается много оттенков.</li><li>Любое описание типа условно: живой человек редко совпадает с ним целиком.</li><li>Ему важно оставаться собой и развивать то, что получается лучше всего.</li></ul></div>
+   <div class="restore"><b>Что делать</b><ul class="lst"><li>Принимать свою природу и не пытаться стать стабильным.</li><li>Изучать себя и свой внутренний мир.</li><li>Психотерапия необходима этому варианту личности более всего.</li></ul></div>
   </div>
  </div>
 </article></div></div>
@@ -561,18 +578,18 @@ a.mn:hover{text-decoration-thickness:3px}
  <div class="wrap">
   <h2>Все 8 типов на одном экране</h2>
   <table class="tbl">
-   <thead><tr><th scope="col">Ваш тип</th><th scope="col">Легко с мужчиной</th><th scope="col">Тяжело с мужчиной</th><th scope="col">Силы возвращает</th></tr></thead>
-   <tbody><tr data-k="C" style="--acc:#74490C"><th scope="row"><a href="#C" class="tr-link"><span class="tr-pic"><img src="img/C-200.webp" srcset="img/C-200.webp 200w" sizes="64px" width="800" height="1000" alt="" loading="lazy" decoding="async"></span><span class="tr-name">Солнышко</span></a></th><td data-l="Легко с мужчиной"><span class="td-l" aria-hidden="true">Легко с мужчиной</span><span class="td-v">Чуткая душа, Чувствительный, Воин, Философ, Многогранный</span></td><td data-l="Тяжело с мужчиной"><span class="td-l" aria-hidden="true">Тяжело с мужчиной</span><span class="td-v">Звезда</span></td><td data-l="Силы возвращает"><span class="td-l" aria-hidden="true">Силы возвращает</span><span class="td-v">Тишина и сон</span></td></tr><tr data-k="E" style="--acc:#8C2A20"><th scope="row"><a href="#E" class="tr-link"><span class="tr-pic"><img src="img/E-200.webp" srcset="img/E-200.webp 200w" sizes="64px" width="800" height="1000" alt="" loading="lazy" decoding="async"></span><span class="tr-name">Воительница</span></a></th><td data-l="Легко с мужчиной"><span class="td-l" aria-hidden="true">Легко с мужчиной</span><span class="td-v">Солнышко, Философ</span></td><td data-l="Тяжело с мужчиной"><span class="td-l" aria-hidden="true">Тяжело с мужчиной</span><span class="td-v">Воин, Многогранный</span></td><td data-l="Силы возвращает"><span class="td-l" aria-hidden="true">Силы возвращает</span><span class="td-v">Движение</span></td></tr><tr data-k="P" style="--acc:#33506E"><th scope="row"><a href="#P" class="tr-link"><span class="tr-pic"><img src="img/P-200.webp" srcset="img/P-200.webp 200w" sizes="64px" width="800" height="1000" alt="" loading="lazy" decoding="async"></span><span class="tr-name">Чуткая душа</span></a></th><td data-l="Легко с мужчиной"><span class="td-l" aria-hidden="true">Легко с мужчиной</span><span class="td-v">Солнышко, Хранитель порядка</span></td><td data-l="Тяжело с мужчиной"><span class="td-l" aria-hidden="true">Тяжело с мужчиной</span><span class="td-v">Философ</span></td><td data-l="Силы возвращает"><span class="td-l" aria-hidden="true">Силы возвращает</span><span class="td-v">День без спешки</span></td></tr><tr data-k="A" style="--acc:#813357"><th scope="row"><a href="#A" class="tr-link"><span class="tr-pic"><img src="img/A-200.webp" srcset="img/A-200.webp 200w" sizes="64px" width="800" height="1000" alt="" loading="lazy" decoding="async"></span><span class="tr-name">Чувствительная</span></a></th><td data-l="Легко с мужчиной"><span class="td-l" aria-hidden="true">Легко с мужчиной</span><span class="td-v">Солнышко, Хранитель порядка</span></td><td data-l="Тяжело с мужчиной"><span class="td-l" aria-hidden="true">Тяжело с мужчиной</span><span class="td-v">Философ</span></td><td data-l="Силы возвращает"><span class="td-l" aria-hidden="true">Силы возвращает</span><span class="td-v">Танцы, быстрый подъём по лестнице</span></td></tr><tr data-k="N" style="--acc:#405D3B"><th scope="row"><a href="#N" class="tr-link"><span class="tr-pic"><img src="img/N-200.webp" srcset="img/N-200.webp 200w" sizes="64px" width="800" height="1000" alt="" loading="lazy" decoding="async"></span><span class="tr-name">Хранительница порядка</span></a></th><td data-l="Легко с мужчиной"><span class="td-l" aria-hidden="true">Легко с мужчиной</span><span class="td-v">Солнышко, Чуткая душа, Чувствительный, Хранитель порядка</span></td><td data-l="Тяжело с мужчиной"><span class="td-l" aria-hidden="true">Тяжело с мужчиной</span><span class="td-v">Звезда</span></td><td data-l="Силы возвращает"><span class="td-l" aria-hidden="true">Силы возвращает</span><span class="td-v">Поездка в новое место</span></td></tr><tr data-k="S" style="--acc:#23524E"><th scope="row"><a href="#S" class="tr-link"><span class="tr-pic"><img src="img/S-200.webp" srcset="img/S-200.webp 200w" sizes="64px" width="800" height="1000" alt="" loading="lazy" decoding="async"></span><span class="tr-name">Философ</span></a></th><td data-l="Легко с мужчиной"><span class="td-l" aria-hidden="true">Легко с мужчиной</span><span class="td-v">Солнышко, Воин</span></td><td data-l="Тяжело с мужчиной"><span class="td-l" aria-hidden="true">Тяжело с мужчиной</span><span class="td-v">Чуткая душа</span></td><td data-l="Силы возвращает"><span class="td-l" aria-hidden="true">Силы возвращает</span><span class="td-v">Тишина и книга</span></td></tr><tr data-k="I" style="--acc:#16603E"><th scope="row"><a href="#I" class="tr-link"><span class="tr-pic"><img src="img/I-200.webp" srcset="img/I-200.webp 200w" sizes="64px" width="800" height="1000" alt="" loading="lazy" decoding="async"></span><span class="tr-name">Звезда</span></a></th><td data-l="Легко с мужчиной"><span class="td-l" aria-hidden="true">Легко с мужчиной</span><span class="td-v">Солнышко</span></td><td data-l="Тяжело с мужчиной"><span class="td-l" aria-hidden="true">Тяжело с мужчиной</span><span class="td-v">Хранитель порядка, Звезда</span></td><td data-l="Силы возвращает"><span class="td-l" aria-hidden="true">Силы возвращает</span><span class="td-v">Встреча с людьми</span></td></tr><tr data-k="M" style="--acc:#2A5D78"><th scope="row"><a href="#M" class="tr-link"><span class="tr-pic"><img src="img/M-200.webp" srcset="img/M-200.webp 200w" sizes="64px" width="800" height="1000" alt="" loading="lazy" decoding="async"></span><span class="tr-name">Многогранная</span></a></th><td data-l="Легко с мужчиной"><span class="td-l" aria-hidden="true">Легко с мужчиной</span><span class="td-v">Солнышко</span></td><td data-l="Тяжело с мужчиной"><span class="td-l" aria-hidden="true">Тяжело с мужчиной</span><span class="td-v">Воин</span></td><td data-l="Силы возвращает"><span class="td-l" aria-hidden="true">Силы возвращает</span><span class="td-v">Разные дела</span></td></tr></tbody>
+   <thead><tr><th scope="col">Ваш тип</th><th scope="col">Хорошо с кем</th><th scope="col">Сложно с кем</th><th scope="col">Что делать</th></tr></thead>
+   <tbody><tr data-k="C" style="--acc:#74490C"><th scope="row"><a href="#C" class="tr-link"><span class="tr-pic"><img src="img/C-200.webp" srcset="img/C-200.webp 200w" sizes="64px" width="800" height="1000" alt="" loading="lazy" decoding="async"></span><span class="tr-name">Синтонный</span></a></th><td data-l="Хорошо с кем"><span class="td-l" aria-hidden="true">Хорошо с кем</span><span class="td-v"><span class="ln">Напряжённо-авторитарный</span><span class="ln">Тревожно-мнительный</span><span class="ln">Застенчиво-раздражительный</span><span class="ln">Педантичный</span><span class="ln">Замкнуто-углублённый</span><span class="ln">Мозаичный</span></span></td><td data-l="Сложно с кем"><span class="td-l" aria-hidden="true">Сложно с кем</span><span class="td-v">–</span></td><td data-l="Что делать"><span class="td-l" aria-hidden="true">Что делать</span><span class="td-v">Одиночество и сон</span></td></tr><tr data-k="E" style="--acc:#8C2A20"><th scope="row"><a href="#E" class="tr-link"><span class="tr-pic"><img src="img/E-200.webp" srcset="img/E-200.webp 200w" sizes="64px" width="800" height="1000" alt="" loading="lazy" decoding="async"></span><span class="tr-name"><span class="nw">Напряжённо-авторитарный</span></span></a></th><td data-l="Хорошо с кем"><span class="td-l" aria-hidden="true">Хорошо с кем</span><span class="td-v"><span class="ln">Синтонный</span><span class="ln">Замкнуто-углублённый</span></span></td><td data-l="Сложно с кем"><span class="td-l" aria-hidden="true">Сложно с кем</span><span class="td-v"><span class="ln">Напряжённо-авторитарный</span><span class="ln">Мозаичный</span></span></td><td data-l="Что делать"><span class="td-l" aria-hidden="true">Что делать</span><span class="td-v">Физическая нагрузка и здоровый сон</span></td></tr><tr data-k="P" style="--acc:#33506E"><th scope="row"><a href="#P" class="tr-link"><span class="tr-pic"><img src="img/P-200.webp" srcset="img/P-200.webp 200w" sizes="64px" width="800" height="1000" alt="" loading="lazy" decoding="async"></span><span class="tr-name"><span class="nw">Тревожно-мнительный</span></span></a></th><td data-l="Хорошо с кем"><span class="td-l" aria-hidden="true">Хорошо с кем</span><span class="td-v"><span class="ln">Синтонный</span><span class="ln">Педантичный</span></span></td><td data-l="Сложно с кем"><span class="td-l" aria-hidden="true">Сложно с кем</span><span class="td-v"><span class="ln">Тревожно-мнительный</span><span class="ln">Застенчиво-раздражительный</span><span class="ln">Замкнуто-углублённый</span><span class="ln">Демонстративный</span></span></td><td data-l="Что делать"><span class="td-l" aria-hidden="true">Что делать</span><span class="td-v">Меньше быстрых и сложных решений</span></td></tr><tr data-k="A" style="--acc:#813357"><th scope="row"><a href="#A" class="tr-link"><span class="tr-pic"><img src="img/A-200.webp" srcset="img/A-200.webp 200w" sizes="64px" width="800" height="1000" alt="" loading="lazy" decoding="async"></span><span class="tr-name"><span class="nw">Застенчиво-раздражительный</span></span></a></th><td data-l="Хорошо с кем"><span class="td-l" aria-hidden="true">Хорошо с кем</span><span class="td-v"><span class="ln">Синтонный</span><span class="ln">Педантичный</span></span></td><td data-l="Сложно с кем"><span class="td-l" aria-hidden="true">Сложно с кем</span><span class="td-v"><span class="ln">Тревожно-мнительный</span><span class="ln">Застенчиво-раздражительный</span><span class="ln">Замкнуто-углублённый</span><span class="ln">Демонстративный</span></span></td><td data-l="Что делать"><span class="td-l" aria-hidden="true">Что делать</span><span class="td-v">Вылить раздражение в одиночестве</span></td></tr><tr data-k="N" style="--acc:#405D3B"><th scope="row"><a href="#N" class="tr-link"><span class="tr-pic"><img src="img/N-200.webp" srcset="img/N-200.webp 200w" sizes="64px" width="800" height="1000" alt="" loading="lazy" decoding="async"></span><span class="tr-name">Педантичный</span></a></th><td data-l="Хорошо с кем"><span class="td-l" aria-hidden="true">Хорошо с кем</span><span class="td-v"><span class="ln">Синтонный</span><span class="ln">Тревожно-мнительный</span><span class="ln">Застенчиво-раздражительный</span><span class="ln">Педантичный</span><span class="ln">Замкнуто-углублённый</span></span></td><td data-l="Сложно с кем"><span class="td-l" aria-hidden="true">Сложно с кем</span><span class="td-v"><span class="ln">Демонстративный</span></span></td><td data-l="Что делать"><span class="td-l" aria-hidden="true">Что делать</span><span class="td-v">Перемена места, путешествие</span></td></tr><tr data-k="S" style="--acc:#23524E"><th scope="row"><a href="#S" class="tr-link"><span class="tr-pic"><img src="img/S-200.webp" srcset="img/S-200.webp 200w" sizes="64px" width="800" height="1000" alt="" loading="lazy" decoding="async"></span><span class="tr-name"><span class="nw">Замкнуто-углублённый</span></span></a></th><td data-l="Хорошо с кем"><span class="td-l" aria-hidden="true">Хорошо с кем</span><span class="td-v"><span class="ln">Синтонный</span><span class="ln">Напряжённо-авторитарный</span><span class="ln">Педантичный</span></span></td><td data-l="Сложно с кем"><span class="td-l" aria-hidden="true">Сложно с кем</span><span class="td-v"><span class="ln">Тревожно-мнительный</span><span class="ln">Застенчиво-раздражительный</span></span></td><td data-l="Что делать"><span class="td-l" aria-hidden="true">Что делать</span><span class="td-v">Своя идея и внутренний мир</span></td></tr><tr data-k="I" style="--acc:#16603E"><th scope="row"><a href="#I" class="tr-link"><span class="tr-pic"><img src="img/I-200.webp" srcset="img/I-200.webp 200w" sizes="64px" width="800" height="1000" alt="" loading="lazy" decoding="async"></span><span class="tr-name">Демонстративный</span></a></th><td data-l="Хорошо с кем"><span class="td-l" aria-hidden="true">Хорошо с кем</span><span class="td-v">–</span></td><td data-l="Сложно с кем"><span class="td-l" aria-hidden="true">Сложно с кем</span><span class="td-v"><span class="ln">Тревожно-мнительный</span><span class="ln">Застенчиво-раздражительный</span><span class="ln">Педантичный</span><span class="ln">Демонстративный</span></span></td><td data-l="Что делать"><span class="td-l" aria-hidden="true">Что делать</span><span class="td-v">Публика и внимание</span></td></tr><tr data-k="M" style="--acc:#2A5D78"><th scope="row"><a href="#M" class="tr-link"><span class="tr-pic"><img src="img/M-200.webp" srcset="img/M-200.webp 200w" sizes="64px" width="800" height="1000" alt="" loading="lazy" decoding="async"></span><span class="tr-name">Мозаичный</span></a></th><td data-l="Хорошо с кем"><span class="td-l" aria-hidden="true">Хорошо с кем</span><span class="td-v"><span class="ln">Синтонный</span></span></td><td data-l="Сложно с кем"><span class="td-l" aria-hidden="true">Сложно с кем</span><span class="td-v"><span class="ln">Напряжённо-авторитарный</span></span></td><td data-l="Что делать"><span class="td-l" aria-hidden="true">Что делать</span><span class="td-v">Изучать себя и свой внутренний мир</span></td></tr></tbody>
   </table>
  </div>
 </section>
 <section class="warn" id="warn">
  <div class="wrap warn-grid">
-  <h2>Если с «трудным» мужчиной вы уже вместе</h2>
+  <h2>Если у вас сложная пара</h2>
   <div class="warn-text">
-   <p>Расставаться только из-за типа не нужно. Тип подсказывает, из-за чего вы можете спорить. Дальше многое зависит от того, стараются ли оба.</p>
-   <p>Покажите ему описания: они написаны для женщин, но типы те же. Спросите, где он узнаёт себя. А потом расскажите друг другу, что помогает вам отдохнуть.</p>
-   <p class="doc"><svg class="doc-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6v20M6 16h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>Если грусть или тревога держатся неделями, обратитесь к врачу. По типу личности нельзя понять, есть ли болезнь, и этот гайд не заменяет лечение.</span></p>
+   <p>Многое зависит от радикалов, от развития и степени осознанности партнёров. Если оба работают над собой, шансы на успех весьма высоки.</p>
+   <p>Все 36 пар я разбираю в отдельном гайде. <a class="mn" href="https://doctorannasaba.ru/gajd-sovmestimost-tipov/">Открыть гайд о совместимости</a></p>
+   <p class="doc"><svg class="doc-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6v20M6 16h20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>Этот гайд рассказывает о характере. Он не ставит диагнозов и не заменяет лечение.</span></p>
   </div>
  </div>
 </section>
@@ -586,29 +603,29 @@ a.mn:hover{text-decoration-thickness:3px}
  </div>
 </section></main>
 <script>(function(){
-var TEST={"questions": [{"text": "Вы пришли домой после тяжёлого дня. Что вам нужнее всего?", "options": [{"t": "Вкусный ужин и тёплый разговор с близкими", "k": "C"}, {"t": "Тишина и время побыть со своими мыслями", "k": "S"}, {"t": "Чтобы обняли и ни о чём не спрашивали", "k": "A"}, {"t": "Тренировка или быстрая прогулка, чтобы сбросить напряжение", "k": "E"}]}, {"text": "Близкий человек забыл про важную для вас дату. Что вы делаете?", "options": [{"t": "Сразу говорю, что мне это неприятно", "k": "E"}, {"t": "Думаю: может, я придаю этому слишком много значения", "k": "P"}, {"t": "Сначала молчу, а потом вспыхиваю из-за мелочи", "k": "A"}, {"t": "Даю понять, что мне не хватило внимания", "k": "I"}]}, {"text": "Какая у вас первая реакция, когда вас просят устроить праздник для родных или коллег?", "options": [{"t": "Азарт: беру всё в свои руки и раздаю задачи", "k": "E"}, {"t": "Волнение: справлюсь ли я и не подведу ли других", "k": "P"}, {"t": "Хочу сразу расписать план и сроки до мелочей", "k": "N"}, {"t": "Радость: будет повод всех удивить", "k": "I"}]}, {"text": "Вы собираетесь в отпуск. С чего вы начинаете?", "options": [{"t": "Составляю список вещей и план на каждый день", "k": "N"}, {"t": "Зову близких и ищу, где вкусно кормят", "k": "C"}, {"t": "Ищу место, где тихо, красиво и мало людей", "k": "S"}, {"t": "Выбираю яркие места и наряды для фото", "k": "I"}]}, {"text": "Вы пришли в гости, где почти никого не знаете. Как вы себя ведёте?", "options": [{"t": "Быстро нахожу, с кем поболтать и посмеяться", "k": "C"}, {"t": "Держусь рядом с тем, кого знаю", "k": "A"}, {"t": "Больше наблюдаю, чем говорю: мне и так интересно", "k": "S"}, {"t": "Рассказываю истории, и вокруг меня собираются люди", "k": "I"}]}, {"text": "Близкие сделали дело не так, как вы договаривались. Что вы делаете?", "options": [{"t": "Переделываю сама, чтобы было как надо", "k": "N"}, {"t": "Требую переделать и объясняю, как правильно", "k": "E"}, {"t": "Срываюсь, а через час уже не сержусь", "k": "A"}, {"t": "Смеюсь: ладно, в следующий раз сделаем иначе", "k": "C"}]}, {"text": "Что больше всего радует вас в выходной?", "options": [{"t": "Застолье с друзьями и родными", "k": "C"}, {"t": "День без звонков и гостей, чтобы заняться своим", "k": "S"}, {"t": "Когда все дела сделаны и дома порядок", "k": "N"}, {"t": "Активный отдых: спорт, поход, поездка", "k": "E"}]}, {"text": "Вам нужно сказать человеку неприятную вещь. Как вы поступаете?", "options": [{"t": "Говорю прямо, как есть", "k": "E"}, {"t": "Долго подбираю мягкие слова, чтобы никого не задеть", "k": "P"}, {"t": "Говорю коротко и не вступаю в спор", "k": "S"}, {"t": "Говорю по пунктам, с примерами и фактами", "k": "N"}]}, {"text": "Что вам важнее всего в мужчине?", "options": [{"t": "Чтобы рядом с ним я чувствовала себя защищённой", "k": "A"}, {"t": "Чтобы с ним было о чём говорить часами", "k": "S"}, {"t": "Чтобы он мной восхищался", "k": "I"}, {"t": "Чтобы я была ему нужна и могла о нём заботиться", "k": "P"}]}, {"text": "Вы очень устали, а дел ещё много. Что вы делаете?", "options": [{"t": "Ложусь спать, а дела сделаю завтра", "k": "C"}, {"t": "Собираюсь и делаю всё быстро, без остановок", "k": "E"}, {"t": "Не могу расслабиться, пока всё не сделано по списку", "k": "N"}, {"t": "Делаю, а внутри тревога, что что-то упустила", "k": "P"}]}, {"text": "Какая работа вам больше по душе?", "options": [{"t": "Спокойная, где можно не спешить и всё обдумать", "k": "P"}, {"t": "Где я ни за кого не отвечаю и рядом свои люди", "k": "A"}, {"t": "Где я на виду: выступаю, и меня слушают", "k": "I"}, {"t": "Где много общения и живых разговоров", "k": "C"}]}, {"text": "Какие слова о себе вам приятнее всего услышать?", "options": [{"t": "«Ты сегодня потрясающе выглядишь»", "k": "I"}, {"t": "«Ты всегда понимаешь, что у меня на душе»", "k": "P"}, {"t": "«С тобой надёжно, ты никогда не предашь»", "k": "A"}, {"t": "«Ты всё делаешь аккуратно и до конца»", "k": "N"}]}], "scoring": {"priority": ["C", "E", "P", "A", "N", "S", "I"], "mosaic": "M", "mosaicGap": 0.05, "mosaicMin": 0.3, "thirdGap": 0.14, "secondMin": 0.3}}, CARDS={"C": {"n": "Солнышко", "d": "Вы любите вкусно поесть, посмеяться и собрать всех за столом. То сил много, то они резко кончаются.", "w": "#F4E6C6", "a": "#74490C"}, "E": {"n": "Воительница", "d": "В трудную минуту вы не теряетесь и быстро решаете, что делать. Говорите прямо и ведёте за собой других.", "w": "#F3DDD6", "a": "#8C2A20"}, "P": {"n": "Чуткая душа", "d": "Вы долго думаете перед решением и часто сомневаетесь в себе. Сразу замечаете, что человеку рядом плохо.", "w": "#E0E7EF", "a": "#33506E"}, "A": {"n": "Чувствительная", "d": "Вы преданная и ранимая. С чужими сдерживаетесь, а дома можете вспылить из-за мелочи и быстро остыть.", "w": "#F2DEE5", "a": "#813357"}, "N": {"n": "Хранительница порядка", "d": "Вы любите, когда всё лежит на местах и сделано вовремя. Вам проще сделать самой, чем поручить другому.", "w": "#E2E9DE", "a": "#405D3B"}, "S": {"n": "Философ", "d": "Вам хорошо одной, со своими мыслями и книгами. Близкие иногда говорят, что вы холодная.", "w": "#E3E2EC", "a": "#23524E"}, "I": {"n": "Звезда", "d": "Вы яркая, любите красивые наряды и внимание. Когда вас не замечают, вам грустно и обидно.", "w": "#F3E2D8", "a": "#16603E"}, "M": {"n": "Многогранная", "d": "Вы бываете очень разной: сегодня хочется шумной компании, завтра тишины. Вас трудно описать одним словом.", "w": "#DCE8EE", "a": "#2A5D78"}}, ORDER='CEPANSIM'.split('');
-var Q=TEST.questions, SC=TEST.scoring, KEY='tipy-result-v1';
+var TEST={"questions": [{"text": "Стремлюсь к земным, полнокровным ощущениям, этим прежде всего и живу.", "k": "C"}, {"text": "Чувствую, что непременно смогу сделать то, казалось бы, невозможное, что уж очень хочется сделать.", "k": "E"}, {"text": "Отмечаю у себя склонность к тревожным сомнениям, к самоанализу, самоупрёкам.", "k": "P"}, {"text": "Легко раздражаюсь, раздражение быстро проходит.", "k": "A"}, {"text": "По временам без понятных причин печалюсь, обостряется душевная ранимость, тревожность, мнительность.", "k": "C"}, {"text": "По временам испытываю в душе напряжённость со справедливым желанием наказать своего обидчика, вообще какого-нибудь негодяя.", "k": "E"}, {"text": "Мои мысли, переживания могут существовать как таковые (не записанные, не рассказанные кому-то) – и без моего тела.", "k": "S"}, {"text": "Мне свойственны: робость, застенчивость, нерешительность, непрактичность, ненаходчивость, неуверенность в себе, рассеянность, излишняя совестливость.", "k": "P"}, {"text": "От волнения у меня легко начинает колотиться сердце.", "k": "A"}, {"text": "Мне свойственны «глупые» страхи, желания, с содержанием которых я своею душой, мыслью совершенно не согласна.", "k": "N"}, {"text": "Символическое, абстрактное искусство мне ближе, нежели реалистическое, земное.", "k": "S"}, {"text": "В своих переживаниях обнаруживаю немало загадочно таинственного.", "k": "I"}, {"text": "Обычно стремлюсь довести работу, которую выполняю, до совершенства, а иначе испытываю чувство незаконченности в душе.", "k": "N"}, {"text": "С удовольствием играла бы в театре, в самодеятельности.", "k": "I"}, {"text": "Мне по душе живая, практическая, организаторская работа.", "k": "C"}, {"text": "По натуре я честный и смелый воин, чувствительный к малейшей несправедливости.", "k": "E"}, {"text": "Больше тепла испытываю к близкому мне человеку, когда он далеко от меня, а не рядом.", "k": "P"}, {"text": "Люди нередко несправедливы ко мне.", "k": "E"}, {"text": "Не нахожу покоя, пока не выполню своё какое-то навязчивое желание, не опасное для меня и других людей, не постыдное на людях (навязчивое желание притронуться к чему-либо, наступить на черту, посчитать машины).", "k": "N"}, {"text": "Красота как таковая (сама по себе) будет существовать и без людей, после человечества.", "k": "S"}, {"text": "Ощутимо трудно расставаться со всем, к чему хотя бы немного привыкла.", "k": "A"}, {"text": "Стараюсь изо всех сил не общаться с теми людьми, которые могут испортить мне настроение, а их много.", "k": "C"}, {"text": "Не люблю говорить о том, что многим нравлюсь.", "k": "I"}, {"text": "Не мщу, но в душе долго помню сделанное мне зло.", "k": "P"}, {"text": "Нередко от робости вольно или невольно изображаю в жизни свою противоположность – что-то вроде «нахальства от застенчивости».", "k": "A"}, {"text": "Переживаю, если какой-то человек дурно обо мне думает.", "k": "N"}, {"text": "Мне лермонтовское ближе, созвучнее пушкинского.", "k": "S"}, {"text": "Быстрая сообразительность, красочное воображение, богатая память – это про меня.", "k": "I"}]}, CARDS={"C": {"n": "Синтонный характер", "d": "Человек-солнышко: эмоциональная теплота, жизнелюбие, открытые эмоции. Энергия то на подъёме, то на спаде.", "w": "#F4E6C6", "a": "#74490C"}, "E": {"n": "Напряжённо-авторитарный характер", "d": "Человек действия: прямолинейность, уверенность, ответственность, умение вести за собой.", "w": "#F3DDD6", "a": "#8C2A20"}, "P": {"n": "Тревожно-мнительный характер", "d": "Природная тревожность и неуверенность, высокая эмпатичность. Любит копаться в себе.", "w": "#E0E7EF", "a": "#33506E"}, "A": {"n": "Застенчиво-раздражительный характер", "d": "Высокая душевная ранимость. С чужими застенчив, на близкого срывается по пустяку, а остыв, снова тёплый и преданный.", "w": "#F2DEE5", "a": "#813357"}, "N": {"n": "Педантичный характер", "d": "Перфекционизм, точность, аккуратность. Всякое отступление от формы тревожит.", "w": "#E2E9DE", "a": "#405D3B"}, "S": {"n": "Замкнуто-углублённый характер", "d": "Самостоятельность и независимость. Увлечён своим внутренним миром, со стороны кажется холодным.", "w": "#E3E2EC", "a": "#23524E"}, "I": {"n": "Демонстративный характер", "d": "Красочная образность, живость ума, желание быть на виду. Чем больше восхищения, тем добродушнее.", "w": "#F3E2D8", "a": "#16603E"}, "M": {"n": "Мозаичный характер", "d": "Смешиваются ядра разных характеров. На первый план выходит то один, то другой.", "w": "#DCE8EE", "a": "#2A5D78"}}, ORDER='CEPANSIM'.split('');
+var Q=TEST.questions, KEY='tipy-result-v2', YN=[{t:'Полностью согласна',k:'y'},{t:'Не согласна',k:'n'}];
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 var gallery=$('#gallery'), stage=$('#stage'), quiz=$('#quiz'), result=$('#result');
 var store={get:function(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},set:function(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},del:function(){try{localStorage.removeItem(KEY)}catch(e){}}};
 
 /* ---------- подсчёт ---------- */
+function count(ans){var c={};ORDER.forEach(function(k){c[k]=0});ans.forEach(function(v,i){if(v==='y')c[Q[i].k]++});return c}
+/* Anna's key: 3-4 matches = core; E over C, C over P, P over A; two S matches make S the core; nothing with 3 = mosaic */
 function score(ans){
-  var ap={},ch={},last={},sc={};
-  Q.forEach(function(q){q.options.forEach(function(o){ap[o.k]=(ap[o.k]||0)+1})});
-  ans.forEach(function(k,i){if(!k)return;ch[k]=(ch[k]||0)+1;last[k]=i});
-  var keys=SC.priority.slice();
-  keys.forEach(function(k){sc[k]=(ch[k]||0)/ap[k]});
-  keys.sort(function(a,b){
-    if(sc[b]!==sc[a])return sc[b]-sc[a];
-    var la=a in last?last[a]:-1, lb=b in last?last[b]:-1;
-    if(lb!==la)return lb-la;
-    return SC.priority.indexOf(a)-SC.priority.indexOf(b)});
-  var t1=keys[0],t2=keys[1],t3=keys[2];
-  if(sc[t1]-sc[t2]<SC.mosaicGap&&sc[t2]>=SC.mosaicMin&&sc[t2]-sc[t3]>=SC.thirdGap)return SC.mosaic;
-  return t1;
+  var c=count(ans);
+  if(c.S>=2)return 'S';
+  var h=ORDER.filter(function(k){return c[k]>=3}),has=function(k){return h.indexOf(k)>=0},no=[];
+  if(!h.length)return 'M';
+  if(has('E')&&has('C'))no.push('C');
+  if(has('C')&&has('P'))no.push('P');
+  if(has('P')&&has('A'))no.push('A');
+  h=h.filter(function(k){return no.indexOf(k)<0});
+  h.sort(function(a,b){return c[b]-c[a]||ORDER.indexOf(a)-ORDER.indexOf(b)});
+  return h[0];
 }
+function radicals(ans,core){var c=count(ans);return ORDER.filter(function(k){return k!==core&&c[k]>=2}).sort(function(a,b){return c[b]-c[a]})}
 window.__tipyScore=score;
 
 /* ---------- выбор типа ---------- */
@@ -645,10 +662,10 @@ function bar(){var b=$('#qBar');if(!b.children.length){for(var j=0;j<Q.length;j+
   [].forEach.call(b.children,function(el,j){el.className=j<st.i?'done':(j===st.i?'cur':'')})}
 function renderQ(){
   var q=Q[st.i];
-  $('#qCount').textContent='Вопрос '+(st.i+1)+' из '+Q.length;
+  $('#qCount').textContent='Утверждение '+(st.i+1)+' из '+Q.length;
   $('#qText').textContent=q.text;
   var box=$('#qOpts');box.innerHTML='';
-  q.options.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o.t;b.setAttribute('aria-pressed',st.ans[st.i]===o.k?'true':'false');
+  YN.forEach(function(o){var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o.t;b.setAttribute('aria-pressed',st.ans[st.i]===o.k?'true':'false');
     b.addEventListener('click',function(){st.ans[st.i]=o.k;$$('.opt',box).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$('#qNext').disabled=false;
       clearTimeout(st.t);st.t=setTimeout(next,reduce?60:380)});
     box.appendChild(b)});
@@ -668,7 +685,7 @@ function toStage(){requestAnimationFrame(function(){stage.scrollIntoView({behavi
 function finish(){var k=score(st.ans);store.set({k:k,ans:st.ans,t:Date.now()});showResult(k,true)}
 function showResult(k,anim){
   var c=CARDS[k];show('result');
-  $('#rName').textContent=c.n;$('#rDesc').textContent=c.d;$('#rGo').setAttribute('href','#'+k);
+  $('#rName').textContent=c.n;$('#rDesc').textContent=c.d;var rad=(k!=='M'&&st.ans.length===Q.length)?radicals(st.ans,k):[];$('#rRad').hidden=!rad.length;$('#rRad').textContent=rad.length?'Ваши радикалы, то есть черты других характеров: '+rad.map(function(x){return CARDS[x].n.replace(' характер','').toLowerCase()}).join(', ')+'.':'';$('#rGo').setAttribute('href','#'+k);
   result.style.setProperty('--acc',c.a);
   var src=$('#'+k+' .t-art img');var fr=$('#rFrame');fr.innerHTML='';
   if(src){var im=src.cloneNode();im.removeAttribute('loading');im.setAttribute('sizes','300px');fr.appendChild(im)}
@@ -688,10 +705,10 @@ $$('[data-act=all]').forEach(function(b){b.addEventListener('click',function(){t
 var qs=new URLSearchParams(location.search), s=qs.get('state')||'';
 var saved=store.get();
 var m;
-if((m=s.match(/^test(\d+)$/))){openTest(Math.min(Q.length,Math.max(1,+m[1]))-1);for(var j=0;j<st.i;j++)st.ans[j]=Q[j].options[0].k;renderQ();stage.scrollIntoView({block:'start'})}
+if((m=s.match(/^test(\d+)$/))){openTest(Math.min(Q.length,Math.max(1,+m[1]))-1);for(var j=0;j<st.i;j++)st.ans[j]='n';renderQ();stage.scrollIntoView({block:'start'})}
 else if((m=s.match(/^result-([A-Z])$/))&&CARDS[m[1]]){showResult(m[1],false);result.classList.add('show');stage.scrollIntoView({block:'start'})}
 else if((m=s.match(/^type-([A-Z])$/))&&CARDS[m[1]]){apply(m[1]);gallery.scrollIntoView({block:'start'})}
-else if(saved&&saved.k&&CARDS[saved.k]){showResult(saved.k,false);result.classList.add('show')}
+else if(saved&&saved.k&&CARDS[saved.k]){st.ans=saved.ans||[];showResult(saved.k,false);result.classList.add('show')}
 if(!s.match(/^type-/)){var k0=current();apply(k0);if(k0)requestAnimationFrame(function(){gallery.scrollIntoView({block:'start'})})}
 })();
 </script>

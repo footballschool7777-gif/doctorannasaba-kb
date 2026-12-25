@@ -5,10 +5,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Совместимость типов личности</title>
-<meta name="description" content="Как найти подход к мужу или партнёру, родителям и ребёнку, чтобы вас слышали с первого раза и дома стало меньше ссор">
+<meta name="description" content="Кому с кем хорошо, а с кем сложно, и почему: разбор всех пар из 8 типов личности">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Совместимость типов личности">
-<meta property="og:description" content="Как найти подход к мужу или партнёру, родителям и ребёнку, чтобы вас слышали с первого раза и дома стало меньше ссор">
+<meta property="og:description" content="Кому с кем хорошо, а с кем сложно, и почему: разбор всех пар из 8 типов личности">
 <meta property="og:image" content="https://doctorannasaba.ru/gajd-sovmestimost-tipov/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -253,6 +253,13 @@ ol li::before{content:counter(n);position:absolute;left:0;top:1px;width:28px;hei
 .blk h3::before{display:inline-block;margin-right:10px;vertical-align:.08em}
 @media (min-width:900px){.talk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+.nw{white-space:nowrap}
+@media (max-width:899px){.pn .nw,.opt-t .nw,.talk-h .nw,.ln,.ln .nw{white-space:normal}}
+.talk p .tag{display:block;margin-bottom:2px;color:var(--ink)}
+.talk-h h3,.opt-t,.pn{overflow-wrap:break-word}
+.rule-b{padding-top:20px}
+.ln{display:block}
 </style>
 </head>
 <body>
@@ -281,7 +288,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:1px;width:28px;hei
       <p class="eyebrow">Гайд</p>
       <h1>Совместимость типов личности</h1>
       <svg class="yarn hero-yarn" viewBox="0 0 640 60" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <p class="lead">Как найти подход к мужу или партнёру, родителям и ребёнку, чтобы вас слышали с первого раза и дома стало меньше ссор</p>
+      <p class="lead">Кому с кем хорошо, а с кем сложно, и почему: разбор всех пар из 8 типов личности</p>
       <div class="hx-acts"><a class="btn" href="#vybor">Выбрать типы</a></div>
       <p class="author">Анна Саба, <span class="nw">врач-психотерапевт</span></p>
     </div>
@@ -290,112 +297,93 @@ ol li::before{content:counter(n);position:absolute;left:0;top:1px;width:28px;hei
 
 <section class="intro wrap" id="intro">
   <div class="intro-txt rv">
-    <h2>Почему вас не слышат</h2>
-    <p>Вы просите мужа помочь, а он молчит. Говорите маме, что справитесь сами, а она обижается. Зовёте ребёнка ужинать в пятый раз, а он не выходит из комнаты.</p>
-    <p>Часто причина в характере. Одному нужны прямые слова, другому – время подумать, третьему – похвала. Когда вы знаете тип человека, вы понимаете, какими словами с ним говорить.</p>
-    <p class="me-line">Я <span class="nw">врач-психотерапевт</span> и делю характеры на 8 типов. Выберите свой тип и тип близкого, и вы увидите, что у вас хорошо, <span class="nw">из-за</span> чего вы ссоритесь и что делать.</p>
+    <h2>Почему с одним легко, а с другим сложно</h2>
+    <p>Монотипы встречаются крайне редко. Все люди – это смесь радикалов, то есть черт разных характеров, которые нанизаны на ядро личности.</p>
+    <p>Именно с этой точки зрения я и рассматриваю совместимость. Многое в паре зависит от радикалов, от развития и осознанности партнёров.</p>
+    <p class="me-line">Я <span class="nw">врач-психотерапевт</span>. Выберите свой тип и тип партнёра, и вы увидите, что в вашей паре хорошо, в чём сложность и что важно.</p>
   </div>
   <figure class="intro-fig rv"><img src="img/knot.webp" width="1000" height="563" alt="" loading="lazy" decoding="async"></figure>
 </section>
 
 <section class="pick" id="vybor">
   <div class="wrap">
-    <h2 class="rv">Кто вы и кто ваш близкий</h2>
-    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2 class="rv">Ваш тип и тип партнёра</h2>
+    <div class="dots" aria-hidden="true"><i></i><i></i></div>
 
-    <div class="step" id="s1" data-step="1">
-      <h3 class="step-h">С кем хотите меньше ссориться?</h3>
-      <div class="who-list">
-      <button class="opt who" type="button" data-who="partner">
-        <img src="img/partner.webp" width="720" height="480" alt="Муж или партнёр" loading="lazy" decoding="async">
-        <span class="opt-t">Муж или партнёр</span>
-      </button>
-      <button class="opt who" type="button" data-who="parent">
-        <img src="img/parent.webp" width="720" height="480" alt="Мама или папа" loading="lazy" decoding="async">
-        <span class="opt-t">Мама или папа</span>
-      </button>
-      <button class="opt who" type="button" data-who="child">
-        <img src="img/child.webp" width="720" height="480" alt="Ребёнок" loading="lazy" decoding="async">
-        <span class="opt-t">Ребёнок</span>
-      </button>
-        <span class="hand" aria-hidden="true"><svg viewBox="0 0 64 80"><circle class="ring" cx="22" cy="10" r="10"/><path class="hand-p" d="M18 12c0-4 7-4 7 0v24c1-3 7-3 7 1v3c1-3 7-3 7 1v3c1-3 7-3 7 1v12c0 9-6 17-16 17h-4c-7 0-11-4-14-9l-8-13c-2-4 3-7 6-4l8 8z"/></svg></span>
-      </div>
-    </div>
-
-    <div class="step" id="s2" data-step="2" hidden>
-      <div class="step-top"><button class="back" type="button" data-back>Назад</button><h3 class="step-h">Ваш тип</h3></div>
+    <div class="step" id="s2" data-step="2">
+      <div class="step-top"><h3 class="step-h">Ваш тип</h3></div>
       <p class="hint">Не знаете тип? Прочитайте описания и выберите то, которое подходит больше других.</p>
       <div class="ty-list">
         <button class="opt ty" type="button" data-me="C" style="--c:#f0bf2a">
           <img src="img/ball-C.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
-          <span class="ty-b"><span class="opt-t">Солнышко</span><span class="ty-d">Любит людей, шутки и вкусную еду. То сил много, то хочется только спать.</span></span>
+          <span class="ty-b"><span class="opt-t">Синтонный</span><span class="ty-d"><span class="nw">Человек-солнышко</span>: эмоциональная теплота, жизнелюбие, открытые эмоции. Энергия то на подъёме, то на спаде.</span></span>
         </button>
         <button class="opt ty" type="button" data-me="E" style="--c:#a81f2a">
           <img src="img/ball-E.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
-          <span class="ty-b"><span class="opt-t">Воительница</span><span class="ty-d">Говорит прямо, быстро решает, любит командовать. Может вспылить.</span></span>
+          <span class="ty-b"><span class="opt-t"><span class="nw">Напряжённо-авторитарный</span></span><span class="ty-d">Человек действия: прямолинейность, уверенность, ответственность, умение вести за собой.</span></span>
         </button>
         <button class="opt ty" type="button" data-me="P" style="--c:#6f94c6">
           <img src="img/ball-P.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
-          <span class="ty-b"><span class="opt-t">Чуткая душа</span><span class="ty-d">Много переживает, долго думает, боится ошибиться и обидеть.</span></span>
+          <span class="ty-b"><span class="opt-t"><span class="nw">Тревожно-мнительный</span></span><span class="ty-d">Природная тревожность и неуверенность, высокая эмпатичность. Любит копаться в себе.</span></span>
         </button>
         <button class="opt ty" type="button" data-me="A" style="--c:#e2899a">
           <img src="img/ball-A.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
-          <span class="ty-b"><span class="opt-t">Чувствительная</span><span class="ty-d">С чужими стесняется, дома вспыхивает <span class="nw">из-за</span> мелочи и быстро остывает.</span></span>
+          <span class="ty-b"><span class="opt-t"><span class="nw">Застенчиво-раздражительный</span></span><span class="ty-d">Высокая душевная ранимость. С чужими застенчив, на близкого срывается по пустяку, а остыв, снова тёплый и преданный.</span></span>
         </button>
         <button class="opt ty" type="button" data-me="N" style="--c:#8aa679">
           <img src="img/ball-N.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
-          <span class="ty-b"><span class="opt-t">Хранительница порядка</span><span class="ty-d">Любит порядок, план и точность. Нервничает, когда всё меняется.</span></span>
+          <span class="ty-b"><span class="opt-t">Педантичный</span><span class="ty-d">Перфекционизм, точность, аккуратность. Всякое отступление от формы тревожит.</span></span>
         </button>
         <button class="opt ty" type="button" data-me="S" style="--c:#1e5157">
           <img src="img/ball-S.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
-          <span class="ty-b"><span class="opt-t">Философ</span><span class="ty-d">Любит тишину и свои занятия. Говорит мало, много думает.</span></span>
+          <span class="ty-b"><span class="opt-t"><span class="nw">Замкнуто-углублённый</span></span><span class="ty-d">Самостоятельность и независимость. Увлечён своим внутренним миром, со стороны кажется холодным.</span></span>
         </button>
         <button class="opt ty" type="button" data-me="I" style="--c:#1b8a4d">
           <img src="img/ball-I.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
-          <span class="ty-b"><span class="opt-t">Звезда</span><span class="ty-d">Любит быть на виду и слышать похвалу. Обижается, если внимания не хватает.</span></span>
+          <span class="ty-b"><span class="opt-t">Демонстративный</span><span class="ty-d">Красочная образность, живость ума, желание быть на виду. Чем больше восхищения, тем добродушнее.</span></span>
         </button>
         <button class="opt ty" type="button" data-me="M" style="--c:#ee8466">
           <img src="img/ball-M.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
-          <span class="ty-b"><span class="opt-t">Многогранная</span><span class="ty-d">Каждый день <span class="nw">по-разному</span>: вчера тянуло в гости, сегодня нужна тишина.</span></span>
+          <span class="ty-b"><span class="opt-t">Мозаичный</span><span class="ty-d">Смешиваются ядра разных характеров. На первый план выходит то один, то другой.</span></span>
         </button>
       </div>
-      <a class="btn btn-soft test" href="https://doctorannasaba.ru/gajd-tipy-lichnosti/">Узнать свой тип за 12 вопросов</a>
+      <a class="btn btn-soft test" href="https://doctorannasaba.ru/gajd-tipy-lichnosti/">Узнать свой тип по опроснику</a>
     </div>
 
     <div class="step" id="s3" data-step="3" hidden>
-      <div class="step-top"><button class="back" type="button" data-back>Назад</button><h3 class="step-h">Тип близкого</h3></div>
+      <div class="step-top"><button class="back" type="button" data-back>Назад</button><h3 class="step-h">Тип партнёра</h3></div>
       <div class="ty-list">
         <button class="opt ty" type="button" data-other="C" style="--c:#f0bf2a">
           <img src="img/ball-C.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
-          <span class="ty-b"><span class="opt-t">Солнышко</span><span class="ty-d">Любит людей, шутки и вкусную еду. То сил много, то хочется только спать.</span></span>
+          <span class="ty-b"><span class="opt-t">Синтонный</span><span class="ty-d"><span class="nw">Человек-солнышко</span>: эмоциональная теплота, жизнелюбие, открытые эмоции. Энергия то на подъёме, то на спаде.</span></span>
         </button>
         <button class="opt ty" type="button" data-other="E" style="--c:#a81f2a">
           <img src="img/ball-E.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
-          <span class="ty-b"><span class="opt-t">Воин</span><span class="ty-d">Говорит прямо, быстро решает, любит командовать. Может вспылить.</span></span>
+          <span class="ty-b"><span class="opt-t"><span class="nw">Напряжённо-авторитарный</span></span><span class="ty-d">Человек действия: прямолинейность, уверенность, ответственность, умение вести за собой.</span></span>
         </button>
         <button class="opt ty" type="button" data-other="P" style="--c:#6f94c6">
           <img src="img/ball-P.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
-          <span class="ty-b"><span class="opt-t">Чуткая душа</span><span class="ty-d">Много переживает, долго думает, боится ошибиться и обидеть.</span></span>
+          <span class="ty-b"><span class="opt-t"><span class="nw">Тревожно-мнительный</span></span><span class="ty-d">Природная тревожность и неуверенность, высокая эмпатичность. Любит копаться в себе.</span></span>
         </button>
         <button class="opt ty" type="button" data-other="A" style="--c:#e2899a">
           <img src="img/ball-A.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
-          <span class="ty-b"><span class="opt-t">Чувствительный</span><span class="ty-d">С чужими стесняется, дома вспыхивает <span class="nw">из-за</span> мелочи и быстро остывает.</span></span>
+          <span class="ty-b"><span class="opt-t"><span class="nw">Застенчиво-раздражительный</span></span><span class="ty-d">Высокая душевная ранимость. С чужими застенчив, на близкого срывается по пустяку, а остыв, снова тёплый и преданный.</span></span>
         </button>
         <button class="opt ty" type="button" data-other="N" style="--c:#8aa679">
           <img src="img/ball-N.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
-          <span class="ty-b"><span class="opt-t">Хранитель порядка</span><span class="ty-d">Любит порядок, план и точность. Нервничает, когда всё меняется.</span></span>
+          <span class="ty-b"><span class="opt-t">Педантичный</span><span class="ty-d">Перфекционизм, точность, аккуратность. Всякое отступление от формы тревожит.</span></span>
         </button>
         <button class="opt ty" type="button" data-other="S" style="--c:#1e5157">
           <img src="img/ball-S.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
-          <span class="ty-b"><span class="opt-t">Философ</span><span class="ty-d">Любит тишину и свои занятия. Говорит мало, много думает.</span></span>
+          <span class="ty-b"><span class="opt-t"><span class="nw">Замкнуто-углублённый</span></span><span class="ty-d">Самостоятельность и независимость. Увлечён своим внутренним миром, со стороны кажется холодным.</span></span>
         </button>
         <button class="opt ty" type="button" data-other="I" style="--c:#1b8a4d">
           <img src="img/ball-I.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
-          <span class="ty-b"><span class="opt-t">Звезда</span><span class="ty-d">Любит быть на виду и слышать похвалу. Обижается, если внимания не хватает.</span></span>
+          <span class="ty-b"><span class="opt-t">Демонстративный</span><span class="ty-d">Красочная образность, живость ума, желание быть на виду. Чем больше восхищения, тем добродушнее.</span></span>
         </button>
         <button class="opt ty" type="button" data-other="M" style="--c:#ee8466">
           <img src="img/ball-M.webp" width="240" height="240" alt="" loading="lazy" decoding="async">
-          <span class="ty-b"><span class="opt-t">Многогранный</span><span class="ty-d">Каждый день <span class="nw">по-разному</span>: вчера тянуло в гости, сегодня нужна тишина.</span></span>
+          <span class="ty-b"><span class="opt-t">Мозаичный</span><span class="ty-d">Смешиваются ядра разных характеров. На первый план выходит то один, то другой.</span></span>
         </button>
       </div>
       <div class="go-bar"><button class="btn" type="button" id="go" disabled>Показать разбор</button></div>
@@ -407,78 +395,45 @@ ol li::before{content:counter(n);position:absolute;left:0;top:1px;width:28px;hei
 
 <section class="talks" id="talk">
   <div class="wrap">
-    <h2 class="rv">Как говорить, чтобы вас услышали</h2>
+    <h2 class="rv">Все типы на одном экране</h2>
     <div class="talk-grid">
-      <article class="talk rv" style="--c:#f0bf2a;--d:#b88a10">
-        <div class="talk-h"><img src="img/ball-C.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Солнышко</h3></div>
-        <p>С «Солнышком» говорите тепло и <span class="nw">по-доброму</span> шутите. Важный разговор начинайте, когда у него есть силы.</p>
-        <p class="no"><span class="tag">Не надо</span>Не требуйте веселья, когда сил нет.</p>
-        <p class="say"><span class="tag">Скажите так</span><span class="bub">«Вижу, сегодня тебе нужен отдых. Поговорим завтра после завтрака».</span></p>
+      <article class="talk rv" style="--c:#f0bf2a">
+        <div class="talk-h"><img src="img/ball-C.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Синтонный</h3></div>
+        <p><span class="tag">Хорошо</span><span class="ln">напряжённо-авторитарный</span><span class="ln">тревожно-мнительный</span><span class="ln">застенчиво-раздражительный</span><span class="ln">педантичный</span><span class="ln">замкнуто-углублённый</span><span class="ln">мозаичный</span></p><p><span class="tag">Средне</span><span class="ln">синтонный</span><span class="ln">демонстративный</span></p>
       </article>
-      <article class="talk rv" style="--c:#a81f2a;--d:#6d1219">
-        <div class="talk-h"><img src="img/ball-E.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Воин</h3></div>
-        <p>С «Воином» говорите коротко и прямо: что случилось и что вам нужно.</p>
-        <p class="no"><span class="tag">Не надо</span>Не спорьте, пока он кипит. Подождите, пока остынет.</p>
-        <p class="say"><span class="tag">Скажите так</span><span class="bub">«Мне нужна твоя помощь. Разбери, пожалуйста, этот шкаф до субботы».</span></p>
+      <article class="talk rv" style="--c:#a81f2a">
+        <div class="talk-h"><img src="img/ball-E.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3><span class="nw">Напряжённо-авторитарный</span></h3></div>
+        <p><span class="tag">Хорошо</span><span class="ln">синтонный</span><span class="ln">замкнуто-углублённый</span></p><p><span class="tag">Средне</span><span class="ln">тревожно-мнительный</span><span class="ln">застенчиво-раздражительный</span><span class="ln">педантичный</span><span class="ln">демонстративный</span></p><p><span class="tag">Сложно</span><span class="ln">напряжённо-авторитарный</span><span class="ln">мозаичный</span></p>
       </article>
-      <article class="talk rv" style="--c:#6f94c6;--d:#45699b">
-        <div class="talk-h"><img src="img/ball-P.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Чуткая душа</h3></div>
-        <p>С «Чуткой душой» говорите мягко и давайте время подумать.</p>
-        <p class="no"><span class="tag">Не надо</span>Не торопите и не говорите «не выдумывай».</p>
-        <p class="say"><span class="tag">Скажите так</span><span class="bub">«Мне важно, что ты думаешь. Можно ответить не сразу».</span></p>
+      <article class="talk rv" style="--c:#6f94c6">
+        <div class="talk-h"><img src="img/ball-P.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3><span class="nw">Тревожно-мнительный</span></h3></div>
+        <p><span class="tag">Хорошо</span><span class="ln">синтонный</span><span class="ln">педантичный</span></p><p><span class="tag">Средне</span><span class="ln">напряжённо-авторитарный</span><span class="ln">мозаичный</span></p><p><span class="tag">Сложно</span><span class="ln">тревожно-мнительный</span><span class="ln">застенчиво-раздражительный</span><span class="ln">замкнуто-углублённый</span><span class="ln">демонстративный</span></p>
       </article>
-      <article class="talk rv" style="--c:#e2899a;--d:#b65a6c">
-        <div class="talk-h"><img src="img/ball-A.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Чувствительный</h3></div>
-        <p>С «Чувствительным» сначала обнимите его или возьмите за руку, потом говорите.</p>
-        <p class="no"><span class="tag">Не надо</span>Не отвечайте криком. Если он кричит, выйдите в другую комнату.</p>
-        <p class="say"><span class="tag">Скажите так</span><span class="bub">«Вижу, что сил нет. Отдохни, а потом вместе поужинаем».</span></p>
+      <article class="talk rv" style="--c:#e2899a">
+        <div class="talk-h"><img src="img/ball-A.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3><span class="nw">Застенчиво-раздражительный</span></h3></div>
+        <p><span class="tag">Хорошо</span><span class="ln">синтонный</span><span class="ln">педантичный</span></p><p><span class="tag">Средне</span><span class="ln">напряжённо-авторитарный</span><span class="ln">мозаичный</span></p><p><span class="tag">Сложно</span><span class="ln">тревожно-мнительный</span><span class="ln">застенчиво-раздражительный</span><span class="ln">замкнуто-углублённый</span><span class="ln">демонстративный</span></p>
       </article>
-      <article class="talk rv" style="--c:#8aa679;--d:#5f7a50">
-        <div class="talk-h"><img src="img/ball-N.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Хранитель порядка</h3></div>
-        <p>С «Хранителем порядка» говорите по пунктам и предупреждайте заранее.</p>
-        <p class="no"><span class="tag">Не надо</span>Не меняйте план в последний момент.</p>
-        <p class="say"><span class="tag">Скажите так</span><span class="bub">«В субботу в 12:00 едем в магазин, вернёмся к 18:00. Тебе так удобно?»</span></p>
+      <article class="talk rv" style="--c:#8aa679">
+        <div class="talk-h"><img src="img/ball-N.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Педантичный</h3></div>
+        <p><span class="tag">Хорошо</span><span class="ln">синтонный</span><span class="ln">тревожно-мнительный</span><span class="ln">застенчиво-раздражительный</span><span class="ln">педантичный</span><span class="ln">замкнуто-углублённый</span></p><p><span class="tag">Средне</span><span class="ln">напряжённо-авторитарный</span><span class="ln">мозаичный</span></p><p><span class="tag">Сложно</span><span class="ln">демонстративный</span></p>
       </article>
-      <article class="talk rv" style="--c:#1e5157;--d:#0f3135">
-        <div class="talk-h"><img src="img/ball-S.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Философ</h3></div>
-        <p>С «Философом» говорите спокойно и по делу. Скажите словами, что вы чувствуете: сам он может не заметить.</p>
-        <p class="no"><span class="tag">Не надо</span>Не ждите, что он догадается, и не мешайте, когда он хочет побыть один.</p>
-        <p class="say"><span class="tag">Скажите так</span><span class="bub">«Я по тебе соскучилась. Посиди со мной 10 минут».</span></p>
+      <article class="talk rv" style="--c:#1e5157">
+        <div class="talk-h"><img src="img/ball-S.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3><span class="nw">Замкнуто-углублённый</span></h3></div>
+        <p><span class="tag">Хорошо</span><span class="ln">синтонный</span><span class="ln">напряжённо-авторитарный</span><span class="ln">педантичный</span></p><p><span class="tag">Средне</span><span class="ln">замкнуто-углублённый</span><span class="ln">демонстративный</span><span class="ln">мозаичный</span></p><p><span class="tag">Сложно</span><span class="ln">тревожно-мнительный</span><span class="ln">застенчиво-раздражительный</span></p>
       </article>
-      <article class="talk rv" style="--c:#1b8a4d;--d:#0f5c32">
-        <div class="talk-h"><img src="img/ball-I.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Звезда</h3></div>
-        <p>Со «Звездой» начните с похвалы за то, что у него действительно получилось.</p>
-        <p class="no"><span class="tag">Не надо</span>Не критикуйте при людях.</p>
-        <p class="say"><span class="tag">Скажите так</span><span class="bub">«Твой вчерашний рассказ всех рассмешил. Помоги мне, пожалуйста, с посудой».</span></p>
+      <article class="talk rv" style="--c:#1b8a4d">
+        <div class="talk-h"><img src="img/ball-I.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Демонстративный</h3></div>
+        <p><span class="tag">Средне</span><span class="ln">синтонный</span><span class="ln">напряжённо-авторитарный</span><span class="ln">замкнуто-углублённый</span><span class="ln">мозаичный</span></p><p><span class="tag">Сложно</span><span class="ln">тревожно-мнительный</span><span class="ln">застенчиво-раздражительный</span><span class="ln">педантичный</span><span class="ln">демонстративный</span></p>
       </article>
-      <article class="talk rv" style="--c:#ee8466;--d:#6f86c9">
-        <div class="talk-h"><img src="img/ball-M.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Многогранный</h3></div>
-        <p>«Многогранного» спросите, чего он хочет сегодня.</p>
-        <p class="no"><span class="tag">Не надо</span>Не говорите «а вчера было <span class="nw">по-другому</span>».</p>
-        <p class="say"><span class="tag">Скажите так</span><span class="bub">«Тебе сегодня хочется в гости или побыть дома?»</span></p>
+      <article class="talk rv" style="--c:#ee8466">
+        <div class="talk-h"><img src="img/ball-M.webp" width="240" height="240" alt="" loading="lazy" decoding="async"><h3>Мозаичный</h3></div>
+        <p><span class="tag">Хорошо</span><span class="ln">синтонный</span></p><p><span class="tag">Средне</span><span class="ln">тревожно-мнительный</span><span class="ln">застенчиво-раздражительный</span><span class="ln">педантичный</span><span class="ln">замкнуто-углублённый</span><span class="ln">демонстративный</span><span class="ln">мозаичный</span></p><p><span class="tag">Сложно</span><span class="ln">напряжённо-авторитарный</span></p>
       </article>
     </div>
   </div>
 </section>
-
 <section class="rules" id="rules">
-  <div class="wrap">
-    <h2 class="rv">Что ещё важно знать</h2>
-    <div class="rule-grid">
-      <article class="rule rv">
-        <img src="img/partner.webp" width="720" height="480" alt="Муж или партнёр" loading="lazy" decoding="async">
-        <div class="rule-b"><h3>Муж или партнёр</h3><ol><li>Переделать характер другого человека нельзя. Но можно <span class="nw">по-другому</span> говорить, и тогда ответ тоже меняется.</li><li>Самое трудное обсуждайте, когда оба сыты и выспались. Говорите об одном деле за раз.</li></ol></div>
-      </article>
-      <article class="rule rv">
-        <img src="img/parent.webp" width="720" height="480" alt="Мама или папа" loading="lazy" decoding="async">
-        <div class="rule-b"><h3>Мама или папа</h3><ol><li>Вы взрослая и решаете сами. Мама и папа могут обидеться или не согласиться, это их право. Это не значит, что вы их не любите.</li><li>Говорите спокойно и коротко: «Мам, я тебя люблю. Это я решу сама». Если мама или папа обиделись, не оправдывайтесь и позвоните завтра как обычно.</li></ol></div>
-      </article>
-      <article class="rule rv">
-        <img src="img/child.webp" width="720" height="480" alt="Ребёнок" loading="lazy" decoding="async">
-        <div class="rule-b"><h3>Ребёнок</h3><ol><li>Советы из разбора делайте вы. Ребёнок учится, глядя на вас.</li><li>Злиться на ребёнка можно, а обижаться не стоит. Вы взрослая и любите его <span class="nw">по-прежнему</span>, что бы он ни сделал.</li><li>Объясняйте, что вы чувствуете: «Я злюсь, когда ты уходишь и не предупреждаешь». И называйте его чувства: «Тебе грустно, потому что мы уходим».</li><li>Введите не больше 3 строгих запретов. Соблюдают их все в доме: и дети, и взрослые. Например: никого не бить, за столом без телефонов.</li><li>Наказания не помогают. Маленький ребёнок пугается и не понимает, за что. Подросток отдаляется. Помогают разговор и правила, которые вы сами соблюдаете.</li></ol></div>
-      </article>
-    </div>
-  </div>
+  <div class="wrap"><h2 class="rv">Что показали исследования пар</h2><div class="rule-grid"><article class="rule rv"><div class="rule-b"><h3>Ваш характер важнее</h3><p>Учёные изучили больше 20 тысяч супругов в Австралии, Великобритании и Германии. На то, довольны ли люди отношениями, их собственный характер влиял сильнее, чем характер партнёра.</p></div></article><article class="rule rv"><div class="rule-b"><h3>Быть похожими не обязательно</h3><p>То же исследование показало: сходство характеров почти не влияет на то, довольны ли муж и жена своей парой.</p></div></article><article class="rule rv"><div class="rule-b"><h3>Что помогает отношениям</h3><p>Когда объединили 19 исследований, оказалось: люди чаще довольны отношениями, если партнёр спокойный, доброжелательный, ответственный и общительный.</p></div></article></div></div>
 </section>
 
 <section class="next" id="next">
@@ -495,7 +450,7 @@ ol li::before{content:counter(n);position:absolute;left:0;top:1px;width:28px;hei
 </section>
 </main>
 <script>
-const D={"types": {"C": {"name": "Солнышко", "fem": "Солнышко", "desc": "Любит людей, шутки и вкусную еду. То сил много, то хочется только спать.", "col": "#f0bf2a", "dark": "#b88a10", "talk": ["С «Солнышком» говорите тепло и по-доброму шутите. Важный разговор начинайте, когда у него есть силы.", "Не требуйте веселья, когда сил нет.", "«Вижу, сегодня тебе нужен отдых. Поговорим завтра после завтрака»."]}, "E": {"name": "Воин", "fem": "Воительница", "desc": "Говорит прямо, быстро решает, любит командовать. Может вспылить.", "col": "#a81f2a", "dark": "#6d1219", "talk": ["С «Воином» говорите коротко и прямо: что случилось и что вам нужно.", "Не спорьте, пока он кипит. Подождите, пока остынет.", "«Мне нужна твоя помощь. Разбери, пожалуйста, этот шкаф до субботы»."]}, "P": {"name": "Чуткая душа", "fem": "Чуткая душа", "desc": "Много переживает, долго думает, боится ошибиться и обидеть.", "col": "#6f94c6", "dark": "#45699b", "talk": ["С «Чуткой душой» говорите мягко и давайте время подумать.", "Не торопите и не говорите «не выдумывай».", "«Мне важно, что ты думаешь. Можно ответить не сразу»."]}, "A": {"name": "Чувствительный", "fem": "Чувствительная", "desc": "С чужими стесняется, дома вспыхивает из-за мелочи и быстро остывает.", "col": "#e2899a", "dark": "#b65a6c", "talk": ["С «Чувствительным» сначала обнимите его или возьмите за руку, потом говорите.", "Не отвечайте криком. Если он кричит, выйдите в другую комнату.", "«Вижу, что сил нет. Отдохни, а потом вместе поужинаем»."]}, "N": {"name": "Хранитель порядка", "fem": "Хранительница порядка", "desc": "Любит порядок, план и точность. Нервничает, когда всё меняется.", "col": "#8aa679", "dark": "#5f7a50", "talk": ["С «Хранителем порядка» говорите по пунктам и предупреждайте заранее.", "Не меняйте план в последний момент.", "«В субботу в 12:00 едем в магазин, вернёмся к 18:00. Тебе так удобно?»"]}, "S": {"name": "Философ", "fem": "Философ", "desc": "Любит тишину и свои занятия. Говорит мало, много думает.", "col": "#1e5157", "dark": "#0f3135", "talk": ["С «Философом» говорите спокойно и по делу. Скажите словами, что вы чувствуете: сам он может не заметить.", "Не ждите, что он догадается, и не мешайте, когда он хочет побыть один.", "«Я по тебе соскучилась. Посиди со мной 10 минут»."]}, "I": {"name": "Звезда", "fem": "Звезда", "desc": "Любит быть на виду и слышать похвалу. Обижается, если внимания не хватает.", "col": "#1b8a4d", "dark": "#0f5c32", "talk": ["Со «Звездой» начните с похвалы за то, что у него действительно получилось.", "Не критикуйте при людях.", "«Твой вчерашний рассказ всех рассмешил. Помоги мне, пожалуйста, с посудой»."]}, "M": {"name": "Многогранный", "fem": "Многогранная", "desc": "Каждый день по-разному: вчера тянуло в гости, сегодня нужна тишина.", "col": "#ee8466", "dark": "#6f86c9", "talk": ["«Многогранного» спросите, чего он хочет сегодня.", "Не говорите «а вчера было по-другому».", "«Тебе сегодня хочется в гости или побыть дома?»"]}}, "pairs": {"CC": ["По-разному", "Вам весело и тепло вместе, вы быстро замечаете настроение друг друга.", "Когда силы кончаются у обоих сразу, поддержать некому.", "Заранее решите, кто вам поможет, когда сил нет у обоих. И оставьте только самые нужные дела."], "CE": ["Легко", "«Воин» заботится и решает, «Солнышко» принимает его таким, какой он есть. Скучно вам не бывает.", "«Воин» вспыхивает. Если у «Солнышка» в этот день нет сил, получается громкая ссора.", "Когда оба остынете, спокойно скажите, что вас задело. Тот, кто кричал, пусть извинится."], "CP": ["Легко", "Рядом с «Солнышком» «Чуткая душа» меньше тревожится, а в ответ заботится и остаётся верной.", "«Солнышко» устаёт и хочет тишины, а «Чуткая душа» думает, что это из-за неё.", "Пусть «Солнышко» прямо скажет: «Мне нужно отдохнуть. Ты тут ни при чём»."], "CA": ["Легко", "«Солнышко» даёт спокойствие, «Чувствительный» даёт заботу и преданность.", "«Чувствительный» вечером срывается из-за мелочи.", "Пусть «Солнышко» не кричит в ответ и выйдет в другую комнату. А «Чувствительный», когда остынет, пусть попросит прощения."], "CN": ["Легко", "«Солнышко» успокаивает, «Хранитель порядка» следит, чтобы всё было сделано.", "«Солнышко» бросает вещи где попало, «Хранитель порядка» раздражается.", "Договоритесь, где порядок обязателен, а где можно жить как хочется."], "CS": ["Легко", "«Философ» надёжный и не давит. «Солнышко» знакомит его с людьми и поддерживает.", "«Солнышко» хочет разговоров, а «Философ» уходит в свои мысли.", "Пусть «Солнышко» наговорится и с друзьями. А «Философ» каждый день хотя бы 15 минут побудет рядом."], "CI": ["По-разному", "Вам интересно вместе: оба любите людей и праздники.", "«Звезде» всё время нужно внимание, и «Солнышко» от этого устаёт.", "Пусть у «Звезды» будет дело, где её хвалят другие. А в дни без сил дайте «Солнышку» отдохнуть."], "CM": ["Легко", "«Солнышко» даёт спокойствие, «Многогранный» придумывает новое.", "Настроение и планы меняются у обоих, и договориться заранее трудно.", "Утром спрашивайте друг друга: чего хочется сегодня?"], "EE": ["Непросто", "Вы сильные люди и вдвоём справитесь с трудным делом.", "Каждый хочет командовать, и спор идёт до последнего слова.", "Заранее решите, за кем в каком деле последнее слово. Ребёнку дайте выбирать в простом: что надеть, во что играть."], "EP": ["По-разному", "«Воин» даёт силу и защиту, «Чуткая душа» – заботу и поддержку.", "«Воин» говорит резко, а «Чуткая душа» обижается и долго об этом думает.", "Пусть «Воин» говорит тише и извиняется за резкие слова. А «Чуткая душа» пусть скажет: «Мне обидно, когда на меня кричат»."], "EA": ["По-разному", "Рядом с «Воином» «Чувствительный» чувствует защиту.", "Голос повышают оба. «Воин» кричит громче, и «Чувствительный» начинает его бояться.", "Пусть «Воин» первым перестанет кричать и 10 минут помолчит. Если от этого крика вам страшно, тип ни при чём: просите помощи."], "EN": ["По-разному", "Вы держите слово, на вас можно положиться.", "Каждый стоит на своём и не хочет уступать.", "Запишите общие правила дома и в споре говорите только о деле."], "ES": ["Легко", "«Философ» спокоен и не спорит из-за мелочей, а «Воин» берётся за трудные дела.", "«Воин» решает за двоих, не спросив, или спорит с тем, что для «Философа» очень важно.", "Пусть «Воин» спрашивает: «Что ты об этом думаешь?» И уважает ответ."], "EI": ["По-разному", "Вместе вам шумно и весело.", "Ссоры громкие, и остановиться трудно.", "Договоритесь о слове, после которого вы 10 минут молчите."], "EM": ["Непросто", "«Воин» твёрдо стоит на своём, «Многогранный» видит то, чего другие не замечают.", "«Воин» не понимает, почему вчера хотелось одного, а сегодня другого, и решает за двоих.", "Пусть «Воин» спрашивает и не приказывает. А «Многогранный» пусть сразу говорит, что планы поменялись."], "PP": ["Непросто", "Вы тонко чувствуете друг друга и стараетесь не ранить словами.", "Один начал тревожиться, второй подхватил, и успокоить некому.", "Когда один боится, другой не добавляет своих страхов. Спросите: «Что сделаем первым?» И сделайте это."], "PA": ["Непросто", "Вы умеете любить и понимаете чужую обиду.", "Один вспыхнул, второй расстроился на весь вечер.", "Когда успокоитесь, пусть тот, кто вспылил, обнимет и скажет: «Прости. Я тебя люблю»."], "PN": ["Легко", "«Хранитель порядка» составляет план, и «Чуткой душе» становится спокойнее.", "Когда «Чуткая душа» плачет или долго переживает вслух, «Хранитель порядка» теряется.", "Пусть «Чуткая душа» сразу скажет, что ей нужно: совет или чтобы с ней побыли."], "PS": ["Непросто", "«Философ» умеет спокойно думать, когда «Чуткая душа» волнуется.", "«Чуткой душе» нужны тёплые слова, а «Философ» считает её волнение пустяком.", "Пусть «Философ» просто скажет: «Я вижу, что тебе тяжело, я рядом». А «Чуткая душа» пусть прямо просит о поддержке."], "PI": ["Непросто", "«Звезда» приносит праздник, «Чуткая душа» умеет искренне восхищаться.", "Внимание почти всегда достаётся «Звезде», а «Чуткой душе» не хватает поддержки.", "Пусть «Чуткая душа» скажет: «Послушай меня сегодня, мне это очень нужно». Хорошо, когда есть ещё кто-то, кто её выслушает."], "PM": ["По-разному", "Вы тонко чувствуете людей, вам есть о чём поговорить.", "«Многогранный» меняется, и «Чуткая душа» не знает, чего ждать.", "Договоритесь о том, что не меняется никогда. Например, по воскресеньям вы пьёте чай вдвоём."], "AA": ["Непросто", "Вы любите всем сердцем и умеете быть нежными.", "Вы быстро устаёте и срываетесь друг на друга.", "Кто устал, тому дайте полчаса спокойно посидеть. Важное обсуждайте, когда оба отдохнули."], "AN": ["Легко", "У «Хранителя порядка» всё понятно и по плану, «Чувствительному» рядом с ним спокойно.", "Вспышки «Чувствительного» пугают «Хранителя порядка».", "Когда «Чувствительный» закипает, пусть уйдёт в другую комнату, умоется и вернётся."], "AS": ["Непросто", "«Философ» спокоен и на крик криком не отвечает.", "«Чувствительный» ждёт объятий и тепла, а «Философ» кажется холодным.", "Пусть «Чувствительный» попросит: «Обними меня». А «Философ» пусть обнимет, даже если непонятно, что случилось."], "AI": ["Непросто", "Со «Звездой» ярко и весело, а «Чувствительный» умеет искренне любить.", "«Чувствительному» нужна опора, а «Звезда» сама ждёт внимания.", "Выделите каждому свой вечер: сегодня слушаем одного, завтра другого."], "AM": ["По-разному", "Вам интересно вместе, вы замечаете то, что другие пропускают.", "«Чувствительному» нужен надёжный и понятный человек, а «Многогранный» часто меняется.", "Пусть «Многогранный» предупреждает о переменах. А «Чувствительный» пусть прямо спрашивает, что случилось."], "NN": ["Легко", "Вам спокойно вместе: всё на местах и вовремя.", "Порядок у каждого свой, и вы спорите, чей правильный.", "Поделите дом и дела: где чей порядок. И не переделывайте друг за другом."], "NS": ["Легко", "Вы не любите шум и уважаете дела друг друга.", "Если взгляды на важное разные, ни один не уступает.", "Найдите общее дело или цель. О том, в чём не сходитесь, договоритесь не спорить."], "NI": ["Непросто", "«Звезда» приносит в дом праздник, «Хранитель порядка» следит, чтобы всё получилось.", "«Звезда» зовёт гостей без предупреждения, «Хранитель порядка» тревожится.", "О гостях и поездках предупреждайте за несколько дней. И пусть будут дни без гостей и поездок."], "NM": ["По-разному", "«Хранитель порядка» даёт опору, «Многогранный» – свежие идеи.", "Планы у «Многогранного» меняются, а «Хранителю порядка» от этого тревожно.", "Запишите 2–3 твёрдых правила. Всё остальное можно менять, если предупредить."], "SS": ["По-разному", "У вас общие интересы, и вы не мешаете друг другу.", "Каждый ушёл в своё, и вы неделями почти не разговариваете.", "Назначьте время для двоих, хотя бы один вечер в неделю. И чаще встречайтесь с людьми."], "SI": ["По-разному", "«Философ» занят своим делом, «Звезда» умеет красиво о нём рассказать.", "«Звезда» ждёт внимания, а «Философ» этого не замечает.", "Пусть «Звезда» прямо попросит: «Похвали меня». А «Философ» пусть хвалит вслух хотя бы раз в день."], "SM": ["По-разному", "Вам часто интересно друг с другом.", "«Философ» живёт одной идеей, а «Многогранный» увлекается то одним, то другим.", "Делайте вместе то, что интересно обоим, и не заставляйте друг друга любить всё остальное."], "II": ["Непросто", "Вы яркие люди и умеете устроить праздник.", "Каждый хочет быть в центре, и вы соревнуетесь за внимание.", "Пусть у каждого будет своё дело и свои друзья. И чаще хвалите друг друга вслух."], "IM": ["По-разному", "Вы любите придумывать новое, вам не скучно.", "«Звезда» обижается, когда хвалят не её.", "Делайте что-то вместе: праздник, танцы, ремонт. И радуйтесь успеху друг друга вслух."], "MM": ["По-разному", "Вы знаете, как это, когда настроение каждый день другое.", "Сегодня вам хорошо вместе, завтра вы хотите разного.", "Не требуйте, чтобы завтра было как вчера. Раз в неделю договаривайтесь, что важно обоим."]}, "levels": ["Легко", "По-разному", "Непросто"], "labels": ["Что у вас хорошо", "Из-за чего ссоритесь", "Что делать"], "order": "CEPANSIM", "rules": {"partner": ["Переделать характер другого человека нельзя. Но можно по-другому говорить, и тогда ответ тоже меняется.", "Самое трудное обсуждайте, когда оба сыты и выспались. Говорите об одном деле за раз."], "parent": ["Вы взрослая и решаете сами. Мама и папа могут обидеться или не согласиться, это их право. Это не значит, что вы их не любите.", "Говорите спокойно и коротко: «Мам, я тебя люблю. Это я решу сама». Если мама или папа обиделись, не оправдывайтесь и позвоните завтра как обычно."], "child": ["Злиться на ребёнка можно, а обижаться не стоит. Вы взрослая и любите его по-прежнему, что бы он ни сделал.", "Объясняйте, что вы чувствуете: «Я злюсь, когда ты уходишь и не предупреждаешь». И называйте его чувства: «Тебе грустно, потому что мы уходим».", "Введите не больше 3 строгих запретов. Соблюдают их все в доме: и дети, и взрослые. Например: никого не бить, за столом без телефонов.", "Наказания не помогают. Маленький ребёнок пугается и не понимает, за что. Подросток отдаляется. Помогают разговор и правила, которые вы сами соблюдаете."]}, "h3": {"partner": "Муж или партнёр", "parent": "Мама или папа", "child": "Ребёнок"}, "who": {"partner": "Муж или партнёр", "parent": "Мама или папа", "child": "Ребёнок"}, "child0": "Советы из разбора делайте вы. Ребёнок учится, глядя на вас.", "warn": "Если дома бьют вас или ребёнка, унижают, запугивают или кричат так, что вам страшно, тип личности ни при чём. Не ищите подход к такому человеку. Просите помощи у тех, кому доверяете, и у специалистов. Если вам опасно прямо сейчас, звоните 112.", "names": "В разборах названия общие для всех: «Воин» – это и «Воительница», «Чувствительный» – и «Чувствительная», «Хранитель порядка» – и «Хранительница», «Многогранный» – и «Многогранная».", "talkH": "Как говорить, чтобы вас услышали"};
+const D={"types": {"C": {"name": "Синтонный", "fem": "Синтонный", "desc": "Человек-солнышко: эмоциональная теплота, жизнелюбие, открытые эмоции. Энергия то на подъёме, то на спаде.", "col": "#f0bf2a", "dark": "#b88a10"}, "E": {"name": "Напряжённо-авторитарный", "fem": "Напряжённо-авторитарный", "desc": "Человек действия: прямолинейность, уверенность, ответственность, умение вести за собой.", "col": "#a81f2a", "dark": "#6d1219"}, "P": {"name": "Тревожно-мнительный", "fem": "Тревожно-мнительный", "desc": "Природная тревожность и неуверенность, высокая эмпатичность. Любит копаться в себе.", "col": "#6f94c6", "dark": "#45699b"}, "A": {"name": "Застенчиво-раздражительный", "fem": "Застенчиво-раздражительный", "desc": "Высокая душевная ранимость. С чужими застенчив, на близкого срывается по пустяку, а остыв, снова тёплый и преданный.", "col": "#e2899a", "dark": "#b65a6c"}, "N": {"name": "Педантичный", "fem": "Педантичный", "desc": "Перфекционизм, точность, аккуратность. Всякое отступление от формы тревожит.", "col": "#8aa679", "dark": "#5f7a50"}, "S": {"name": "Замкнуто-углублённый", "fem": "Замкнуто-углублённый", "desc": "Самостоятельность и независимость. Увлечён своим внутренним миром, со стороны кажется холодным.", "col": "#1e5157", "dark": "#0f3135"}, "I": {"name": "Демонстративный", "fem": "Демонстративный", "desc": "Красочная образность, живость ума, желание быть на виду. Чем больше восхищения, тем добродушнее.", "col": "#1b8a4d", "dark": "#0f5c32"}, "M": {"name": "Мозаичный", "fem": "Мозаичный", "desc": "Смешиваются ядра разных характеров. На первый план выходит то один, то другой.", "col": "#ee8466", "dark": "#6f86c9"}}, "pairs": {"CC": ["Средне", "Синтонный характер с себе подобными отлично ладит.", "Могут быть проблемы, если совпадают циклы: слишком много энергии у обоих.", "Тут лучше дружить, чем строить любовные отношения."], "CE": ["Хорошо", "Отлично ладят. Синтонный получает страсть и поддержку, напряжённо-авторитарный – принятие. Такая пара может прожить вместе всю жизнь.", "Если напряжение выливается в минус-цикл синтонного, то это ругань на высоких тонах. После бури оба всё забывают и спокойно живут дальше.", ""], "CP": ["Хорошо", "Идеальная пара для тревожно-мнительного. Синтонный наполняет его уверенностью и спокойствием, а в свою очередь получает заботу и преданность.", "У синтонного бывает спад энергии. Тревожно-мнительный с пониманием относится к этому, так как сам часто чувствует подобное.", ""], "CA": ["Хорошо", "Идеальная пара для застенчиво-раздражительного. Тёплые эмоции синтонного гасят его сомнения и тревогу, а он даёт заботу и преданность.", "Раздражение застенчиво-раздражительного часто не замечается болезненно, скорее с сочувствием.", ""], "CN": ["Хорошо", "Совместимы хорошо. Рядом с синтонным педантичный меньше тревожится, а синтонный спокойно относится к его порядку. Принципиальных разногласий тут нет.", "", "Особенно хорошо, если род деятельности педантичного позволяет удовлетворять страсть к порядку."], "CS": ["Хорошо", "Достаточно комфортно общаются. Синтонный получает преданность, а замкнуто-углублённый – «проводника» в социум и хорошую поддержку.", "Синтонный может сильно устать.", "Очень важно соблюдать режим «работа-отдых»."], "CI": ["Средне", "Вначале может быть очень интересно. Синтонный самодостаточен и обеспечивает демонстративному необходимую поддержку.", "Постоянное внимание к себе, которое нужно демонстративному, в итоге раздражает синтонного.", "Шансы хорошие, если у демонстративного есть деятельность, где он получает внимание и восхищение, и если он даёт синтонному восстановиться в минус-цикл."], "CM": ["Хорошо", "Хорошо сочетаются. Синтонный получает вдохновение и интерес, а мозаичный – устойчивость и стабильность.", "С полифоническим подтипом многое зависит от того, какой характер ведущий в этот момент.", ""], "EE": ["Сложно", "Часто отношения начинаются благодаря притяжению: обоим нравится сильный партнёр.", "Это два вулкана. Когда страсть спадает, первое, что между ними происходит, – борьба за власть.", "Если они научатся спокойно разговаривать, то могут стать очень крепким союзом."], "EP": ["Средне", "Тревожно-мнительного привлекает сила. Напряжённо-авторитарный получает лидерство, а тревожно-мнительный – энергию и поддержку.", "Напряжённо-авторитарный сбрасывает напряжение через повышенный тон голоса и обидные замечания. Тревожно-мнительный принимает всё на личный счёт, обижается и замыкается.", "Шансы очень даже хороши, если партнёры работают над собой."], "EA": ["Средне", "Застенчиво-раздражительного привлекает сила напряжённо-авторитарного, рядом с ней больше уверенности.", "Оба склонны повышать голос. Напряжённо-авторитарный сразу подавляет раздражение партнёра, и часто отношения держатся на страхе.", "Застенчиво-раздражительному важно экологично сливать раздражительность, а напряжённо-авторитарному – перестать вселять страх."], "EN": ["Средне", "Совместимы средне. Если всё благоприятно, рядом с развитым напряжённо-авторитарным педантичный меньше чувствует тревожность.", "Напряжение одного и напряжение другого могут создавать конфликтную обстановку.", "Тут всё зависит от развития и осознанности того и другого."], "ES": ["Хорошо", "Шансы неплохие. Замкнуто-углублённый может просто не заметить сброса напряжения, а напряжённо-авторитарный обеспечивает ему поддержку и связь с внешним миром.", "Замкнуто-углублённый спокойно отдаёт бразды правления, только если его идеям не противоречат.", ""], "EI": ["Средне", "Отношения страстные, поначалу привлекает яркость.", "Далее возможны частые конфликты. Демонстративного скандалы могут подпитывать, а нервную систему напряжённо-авторитарного они расшатывают. Когда появляются дети, такая обстановка ведёт к детским неврозам.", "Многое зависит от осознанности партнёров. В целом договориться можно всегда."], "EM": ["Сложно", "С грубоватым подтипом могут быть отношения.", "Сходятся сложно: напряжённо-авторитарный часто не понимает тонкий мир мозаичного. Может быть борьба за власть, и победа всегда остаётся за напряжённо-авторитарным.", ""], "PP": ["Сложно", "", "Им очень сложно быть вместе: тревога раскачивается, глядя на такого же тревожного человека. Они не могут друг друга подпитывать.", "Часто бывает так, что один из партнёров «усыновляет» другого. В целом не самый удачный союз."], "PA": ["Сложно", "", "Им очень сложно быть вместе: тревога раскачивается, глядя на такого же тревожного человека. Они не могут друг друга подпитывать.", "Часто бывает так, что один из партнёров «усыновляет» другого. В целом не самый удачный союз."], "AA": ["Сложно", "", "Им очень сложно быть вместе: тревога раскачивается, глядя на такого же тревожного человека. Они не могут друг друга подпитывать.", "Часто бывает так, что один из партнёров «усыновляет» другого. В целом не самый удачный союз."], "PN": ["Хорошо", "Хорошо совместимы. Педантичный умеет снимать тревогу через систему и помогает снизить тревогу тревожно-мнительному.", "Если тревожно-мнительный слишком эмоционален, педантичного это может напугать.", "Тревожно-мнительному важно научиться не пугать педантичного эмоциями впустую."], "AN": ["Хорошо", "Хорошо совместимы. Педантичный помогает снимать тревогу как себе, так и застенчиво-раздражительному.", "Если застенчиво-раздражительный слишком эмоционален, педантичного это может напугать.", "Застенчиво-раздражительному важно научиться не пугать педантичного эмоциями впустую."], "PS": ["Сложно", "", "Тяжело сходятся: очень далеки эти характеры друг от друга. Тревожно-мнительного надо поддерживать, а замкнуто-углублённый считает его очень впечатлительным и сам кажется холодным.", "Шансы на успех стремятся к нулю, но всегда есть исключения."], "AS": ["Сложно", "", "Тяжело сходятся: очень далеки эти характеры друг от друга. Застенчиво-раздражительного надо поддерживать и подпитывать, а замкнуто-углублённый считает это ерундой.", "Шансы на успех стремятся к нулю, но всегда есть исключения."], "PI": ["Сложно", "Поначалу тревожно-мнительный может быть в восторге: это всегда фонтан эмоций и впечатлений.", "Потом он часто не получает так необходимую ему поддержку, и тревога неизбежно растёт.", "Важно понимать, что происходит, и работать над собой. Безопасный путь для тревожно-мнительного – держаться подальше."], "AI": ["Сложно", "Поначалу застенчиво-раздражительный может быть в восторге: это всегда фонтан эмоций и впечатлений.", "Потом он часто не получает так необходимую ему поддержку, а тревога и раздражительность растут.", "Важно понимать, что происходит, и работать над собой. Безопасный путь для застенчиво-раздражительного – держаться подальше."], "PM": ["Средне", "С эндокринным подтипом много общих интересов в виде тонкости восприятия.", "Мало стабильности. С грубоватым подтипом сходятся плохо: слишком велика разница в чувствовании этого мира.", ""], "AM": ["Средне", "С эндокринным подтипом много общих интересов в виде тонкости восприятия.", "Мало стабильности. С грубоватым подтипом сходятся плохо: слишком велика разница в чувствовании этого мира.", ""], "NN": ["Хорошо", "Достаточно комфортно, отношения спокойные. Оба понимают потребность в аккуратности, порядке и системе.", "Вопросы могут быть, если радикалы, то есть черты других характеров, у партнёров сильно противоположные.", "Тут всё будет зависеть от уровня осознанности и развития партнёров."], "NS": ["Хорошо", "Хорошо сходятся. Если оба находятся в одной системе ценностей, это максимальное понимание.", "Если системы ценностей разные, отношения могут не сложиться: ни тот, ни другой тип не идёт на уступки.", ""], "NI": ["Сложно", "", "Плохо совместимы. Демонстративный выводит жизнь напоказ и невольно разрушает порядок и систему, поэтому тревога педантичного очень быстро растёт.", "Отношения складываются очень редко и скорее вопреки."], "NM": ["Средне", "С грубоватым подтипом педантичный чувствует себя спокойно.", "С эндокринным подтипом может быть много тревоги: его внутренний мир для педантичного слишком сложен и не всегда понятен. Полифонический слишком труден в понимании.", "Педантичному важно работать с расслабленностью в любых отношениях."], "SS": ["Средне", "Общие интересы и идеи могут снивелировать неудобства.", "Может быть сложно, так как в паре отсутствует «проводник» в обычный мир.", ""], "SI": ["Средне", "Если каждый занят своим делом, а ещё лучше одним, получается интересная команда.", "Демонстративный всегда требует внимания, а замкнуто-углублённый это внимание практически никогда не оказывает. Из-за этого могут быть конфликты.", "Если демонстративный не получает восхищения извне, отношения рушатся."], "SM": ["Средне", "С полифоническим подтипом возможно сильное притяжение. Эндокринный любопытен: его креативность очень привлекает.", "Грубоватый подтип для замкнуто-углублённого слишком простой и неинтересный.", ""], "II": ["Сложно", "Могут быть вместе, но недолго.", "Вечная борьба за внимание и публику выматывает. Никто не может поступиться своим эго, и отношения рано или поздно рвутся.", ""], "IM": ["Средне", "Совместимы средне. С эндокринным подтипом можно найти общий язык, если у них одна плоскость творчества.", "С грубоватым подтипом демонстративный чувствует себя стеснительно: ему очень важно, какое он впечатление производит.", "Важно не затмевать демонстративного."], "MM": ["Средне", "Двое с эндокринным подтипом сочетаются хорошо. Неплохо и с полифоническим, особенно если люди реализуются в одной сфере.", "Союзу может не хватать стабильности. Двух полифонических тяжело прогнозировать: оба характера меняются в течение жизни.", "Грубоватые с себе подобными сходятся гармоничнее всего."]}, "levels": ["Хорошо", "Средне", "Сложно"], "labels": ["Что хорошо", "В чём сложность", "Что важно"], "order": "CEPANSIM", "warn": "Если дома бьют вас или ребёнка, унижают, запугивают или кричат так, что вам страшно, тип личности ни при чём. Не ищите подход к такому человеку. Просите помощи у тех, кому доверяете, и у специалистов. Если вам опасно прямо сейчас, звоните 112."};
 (function(){
 'use strict';
 var doc=document.documentElement;doc.classList.add('js');
@@ -569,11 +524,11 @@ function heroYarn(){var s=$('.hero-yarn');Threads(s,GH,'C','P','easy',0,9);revea
 function nextYarn(me,ot){var s=$('.next-yarn');if(s)Threads(s,GH,me||'C',ot||'P','easy',0,9)}
 
 /* ---------- состояние ---------- */
-var st={who:'',me:'',ot:''},navCount=0;
+var st={who:'partner',me:'',ot:''},navCount=0;
 function parse(h){
   h=(h||'').replace(/^[#?]/,'');var m=h.split('-');
   if(!/^(partner|parent|child|kto)$/.test(m[0]))return null;
-  var s={who:m[0]==='kto'?'':m[0],me:'',ot:''};
+  var s={who:'partner',me:'',ot:''};
   if(m[1]&&T[m[1]])s.me=m[1];
   if(m[2]&&T[m[2]])s.ot=m[2];
   return s;
@@ -586,9 +541,9 @@ function setColors(me,ot,node){
   if(ot){node.style.setProperty('--ot',T[ot].col);node.style.setProperty('--otd',T[ot].dark)}
 }
 function show(n){
-  ['s1','s2','s3'].forEach(function(id,i){$('#'+id).hidden=(i+1!==n)});
+  ['s2','s3'].forEach(function(id,i){$('#'+id).hidden=(i+2!==n)});
   $('#res').hidden=(n!==4);
-  $$('.dots i').forEach(function(d,i){d.classList.toggle('on',i<Math.min(n,3))});
+  $$('.dots i').forEach(function(d,i){d.classList.toggle('on',i<Math.min(n-1,2))});
 }
 function mark(){
   $$('.who').forEach(function(b){b.classList.toggle('sel',b.dataset.who===st.who);b.setAttribute('aria-pressed',b.dataset.who===st.who)});
@@ -598,24 +553,19 @@ function mark(){
 }
 var WARN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M12 8v5"/><path d="M12 16.5v.1"/></svg>';
 function resHTML(who,me,ot){
-  var p=D.pairs[key(me,ot)],tk=T[ot].talk,h='';
+  var p=D.pairs[key(me,ot)],h='';
   h+='<div class="res" data-k="'+who+'-'+me+'-'+ot+'" style="--me:'+T[me].col+';--ot:'+T[ot].col+'">';
-  if(who==='child')h+='<p class="child0">'+esc(D.child0)+'</p>';
+  
   h+='<div class="res-g"><div class="stage">'+
      '<div class="pair-n"><button class="pn" type="button" data-act="me"><img src="img/ball-'+me+'.webp" alt="" width="240" height="240">'+esc(T[me].fem)+'</button>'+
      '<button class="pn r" type="button" data-act="ot"><img src="img/ball-'+ot+'.webp" alt="" width="240" height="240">'+esc(T[ot].name)+'</button></div>'+
      '<svg class="stage-svg" viewBox="0 0 640 200" aria-hidden="true"></svg>'+
      '<div class="lvl"><p class="lvl-w">'+esc(p[0])+'</p></div></div>';
-  h+='<div class="blk good"><h3>'+esc(D.labels[0])+'</h3><p>'+esc(p[1])+'</p></div>';
-  h+='<div class="blk bad"><h3>'+esc(D.labels[1])+'</h3><p>'+esc(p[2])+'</p></div>';
-  h+='<div class="blk do"><svg class="do-svg" viewBox="0 0 640 120" aria-hidden="true"></svg><h3>'+esc(D.labels[2])+'</h3><p>'+esc(p[3])+'</p></div>';
-  h+='<h3 class="res-talk-h">'+esc(D.talkH)+'</h3>';
-  h+='<article class="talk" style="--c:'+T[ot].col+';--d:'+T[ot].dark+'"><div class="talk-h"><img src="img/ball-'+ot+'.webp" alt="" width="240" height="240"><h3>'+esc(T[ot].name)+'</h3></div>'+
-     '<p>'+esc(tk[0])+'</p><p class="no"><span class="tag">Не надо</span>'+esc(tk[1])+'</p><p class="say"><span class="tag">Скажите так</span><span class="bub">'+esc(tk[2])+'</span></p></article>';
-  h+='<div class="blk rl"><h3>'+esc(D.h3[who])+'</h3><ol>'+D.rules[who].map(function(r){return '<li>'+esc(r)+'</li>'}).join('')+'</ol></div>';
-  h+='<p class="names">'+esc(D.names)+'</p>';
+  if(p[1])h+='<div class="blk good"><h3>'+esc(D.labels[0])+'</h3><p>'+esc(p[1])+'</p></div>';
+  if(p[2])h+='<div class="blk bad"><h3>'+esc(D.labels[1])+'</h3><p>'+esc(p[2])+'</p></div>';
+  if(p[3])h+='<div class="blk do"><svg class="do-svg" viewBox="0 0 640 120" aria-hidden="true"></svg><h3>'+esc(D.labels[2])+'</h3><p>'+esc(p[3])+'</p></div>';
   h+='<div class="warn">'+WARN+'<p>'+esc(D.warn)+'</p></div>';
-  h+='<div class="res-acts"><button class="chip" type="button" data-act="type">Другой тип</button><button class="chip" type="button" data-act="who">Другой близкий</button></div>';
+  h+='<div class="res-acts"><button class="chip" type="button" data-act="type">Другой тип партнёра</button><button class="chip" type="button" data-act="me">Другой мой тип</button></div>';
   return h+'</div></div>';
 }
 var io2=null;
@@ -623,8 +573,8 @@ function wireRes(box){
   $$('.res',box).forEach(function(r){
     var m=r.dataset.k.split('-'),me=m[1],ot=m[2],kd=kind(D.pairs[key(me,ot)][0]);
     var a=Threads($('.stage-svg',r),GS,me,ot,kd,kd==='easy'?0:1,13,false);
-    var b=Threads($('.do-svg',r),GD,me,ot,kd,kd==='easy'?0:1,11,false);
-    var doB=$('.blk.do',r);doB._t=[a,b];
+    var dv=$('.do-svg',r),b=dv?Threads(dv,GD,me,ot,kd,kd==='easy'?0:1,11,false):null;
+    var doB=$('.blk.do',r);if(!doB)return;doB._t=b?[a,b]:[a];
     if(kd!=='easy'&&io2)io2.observe(doB);
   });
 }
@@ -658,7 +608,7 @@ document.addEventListener('click',function(ev){
   if(b.hasAttribute('data-back')){
     if(navCount>0){navCount--;history.back();return}
     var n=!st.who?1:!st.me?2:!st.ot?3:4;
-    if(n===3)go(build(st.who,'',''));else if(n===2)go(build('','',''));return}
+    if(n===3)go(build(st.who,'',''));return}
   var a=b.dataset.act;if(!a)return;
   var r=b.closest('.res'),m=r.dataset.k.split('-');
   if(a==='me')go(build(m[0],'',m[2]));
@@ -681,7 +631,7 @@ if(q&&/^all-(partner|parent|child)$/.test(q)){
 }else if(q&&parse(q)){render(parse(q),true,true)}
 else if(parse(location.hash)){render(parse(location.hash),true,true)}
 // подсказка-рука на каждой группе выбора
-$$('#s2 .ty-list,#s3 .ty-list').forEach(function(l){var h=$('#s1 .hand').cloneNode(true);l.style.position='relative';l.appendChild(h)});
+$$('#s2 .ty-list,#s3 .ty-list').forEach(function(l){var tp=document.createElement('template');tp.innerHTML="<span class=\"hand\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 80\"><circle class=\"ring\" cx=\"22\" cy=\"10\" r=\"10\"/><path class=\"hand-p\" d=\"M18 12c0-4 7-4 7 0v24c1-3 7-3 7 1v3c1-3 7-3 7 1v3c1-3 7-3 7 1v12c0 9-6 17-16 17h-4c-7 0-11-4-14-9l-8-13c-2-4 3-7 6-4l8 8z\"/><\/svg><\/span>";var h=tp.content.firstChild.cloneNode(true);l.style.position='relative';l.appendChild(h)});
 // появление блоков
 var rv=$$('.rv');
 if('IntersectionObserver' in window&&!RM){
