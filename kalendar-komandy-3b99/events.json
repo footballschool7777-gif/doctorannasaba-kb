@@ -51,24 +51,6 @@
   ],
   "events": [
     {
-      "start": "2026-10-26",
-      "title": "Зум с командой",
-      "time": "11:30–12:30 МСК",
-      "tags": [
-        "Google"
-      ],
-      "gid": "g:kollega:1lcule1hfql7ma4tb7pe8qca3u@google.com:2026-10-26"
-    },
-    {
-      "start": "2026-10-26",
-      "title": "Эфир на мастер группу",
-      "time": "18:00–19:00 МСК",
-      "tags": [
-        "Google"
-      ],
-      "gid": "g:kollega:t261vbib1m5lf2ob4bdccqme44@google.com:2026-10-26"
-    },
-    {
       "start": "2026-10-27",
       "title": "Лекция ПКТ",
       "time": "11:00–15:00 МСК",
