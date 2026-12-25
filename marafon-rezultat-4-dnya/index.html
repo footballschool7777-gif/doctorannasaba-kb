@@ -1487,11 +1487,11 @@ html:not(.lpe-on) #lpe-bar{display:none!important}
  <div class="tf">
   <article class="tc rv"><div class="tk-stub"><span>STANDARD-Билет</span><b>№ <span class="tf-no">0001</span></b></div><p class="nm">Бесплатно</p><h3>Участие</h3><ul><li>3&nbsp;прямых эфира</li><li>Домашние задания после эфиров</li><li>Дополнительные бонусные материалы</li><li>Чат участников марафона</li><li>Участие в&nbsp;розыгрыше призов</li></ul>
    <div class="price"><b>0&nbsp;₽</b><s>990&nbsp;₽</s></div><button type="button" class="btn" data-open="">Иду за&nbsp;0&nbsp;₽<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></button></article>
-  <article class="tc vip rv"><div class="tk-stub"><span>VIP-билет</span><b>№ <span class="tf-no">0001</span></b></div><p class="nm">VIP</p><h3>Всё и&nbsp;сразу</h3><ul><li>3&nbsp;прямых эфира</li><li>4-й VIP-эфир&nbsp;– «Магнит для&nbsp;масштаба»</li><li>Записи и&nbsp;презентации всех эфиров</li><li>Домашние задания и дополнительные бонусные материалы</li><li>Чат участников марафона и участие в розыгрыше призов</li></ul>
-   <div class="bonus"><b>Бонус</b><p>Практика на 60&nbsp;минут «Прочувствуй свою новую реальность и&nbsp;узнай, что&nbsp;тебе не&nbsp;даёт в&nbsp;неё&nbsp;перейти»</p></div>
-   <div class="bonus"><b>Бонус</b><p>Личный разбор-диагностика вашей ситуации от практикующего психолога: деньги, отношения, реализация, предназначение, здоровье. Вы&nbsp;получите пошаговый план без&nbsp;розовых очков.<small>Разборы проводят действующие психологи, выпускники Института психического здоровья доктора&nbsp;Анны&nbsp;Саба. Средняя цена консультации психологов такого уровня от&nbsp;15&nbsp;000&nbsp;₽ (для вас по&nbsp;цене&nbsp;VIP-тарифа).</small></p></div>
-   <div class="bonus"><b>Бонус</b><p>Мастер-класс: как с нуля за&nbsp;6&nbsp;месяцев освоить востребованную профессию EMDR-терапевта, помогать себе, родным, близким, выстроить очередь из клиентов и выйти на доход от&nbsp;300&nbsp;000&nbsp;₽/мес.</p></div>
-   <div class="price"><b>1&nbsp;980&nbsp;₽</b><s>14&nbsp;990&nbsp;₽</s></div><button type="button" class="btn" data-open="">Иду на&nbsp;VIP<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></button></article>
+  <article class="tc vip rv"><div class="tk-stub"><span>VIP-билет</span><b>№ <span class="tf-no">0001</span></b></div><p class="nm">VIP</p><h3>Всё и&nbsp;сразу</h3><ul><li>3&nbsp;прямых эфира</li><li>4-й VIP-эфир&nbsp;– «Магнит для&nbsp;масштаба»</li><li>Записи всех&nbsp;эфиров</li><li>Домашние задания и дополнительные бонусные материалы</li><li>Чат участников марафона и участие в розыгрыше призов</li></ul>
+   <div class="bonus"><b>Бонус</b><p>Диагностика вашей ситуации с&nbsp;психологом: деньги, отношения, реализация, предназначение, здоровье. Вы&nbsp;получите пошаговый план без&nbsp;розовых очков.<small>Диагностику проводят действующие психологи, выпускники Института психического здоровья доктора&nbsp;Анны&nbsp;Саба. Обычная цена 10&nbsp;000&nbsp;₽, для&nbsp;вас она входит в&nbsp;VIP&#8209;тариф.</small></p></div>
+   <div class="bonus"><b>Бонус</b><p>Аудиопрактика «Деньги&nbsp;х2»</p></div>
+   <div class="bonus"><b>Бонус</b><p>Терапевтическая сессия «Соединение с&nbsp;деньгами через&nbsp;тень»</p></div>
+   <div class="price"><b>990&nbsp;₽</b><s>3&nbsp;000&nbsp;₽</s></div><button type="button" class="btn" data-open="">Иду на&nbsp;VIP<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></button></article>
  </div>
 </div></section>
 
@@ -1552,7 +1552,7 @@ const tr=$('.cs-track'),dots=$('.dots');if(tr){const n=tr.children.length;dots.i
 const m=$('#md');function openM(e){
  const b=e&&e.currentTarget,card=b&&b.closest('.tc');
  if(!card){e&&e.preventDefault();document.getElementById('price').scrollIntoView({behavior:'smooth',block:'start'});return}
- if(card.classList.contains('vip')){m.classList.add('open');document.body.style.overflow='hidden';return}
+ window.tfMode(card.classList.contains('vip'));
  document.getElementById('marafon-free').classList.add('open');document.body.style.overflow='hidden';
 }
 function closeM(){m.classList.remove('open');document.body.style.overflow=''}
@@ -1687,6 +1687,7 @@ if(jp&&man){const L=jp.getTotalLength(),ST=[[50,590],[110,490],[50,380],[110,270
 <input type="email" name="formParams[email]" maxlength="60" placeholder="Введите ваш e-mail" autocomplete="email" required>
 <input type="text" name="formParams[full_name]" id="tf-name" maxlength="60" placeholder="Введите ваше имя" autocomplete="given-name" required>
 <input type="tel" name="formParams[phone]" id="tf-phone" maxlength="24" inputmode="tel" placeholder="Введите ваш телефон" autocomplete="tel" required>
+<label class="tf-ck tf-vip-only" hidden><input type="checkbox" id="tf-oferta" name="globalConfirmCheckbox"><span>Даю согласие с&nbsp;договором <a href="https://doctor-saba.com/doctor-saba-oferta-obrazovanie" target="_blank" rel="noopener">офертой на&nbsp;образовательные услуги</a></span></label>
 <label class="tf-ck"><input type="checkbox" name="pdpConfirmCheckbox" required><span>Я <a href="https://doctor-saba.com/doctor-saba-soglasie-na-opd" target="_blank" rel="noopener">согласен</a> на обработку моих персональных данных в соответствии с <a href="https://doctor-saba.com/doctor-saba-politika-opd" target="_blank" rel="noopener">Политикой обработки персональных данных</a></span></label>
 <label class="tf-ck"><input type="checkbox" name="confirmMailingCheckbox"><span>Даю <a href="https://doctor-saba.com/doctor-saba-soglasie-na-reklamu" target="_blank" rel="noopener">согласие</a> на получение информационных и маркетинговых рассылок (можно отказаться в любой момент в личном кабинете)</span></label>
 <div class="tk tf-tk" aria-hidden="true"><i class="holo"></i><div class="tk-l"><div class="tk-top"><span class="tk-logo"></span><p class="tk-k">Лаборатория новой реальности<br><span>Анна&nbsp;Саба ·&nbsp;<span data-mr="range">26–29 декабря</span></span></p></div><p class="tk-for">Именной билет<br><span id="tf-tariff">тариф «Стандарт»</span></p><p class="tk-name"><b id="tf-ticket">Ваше имя</b></p><div class="tk-gift"><small>Ваш подарок</small><b>откроется в&nbsp;мессенджере после&nbsp;регистрации</b></div></div><div class="tk-r"><span>№</span><b class="tf-no">0001</b><div class="bar"></div><span class="adm">ADMIT ONE</span></div></div>
@@ -1705,7 +1706,21 @@ ph.addEventListener('focus',()=>{if(!ph.value)ph.value='+'});
 ph.addEventListener('blur',()=>{if(ph.value==='+')ph.value=''});
 ph.addEventListener('input',()=>{ph.value=fmt(ph.value);const n=ph.value.replace(/\D/g,'').length;ph.setCustomValidity(n>=10?'':'Введите телефон полностью, с кодом страны')});
 {const u=new URL(location.href);u.searchParams.set('utm_term','rezultatsite');document.getElementById('tf-loc').value=u.toString()}document.getElementById('tf-ref').value=document.referrer;
-let sent=false;f.addEventListener('submit',e=>{if(sent){e.preventDefault();return}sent=true;document.getElementById('tf-submit').setAttribute('aria-busy','true');setTimeout(()=>{sent=false},6000)});})();
+const FREE_ACTION=f.action,NAMES={email:'email',full_name:'full_name',phone:'phone'};
+const gcHidden=Array.from(f.querySelectorAll('input[type=hidden]'));
+const vipHidden=[['formParams[willCreatePaidDeal]','1']].map(([n,v])=>{const i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;i.disabled=true;f.prepend(i);return i});
+const ofl=f.querySelector('.tf-vip-only'),of=document.getElementById('tf-oferta'),bt=document.getElementById('tf-btn');
+window.tfMode=vip=>{document.getElementById('tf-tariff').textContent=vip?'тариф «VIP»':'тариф «Стандарт»';
+f.action=vip?'https://doctor-saba.com/pl/lite/block-public/process-html?id=2268061649':FREE_ACTION;
+ f.enctype='application/x-www-form-urlencoded';
+ Object.keys(NAMES).forEach(k=>{const el=f.querySelector('[name$="['+k+']"]');el.name='formParams['+k+']'});
+ gcHidden.forEach(i=>i.disabled=false);vipHidden.forEach(i=>i.disabled=!vip);
+ ofl.hidden=!vip;of.required=vip;
+ bt.innerHTML=vip?'Зарегистрироваться и&nbsp;перейти к&nbsp;оплате':'Зарегистрироваться на&nbsp;марафон'};
+let sent=false;f.addEventListener('submit',e=>{if(sent){e.preventDefault();return}sent=true;document.getElementById('tf-submit').setAttribute('aria-busy','true');setTimeout(()=>{sent=false},15000);
+ if(f.action===FREE_ACTION)return;e.preventDefault();
+ const d=new URLSearchParams(new FormData(f));d.delete('formParams[willCreatePaidDeal]');d.delete('globalConfirmCheckbox');
+ Promise.race([fetch(FREE_ACTION,{method:'POST',mode:'no-cors',body:d}).catch(()=>{}),new Promise(r=>setTimeout(r,8000))]).then(()=>f.submit())});})();
 (function(){const m=document.getElementById('marafon-free');function close(){m.classList.remove('open');document.body.style.overflow=''}
 m.querySelector('.md-x').addEventListener('click',close);m.addEventListener('click',e=>{if(e.target===m)close()});addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
 </script>
