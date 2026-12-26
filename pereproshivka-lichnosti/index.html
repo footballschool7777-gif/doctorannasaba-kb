@@ -1411,6 +1411,28 @@ html:not(.lpe-on) #lpe-bar{display:none!important}
 /* 320px phones: inherited overflow in the author and price blocks */
 @media(max-width:340px){.au>*{min-width:0}.au .au-st{gap:8px}.au .au-st>div{min-width:0}.au .au-st b{font-size:22px}.au .au-st span{font-size:11px}.tc .price{flex-wrap:wrap}.tc .price b{font-size:30px}.tc .price s{font-size:14px}}
 .au-ph.au-stub{background:#cfcbc4}
+/* VIP bonuses, same look as on /marafon-mikhail-saba/ */
+.vq{margin:0 0 14px;padding:20px 22px;border-radius:15px;text-align:left}
+.vq-d{color:#2c1a0a;border:1px solid #b98538;background:linear-gradient(125deg,#ffc56f,#ffe3a1)}
+.vq-a{color:#291841;border:1px solid #ac8cda;background:linear-gradient(150deg,#ccb2ff,#e1cfff 44%,#dcc7fb)}
+.vq .vq-k{display:flex;align-items:center;gap:9px;margin:0 0 8px;font:700 14.5px/1.3 var(--fb);color:#654017}
+.vq-k i{flex:none;width:17px;height:13px;border:1.8px solid currentColor;border-radius:9px;position:relative}
+.vq-k i:after{content:"";position:absolute;left:3px;bottom:-4px;width:4px;height:4px;border-left:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:skewY(-30deg)}
+.vq h4{margin:0 0 7px;font:800 clamp(21px,5.9vw,25px)/1.18 var(--fb);letter-spacing:-.035em;text-transform:none;color:inherit;text-wrap:balance}
+.vq s{display:inline-block;margin-bottom:9px;font:700 19px/1.3 var(--fb);color:#654017;text-decoration-thickness:.1em}
+.vq-a s{color:#5b347b}
+.vq .vq-s{margin:0 0 12px;font:600 16.5px/1.4 var(--fb);color:inherit;text-wrap:balance}
+.vq .vq-c{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.vq-c span{padding:5px 11px;border-radius:20px;font:650 14px/1.35 var(--fb);white-space:nowrap;color:#4d2c10;background:#fff2cd;border:1px solid #d59b52}
+.vq-a .vq-c span{color:#49266b;background:#f3eaff;border-color:#b297d2}
+.vq-a .vq-c{margin-bottom:14px}
+.vq-t{border-top:1px solid #af94cd}
+.vq-t h5{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 0 8px;font:700 16px/1.3 var(--fb);color:inherit}
+.vq-t small{font:500 12.5px/1.3 var(--fb);color:#573d70;white-space:nowrap}
+.tc .vq-t ul{display:grid;gap:5px;margin:0;padding:0 0 12px 18px;list-style:disc}
+.tc .vq-t:last-child ul{padding-bottom:0}
+.tc .vq-t li{display:list-item;padding:0;border:0;font:500 15px/1.4 var(--fb);color:inherit;text-wrap:balance}
+.tc .vq-t li:before{content:none;display:none}.tc .vq-t li::marker{color:#694588}
 </style>
 </head><body>
 <header class="hd"><div class="wrap"><a class="logo" href="#top"><i></i>Школа ментального здоровья доктора&nbsp;Анны&nbsp;Саба</a><span class="hd-p">Старт: <span data-date="1">27&nbsp;декабря</span></span><button type="button" class="mini" data-open="">Зарегистрироваться</button></div></header>
@@ -1555,7 +1577,12 @@ document.getElementById('top').setAttribute('data-v',h+b)})();
   <article class="tc rv"><div class="tk-stub"><span>STANDART-Билет</span><b>№ <span class="tf-no">0001</span></b></div><p class="nm">Бесплатно</p><h3>Участие</h3><ul><li>3&nbsp;прямых эфира</li><li>Домашние задания после эфиров</li><li>Дополнительные бонусные материалы</li><li>Чат участников практикума</li><li>Участие в&nbsp;розыгрыше призов</li></ul>
    <div class="price"><b>0&nbsp;₽</b><s>990&nbsp;₽</s></div><button type="button" class="btn" data-open="">Иду за&nbsp;0&nbsp;₽<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></button></article>
   <article class="tc vip rv"><div class="tk-stub"><span>VIP-билет</span><b>№ <span class="tf-no">0001</span></b></div><p class="nm">VIP</p><h3>Всё и&nbsp;сразу</h3><ul><li>3&nbsp;прямых эфира</li><li>4-й VIP-эфир -- «Магнит для&nbsp;денег, любви и&nbsp;возможностей»</li><li>Записи и&nbsp;презентации всех эфиров</li><li>Домашние задания и дополнительные бонусные материалы</li><li>Чат участников практикума и участие в розыгрыше призов</li></ul>
-   <div class="bonus"><b>Бонус</b><p>Личный разбор-диагностика вашей ситуации от практикующего психолога: деньги, отношения, реализация, предназначение, здоровье. Вы&nbsp;получите пошаговый план без&nbsp;розовых очков.<small>Разборы проводят действующие психологи, выпускники Института психического здоровья доктора&nbsp;Анны&nbsp;Саба. Средняя цена консультации психологов такого уровня от&nbsp;15&nbsp;000&nbsp;₽ (для вас по&nbsp;цене&nbsp;VIP-тарифа).</small></p></div>
+   <div class="vq vq-d"><p class="vq-k"><i aria-hidden="true"></i>Диагностика «Жизнь&nbsp;без&nbsp;ограничений»</p>
+<h4>Персональный разбор&#8209;диагностика вашей&nbsp;ситуации</h4><s>15&nbsp;000&nbsp;₽</s>
+<p class="vq-s">от&nbsp;практикующих психологов по&nbsp;методу Анны&nbsp;Саба: деньги, отношения, реализация, предназначение,&nbsp;здоровье.</p>
+<p class="vq-c"><span>в&nbsp;удобное&nbsp;время</span><span>1&nbsp;час</span></p></div>
+<div class="vq vq-a"><h4>11&nbsp;аудиопрактик на&nbsp;все&nbsp;случаи&nbsp;жизни</h4><s>12&nbsp;000&nbsp;₽</s>
+<p class="vq-c"><span>в&nbsp;удобное&nbsp;время</span><span>доступ не&nbsp;ограничен</span></p><div class="vq-t"><h5>Деньги <small>3&nbsp;практики</small></h5><ul><li>Финансовое благополучие</li><li>Как&nbsp;перестать драматизировать свои&nbsp;трудности</li><li>Пробитие финансового&nbsp;потолка</li></ul></div><div class="vq-t"><h5>Здоровье и&nbsp;сон <small>4&nbsp;практики</small></h5><ul><li>Очищение тела от&nbsp;угнетающих&nbsp;чувств</li><li>Хороший сон</li><li>Улучшение самочувствия для&nbsp;женщин</li><li>Улучшение самочувствия для&nbsp;мужчин</li></ul></div><div class="vq-t"><h5>Отношения <small>2&nbsp;практики</small></h5><ul><li>Счастливые отношения для&nbsp;пар</li><li>Счастливые отношения для&nbsp;тех, кто&nbsp;пока не&nbsp;в&nbsp;паре</li></ul></div><div class="vq-t"><h5>Энергия <small>2&nbsp;практики</small></h5><ul><li>Повышение энергии</li><li>Жизненные силы и&nbsp;силы на&nbsp;жизнь</li></ul></div></div>
    <div class="price"><b>990&nbsp;₽</b><s>14&nbsp;990&nbsp;₽</s></div><button type="button" class="btn" data-open="">Иду на&nbsp;VIP<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></button></article>
  </div>
 </div></section>
