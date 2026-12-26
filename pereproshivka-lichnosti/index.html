@@ -1398,17 +1398,17 @@ html:not(.lpe-on) #lpe-bar{display:none!important}
 /* second screen: the bonus */
 .bn{padding:44px 0}
 .bn-card{display:grid;grid-template-columns:1fr;border-radius:26px;overflow:hidden;background:#15100a;color:#f4ede1;box-shadow:var(--shadow)}
-.bn-pic{min-height:230px;background:url(img/bonus.webp) 50% 25%/cover no-repeat}
+.bn-pic{height:330px;background:url(img/bonus-book.webp) 50% 50%/auto 100% no-repeat}
 .bn-tx{padding:22px 20px 24px}
 .bn-k{display:inline-block;margin:0 0 14px;padding:7px 14px;border-radius:10px;font:800 14px/1 var(--fb);color:#1a1208;background:linear-gradient(180deg,#f6dc9e,#d6a24a)}
-.bn-tx h2{margin:0 0 16px;font:800 clamp(25px,7vw,30px)/1.12 var(--fb);letter-spacing:-.03em;color:#f6dc9e;text-wrap:balance;text-transform:none}
-.bn-tx h2 span{display:block;margin-top:6px;font-size:.74em;line-height:1.2;letter-spacing:-.02em;color:#f4ede1;text-wrap:balance}
+.bn-tx h2{margin:0 0 16px;font:800 clamp(25px,7vw,30px)/1.12 var(--fb);letter-spacing:-.03em;color:#f4ede1;text-wrap:balance;text-transform:none}
+.bn-tx h2 b{display:block;font-weight:inherit;color:#f6dc9e}
 .bn-l{margin:0 0 10px;font-size:16px;line-height:1.4}.bn-l b{color:#f6dc9e}
 .bn-tx ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:9px}
 .bn-tx li{position:relative;padding-left:24px;font-size:16px;line-height:1.38;text-wrap:balance}
 .bn-tx li:before{content:"—";position:absolute;left:0;color:#d6a24a}
 .bn-g{margin:0 0 20px;font-size:14.5px;line-height:1.45;color:#d3c6b0;text-wrap:balance}
-@media(min-width:981px){.bn{padding:70px 0}.bn-card{grid-template-columns:1.15fr .85fr}.bn-pic{order:2;min-height:0;background-position:88% 30%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}.bn-tx{padding:48px 20px 48px 52px}.bn-tx h2{font-size:40px}.bn-l,.bn-tx li{font-size:18px}.bn-g{font-size:16px;max-width:520px}}
+@media(min-width:981px){.bn{padding:70px 0}.bn-card{grid-template-columns:1.15fr .85fr}.bn-pic{order:2;height:auto;background-size:contain}.bn-tx{padding:48px 20px 48px 52px}.bn-tx h2{font-size:34px}.bn-l,.bn-tx li{font-size:18px}.bn-g{font-size:16px;max-width:520px}}
 /* 320px phones: inherited overflow in the author and price blocks */
 @media(max-width:340px){.au>*{min-width:0}.au .au-st{gap:8px}.au .au-st>div{min-width:0}.au .au-st b{font-size:22px}.au .au-st span{font-size:11px}.tc .price{flex-wrap:wrap}.tc .price b{font-size:30px}.tc .price s{font-size:14px}}
 .au-ph.au-stub{background:#cfcbc4}
@@ -1489,8 +1489,8 @@ document.getElementById('top').setAttribute('data-v',h+b)})();
 
 <section class="bn" id="bonus"><div class="wrap"><div class="bn-card rv">
  <div class="bn-pic" aria-hidden="true"></div>
- <div class="bn-tx"><p class="bn-k">Бонус</p>
-  <h2>«Рентген личности: <span>как люди считывают вас и&nbsp;пользуются вашими&nbsp;слабостями»</span></h2>
+ <div class="bn-tx"><p class="bn-k">Бонус за&nbsp;регистрацию</p>
+  <h2><b>«Рентген личности:</b> как&nbsp;люди считывают вас и&nbsp;пользуются вашими&nbsp;слабостями»</h2>
   <p class="bn-l"><b>6&nbsp;вопросов</b>, которые ясно&nbsp;покажут:</p>
   <ul><li>почему у&nbsp;вас еще&nbsp;нет того, чего&nbsp;вы&nbsp;хотите</li><li>где вы&nbsp;застряли и&nbsp;почему</li><li>как выйти из&nbsp;повторяющихся сценариев&nbsp;жизни</li><li>как быстро и&nbsp;просто достичь&nbsp;желаемого</li></ul>
   <p class="bn-g">Получите сразу после регистрации в&nbsp;удобном для&nbsp;вас боте&nbsp;– ВКонтакте, Телеграм или&nbsp;МАКС</p>
