@@ -644,6 +644,15 @@
       "gid": "g:kollega:lj3oml4cbi626cpdlcipk72smc@google.com:2027-01-12"
     },
     {
+      "start": "2027-01-17",
+      "title": "Мастер группа",
+      "time": "12:00–13:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:m0n9kibjevn5o611ekr7067400@google.com:2027-01-17"
+    },
+    {
       "start": "2027-01-18",
       "title": "Зум с командой",
       "time": "11:30–12:30 МСК",
@@ -669,6 +678,15 @@
         "Google"
       ],
       "gid": "g:kollega:6obf29para36i9olmp78d6056o@google.com:2027-01-27"
+    },
+    {
+      "start": "2027-01-31",
+      "title": "Мастер группа",
+      "time": "12:00–13:00 МСК",
+      "tags": [
+        "Google"
+      ],
+      "gid": "g:kollega:vqk5g27k27vfj330bfv7a88vj4@google.com:2027-01-31"
     },
     {
       "start": "2027-02-01",
