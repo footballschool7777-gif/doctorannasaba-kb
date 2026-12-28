@@ -28,11 +28,11 @@ function activateStory(){
 }
 function outcome(){return flow.assessment(s.f.topic,s.f.answers)}
 const pointsText=value=>value.toLocaleString('ru-RU').replace(/\s/g,' ')+' баллов';
-function rewardLine(paid,left){
- const done=left===0,summary=done?'Вы заработали':paid?'Вы можете заработать ещё':'Тут вы можете заработать';
- return `<span class="rewardLine${done?' isPaid':''}">${done?icon('check',16):coin}<span>${summary} <b>${pointsText(done?paid:left)}</b></span></span>`
+// short: in a card the full phrase does not fit, so «Тут вы можете заработать N баллов» becomes «+N баллов».
+function rewardLine(paid,left,short=false){
+ const done=left===0,plain=short&&!done&&!paid,summary=done?'Вы заработали ':paid?'Вы можете заработать ещё ':plain?'':'Тут вы можете заработать ';
+ return `<span class="rewardLine${done?' isPaid':''}">${done?icon('check',16):coin}<span>${summary}<b>${plain?'+':''}${pointsText(done?paid:left)}</b></span></span>`
 }
-const rewardAside=(state,line)=>`<span class="rewardAside">${state}${line}</span>`;
 function personalMaterial(){
  const k=s.f.initial;
  return Number.isInteger(k)&&flow.topics[k]?flow.readings[flow.topics[k].id]:null
@@ -40,7 +40,7 @@ function personalMaterial(){
 function personalEntry(){
  const article=personalMaterial();
  if(!article)return '';
- return button('personal',`<span class="mediaTile topicArt topic-${s.f.initial}" aria-hidden="true"></span><span class="entryName"><span class="quizKind">Материал для вас</span><strong>${article.title}</strong></span><span class="entryEnd">${icon('down',20)}</span>`,'entry single topicCard','id="personal-topic" aria-haspopup="dialog"')
+ return button('personal',`<span class="thumb topicArt topic-${s.f.initial}" aria-hidden="true"></span><span class="cardText"><span class="quizKind">Материал для вас</span><strong>${article.title}</strong></span>${go('Открыть')}`,'card material','id="personal-topic" aria-haspopup="dialog"')
 }
 function showPersonal(){
  const article=personalMaterial();
@@ -49,12 +49,12 @@ function showPersonal(){
  return show(article.title,`<p class="lead">${article.lead}</p><p class="lead">${article.detail}</p><div class="giftExercise"><h3>Попробуйте сегодня</h3><p>${article.action}</p><blockquote>${article.quote}</blockquote></div>`+button('close','Закрыть','secondary'),`<span class="topicTag">${icon(t.icon,19)} ${t.label}</span>`,'topicDialog')
 }
 
-function rentgenEntry(){
+function rentgenEntry(lead=false){
  const n=s.f.answers.length;
  const paid=earned(s,'test');
- const score=n===6&&!paid?'<span class="rewardLine">Начисление ожидается</span>':rewardLine(paid?Course.testReward:0,paid?0:Course.testReward);
- const state=n===6?pill('gift','Мой бонус','finished'):n?pill('play','Продолжить · '+(n+1)+' из 6','attention'):pill('play','Пройти тест','attention');
- return button('test',`<span class="mediaTile quizMask" aria-hidden="true"></span><span class="entryName"><span class="quizKind">Тест</span><strong>«Рентген личности: <span>как люди считывают вас и пользуются вашими слабостями»</span></strong></span>${rewardAside(state,score)}<span class="entryEnd">${icon('down',20)}</span>`,'entry rentgen','id="rentgen"')
+ const score=n===6&&!paid?'<span class="rewardLine">Начисление ожидается</span>':rewardLine(paid?Course.testReward:0,paid?0:Course.testReward,true);
+ const state=n===6?`<span class="go">${icon('gift',18)}Мой бонус</span>`:`<span class="go">${icon('play',15)}${n?'Продолжить · '+(n+1)+' из 6':'Пройти тест'}</span>`;
+ return button('test',`<span class="thumb quizMask" aria-hidden="true"></span><span class="cardText"><span class="quizKind">Тест</span><strong>«Рентген личности: <span>как люди считывают вас и пользуются вашими слабостями»</span></strong></span><span class="cardFoot">${state}${score}</span>`,'card quiz'+(lead?' isMain':'')+(paid?' isDone':''),'id="rentgen"')
 }
 function goTo(view,focus=false){
  if(s.f.topic===null)view='bot';
@@ -77,7 +77,7 @@ function storyNav(){
  ${button('restart',icon('restart',19)+'<span>Сначала</span>','restart','aria-label="Пройти демо сначала" title="Пройти демо сначала"')}</div></header>`
 }
 const flowButton=(act,id,title,attr='')=>button(act,`<span class="optic">${typeof id==='number'?'АБВ'[id]:icon(id,21)}</span><span>${title}</span>`,'flowAnswer',attr);
-const topicButtons=()=>`<div class="flowOpts topicButtons">${flow.topics.map((v,i)=>flowButton('pick-'+i,v.icon,v.label)).join('')}</div>`;
+const topicButtons=()=>`<div class="flowOpts topicButtons">${flow.topics.map((v,i)=>flowButton('pick-'+i,v.icon,glue(v.label))).join('')}</div>`;
 function questionBody(inBot=false){
  const f=s.f,t=flow.topics[f.topic],n=f.answers.length,id=flow.order(f.topic)[n],q=flow.question(f.topic,id);
  const meter=`<div class="testTrack"><b>Вопрос ${n+1} из 6</b><span>${q[0]}</span></div><div class="trackSegments" aria-hidden="true">${numbers.concat(5,6).map(i=>'<i class="'+(i<=n?'passed':i===n+1?'here':'')+'"></i>').join('')}</div>`;

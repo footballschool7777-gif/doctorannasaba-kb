@@ -99,35 +99,52 @@ function stageProgress(){
  return `<div class="journey"><div class="progressHead"><button type="button" class="progressHelp" data-act="progress" aria-label="Ваш прогресс ${percent}%. Показать выполненные действия">Ваш прогресс <b>${percent}%</b>${icon('help',16)}</button><strong>${mode()}</strong></div>
  <div class="meter" role="progressbar" aria-label="Прогресс по эфирам и домашним заданиям" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${completed}" aria-valuetext="Выполнено ${completed} из ${total} действий"><i style="width:${percent}%"></i></div></div>`
 }
+// The one thing to press now: today's day while it is not finished, otherwise the test, otherwise the open gift showcase.
+function mainAct(){
+ const n=s.phase;
+ if(n>=1&&n<=4&&access(s,n)&&(!pair(s,n)||canSpin(s,n)))return 'day'+n;
+ if(!earned(s,'test'))return 'test';
+ return unlocked(s)?'gifts':''
+}
+const go=text=>`<span class="go goNext">${text}${icon('down',18)}</span>`;
+const arrow=`<span class="arrow">${icon('down',18)}</span>`;
+const vipFlag=(closed=false)=>`<span class="vipFlag">${icon(closed?'lock':'crown',14)}VIP</span>`;
+// On a phone the main card lies below the first screen, so the banner carries the same button.
+const narrow=matchMedia('(max-width:899px)');
+narrow.addEventListener('change',()=>{if($('.course'))paint()});
+function firstStep(){
+ const main=narrow.matches&&mainAct();if(!main)return '';
+ const [label,text]=main==='test'?[s.phase===0?'Начните с&nbsp;теста':'Ваш бонус',icon('play',15)+'Пройти тест']:main==='gifts'?['Витрина открыта','Выбрать подарок']:['Сегодня','Открыть программу'];
+ return button(main,`<strong>${label}</strong><span class="go">${text}</span>`,'firstStep isMain')
+}
 function hero(){
  return `<section class="course" aria-label="Программа и прогресс">
   ${wave()}${stageProgress()}
-  <div class="headline"><p class="courseType">Трансформационный онлайн-практикум</p><h1>ПЕРЕПРОШИВКА ЛИЧНОСТИ</h1>
+  <div class="mast"><p class="courseType">Трансформационный онлайн-практикум</p><h1>ПЕРЕПРОШИВКА ЛИЧНОСТИ</h1>
    ${button('wallet',coin+'<span><small>Ваши баллы</small><strong>'+money(balance(s))+'</strong></span>','cash','aria-label="Ваши баллы · '+money(balance(s))+' · История"')}
-  </div>
+  </div>${firstStep()}
   <div class="chapters">${numbers.map(n=>{
    const today=s.phase===n,complete=pair(s,n),locked=!access(s,n);
-   const tag=complete?'<span class="completeMark" aria-label="Пройдено">'+icon('check',16)+'</span>':today?'<span class="thisDay">Сегодня</span>':'';
-   const vip=n===4?'<span class="vipFlag">'+icon('crown',16)+'VIP</span>':'';
-   return button('day'+n,`<span class="scene">${art(n)}</span>
-    <span class="chapterTop"><b>${n}-й день</b>${vip}${tag}</span>
-    <span class="chapterText"><strong>${days[n-1]}</strong><small>${previewLines[n-1]}</small></span>`,'chapter'+(today?' selectedDay':'')+(locked?' vipOnly':''),today?'aria-current="step"':'')
+   const tag=complete?'<span class="completeMark" role="img" aria-label="Пройдено">'+icon('check',15)+'</span>':today?'<span class="thisDay">Сегодня</span>':'';
+   return button('day'+n,`<span class="topic-art">${art(n)}</span>
+    <span class="unitTop"><b>${n}-й день</b>${n===4?vipFlag():''}${tag}</span>
+    <span class="unitText"><strong>${days[n-1]}</strong><small>${previewLines[n-1]}</small></span>`,'unit'+(today?' isToday':'')+(locked?' vipOnly':''),today?'aria-current="step"':'')
   }).join('')}</div>
  </section>`
 }
 const grantCap='До 200 000 ₽';
 function quickInfo(id){
- if(id==='rules')return `<span class="quickInfo balanceLine">Ваши баллы <b>${money(balance(s))}</b></span>`;
- if(id==='grant')return `<span class="quickInfo grantLine"><b>${grantCap}</b></span>`;
+ if(id==='rules')return `<small>Ваши баллы <b>${money(balance(s))}</b></small>`;
+ if(id==='grant')return `<small><b>${grantCap}</b></small>`;
  return ''
 }
 function shortcuts(){
  return `<nav class="shortcuts" aria-label="Полезные ссылки">${[
   ['guide','book','Как проходить практикум'],
   ['rules','wallet','Как зарабатывать и тратить баллы'],
-  ['support','headphones','Связаться со службой заботы'],
+  ['support','headphones','Связаться со&nbsp;службой заботы'],
   ['grant','cap','Получить денежный грант на обучение']
- ].map(([a,i,title])=>button(a,`<span class="quickIcon">${icon(i,23)}</span>${quickInfo(a)}<strong>${title}</strong>`,'quick '+a+'Quick')).join('')}</nav>`
+ ].map(([a,i,title])=>button(a,`<span class="shortIcon">${icon(i,20)}</span><span class="shortText">${quickInfo(a)}<strong>${title}</strong></span>`,'short '+a+'Short')).join('')}</nav>`
 }
 function dayState(n){
  if(!ready(s,n))return [];
@@ -137,26 +154,46 @@ function dayState(n){
  if(!done(s,n))return ['edit','Осталось задание','attention'];
  return ['help','Проверить посещение','attention']
 }
+function dayStep(n,main){
+ const [ico,message,tone]=dayState(n),{paid,left}=Course.dayScore(s,n);
+ const lead=main==='day'+n,today=s.phase===n,complete=pair(s,n),closed=!access(s,n);
+ const node=complete?icon('check',17):closed?icon('lock',15):n;
+ const status=message&&message!=='Сегодня'?`<span class="taskState ${tone}">${icon(ico,15)}${message}</span>`:'';
+ return button('day'+n,`<span class="node" aria-hidden="true">${node}</span>
+  <span class="stepBody"><span class="thumb tile${n+2}" aria-hidden="true"></span>
+   <span class="stepText"><span class="stepNum">${n}-й день${n===4?vipFlag():''}${today&&!complete?'<span class="thisDay">Сегодня</span>':''}</span>
+    <strong class="dayName">${days[n-1]}</strong>${status}</span>
+   <span class="stepMeta">${pill('calendar',date(n,true),'datePill')}${rewardLine(paid,left,true)}</span>
+   ${lead?go('Открыть программу'):arrow}</span>`,
+  'step'+(lead?' isMain':'')+(complete?' isDone':'')+(closed?' isClosed':'')+(today?' onDay':''))
+}
+function extraCard(id,slot,title,sub){
+ return button(id,`<span class="extraTop"><span class="thumb tile${slot}" aria-hidden="true"></span>${s.vip?'':vipFlag(true)}</span>
+  <span class="extraText"><strong>${title}</strong>${sub?'<small>'+sub+'</small>':''}</span>${arrow}`,'extra')
+}
+function giftFinale(main){
+ const open=unlocked(s);
+ return button('gifts',`<span class="thumb tile7" aria-hidden="true"></span>
+  <span class="giftText"><strong>Витрина подарков</strong><small>${open?'Обменяйте баллы на подарок':'Активировать витрину можно, если вы посетите 3 эфира и выполните 3 домашних задания'}</small></span>
+  <span class="giftCount" id="gift-store"><span>${icon(open?'check':'lock',16)}${steps(s)} из 6</span><progress max="6" value="${steps(s)}"></progress></span>
+  ${open?go('Выбрать подарок'):arrow}`,'finale'+(open?' isOpen':'')+(main==='gifts'?' isMain':''))
+}
 function cabinetList(){
- const end=icon('down',20);
- const entry=(id,slot,title,sub,aside,cl='')=>button(id,`<span aria-hidden="true" class="mediaTile tile${slot}"></span><span class="entryName"><strong>${title}</strong>${sub?'<small>'+sub+'</small>':''}</span>${aside}<span class="entryEnd">${end}</span>`,'entry '+cl+(aside?'':' single'));
- const consult=entry('consult',1,'Персональный разбор-диагностика вашей ситуации',s.vip?(s.booking||'Выбрать время встречи'):'','','oneToOne');
- const audio=entry('audio',2,'6 аудиопрактик на все случаи жизни','','','playlist');
- const schedule=numbers.map(n=>{
-  const [ico,message,tone]=dayState(n);
-  const {paid,left}=Course.dayScore(s,n);
-  const score=rewardLine(paid,left);
-  return entry('day'+n,n+2,n+'-й день'+(n===4?' · VIP':'')+'<span class="sep"> · </span><span class="dayName">'+days[n-1]+'</span>',message?'<span class="taskState '+tone+'">'+icon(ico,15)+message+'</span>':'',rewardAside(pill('calendar',date(n,true),'later datePill'),score),'agendaEntry'+(s.phase===n?' onDay':''));
- }).join('');
- const shop=entry('gifts',7,'Витрина подарков',unlocked(s)?'Обменяйте баллы на подарок':'Активировать витрину можно, если вы посетите 3 эфира и выполните 3 домашних задания',`<span class="giftCount" id="gift-store">${icon(unlocked(s)?'check':'lock',16)}${steps(s)} из 6<progress max="6" value="${steps(s)}"></progress></span>`,'giftEntry');
- return `<section id="materials" aria-label="Материалы и дни практикума">${rentgenEntry()}${personalEntry()}${schedule}${consult}${audio}${shop}</section>`
+ const main=mainAct(),material=personalEntry();
+ return `<section id="materials" aria-label="Материалы и дни практикума">
+  <div class="opening${material?' pair':''}">${rentgenEntry(main==='test')}${material}</div>
+  <div class="route"><div class="path">${numbers.map(n=>dayStep(n,main)).join('')}</div>
+   <div class="extras">${extraCard('consult',1,'Персональный разбор-диагностика вашей ситуации',s.vip?(s.booking||'Выбрать время встречи'):'')}${extraCard('audio',2,'6 аудиопрактик на&nbsp;все случаи жизни','')}</div></div>
+  ${giftFinale(main)}</section>`
+}
+function pageFoot(){
+ return `<footer class="wrap pageFoot"><div class="footLinks">${button('support',icon('headphones',18)+'Связаться со службой заботы','link')}${button('rules',icon('wallet',18)+'Как зарабатывать и тратить баллы','link')}</div>${preview?`<div class="footDemo">${button('bot','Бот','link')}${button('email','Письмо','link')}${sceneMenu()}</div>`:''}</footer>`
 }
 function paint(){
  initStory();save();
  document.body.dataset.place=s.f.view;
  if(s.f.view!=='room'){app.innerHTML=funnelScreen();return}
- app.innerHTML=`<main class="wrap">${hero()}${shortcuts()}${cabinetList()}</main>
- ${preview?`<footer class="wrap"><div class="returnNav">${button('bot','Бот','link')}${button('email','Письмо','link')}</div>${sceneMenu()}</footer>`:''}`;
+ app.innerHTML=`<main class="wrap">${hero()}${shortcuts()}${cabinetList()}</main>${pageFoot()}`;
  save()
 }
 
@@ -172,9 +209,11 @@ function syncCalendar(){
 setInterval(syncCalendar,15000);
 document.addEventListener('visibilitychange',syncCalendar);
 function toast(text){const el=$('#toast');el.textContent=text;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3700)}
+// no lonely last word in a window title: the last two short words stay together
+const glue=text=>text.replace(/^(\S+ .*?)(\S{2,}) (\S{2,})$/,(all,head,a,b)=>a.length+b.length<22?head+a+'&nbsp;'+b:all);
 function show(title,html,tag='',cl=''){
  if(!modal.open)focusBefore=document.activeElement;
- modal.innerHTML=`<div class="dialog-body ${cl}">${button('close',icon('close'),'cross','aria-label="Закрыть"')}${tag?'<div class="tag">'+tag+'</div>':''}<h2 id="modalTitle" tabindex="-1">${title}</h2>${html}</div>`;
+ modal.innerHTML=`<div class="dialog-body ${cl}">${button('close',icon('close'),'cross','aria-label="Закрыть"')}${tag?'<div class="tag">'+tag+'</div>':''}<h2 id="modalTitle" tabindex="-1">${glue(title)}</h2>${html}</div>`;
  if(!modal.open)modal.showModal();modal.scrollTop=0;$('#modalTitle').focus({preventScroll:true})
 }
 function closeModal(){if(modal.open)modal.close();if(focusBefore?.isConnected)focusBefore.focus({preventScroll:true});else if(focusBefore?.dataset.act)app.querySelector('[data-act="'+focusBefore.dataset.act+'"]')?.focus({preventScroll:true})}
