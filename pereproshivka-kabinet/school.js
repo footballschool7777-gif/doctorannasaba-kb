@@ -21,11 +21,11 @@ const School=(()=>{
   return changed
  }
  // Awards that came while the student was away (homework is accepted on the lesson page).
- function greet(){
+ function greet(quiet=false){
   let seen=null;try{seen=JSON.parse(localStorage.getItem(SEEN))}catch{}
   const fresh=Array.isArray(seen)?s.log.filter(e=>e.delta>0&&!seen.includes(e.id)):[];
   try{localStorage.setItem(SEEN,JSON.stringify(s.log.map(e=>e.id)))}catch{}
-  if(fresh.length)toast('+'+pointsText(fresh.reduce((n,e)=>n+e.delta,0))+' · '+fresh.at(-1).label)
+  if(fresh.length&&!quiet)toast('+'+pointsText(fresh.reduce((n,e)=>n+e.delta,0))+(fresh.length===1?' · '+fresh[0].label.replace('день ','день\u00a0'):' с\u00a0прошлого визита'))
  }
  async function load(){
   if(loading||sending||spinning||!key)return;loading=true;const mine=turn;
@@ -40,7 +40,7 @@ const School=(()=>{
  }
  async function send(body,then){
   if(sending)return;sending=true;turn++;modal.setAttribute('aria-busy','true');
-  try{const d=await call(body);apply(d);paint();greet();then(d.ok)}
+  try{const d=await call(body);apply(d);paint();greet(body.cmd==='spin');then(d.ok)}
   catch(e){if(e.message!=='key')toast('Не сохранилось. Проверьте интернет и нажмите ещё раз')}
   finally{sending=false;modal.removeAttribute('aria-busy')}
  }
