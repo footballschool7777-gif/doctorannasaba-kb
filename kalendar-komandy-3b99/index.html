@@ -99,6 +99,11 @@ const color=n=>(data.tags.find(t=>t.name===n)||{}).color||'#777';
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const fmt=s=>{const d=parse(s);return d.getDate()+NB+['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][d.getMonth()]};
+// one event written both here and in Google is shown once: our record stays, the Google one only adds what ours lacks
+const isG=e=>String(e.gid||'').startsWith('g:');
+const hour=e=>((e.time||'').match(/\d\d:\d\d/)||[''])[0];
+const same=(e,g)=>e.start===g.start&&((e.end&&e.end===g.end)||(hour(g)&&hour(e)===hour(g)&&e.tags.some(t=>t.length>3&&g.title.toLowerCase().includes(t.toLowerCase().slice(0,9)))));
+const twin=g=>isG(g)?data.events.find(e=>!isG(e)&&same(e,g)):null;
 function tagsUI(){
   const box=document.getElementById('tags');
   box.innerHTML='<button class="tag all'+(sel.size?'':' on')+'" data-t="">Все</button>'+
@@ -110,10 +115,12 @@ function render(){
   document.getElementById('month').textContent=MONTHS[cur.getMonth()]+' '+cur.getFullYear();
   const y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,0).getDate(),today=iso(new Date());
   const match=e=>!sel.size||e.tags.some(t=>sel.has(t));
+  const pairs=new Map(),hidden=new Set();
+  data.events.forEach(g=>{const e=twin(g);if(e&&match(e)){hidden.add(g);if(!pairs.has(e))pairs.set(e,g)}});
   let html='',shown=0;
   for(let i=1;i<=n;i++){
     const d=new Date(y,m,i),k=iso(d);
-    const evs=data.events.filter(e=>match(e)&&e.start<=k&&(e.end||e.start)>=k);
+    const evs=data.events.filter(e=>match(e)&&!hidden.has(e)&&e.start<=k&&(e.end||e.start)>=k);
     if(sel.size&&!evs.length)continue;
     shown++;
     const we=d.getDay()===0||d.getDay()===6;
@@ -122,16 +129,20 @@ function render(){
         const multi=e.end&&e.end!==e.start;
         const total=multi?Math.round((parse(e.end)-parse(e.start))/864e5)+1:1;
         const no=multi?Math.round((d-parse(e.start))/864e5)+1:0;
+        const g=pairs.get(e)||{},time=e.time||g.time||'';
+        // Google keeps one hour for the whole stretch: it is true for the first day only
+        const label=time&&(no<2||(e.time&&!isG(e)))?time:'';
         const rows=[];
-        rows.push('<p>Когда: '+(multi?fmt(e.start)+' – '+fmt(e.end):fmt(e.start))+(e.time?', '+esc(e.time):'')+'</p>');
+        rows.push('<p>Когда: '+(multi?fmt(e.start)+' – '+fmt(e.end):fmt(e.start))+(time?', '+(multi&&!(e.time&&!isG(e))?'начало в '+esc(time):esc(time)):'')+'</p>');
         if(e.format)rows.push('<p>Формат: '+esc(e.format)+'</p>');
         if(e.place)rows.push('<p>Где: '+esc(e.place)+'</p>');
         if(e.lead)rows.push('<p>Ведёт: '+esc(e.lead)+'</p>');
         if(e.details)rows.push('<p>'+glue(e.details)+'</p>');
+        if(g.details&&g.details!==e.details)rows.push('<p>'+glue(g.details)+'</p>');
         if(e.link)rows.push('<p><a href="'+esc(e.link)+'" target="_blank" rel="noopener">Регистрация</a></p>');
         if(e.buy)rows.push('<p><a href="'+esc(e.buy)+'" target="_blank" rel="noopener">Купить</a></p>');
         rows.push('<span class="btn ghost edit-ev" role="button" data-i="'+data.events.indexOf(e)+'">Изменить</span>');
-        return '<button class="ev" style="--c:'+color(e.tags[0])+'"><b>'+(e.time?esc(e.time)+' ':'')+glue(e.title)+'</b>'+
+        return '<button class="ev" style="--c:'+color(e.tags[0])+'"><b>'+(label?esc(label)+' ':'')+glue(e.title)+'</b>'+
           (multi?'<span class="span">день '+no+' из '+total+'</span>':'')+'<br>'+
           e.tags.map(t=>'<span class="chip" style="--c:'+color(t)+'">'+esc(t)+'</span>').join('')+
           '<div class="more">'+rows.join('')+'</div></button>';
