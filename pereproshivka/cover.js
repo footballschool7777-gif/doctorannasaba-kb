@@ -1,0 +1,1 @@
+const cover = '<div class="cover"><img src="img/mask.webp" alt=""><div class="author">Анна Саба</div><h3>Рентген <em>личности</em></h3><div class="subtitle">Как люди считывают вас<br>и пользуются вашими слабостями</div></div>';
