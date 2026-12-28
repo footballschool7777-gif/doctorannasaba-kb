@@ -41,14 +41,34 @@ function makeHero(){
  if(d===2)return `${header}<div class="spread"><div class="copy">${sub}${name}${offer}${action}${note}</div><div class="plate">${pic}${byline}</div></div>`;
  return `<div class="wrap">${header}<div class="stage"><div class="copy">${sub}${name}${offer}${action}${note}</div><div class="plate">${pic}${byline}</div></div><div class="pass">${ico('star')}<strong>Свободный билет</strong><span>${range(3)} · 0 ₽</span><div class="tear"></div><ul class="checks">${[...blueprint.content.querySelectorAll('.tc:not(.vip)>ul>li:not(.no)')].map(el=>'<li>'+ico('tick')+el.innerHTML+'</li>').join('')}</ul></div></div>`
 }
+// Registration goes to the school's GetCourse: free opens the cabinet, VIP opens the 990 payment page. A copy opened from disk stays a demo.
+const live=location.protocol==='https:',schoolForms={free:'2271451067',vip:'2271451079'};
+let sending=false;
+function register(form,vip){
+ if(sending)return;
+ const el=form.elements,phone=el['formParams[phone]'],status=$('#tf-status');
+ phone.setCustomValidity(/^\+?[0-9]{7,15}$/.test(phone.value.replace(/[ ().-]/g,''))?'':'Введите телефон с кодом страны');
+ phone.oninput=()=>phone.setCustomValidity('');
+ if(!phone.reportValidity())return;
+ const gc=document.createElement('form');gc.method='post';gc.acceptCharset='UTF-8';gc.hidden=true;
+ gc.action='https://doctor-saba.com/pl/lite/block-public/process-html?id='+schoolForms[vip?'vip':'free'];
+ const fields={'formParams[setted_offer_id]':'','formParams[willCreatePaidDeal]':'','__gc__internal__form__helper':location.href,'__gc__internal__form__helper_ref':document.referrer,requestTime:'1792414165',requestSimpleSign:'e8c55248f71272eea73c01cb5f9d6ef5',isHtmlWidget:'1',
+  'formParams[email]':el['formParams[email]'].value.trim(),'formParams[full_name]':el.person.value.trim(),'formParams[phone]':phone.value.trim(),pdpConfirmCheckbox:'1'};
+ if(el.confirmMailingCheckbox.checked)fields.confirmMailingCheckbox='1';
+ for(const [name,value] of Object.entries(fields)){const i=document.createElement('input');i.type='hidden';i.name=name;i.value=value;gc.append(i)}
+ sending=true;$('#tf-submit').disabled=true;status.textContent=vip?'Переходим к оплате…':'Открываем ваш кабинет…';
+ document.body.append(gc);gc.submit();
+ // The page is leaving; if it is still here in 12 s, the person can press again.
+ setTimeout(()=>{sending=false;gc.remove();const b=$('#tf-submit');if(b)b.disabled=false;status.textContent=''},12000)
+}
 function openForm(vip){
  const dialog=$('#popup');
- dialog.innerHTML=close+'<div class="formbox">'+formHTML+'<small class="demo">Демонстрация формы. Введите вымышленные данные. Отправка и оплата отключены.</small></div>';
+ dialog.innerHTML=close+'<div class="formbox">'+formHTML+(live?'':'<small class="demo">Демонстрация формы. Введите вымышленные данные. Отправка и оплата отключены.</small>')+'<p class="demo" id="tf-status" role="status"></p></div>';
  dialog.setAttribute('aria-labelledby','praktikum-free-title');setupDates(dialog);
  $('#tf-submit').classList.add('cta');
  if(vip){$('.tf-vip-only').hidden=false;$('#tf-oferta').required=true;$('#tf-tariff').textContent='тариф «VIP»';$('#tf-btn').innerHTML='Зарегистрироваться и&nbsp;перейти к&nbsp;оплате'}
  $('#tf-name').oninput=e=>{$('#tf-ticket').textContent=e.target.value.trim()||'Ваше имя'};
- dialog.querySelector('form').onsubmit=e=>{e.preventDefault();const who=e.target.elements.person.value;$('.formbox').innerHTML=`<div class="tag">Пример именного билета</div><h2 id="praktikum-free-title">Перепрошивка личности</h2><div class="tear"></div><h3 id="personal"></h3><p>${range(vip?4:3)} · ${vip?'VIP · 990 ₽':'Стандарт · 0 ₽'}</p><p>Демонстрация завершена. Данные не отправлены, место не забронировано.</p><a class="cta" target="_blank" rel="noopener" href="https://doctorannasaba.ru/pereproshivka-lichnosti/?v=${v}#price">Открыть запись на сайте Анны</a>`;$('#personal').textContent=who;};
+ dialog.querySelector('form').onsubmit=e=>{e.preventDefault();if(live)return register(e.target,vip);const who=e.target.elements.person.value;$('.formbox').innerHTML=`<div class="tag">Пример именного билета</div><h2 id="praktikum-free-title">Перепрошивка личности</h2><div class="tear"></div><h3 id="personal"></h3><p>${range(vip?4:3)} · ${vip?'VIP · 990 ₽':'Стандарт · 0 ₽'}</p><p>Демонстрация завершена. Данные не отправлены, место не забронировано.</p><a class="cta" target="_blank" rel="noopener" href="https://doctorannasaba.ru/pereproshivka-lichnosti/?v=${v}#price">Открыть запись на сайте Анны</a>`;$('#personal').textContent=who;};
  dialog.showModal();dialog.scrollTop=0
 }
 
