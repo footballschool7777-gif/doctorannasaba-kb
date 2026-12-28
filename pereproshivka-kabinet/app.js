@@ -36,7 +36,7 @@ if(chooseTime)saveRun();
 const actualRun=!!inputRun&&Course.validDate(inputRun.start);
 const launch=()=>['intro','first','calendar'].includes(scene);
 const storageKey=()=> 'anna-funnel-2:'+(actualRun?run.start+'/'+run.ticket+'/':'')+(scene==='intro'?'first':scene);
-function timed(){return scene==='calendar'||(actualRun&&launch()&&!s.manual)}
+function timed(){return preview&&(scene==='calendar'||(actualRun&&launch()&&!s.manual))}
 function applyRun(){
  if(launch()&&run.ticket==='vip')s.vip=true;
  if(timed())Object.assign(s,calendar(Date.now(),run))
@@ -50,14 +50,16 @@ function choosePreview(time){
  paint();demo()
 }
 
-function save(){try{localStorage.setItem(storageKey(),JSON.stringify(s))}catch{}}
+function save(){if(preview)try{localStorage.setItem(storageKey(),JSON.stringify(s))}catch{}}
+if(!preview)scene='first';
 loadScene();
 initStory();
 activateStory();
 const money=x=>x.toLocaleString('ru-RU').replace(/\s/g,' ')+' ₽';
 const esc=str=>String(str).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
 const button=(a,t,c='primary',ex='')=>`<button type="button" class="${c}" data-act="${a}" ${ex}>${t}</button>`;
-const date=(n,short=false)=>Course.sessionLabel(run,n,short);
+let noDate=false; // school mode: the start date is not set yet
+const date=(n,short=false)=>noDate?(short?'Дата скоро':'дата скоро появится'):Course.sessionLabel(run,n,short);
 const mode=()=>s.phase===0?'До старта':s.phase===5?'Итоги':('День '+s.phase+' из 4');
 const numbers=[1,2,3,4];
 const pill=(i,txt,c='')=>`<span class="pill ${c}">${i?icon(i,16):''}${txt}</span>`;
@@ -190,7 +192,7 @@ function ledgerEvent(id){
  const el=s.log.at(-1);paint();return el
 }
 
-paint();
+if(preview)paint();
 function openDay(n){
  const ok=access(s,n),open=ready(s,n),att=attended(s,n),hw=done(s,n),cur=liveNow(s,n),won=earned(s,'spin'+n),w=canSpin(s,n);
  const {paid,left}=Course.dayScore(s,n),awards=Course.dayAwards(n);
@@ -198,7 +200,7 @@ function openDay(n){
   <section class="dayRewards">${rewardLine(paid,left)}
   <div class="awardParts">${[['Эфир',awards.air,att],['Задание',awards.work,hw],['Колесо',awards.spin,won]].map(([name,value,scored])=>`<span class="${scored?'collected':''}"><small>${name}</small><b>${scored?icon('check',14):''}${pointsText(value).split(' баллов')[0]}</b></span>`).join('')}</div></section>`;
  if(!ok)html+=note('Четвёртый день входит в VIP. Для открытия витрины достаточно первых трёх дней.')+primary('vip','Посмотреть VIP-билет');
- else if(!open)html+=note('Эфир и задание откроются '+date(n)+'.')+secondary('remind'+n,icon('bell')+(s.reminders.includes(n)?'Напоминание включено · отменить':'Напомнить об эфире'));
+ else if(!open)html+=!preview?note(noDate?'Дата первого эфира скоро появится в&nbsp;кабинете.':'Эфир и&nbsp;задание откроются '+date(n)+'.'):note('Эфир и задание откроются '+date(n)+'.')+secondary('remind'+n,icon('bell')+(s.reminders.includes(n)?'Напоминание включено · отменить':'Напомнить об эфире'));
  if(open&&!att&&!cur)html+=note('Посещение не отмечено. Если вы были в эфире, напишите в службу заботы.')+back('support','Проверить посещение');
  html+='<div class="rows day-options">'+row('live'+n,cur?'live':'video',cur?'Прямой эфир':'Запись эфира',!ok?'Только с VIP':!open?'Ещё не начался':cur?(att?'Посещение засчитано':'Идёт сейчас'):s.vip?'Доступна с VIP':'Записи входят в VIP',cur?(att?got:add(n*1000)):s.vip&&open?icon('play'):lock,cur?'accentRow':'')
  +row('work'+n,'edit','Домашнее задание',hw?'Засчитано':open?'Можно выполнить сейчас':'Откроется в день эфира',hw?got:open?add(n*1000):lock)
@@ -242,9 +244,9 @@ function wheels(n){
  `<div class="win">${perk(1)}</div>`+lead('Выполните оба условия за день '+n+'. Для каждого дня своё колесо.')+rows+(ready(s,n)&&!liveNow(s,n)&&!attended(s,n)?back('support','Проверить посещение'):'')
  )+back('day'+n,'К дню '+n),'День '+n)
 }
-function rotate(n){
- if(spinning||!canSpin(s,n)||!$('.disc'))return;
- const event=ledgerEvent('spin'+n);if(!event)return;
+function rotate(n,given){
+ if(spinning||!$('.disc')||(!given&&!canSpin(s,n)))return;
+ const event=given||ledgerEvent('spin'+n);if(!event)return;
  spinning=true;const el=$('.disc');el.classList.add('rolling');$('.dialog-body').setAttribute('inert','');
  setTimeout(()=>{
   spinning=false;
@@ -266,7 +268,7 @@ function gifts(){
   (missing?note('За день '+missing.n+' нет отметки об эфире. Если это ошибка, обратитесь в службу заботы.'):'')+primary(!a&&missing?'support':link,title)+(missing&&a?back('support','Проверить посещение'):'')+back('rules','Как зарабатывать и тратить баллы'),'Пока закрыта')
  }
  show('Витрина подарков',lead('Выполнены все 6 действий. Подарки можно получить за бонусные рубли.')+
- `<div class="rows">${goods.map(g=>row('item-'+g.id,g.img,g.name,earned(s,'gift:'+g.id)?'Уже у вас · открыть':g.info,earned(s,'gift:'+g.id)?got:money(g.cost))).join('')}</div>`+note('Демо-каталог. Списания происходят только на балансе макета.')+back('wallet','Смотреть историю баллов'),'На балансе '+money(balance(s)))
+ `<div class="rows">${goods.map(g=>row('item-'+g.id,g.img,g.name,earned(s,'gift:'+g.id)?'Уже у вас · открыть':g.info,earned(s,'gift:'+g.id)?got:money(g.cost))).join('')}</div>`+(preview?note('Демо-каталог. Списания происходят только на балансе макета.'):'')+back('wallet','Смотреть историю баллов'),'На балансе '+money(balance(s)))
 }
 function item(id){
  const g=goods.find(t=>t.id===id);if(!g||!unlocked(s))return gifts();
@@ -294,13 +296,13 @@ function test(){return showTest()}
 function vip(){
  show('Билет «Всё и сразу»',lead('Всё, что входит в свободный билет, и материалы для самостоятельной практики.')+
  `<div class="rows">${row(s.vip?'day4':'vipInfo','crown','Четвёртый эфир',days[3])}${row('vipInfo','video','Записи и презентации','Для всех четырёх эфиров')}${row('consult','person','Персональная диагностика','«Жизнь без ограничений» · 1 час')}${row('audio','headphones','6 аудиопрактик','Для занятий в удобное время')}</div>`+
- (s.vip?primary('day4','Открыть день 4'):primary('upgrade','Демо · выбрать VIP за 990 ₽')+note('Это пример перехода на VIP. Деньги не списываются, накопленные баллы сохраняются.')),s.vip?'Ваш билет · VIP':'VIP · 990 ₽')
+ (s.vip?primary('day4','Открыть день 4'):preview?primary('upgrade','Демо · выбрать VIP за 990 ₽')+note('Это пример перехода на VIP. Деньги не списываются, накопленные баллы сохраняются.'):primary('support','Написать в школу о VIP')+note('Накопленные баллы после перехода на&nbsp;VIP сохранятся.')),s.vip?'Ваш билет · VIP':'VIP · 990 ₽')
 }
 const audios=['Деньги х2','Здоровый сон','Избавление от лишнего веса','Улучшение отношений в паре','Построение счастливых отношений','Дела в гору'];
 function extras(action){
- if(action==='audio')return show('6 аудиопрактик',`<div class="win">${perk(3)}</div><div class="rows">${audios.map((a,i)=>row('sound'+i,'headphones',a,'',s.vip?icon('play'):lock)).join('')}</div>`+(s.vip?note('Это макет библиотеки. Аудиозаписи пока не загружены.'):primary('vip','Что входит в VIP')),'Библиотека · VIP');
+ if(action==='audio')return show('6 аудиопрактик',`<div class="win">${perk(3)}</div><div class="rows">${audios.map((a,i)=>row('sound'+i,'headphones',a,'',s.vip?icon('play'):lock)).join('')}</div>`+(s.vip?note(preview?'Это макет библиотеки. Аудиозаписи пока не загружены.':'Аудиозаписи скоро появятся в&nbsp;этом списке.'):primary('vip','Что входит в VIP')),'Библиотека · VIP');
  if(action==='consult')return show('Персональный разбор',lead('«Жизнь без ограничений» · 1 час с практикующим психологом. Выберите тему, которую хотите обсудить на встрече.')+
- (s.vip?block('Выберите время по Москве',`<div class="answers">${['11:00','15:00','18:00'].map((h,i)=>secondary('book'+i,(s.booking==='12 января, '+h?tick:'')+'12 января, '+h)).join('')}</div>`)+note((s.booking?'Выбрано '+s.booking+'. ':'')+'Демо расписания. Реальная запись не создаётся.'):primary('vip','Открыть с билетом VIP')),'Диагностика · VIP');
+ (s.vip&&!preview?primary('support','Договориться о времени'):s.vip?block('Выберите время по Москве',`<div class="answers">${['11:00','15:00','18:00'].map((h,i)=>secondary('book'+i,(s.booking==='12 января, '+h?tick:'')+'12 января, '+h)).join('')}</div>`)+note((s.booking?'Выбрано '+s.booking+'. ':'')+'Демо расписания. Реальная запись не создаётся.'):primary('vip','Открыть с билетом VIP')),'Диагностика · VIP');
  if(action==='grant'||action==='support'){
   const grant=action==='grant',title=grant?'Грант на обучение':'Служба заботы';
   return show(title,(grant?'<div class="grantAmount">'+grantCap+'</div>':'')+lead(grant?'Опишите, чему вы хотите научиться. Команда школы уточнит условия и возможную сумму поддержки.':'Укажите день практикума и опишите вопрос. Сюда можно обратиться, если не начислены баллы или не засчитан эфир.')+
@@ -347,6 +349,7 @@ function profile(){
 }
 function act(a){
  if(spinning)return;
+ if(!preview&&School.act(a))return;
  const task=!preview&&/^(live|work)([1-4])$/.exec(a);
  if(task&&ready(s,Number(task[2]))){window.open(lessonUrl(Number(task[2])),'_top');return}
  syncCalendar();
@@ -369,7 +372,7 @@ function act(a){
  case 'test':return test();
  case 'consult':case 'audio':case 'support':case 'grant':return extras(a);
  case 'book':s.booking='12 января, '+['11:00','15:00','18:00'][n];paint();return extras('consult');
- case 'sound':return s.vip?msg(audios[n],'Аудиопрактика входит в ваш билет. В макете доступны названия, для прослушивания нужны записи школы.','audio','К списку практик'):vip();
+ case 'sound':return s.vip?msg(audios[n],'Аудиопрактика входит в ваш билет. '+(preview?'В макете доступны названия, для прослушивания нужны записи школы.':'Запись скоро появится.'),'audio','К списку практик'):vip();
  case 'upgrade':s.vip=true;paint();return vip();
  case 'vipInfo':return msg('Эфиры и записи','В день эфира вы увидите кнопку входа в комнату. После завершения дня запись доступна в карточке этого дня участникам VIP.','vip','К билету');
  case 'advance':if(scene==='calendar')return;s.manual=true;delete s.slot;s.phase=Math.min(5,s.phase+1);s.read=false;closeModal();paint();window.scrollTo(0,0);return;
@@ -396,5 +399,5 @@ modal.addEventListener('submit',e=>{
   s[f.dataset.kind]=txt;paint();msg('Черновик сохранён','Он доступен в этом браузере. В демо сообщение не отправляется.','close','Понятно')
  }
 });
-if(['bot','email','gifts','demo','wallet','test','personal','day1','day2','day3','day4','spin2','work2','vip','help','rules','guide'].includes(params.get('open')))act(params.get('open'));
+if(preview&&['bot','email','gifts','demo','wallet','test','personal','day1','day2','day3','day4','spin2','work2','vip','help','rules','guide'].includes(params.get('open')))act(params.get('open'));
 

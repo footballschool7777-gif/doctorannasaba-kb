@@ -121,10 +121,10 @@ function funnelScreen(){
 }
 function showTest(){
  const f=s.f;
- if(f.topic===null)return goTo('bot');
+ if(f.topic===null)return preview?goTo('bot'):show('Что сейчас важнее?',topicButtons(),'Тест «Рентген личности»','flowLesson');
  if(outcome())return showResult();
  const t=flow.topics[f.topic];
- return show('Рентген личности',`<div class="quizFocus">${icon(t.icon,19)}<span>${t.label}</span></div>`+questionBody()+'<p class="continueInfo">Ваши ответы сохраняются. Продолжить можно здесь или в боте.</p>','Тест · «Где мой затык?»','flowLesson')
+ return show('Рентген личности',`<div class="quizFocus">${icon(t.icon,19)}<span>${t.label}</span></div>`+questionBody()+'<p class="continueInfo">'+(preview?'Ваши ответы сохраняются. Продолжить можно здесь или в боте.':'Ваши ответы сохраняются. Продолжить можно с&nbsp;любого устройства.')+'</p>','Тест · «Где мой затык?»','flowLesson')
 }
 function showResult(){
  const r=outcome();if(!r)return showTest();
