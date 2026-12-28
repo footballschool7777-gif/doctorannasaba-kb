@@ -40,7 +40,7 @@ function personalMaterial(){
 function personalEntry(){
  const article=personalMaterial();
  if(!article)return '';
- return button('personal',`<span class="thumb topicArt topic-${s.f.initial}" aria-hidden="true"></span><span class="cardText"><span class="quizKind">Материал для вас</span><strong>${article.title}</strong></span>${go('Открыть')}`,'card material','id="personal-topic" aria-haspopup="dialog"')
+ return button('personal',`<span class="thumb topicArt topic-${s.f.initial}" aria-hidden="true"></span><span class="cardText"><span class="quizKind" style="text-wrap:balance">${article.name.replace(' с ',' с\u00a0').replace(' и ',' и\u00a0')}</span><strong>${article.title}</strong></span>${go('Открыть')}`,'card material','id="personal-topic" aria-haspopup="dialog"')
 }
 function showPersonal(){
  const article=personalMaterial();
