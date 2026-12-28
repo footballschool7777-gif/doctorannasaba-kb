@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Остался 1 шаг · Перепрошивка личности · Анна Саба</title>
+<script>
+// The school's form always returns here. The site has remembered its own colour, so the person gets the matching page.
+(function(){
+ var q=new URLSearchParams(location.search),m={},P=['1-Gold','2-Bordeaux','3-Violet'];
+ try{m=JSON.parse(localStorage.getItem('pp-reg'))||{}}catch(e){}
+ if(Date.now()-(m.at||0)>864e5)m={};
+ var d=[1,2,3].indexOf(+q.get('d'))>=0?+q.get('d'):[1,2,3].indexOf(+m.d)>=0?+m.d:1;
+ if(!q.get('ticket')&&m.at)q.set('ticket','free');
+ if(m.v&&!q.get('v'))q.set('v',m.v);
+ for(var k in m.utm||{})if(!q.get(k))q.set(k,m.utm[k]);
+ q.delete('d');var s=q.toString();location.replace(P[d-1]+'.html'+(s?'?'+s:''))
+})();
+</script></head><body style="margin:0;background:#0b0807;color:#fff;font:600 18px/1.5 Arial,sans-serif;text-align:center"><noscript><p><a style="color:#ffd89b" href="1-Gold.html">Завершить регистрацию</a></p></noscript></body></html>

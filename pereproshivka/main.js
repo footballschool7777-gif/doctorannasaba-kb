@@ -56,6 +56,8 @@ function register(form,vip){
   'formParams[email]':el['formParams[email]'].value.trim(),'formParams[full_name]':el.person.value.trim(),'formParams[phone]':phone.value.trim(),pdpConfirmCheckbox:'1'};
  if(el.confirmMailingCheckbox.checked)fields.confirmMailingCheckbox='1';
  for(const [name,value] of Object.entries(fields)){const i=document.createElement('input');i.type='hidden';i.name=name;i.value=value;gc.append(i)}
+ // The thank-you page lives on this site too and takes the same colour.
+ try{const utm={};for(const [k,x] of new URLSearchParams(location.search))if(/^utm_(source|medium|campaign|content|term)$/.test(k))utm[k]=x.slice(0,200);localStorage.setItem('pp-reg',JSON.stringify({d,v,utm,at:Date.now()}))}catch{}
  sending=true;$('#tf-submit').disabled=true;status.textContent=vip?'Переходим к оплате…':'Открываем ваш кабинет…';
  document.body.append(gc);gc.submit();
  // The page is leaving; if it is still here in 12 s, the person can press again.
