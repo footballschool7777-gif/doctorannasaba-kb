@@ -2,6 +2,6 @@
 // Пустое поле оставляет соответствующую кнопку без ссылки.
 window.ANNA_MESSENGERS = {
   telegram: "",
-  vk: "",
-  max: ""
+  vk: "https://vk.ru/app6622219_-211269869#themeId=36814",
+  max: "https://doctor-saba.com/pl/maxstart?botId=1816"
 };
