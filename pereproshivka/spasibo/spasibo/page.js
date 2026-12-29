@@ -24,6 +24,24 @@
   const start = query.get('start'), time = query.get('session_time'), ticket = query.get('ticket');
   const demo = document.getElementById('demo');
   if (demo && query.get('demo') === '1') demo.hidden = false;
+  // The school returns here only after a VIP payment (Evgeny, 29.12.2026, msg 24728): from the site the bot is still ahead, from the cabinet everything is open already.
+  if (ticket === 'vip' && !start) {
+    const inside = query.get('from') === 'kabinet', $ = q => document.querySelector(q), N = '\u00a0';
+    document.title = 'VIP-билет оплачен · Перепрошивка личности · Анна Саба';
+    const h = document.querySelectorAll('h1 span');
+    h[0].textContent = 'ВАШ VIP\u2011БИЛЕТ'; h[1].textContent = 'ОПЛАЧЕН';
+    if (inside) {
+      $('#last-step').textContent = 'Оплата прошла'; $('.phase strong').textContent = '100%'; $('.track span').style.width = '100%'; $('.track').setAttribute('aria-valuenow', '100');
+      $('#choose').textContent = 'VIP\u2011билет уже открыт в' + N + 'вашем личном' + N + 'кабинете.';
+      $('.access').textContent = 'В' + N + 'нём появились 4\u2011й эфир, записи, персональный разбор и' + N + '6' + N + 'аудиопрактик.';
+      const a = document.createElement('a'); a.className = 'go-cabinet'; a.href = 'https://doctor-saba.com/pereproshivka-kabinet'; a.textContent = 'ПЕРЕЙТИ В ЛИЧНЫЙ КАБИНЕТ';
+      $('.channels').replaceWith(a);
+    }
+    const care = document.createElement('section'); care.className = 'care';
+    care.innerHTML = '<h2>С&nbsp;вами скоро свяжется отдел&nbsp;заботы</h2><p>Мы ответим на&nbsp;ваши вопросы и&nbsp;поможем выбрать время персонального&nbsp;разбора. Если удобно, напишите нам&nbsp;сами.</p><a href="https://t.me/team_dr_saba" target="_blank" rel="noopener noreferrer">НАПИСАТЬ В&nbsp;ОТДЕЛ&nbsp;ЗАБОТЫ</a>';
+    $('.choice').after(care);
+    return;
+  }
   if (!['10:00','15:00','19:00'].includes(time) || !['free','vip'].includes(ticket) ||
       !/^20\d{2}-\d\d-\d\d$/.test(start)) return;
   const date = new Date(start + 'T12:00:00Z');

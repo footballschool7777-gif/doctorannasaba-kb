@@ -120,7 +120,7 @@ function firstStep(){
 function hero(){
  return `<section class="course" aria-label="Программа и прогресс">
   ${wave()}${stageProgress()}
-  <div class="mast"><p class="courseType">Трансформационный онлайн-практикум</p><h1>ПЕРЕПРОШИВКА ЛИЧНОСТИ</h1>
+  <div class="mast"><p class="courseType">${s.vip?`<span class="vipTicket">${icon('crown',16)}Ваш билет: VIP</span>`:''}Трансформационный онлайн-практикум</p><h1>ПЕРЕПРОШИВКА ЛИЧНОСТИ</h1>
    ${button('wallet',coin+'<span><small>Ваши баллы</small><strong>'+money(balance(s))+'</strong></span>','cash','aria-label="Ваши баллы · '+money(balance(s))+' · История"')}
   </div>${firstStep()}
   <div class="chapters">${numbers.map(n=>{

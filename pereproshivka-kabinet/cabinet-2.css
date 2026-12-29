@@ -252,3 +252,4 @@ body.hasVipTag{padding-bottom:76px}
 .vipPay{display:grid;gap:10px;margin:18px 0 14px;padding:16px 18px;border-radius:18px;background:#f4f0ff}
 .vipPay p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;font-size:16px}
 .vipPay b{white-space:nowrap;font-variant-numeric:tabular-nums}.vipPay p:first-child b{font-size:26px;color:#5422b8}
+.vipTicket{display:flex;align-items:center;gap:6px;width:max-content;margin:0 0 10px;padding:6px 12px;border-radius:999px;background:linear-gradient(100deg,#ffe3a1,#f3b755);color:#3b2204;font-size:14px;font-weight:800;line-height:1.2}

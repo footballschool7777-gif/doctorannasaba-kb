@@ -190,3 +190,12 @@ footer nav a{text-decoration:underline;text-decoration-color:#ffffff50;text-unde
  .channel{font-size:.715rem}
  .d2 #bonus-heading span,#bonus-heading span{font-size:1.04em}
 }
+
+/* after a VIP payment */
+.care{margin-top:clamp(1.35rem,4.2cqw,2rem);padding:1.15rem 1.2rem 1.25rem;border:1px solid var(--line);border-radius:var(--round);background:linear-gradient(104deg,var(--surface),var(--shade))}
+.care h2{font-size:clamp(1.0625rem,3.1cqw,1.25rem);line-height:1.35;font-weight:750;letter-spacing:-.02em;text-wrap:balance}
+.care p{margin-top:.5rem;color:var(--muted);font-size:1rem;line-height:1.46;text-wrap:balance}
+.care a,.go-cabinet{display:flex;align-items:center;justify-content:center;text-align:center;min-height:3.4rem;margin-top:1rem;padding:.7rem 1rem;border-radius:var(--round);font-weight:800;font-size:1rem;letter-spacing:-.01em}
+.care a{border:2px solid var(--accent);color:var(--accent)}
+.go-cabinet{margin-top:1.4rem;background:var(--bar);color:var(--mono)}
+.d2 .go-cabinet{color:#fff}
