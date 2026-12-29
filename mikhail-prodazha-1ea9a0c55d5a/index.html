@@ -201,24 +201,60 @@ html.js body.lpe-on{touch-action:auto;-webkit-user-select:text;user-select:text;
 #s6.enter .plate{animation:up .5s var(--e) .5s backwards}
 #s6.enter .res{animation:rise .6s var(--e) .35s backwards}
 
-/* ---------- s11 ---------- */
-#s11 h2{position:absolute;left:96px;top:66px;font-size:104px}
-#s11 .path{position:absolute;left:96px;right:96px;top:224px;bottom:84px;display:grid;grid-template-rows:repeat(5,1fr)}
-#s11 .card{display:grid;grid-template-columns:176px 650px 1fr 22px 620px;align-items:center;border-top:2px solid var(--ink)}
-#s11 .dig{font-size:128px;font-weight:800;line-height:1;letter-spacing:-.05em}
-#s11 .lab{font-size:28px;color:var(--g2);font-weight:600;line-height:1.1}
-#s11 h3{font-size:44px;line-height:1.04;margin-top:6px}
-#s11 .ar{position:relative;height:3px;background:var(--ink);margin-left:20px;transform-origin:0 50%}
-#s11 .ar::after{content:"";position:absolute;left:0;top:-6px;width:15px;height:15px;border-radius:50%;background:var(--ink);opacity:0}
-#s11 .ah{width:22px;height:22px;margin-left:-14px}
-#s11 .ah path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-#s11 .rs{font-size:38px;font-weight:500;line-height:1.16;padding-left:40px;letter-spacing:-.015em}
-@keyframes flow{0%{left:0;opacity:0}10%{opacity:1}80%{opacity:1}100%{left:calc(100% - 15px);opacity:0}}
-#s11.now .ar::after{animation:flow 2.4s ease-in-out calc(1.2s + var(--r)*.5s) infinite}
-#s11.enter h2{animation:up .6s var(--e) backwards}
-#s11.enter .dig,#s11.enter .nm{animation:up .55s var(--e) calc(.1s + var(--r)*80ms) backwards}
-#s11.enter .ar{animation:growx .6s var(--e) calc(.3s + var(--r)*80ms) backwards}
-#s11.enter .ah,#s11.enter .rs{animation:fade .5s calc(.6s + var(--r)*80ms) backwards}
+/* ---------- p1–p6: путь по ступени ---------- */
+.put .hd{position:absolute;left:344px;top:52px;width:1050px}
+.put .kk{font-size:38px;line-height:1.1;font-weight:500;color:var(--g1);letter-spacing:-.01em}
+.put .kk b{color:var(--ink)}
+.put h2{font-size:80px;margin-top:12px}
+.put .zm{font-size:38px;line-height:1.1;font-weight:600;letter-spacing:-.015em;margin-top:16px}
+.put .sym{position:absolute;left:96px;top:58px;width:204px;height:204px}
+.put .sym path,.put .sym circle{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.put .sym .gr{stroke:var(--g3);stroke-width:2}
+.put .sym .f{fill:var(--ink)}
+.put .lad{position:absolute;right:96px;top:60px;width:396px;height:222px;display:flex;align-items:flex-end}
+.put .lad i{position:relative;flex:1;height:calc(84px + var(--s)*23px);border:2px solid var(--ink);border-bottom:0}
+.put .lad i+i{margin-left:-2px}
+.put .lad b{position:absolute;z-index:1;left:0;right:0;top:9px;text-align:center;font-size:34px;line-height:1;letter-spacing:-.03em}
+.put .lad .d,.put .lad .c{color:#fff}
+.put .lad .d::before,.put .lad .c::before{content:"";position:absolute;inset:-2px -2px 0;background:var(--ink);transform-origin:50% 100%}
+.put .lad .c b{font-size:68px;top:6px;letter-spacing:-.05em}
+.put .lad .c::after{content:"";position:absolute;left:50%;top:-42px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--ink)}
+.put .way{position:absolute;left:96px;right:96px;top:282px;height:608px;border-top:5px solid var(--ink);display:grid;grid-template-rows:repeat(var(--q),1fr)}
+.put .way li{position:relative;display:grid;grid-template-columns:88px 560px 1fr;align-items:center}
+.put .way li::before{content:"";position:absolute;left:26px;top:0;bottom:0;width:3px;background:var(--ink)}
+.put .way li:first-child::before{top:50%}
+.put .way li+li::after{content:"";position:absolute;left:88px;right:0;top:0;height:1.5px;background:var(--g3)}
+.put .way .num{position:relative;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:32px;font-weight:800;line-height:1;box-shadow:0 0 0 8px #fff}
+.put .way h3{font-size:44px;padding-right:40px}
+.put .way p{font-size:34px;line-height:1.24;color:#1f1f1f}
+.put .get{position:absolute;left:0;right:0;bottom:0;height:190px;background:var(--ink);color:#fff;display:grid;grid-template-columns:268px 1fr;column-gap:52px;align-items:center;padding:0 96px 4px}
+.put .get h3{font-size:48px;line-height:1.04;height:116px;display:flex;align-items:center;border-right:2px solid #5a5a5a}
+.put .get p{font-size:56px;font-weight:500;line-height:1.12;letter-spacing:-.02em;max-width:1090px}
+@keyframes pgrow{from{transform:scaleY(0)}}
+.put .lad .c b::before{content:"";position:absolute;left:50%;top:-48px;width:24px;height:24px;margin-left:-12px;border-radius:50%;border:2px solid var(--ink);opacity:0}
+.put.now .lad .c b::before{animation:ping 2.6s ease-out 1.2s infinite}
+.put.enter .hd{animation:up .55s var(--e) backwards}
+.put.enter .sym{animation:fade .6s .2s backwards}
+.put.enter .lad .c::before{animation:pgrow .6s var(--e) .35s backwards}
+.put.enter .lad .c b,.put.enter .lad .c::after{animation:fade .4s .75s backwards}
+.put.enter .way li{animation:up .5s var(--e) calc(.24s + var(--r)*110ms) backwards}
+.put.enter .get{animation:rise .6s var(--e) .7s backwards}
+
+/* ---------- pmap: путь за 6 месяцев ---------- */
+#pmap h2{position:absolute;left:96px;top:66px;font-size:104px}
+#pmap h2 span{display:block;white-space:nowrap}
+#pmap .pm>*{position:absolute}
+#pmap .sp{left:calc(96px + (var(--s) - 1)*160px);right:96px;top:calc(924px - var(--s)*116px);height:116px;display:grid;grid-template-columns:160px 1fr;column-gap:32px;align-items:center}
+#pmap .num{align-self:stretch;background:var(--ink);color:#fff;font-size:88px;font-weight:800;line-height:1;letter-spacing:-.05em;padding:10px 0 0 24px}
+#pmap .nm{font-size:34px;line-height:1.1;font-weight:600;color:var(--g1);letter-spacing:-.01em}
+#pmap .gt{font-size:46px;line-height:1.08;font-weight:800;letter-spacing:-.03em;margin-top:4px}
+#pmap .st0{left:96px;top:952px;display:flex;align-items:center;gap:20px;font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-.015em}
+#pmap .st0 i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink)}
+#pmap .fin{left:1056px;right:0;top:100px;height:128px;background:var(--ink);color:#fff;display:flex;align-items:center;padding:0 96px 4px 36px;font-size:62px;font-weight:800;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+#pmap.enter h2{animation:up .6s var(--e) backwards}
+#pmap.enter .st0{animation:fade .5s .1s backwards}
+#pmap.enter .sp{animation:up .5s var(--e) calc(.15s + var(--s)*120ms) backwards}
+#pmap.enter .fin{animation:up .6s var(--e) 1.1s backwards}
 
 /* ---------- s13, s13p ---------- */
 .t3 h2{position:absolute;left:96px;top:44px;font-size:92px}
@@ -354,6 +390,25 @@ html.js body.lpe-on{touch-action:auto;-webkit-user-select:text;user-select:text;
 #s16c.enter .c5{animation:fade .6s .45s backwards}
 #s16c.enter .rl,#s16c.enter .v,#s16c.enter h3:not(.c5),#s16c.enter .cs:not(.c5){animation:fade .7s .15s backwards}
 
+/* ---------- zap: призыв записаться ---------- */
+.zap h2{position:absolute;left:96px;top:270px;font-size:152px}
+.zap h2 span{display:block;white-space:nowrap}
+.zap .plate2{position:absolute;left:96px;top:660px;display:flex;align-items:center;gap:36px;background:var(--ink);color:#fff;padding:40px 60px;font-size:76px;font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap}
+.zap .plate2 svg{width:84px;height:84px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.zap .chat{position:absolute;right:96px;top:270px;width:440px;height:510px;fill:none;stroke:var(--ink);stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+.zap .chat .f{fill:var(--ink);stroke:none}
+.zap .chat .wl{stroke:#fff;stroke-width:12}
+.zap.enter h2 span{animation:up .6s var(--e) calc(var(--c)*.12s) backwards}
+.zap.enter .plate2{animation:up .6s var(--e) .4s backwards}
+.zap.enter .chat g{animation:up .55s var(--e) calc(.3s + var(--c)*.2s) backwards}
+
+/* ---------- vop: вопрос перед ценами ---------- */
+#vop h2{position:absolute;left:96px;top:250px;font-size:176px;line-height:1.04}
+#vop h2 span{display:block;white-space:nowrap}
+#vop .ln{position:absolute;left:96px;top:840px;width:1728px;height:20px;fill:none;stroke:var(--ink);stroke-width:14}
+#vop.enter h2 span{animation:up .6s var(--e) calc(var(--c)*.18s) backwards}
+#vop.enter .ln path{animation:draw 1.1s var(--e) .6s backwards}
+
 /* ---------- s20n ---------- */
 #s20n h2{position:absolute;left:96px;top:70px;font-size:150px}
 #s20n .road{position:absolute;left:96px;top:470px;width:1728px;height:60px}
@@ -375,11 +430,9 @@ body.lpe-on>section,body.lpe-on>section *,body.lpe-on>section *::before,body.lpe
 
 
 /* 24.12: fit the texts the owner replaced */
-#s11 .card{grid-template-columns:176px 600px 1fr 22px 780px}
 .t3 .tar{grid-template-columns:440px 490px 710px;column-gap:44px}
 .t3 .card.main{padding:26px 30px 0}
 .t3 .main .sts p{letter-spacing:-.012em}
-#s11 .rs{font-size:36px}
 .met .stp h3{min-height:2.12em}
 .met li{padding:14px 0 13px}
 </style>
@@ -455,9 +508,97 @@ body.lpe-on>section,body.lpe-on>section *,body.lpe-on>section *::before,body.lpe
   <div class="res"><h3><span>Результат <span class="nb">1-го месяца</span></span></h3><blockquote>Ответы на вопросы пробуждения осознанности Души.<br>Базис «юного исследователя».</blockquote></div>
 </section>
 
-<section id="s11" aria-label="Результат ступеней 2–6">
-  <h2><span>Результат ступеней</span> <span>2–6</span></h2>
-  <div class="path"><div class="card" style="--r:0"><div class="dig">2</div><div class="nm"><p class="lab">Ступень&nbsp;2</p><h3>Благодарность за&nbsp;всё</h3></div><i class="ar"></i><svg class="ah" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l14 9-14 9"></path></svg><p class="rs"><span>Состояние благодарности позволяет идти вперёд, не&nbsp;оглядываясь на&nbsp;прошлое</span></p></div><div class="card" style="--r:1"><div class="dig">3</div><div class="nm"><p class="lab">Ступень&nbsp;3</p><h3>Принятие даров мира и&nbsp;изобилия</h3></div><i class="ar"></i><svg class="ah" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l14 9-14 9"></path></svg><p class="rs"><span>Состояние принятия и&nbsp;материального, и&nbsp;духовного вне&nbsp;ограничений</span></p></div><div class="card" style="--r:2"><div class="dig">4</div><div class="nm"><p class="lab">Ступень&nbsp;4</p><h3>Постоянная наполненность</h3></div><i class="ar"></i><svg class="ah" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l14 9-14 9"></path></svg><p class="rs"><span>Завершение траты энергии впустую, лёгкое восстановление наполненности</span></p></div><div class="card" style="--r:3"><div class="dig">5</div><div class="nm"><p class="lab">Ступень&nbsp;5</p><h3>Абсолютное счастье</h3></div><i class="ar"></i><svg class="ah" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l14 9-14 9"></path></svg><p class="rs"><span>Истинное счастье даёт свободу выбора, формирование своей реальности</span></p></div><div class="card" style="--r:4"><div class="dig">6</div><div class="nm"><p class="lab">Ступень&nbsp;6</p><h3>Слияние со своей лучшей реальностью</h3></div><i class="ar"></i><svg class="ah" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l14 9-14 9"></path></svg><p class="rs"><span>В&nbsp;абсолютной синхронизации возможность формировать свою лучшую реальность</span></p></div></div>
+<section id="p1" class="put" data-put="2912" aria-label="Ступень 1. Возвращение к истокам">
+  <div class="hd"><p class="kk"><b>Ступень 1</b>&nbsp;·&nbsp;<span class="nb"><span class="nb">1-й</span>&nbsp;месяц</span></p><h2>Возвращение к&nbsp;истокам</h2><p class="zm">5&nbsp;встреч в&nbsp;Zoom, каждая по&nbsp;3–4&nbsp;часа</p></div>
+  <svg class="sym" viewBox="0 0 200 200" aria-hidden="true"><path d="M20 100A80 80 0 0 1 180 100A62 62 0 0 1 56 100A44 44 0 0 1 144 100A26 26 0 0 1 92 100"></path><circle class="f" cx="20" cy="100" r="7"></circle><circle class="f" cx="101" cy="100" r="13"></circle></svg>
+  <div class="lad" aria-hidden="true"><i class="c" style="--s:0"><b>1</b></i><i style="--s:1"><b>2</b></i><i style="--s:2"><b>3</b></i><i style="--s:3"><b>4</b></i><i style="--s:4"><b>5</b></i><i style="--s:5"><b>6</b></i></div>
+  <ol class="way" style="--q:5">
+    <li style="--r:0"><div class="num">1</div><h3>Знакомство и&nbsp;разбор запросов</h3><p>Рассказываете, с&nbsp;чем&nbsp;пришли. Дома пишете, откуда, <span class="nb">по-вашему,</span> взялся ваш запрос.</p></li>
+    <li style="--r:1"><div class="num">2</div><h3>Финансовая ёмкость</h3><p>Узнаёте, сколько денег готовы принять сейчас, и&nbsp;убираете то,&nbsp;что&nbsp;мешает получать больше.</p></li>
+    <li style="--r:2"><div class="num">3</div><h3>СемьЯ</h3><p>Узнаёте 7&nbsp;своих «Я», от&nbsp;<span class="nb">Я-дитя</span> до&nbsp;<span class="nb">Я-истинного.</span><br>Когда вы счастливы с&nbsp;собой, меняются и&nbsp;отношения.</p></li>
+    <li style="--r:3"><div class="num">4</div><h3>Предназначение</h3><p>Ищете дело, которое вам интересно, вдохновляет и&nbsp;даёт раскрыться. Делаете первые шаги.</p></li>
+    <li style="--r:4"><div class="num">5</div><h3>Избавление от&nbsp;драмы</h3><p>Проживаете драму своей жизни и&nbsp;закрываете то,&nbsp;через что&nbsp;она возвращается.</p></li>
+  </ol>
+  <div class="get"><h3>Что&nbsp;вы получите</h3><p>Возможность заглянуть в&nbsp;глубину себя и&nbsp;найти ответы на&nbsp;главные вопросы</p></div>
+</section>
+
+<section id="p2" class="put" data-put="2912" aria-label="Ступень 2. Благодарность за всё">
+  <div class="hd"><p class="kk"><b>Ступень 2</b>&nbsp;·&nbsp;<span class="nb"><span class="nb">2-й</span>&nbsp;месяц</span></p><h2>Благодарность за&nbsp;всё</h2></div>
+  <svg class="sym" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 182C44 140 10 106 10 66C10 34 34 12 62 12C78 12 92 20 100 34C108 20 122 12 138 12C166 12 190 34 190 66C190 106 156 140 100 182Z"></path><path class="f" d="M100 124C82 110 72 100 72 87C72 78 79 72 86 72C92 72 97 75 100 81C103 75 108 72 114 72C121 72 128 78 128 87C128 100 118 110 100 124Z"></path></svg>
+  <div class="lad" aria-hidden="true"><i class="d" style="--s:0"><b>1</b></i><i class="c" style="--s:1"><b>2</b></i><i style="--s:2"><b>3</b></i><i style="--s:3"><b>4</b></i><i style="--s:4"><b>5</b></i><i style="--s:5"><b>6</b></i></div>
+  <ol class="way" style="--q:4">
+    <li style="--r:0"><div class="num">1</div><h3>Разбор запроса</h3><p>Возвращаемся к&nbsp;запросу с&nbsp;<span class="nb">1-й</span>&nbsp;ступени и&nbsp;смотрим, за&nbsp;что&nbsp;здесь можно поблагодарить.</p></li>
+    <li style="--r:1"><div class="num">2</div><h3>Благодарность миру</h3><p>Соединяете события прошлого в&nbsp;цепочку и&nbsp;видите, что&nbsp;вам дало каждое, даже неудачное.</p></li>
+    <li style="--r:2"><div class="num">3</div><h3>Благодарность РОДу</h3><p>Восстанавливаете связь с&nbsp;7&nbsp;поколениями семьи и&nbsp;с&nbsp;теми, кого в&nbsp;ней забыли или&nbsp;исключили.</p></li>
+    <li style="--r:3"><div class="num">4</div><h3>Благодарность Богу</h3><p>Соединяете 3&nbsp;благодарности: Богу, РОДу и&nbsp;миру.</p></li>
+  </ol>
+  <div class="get"><h3>Что&nbsp;вы получите</h3><p>Умение идти вперёд и&nbsp;не&nbsp;застревать в&nbsp;прошлом</p></div>
+</section>
+
+<section id="p3" class="put" data-put="2912" aria-label="Ступень 3. Принятие даров мира и изобилия">
+  <div class="hd"><p class="kk"><b>Ступень 3</b>&nbsp;·&nbsp;<span class="nb"><span class="nb">3-й</span>&nbsp;месяц</span></p><h2>Принятие даров мира и&nbsp;изобилия</h2></div>
+  <svg class="sym" viewBox="0 0 200 200" aria-hidden="true"><path d="M14 96H186"></path><path d="M30 96A70 70 0 0 0 170 96"></path><path d="M66 184H134"></path><circle class="f" cx="100" cy="58" r="10"></circle><circle class="f" cx="62" cy="34" r="8"></circle><circle class="f" cx="136" cy="26" r="9"></circle><circle class="f" cx="98" cy="8" r="6"></circle></svg>
+  <div class="lad" aria-hidden="true"><i class="d" style="--s:0"><b>1</b></i><i class="d" style="--s:1"><b>2</b></i><i class="c" style="--s:2"><b>3</b></i><i style="--s:3"><b>4</b></i><i style="--s:4"><b>5</b></i><i style="--s:5"><b>6</b></i></div>
+  <ol class="way" style="--q:4">
+    <li style="--r:0"><div class="num">1</div><h3>Разбор запроса</h3><p>Смотрим вашу ёмкость:<br>готовы ли вы принять столько, сколько хотите.</p></li>
+    <li style="--r:1"><div class="num">2</div><h3>Обесценивание</h3><p>Находите главную причину, по&nbsp;которой обесцениваете то,&nbsp;что&nbsp;получаете, и&nbsp;убираете её.</p></li>
+    <li style="--r:2"><div class="num">3</div><h3>Возвращение ёмкости</h3><p>Возвращаетесь к&nbsp;себе без&nbsp;ограничений и&nbsp;видите, откуда приходят дары.</p></li>
+    <li style="--r:3"><div class="num">4</div><h3>Расширение ёмкости</h3><p>Неделю слушаете аудиопрактику и&nbsp;расширяете ёмкость настолько, насколько вам нужно.</p></li>
+  </ol>
+  <div class="get"><h3>Что&nbsp;вы получите</h3><p>Умение принимать и&nbsp;материальное, и&nbsp;духовное без&nbsp;ограничений</p></div>
+</section>
+
+<section id="p4" class="put" data-put="2912" aria-label="Ступень 4. Постоянная наполненность">
+  <div class="hd"><p class="kk"><b>Ступень 4</b>&nbsp;·&nbsp;<span class="nb"><span class="nb">4-й</span>&nbsp;месяц</span></p><h2>Постоянная наполненность</h2></div>
+  <svg class="sym" viewBox="0 0 200 200" aria-hidden="true"><path d="M14 60H186"></path><path d="M30 60A70 70 0 0 0 170 60"></path><path class="f" d="M46 60A54 54 0 0 0 154 60Z"></path><path d="M66 150H134"></path></svg>
+  <div class="lad" aria-hidden="true"><i class="d" style="--s:0"><b>1</b></i><i class="d" style="--s:1"><b>2</b></i><i class="d" style="--s:2"><b>3</b></i><i class="c" style="--s:3"><b>4</b></i><i style="--s:4"><b>5</b></i><i style="--s:5"><b>6</b></i></div>
+  <ol class="way" style="--q:4">
+    <li style="--r:0"><div class="num">1</div><h3>Разбор запроса</h3><p>Смотрим, чего вам не&nbsp;хватает в&nbsp;каждой сфере жизни и&nbsp;что&nbsp;с&nbsp;этим делать.</p></li>
+    <li style="--r:1"><div class="num">2</div><h3>Восполнение сил</h3><p>Замечаете, когда в&nbsp;течение дня сил становится меньше, и&nbsp;учитесь их восстанавливать.</p></li>
+    <li style="--r:2"><div class="num">3</div><h3>Страх отдавать</h3><p>Разбираете страх «отдам, и&nbsp;мне не&nbsp;останется» и&nbsp;начинаете отдавать смело.</p></li>
+    <li style="--r:3"><div class="num">4</div><h3>Способы наполниться</h3><p>Учитесь быстро восстанавливаться утром, днём и&nbsp;ночью. Узнаёте, что&nbsp;делать, когда другие забирают ваши силы.</p></li>
+  </ol>
+  <div class="get"><h3>Что&nbsp;вы получите</h3><p><span class="nb">Умение восстановить силы в&nbsp;любой момент</span><br>и&nbsp;меньше тратить их&nbsp;впустую</p></div>
+</section>
+
+<section id="p5" class="put" data-put="2912" aria-label="Ступень 5. Абсолютное счастье">
+  <div class="hd"><p class="kk"><b>Ступень 5</b>&nbsp;·&nbsp;<span class="nb"><span class="nb">5-й</span>&nbsp;месяц</span></p><h2>Абсолютное счастье</h2></div>
+  <svg class="sym" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="40"></circle><circle class="f" cx="100" cy="100" r="15"></circle><path d="M100 10V38M100 162V190M10 100H38M162 100H190M36.4 36.4L56.2 56.2M143.8 143.8L163.6 163.6M36.4 163.6L56.2 143.8M143.8 56.2L163.6 36.4"></path></svg>
+  <div class="lad" aria-hidden="true"><i class="d" style="--s:0"><b>1</b></i><i class="d" style="--s:1"><b>2</b></i><i class="d" style="--s:2"><b>3</b></i><i class="d" style="--s:3"><b>4</b></i><i class="c" style="--s:4"><b>5</b></i><i style="--s:5"><b>6</b></i></div>
+  <ol class="way" style="--q:4">
+    <li style="--r:0"><div class="num">1</div><h3>Разбор запроса</h3><p>Вспоминаете, когда вы были счастливы, а&nbsp;когда нет.</p></li>
+    <li style="--r:1"><div class="num">2</div><h3>Худший сценарий</h3><p>Проживаете на&nbsp;встрече худшее, что&nbsp;рисует ваше воображение, и&nbsp;отпускаете это.</p></li>
+    <li style="--r:2"><div class="num">3</div><h3>Возвращение в&nbsp;счастье</h3><p>Учитесь замечать каждую мелочь и&nbsp;собираете из&nbsp;них целую картину своего счастья.</p></li>
+    <li style="--r:3"><div class="num">4</div><h3>Точка счастья</h3><p>Выбираете состояние, в&nbsp;которое сможете вернуться, если <span class="nb">что-то</span> пойдёт не&nbsp;так.</p></li>
+  </ol>
+  <div class="get"><h3>Что&nbsp;вы получите</h3><p>Свободу выбора и&nbsp;возможность формировать свою реальность</p></div>
+</section>
+
+<section id="p6" class="put" data-put="2912" aria-label="Ступень 6. Слияние со своей лучшей реальностью">
+  <div class="hd"><p class="kk"><b>Ступень 6</b>&nbsp;·&nbsp;<span class="nb"><span class="nb">6-й</span>&nbsp;месяц</span></p><h2>Слияние со&nbsp;своей лучшей реальностью</h2></div>
+  <svg class="sym" viewBox="0 0 200 200" aria-hidden="true"><circle cx="70" cy="100" r="62"></circle><circle cx="130" cy="100" r="62"></circle><path class="f" d="M100 45.7A62 62 0 0 1 100 154.3A62 62 0 0 1 100 45.7Z"></path></svg>
+  <div class="lad" aria-hidden="true"><i class="d" style="--s:0"><b>1</b></i><i class="d" style="--s:1"><b>2</b></i><i class="d" style="--s:2"><b>3</b></i><i class="d" style="--s:3"><b>4</b></i><i class="d" style="--s:4"><b>5</b></i><i class="c" style="--s:5"><b>6</b></i></div>
+  <ol class="way" style="--q:4">
+    <li style="--r:0"><div class="num">1</div><h3>Разбор запроса</h3><p>Говорите, какие перемены в&nbsp;себе хотите завершить.</p></li>
+    <li style="--r:1"><div class="num">2</div><h3>Истинное намерение</h3><p>Создаёте ясное намерение: какой переход вы совершаете.</p></li>
+    <li style="--r:2"><div class="num">3</div><h3>Оковы Души</h3><p>Находите, что&nbsp;сковывает вашу Душу и&nbsp;кто поставил эти&nbsp;оковы. Завершаете этот конфликт и&nbsp;освобождаетесь.</p></li>
+    <li style="--r:3"><div class="num">4</div><h3>Фигура Свободы</h3><p>Соединяетесь со&nbsp;своей Свободой и&nbsp;восстанавливаете связь «Бог&nbsp;– Вселенная&nbsp;– Душа».</p></li>
+  </ol>
+  <div class="get"><h3>Что&nbsp;вы получите</h3><p>Свободу своей Души. С&nbsp;ней легко формировать лучшую реальность</p></div>
+</section>
+
+<section id="pmap" data-put="2912" aria-label="Ваш путь за 6 месяцев">
+  <h2><span>Ваш путь</span> <span>за&nbsp;6&nbsp;месяцев</span></h2>
+  <div class="pm">
+    <p class="st0" style="--s:0"><i aria-hidden="true"></i><span>Вы приходите со&nbsp;своим запросом</span></p>
+    <div class="sp" style="--s:1"><div class="num">1</div><div class="t"><p class="nm">Возвращение к&nbsp;истокам</p><p class="gt">Заглядываете в&nbsp;глубину себя</p></div></div>
+    <div class="sp" style="--s:2"><div class="num">2</div><div class="t"><p class="nm">Благодарность за&nbsp;всё</p><p class="gt">Идёте вперёд и&nbsp;не&nbsp;застреваете в&nbsp;прошлом</p></div></div>
+    <div class="sp" style="--s:3"><div class="num">3</div><div class="t"><p class="nm">Принятие даров мира и&nbsp;изобилия</p><p class="gt">Принимаете без&nbsp;ограничений</p></div></div>
+    <div class="sp" style="--s:4"><div class="num">4</div><div class="t"><p class="nm">Постоянная наполненность</p><p class="gt">Восстанавливаете силы в&nbsp;любой момент</p></div></div>
+    <div class="sp" style="--s:5"><div class="num">5</div><div class="t"><p class="nm">Абсолютное счастье</p><p class="gt">Знаете, как&nbsp;вернуться в&nbsp;счастье</p></div></div>
+    <div class="sp" style="--s:6"><div class="num">6</div><div class="t"><p class="nm">Слияние со&nbsp;своей лучшей реальностью</p><p class="gt">Освобождаете свою Душу</p></div></div>
+    <p class="fin" style="--s:7"><span>Истинная Свобода Души</span></p>
+  </div>
 </section>
 
 <section id="s13" class="t3" aria-label="Тарифы">
@@ -466,10 +607,24 @@ body.lpe-on>section,body.lpe-on>section *,body.lpe-on>section *::before,body.lpe
   <div class="ask"><p>Какой тариф выбираете?</p></div>
 </section>
 
+<section id="vop" aria-label="Какая цена вашего истинного желания?">
+  <h2><span style="--c:0">Какая цена</span> <span style="--c:1">вашего истинного</span> <span style="--c:2">желания?</span></h2>
+  <svg class="ln" viewBox="0 0 1728 20" aria-hidden="true"><path pathLength="1" d="M0 10H1728"></path></svg>
+</section>
+
 <section id="s13p" class="t3" aria-label="Тарифы и цены">
   <h2>Тарифы</h2>
   <div class="tar"><div class="card" style="--c:0"><p class="per">Тариф «Месяц»</p><div class="sts"><p><b>Ступень&nbsp;1:</b> <span>Возвращение к&nbsp;истокам</span></p></div><ul><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>5&nbsp;онлайн-встреч с&nbsp;разборами и&nbsp;практиками</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>4&nbsp;аудиопрактики на&nbsp;30&nbsp;дней</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>Личная обратная связь от&nbsp;Михаила&nbsp;Саба</span></li></ul><div class="pb"><div class="r2"><strong><span class="v">3&nbsp;333&nbsp;₽</span><span class="u">/мес</span></strong> <span class="cr">в&nbsp;рассрочку на&nbsp;12&nbsp;мес</span></div><div class="r1"><b>39&nbsp;999&nbsp;₽</b></div></div></div><div class="card" style="--c:1"><p class="per">Тариф «3&nbsp;месяца»</p><div class="sts"><p><b>Ступень&nbsp;1:</b> <span>Возвращение к&nbsp;истокам</span></p><p><b>Ступень&nbsp;2:</b> <span>Благодарность за&nbsp;всё</span></p><p><b>Ступень&nbsp;3:</b> <span>Принятие даров мира и&nbsp;изобилия</span></p></div><ul><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>15&nbsp;онлайн-встреч с&nbsp;разборами и&nbsp;практиками</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>12&nbsp;аудиопрактик на&nbsp;90&nbsp;дней</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>Личная обратная связь от&nbsp;Михаила&nbsp;Саба</span></li></ul><div class="pb"><div class="r2"><strong><span class="v">7&nbsp;407&nbsp;₽</span><span class="u">/мес</span></strong> <span class="cr">в&nbsp;рассрочку на&nbsp;12&nbsp;мес</span></div><div class="r1"><b>88&nbsp;888&nbsp;₽</b><em>выгода 26%</em></div></div></div><div class="card main" style="--c:2"><p class="per">Тариф «6&nbsp;месяцев»</p><div class="sts"><p><b>Ступень&nbsp;1:</b> <span>Возвращение к&nbsp;истокам</span></p><p><b>Ступень&nbsp;2:</b> <span>Благодарность за&nbsp;всё</span></p><p><b>Ступень&nbsp;3:</b> <span>Принятие даров мира и&nbsp;изобилия</span></p><p><b>Ступень&nbsp;4:</b> <span>Постоянная наполненность</span></p><p><b>Ступень&nbsp;5:</b> <span>Абсолютное счастье</span></p><p><b>Ступень&nbsp;6:</b> <span>Слияние со своей лучшей реальностью</span></p></div><ul><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>30&nbsp;онлайн-встреч с&nbsp;разборами и&nbsp;практиками</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>24&nbsp;аудиопрактики на&nbsp;180&nbsp;дней</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>Личная обратная связь от&nbsp;Михаила&nbsp;Саба</span></li></ul><div class="pb"><div class="r2"><strong><span class="v">12&nbsp;500&nbsp;₽</span><span class="u">/мес</span></strong> <span class="cr">в&nbsp;рассрочку на&nbsp;12&nbsp;мес</span></div><div class="r1"><b>150&nbsp;000&nbsp;₽</b><em>выгода 38%</em></div></div></div></div>
   <div class="ask"><p>Какой тариф выбираете?</p></div>
+</section>
+
+<section id="zap1" class="zap" aria-label="Записывайтесь на обучение">
+  <h2><span style="--c:0">Записывайтесь</span> <span style="--c:1">на&nbsp;обучение</span></h2>
+  <div class="plate2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.6.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.4 1.4M14 10.5a4.5 4.5 0 0 0-6.6-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.4-1.4"></path></svg><span>по&nbsp;ссылке из&nbsp;чата</span></div>
+  <svg class="chat" viewBox="0 0 500 580" aria-hidden="true">
+    <g style="--c:0"><path d="M45 10H345a35 35 0 0 1 35 35V125a35 35 0 0 1-35 35H100L45 205V160a35 35 0 0 1-35-35V45a35 35 0 0 1 35-35Z"></path><path d="M75 65H310M75 107H220"></path></g>
+    <g style="--c:1"><path class="f" d="M145 265H455a40 40 0 0 1 40 40V425a40 40 0 0 1-40 40V525L390 465H145a40 40 0 0 1-40-40V305a40 40 0 0 1 40-40Z"></path><path class="wl" d="M165 365H420M380 325l40 40-40 40"></path></g>
+  </svg>
 </section>
 
 <section id="s14a" aria-label="Спец. тариф">
@@ -497,6 +652,15 @@ body.lpe-on>section,body.lpe-on>section *,body.lpe-on>section *::before,body.lpe
   <div class="in"><p class="d"><span>Для&nbsp;тех, кто идёт на&nbsp;тариф</span> <b>«Освоение&nbsp;метода»</b></p><h2><span>Курс</span> <span>«Истинная</span> <span>Свобода Души»</span></h2><div class="plate">В&nbsp;подарок</div></div>
 </section>
 
+<section id="zap2" class="zap" aria-label="Записывайтесь на обучение">
+  <h2><span style="--c:0">Записывайтесь</span> <span style="--c:1">на&nbsp;обучение</span></h2>
+  <div class="plate2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.6.4l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.4 1.4M14 10.5a4.5 4.5 0 0 0-6.6-.4l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.4-1.4"></path></svg><span>по&nbsp;ссылке из&nbsp;чата</span></div>
+  <svg class="chat" viewBox="0 0 500 580" aria-hidden="true">
+    <g style="--c:0"><path d="M45 10H345a35 35 0 0 1 35 35V125a35 35 0 0 1-35 35H100L45 205V160a35 35 0 0 1-35-35V45a35 35 0 0 1 35-35Z"></path><path d="M75 65H310M75 107H220"></path></g>
+    <g style="--c:1"><path class="f" d="M145 265H455a40 40 0 0 1 40 40V425a40 40 0 0 1-40 40V525L390 465H145a40 40 0 0 1-40-40V305a40 40 0 0 1 40-40Z"></path><path class="wl" d="M165 365H420M380 325l40 40-40 40"></path></g>
+  </svg>
+</section>
+
 <section id="s16c" aria-label="Выберите один из 4 тарифов">
   <h2><span>Выберите один из</span> <span>4&nbsp;тарифов</span></h2>
   <div class="tb"><div class="col" aria-hidden="true"></div><h3 class="c2">Месяц</h3><h3 class="c3">3&nbsp;месяца</h3><h3 class="c4">6&nbsp;месяцев</h3><h3 class="c5">Освоение метода</h3><p class="rl" style="grid-row:2">Ступени</p><p class="v c2" style="grid-row:2">1&nbsp;ступень</p><p class="v c3" style="grid-row:2">3&nbsp;ступени</p><p class="v c4" style="grid-row:2">6&nbsp;ступеней</p><p class="rl" style="grid-row:3">Онлайн-встречи</p><p class="v c2" style="grid-row:3">5</p><p class="v c3" style="grid-row:3">15</p><p class="v c4" style="grid-row:3">30</p><p class="rl" style="grid-row:4">Аудиопрактики</p><p class="v c2" style="grid-row:4">4&nbsp;на&nbsp;30&nbsp;дней</p><p class="v c3" style="grid-row:4">12&nbsp;на&nbsp;90&nbsp;дней</p><p class="v c4" style="grid-row:4">24&nbsp;на&nbsp;180&nbsp;дней</p><p class="rl" style="grid-row:5">Обратная связь от&nbsp;Михаила</p><p class="v c2" style="grid-row:5"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg></p><p class="v c3" style="grid-row:5"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg></p><p class="v c4" style="grid-row:5"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg></p><ul class="c5 mt"><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>Личная работа с&nbsp;Михаилом&nbsp;Саба</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span>Погружение в&nbsp;8&nbsp;тем&nbsp;метода</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.6l5.4 5.4L20.5 6.2"></path></svg><span><span>Курс <span class="nb">«Истинная</span> <span class="nb">Свобода Души»</span> в&nbsp;подарок</span> <em class="gp"><b>0&nbsp;₽</b> <span>вместо&nbsp;150&nbsp;000&nbsp;₽</span></em></span></li></ul><p class="rl" style="grid-row:6">Цена</p><div class="cs c2"><span><span class="pv">3&nbsp;333&nbsp;₽</span><span class="pu">/мес</span></span><b>39&nbsp;999&nbsp;₽</b></div><div class="cs c3"><span><span class="pv">7&nbsp;407&nbsp;₽</span><span class="pu">/мес</span></span><b>88&nbsp;888&nbsp;₽</b></div><div class="cs c4"><span><span class="pv">12&nbsp;500&nbsp;₽</span><span class="pu">/мес</span></span><b>150&nbsp;000&nbsp;₽</b></div><div class="cs c5"><span><span class="pv">55&nbsp;555&nbsp;₽</span><span class="pu">/мес</span></span><b>666&nbsp;666&nbsp;₽</b></div></div>
@@ -515,7 +679,7 @@ body.lpe-on>section,body.lpe-on>section *,body.lpe-on>section *::before,body.lpe
 
 <nav id="deck-nav" aria-label="Листание слайдов">
   <button type="button" id="deck-prev" aria-label="Предыдущий слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"></path></svg></button>
-  <span id="deck-count" aria-label="Номер слайда">1 / 15</span>
+  <span id="deck-count" aria-label="Номер слайда">1 / 24</span>
   <button type="button" id="deck-next" aria-label="Следующий слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"></path></svg></button>
   <button type="button" id="deck-full" aria-label="Во весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"></path></svg></button>
 </nav>
