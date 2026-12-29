@@ -182,6 +182,7 @@ function cabinetList(){
  const main=mainAct(),material=personalEntry();
  return `<section id="materials" aria-label="Материалы и дни практикума">
   <div class="opening${material?' pair':''}">${rentgenEntry(main==='test')}${material}</div>
+  ${practiceEntry()?`<div class="rows practiceRow">${practiceEntry()}</div>`:''}
   <div class="route"><div class="path">${numbers.map(n=>dayStep(n,main)).join('')}</div>
    <div class="extras">${extraCard('consult',1,'Персональный разбор-диагностика вашей ситуации',s.vip?(s.booking||'Выбрать время встречи'):'')}${extraCard('audio',2,'6 аудиопрактик на&nbsp;все случаи жизни','')}</div></div>
   ${giftFinale(main)}</section>`

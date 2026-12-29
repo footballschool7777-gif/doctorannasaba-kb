@@ -53,7 +53,7 @@ function rentgenEntry(lead=false){
  const n=s.f.answers.length;
  const paid=earned(s,'test');
  const score=n===6&&!paid?'<span class="rewardLine">Начисление ожидается</span>':rewardLine(paid?Course.testReward:0,paid?0:Course.testReward,true);
- const state=n===6?`<span class="go">${icon('gift',18)}Мой бонус</span>`:`<span class="go">${icon('play',15)}${n?'Продолжить · '+(n+1)+' из 6':'Пройти тест'}</span>`;
+ const state=n===6?`<span class="go">${icon('gift',18)}Моя расшифровка</span>`:`<span class="go">${icon('play',15)}${n?'Продолжить · '+(n+1)+' из 6':'Пройти тест'}</span>`;
  return button('test',`<span class="thumb quizMask" aria-hidden="true"></span><span class="cardText"><span class="quizKind">Тест</span><strong>«Рентген личности: <span>как люди считывают вас и пользуются вашими слабостями»</span></strong></span><span class="cardFoot">${state}${score}</span>`,'card quiz'+(lead?' isMain':'')+(paid?' isDone':''),'id="rentgen"')
 }
 function goTo(view,focus=false){
@@ -93,7 +93,7 @@ function subjectLead(){
  const reply=`<div class="echo">${t.label}</div>`;
  const notice=button('email',icon('mail',20)+'<span>Письмо с доступом <b>отправлено</b></span><strong>Открыть</strong>','mailNotice');
  if(!r)return reply+notice+msgBox(`<div class="botLabel">Тест «Рентген личности»</div><h2>Где мой затык?</h2>${!f.answers.length?'<p>6 вопросов. После последнего ответа в кабинете откроются расшифровка и ваш бонус.</p>':''}`)+questionBody(true);
- return reply+msgBox(`<div class="botLabel">Тест пройден · ${r.sum} из 18</div><h2>${r.profile.title}</h2><p>${r.profile.text}</p>`)+
+ return reply+msgBox(`<div class="botLabel">Тест пройден · ${r.sum} из 18</div><h2>${r.profile.name}</h2><p>${r.profile.text}</p>`)+
  `<div class="readyGift"><span class="giftThumb"></span><div><small>Ваш персональный бонус</small><h3>«${t.resource}»</h3></div></div>`+
  primary('claim','Открыть бонус в кабинете')+`<div class="scoreText">${coin} Начислено 1 000 бонусных рублей</div>`
 }
@@ -126,19 +126,23 @@ function showTest(){
  const t=flow.topics[f.topic];
  return show('Рентген личности',`<div class="quizFocus">${icon(t.icon,19)}<span>${t.label}</span></div>`+questionBody()+'<p class="continueInfo">'+(preview?'Ваши ответы сохраняются. Продолжить можно здесь или в боте.':'Ваши ответы сохраняются. Продолжить можно с&nbsp;любого устройства.')+'</p>','Тест · «Где мой затык?»','flowLesson')
 }
+// The full reading is a page of its own; the VIP one has no offer in it at all.
 function showResult(){
  const r=outcome();if(!r)return showTest();
- const {topic:t,profile:p,task:w}=r;
  s.f.opened=true;save();
- const file=['ПЕРЕПРОШИВКА ЛИЧНОСТИ · Анна Саба','Рентген личности',t.label,p.title,p.text,'Ваш ответ','«'+r.reply+'»','Как это могут считывать другие',r.signal,t.resource,w[0],w[1],'Пример',t.example,t.prompt,'Мой ответ ___________________________________','На первый эфир возьмите один пример ситуации, в которой вы хотите попробовать другой способ действия.'].join('\n\n');
+ const u=new URL(location.href);if(u.searchParams.has('open')){u.searchParams.delete('open');history.replaceState(null,'',u)} // the way back leads to the cabinet, not here again
+ location.assign('rentgen/'+r.profile.page+(s.vip?'-vip':'')+'.html')
+}
+function practiceEntry(){const r=outcome();return r?row('practice','download','Практика «'+r.topic.resource+'»','Ваш бонус за тест'):''}
+function showPractice(){
+ const r=outcome();if(!r)return showTest();
+ const {topic:t,task:w}=r;
+ const file=['ПЕРЕПРОШИВКА ЛИЧНОСТИ · Анна Саба','Рентген личности',t.label,'Ваш ответ','«'+r.reply+'»','Как это могут считывать другие',r.signal,t.resource,w[0],w[1],'Пример',t.example,t.prompt,'Мой ответ ___________________________________','На первый эфир возьмите один пример ситуации, в которой вы хотите попробовать другой способ действия.'].join('\n\n');
  return show(t.resource,`<div class="practiceTop">${icon(t.icon,19)} ${t.label}</div>
  <div class="signals"><small>Как это могут считывать другие</small><p>${r.signal}</p></div>
  <div class="giftExercise"><small>Практика для вас</small><h3>${w[0]}</h3><p>${w[1]}</p><blockquote>${t.example}</blockquote><b>${t.prompt}</b></div>
- <a class="primary" href="data:text/plain;charset=utf-8,${encodeURIComponent('\ufeff'+file)}" download="Практика-${r.code}.txt">${icon('download',20)}Скачать практику</a>
- <div class="readout"><small>Расшифровка · ${r.sum} из 18</small><h3>${p.title}</h3><p>${p.text}</p><p><strong>Ваш ответ по выбранной теме</strong><br>«${r.reply}»</p>
- <details><summary>Как читать результат</summary><p>В тесте этот сценарий называется «${p.name}». За каждый ответ начисляется от 1 до 3 баллов. Ваш диапазон — ${p.range}. Это повод для самонаблюдения. Сумма не определяет причину трудностей и не влияет на размер бонуса.</p></details></div>`+
- note('За тест уже начислено 1 000 бонусных рублей. Практика доступна бесплатно, даже когда витрина подарков ещё закрыта.')+
- secondary('day1','К первому дню')+back('close','Закрыть'),'Мой бонус · Рентген личности','flowLesson resultPanel')
+ <a class="primary" href="data:text/plain;charset=utf-8,${encodeURIComponent('\ufeff'+file)}" download="Практика-${r.code}.txt">${icon('download',20)}Скачать практику</a>`+
+ secondary('test','Открыть расшифровку')+back('close','Закрыть'),'Бонус за тест · Рентген личности','flowLesson resultPanel')
 }
 function refreshQuiz(){
  if(s.f.view==='room'){
@@ -148,6 +152,7 @@ function refreshQuiz(){
 function handleStory(a){
  const f=s.f;
  if(a==='personal'){showPersonal();return true}
+ if(a==='practice'){showPractice();return true}
  if(a==='bot'){
   if(s.f.sample&&!s.f.answers.length){s.f={view:'bot',topic:null,answers:[],sent:false,read:false,opened:false}}
   goTo('bot');return true

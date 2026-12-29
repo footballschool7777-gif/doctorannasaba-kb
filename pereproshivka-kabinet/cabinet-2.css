@@ -238,3 +238,5 @@ dialog{border-radius:var(--r1);box-shadow:0 30px 80px -20px #190e4580}
 .giftExercise b{display:block}
 .notice,.box,.box p,.giftExercise p,.giftExercise blockquote,.giftExercise b,.signals p,.readout p,.practiceTop,.tag,.topicTag{text-wrap:balance}
 @media(max-width:540px){.readout p{padding-right:64px}}
+/* the practice given for the test, under the card of the full reading */
+.practiceRow{margin:0 0 20px;padding:4px 16px;background:#fff;border:1px solid #e6e3f3;border-radius:22px;box-shadow:0 8px 24px #3b2a7a0f}

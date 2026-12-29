@@ -36,6 +36,8 @@ function record(s,id){
  let delta=0,label='';
  if(id==='reg'){delta=1000;label='Регистрация'}
  else if(id==='test'){delta=testReward;label='Тест «Рентген личности»'}
+ else if(id==='vip500'){delta=-500;label='Оплата VIP бонусными рублями'} // the server records it once the school shows the order as paid
+ else if(id==='vipback'){if(!earned(s,'vip500'))return false;delta=500;label='Возврат бонусных рублей за VIP'}
  else if(id.startsWith('gift:')){
   const g=goods.find(x=>'gift:'+x.id===id);
   if(!g||!unlocked(s)||balance(s)<g.cost)return false;
@@ -58,7 +60,7 @@ function example(scene){
  const phase={first:0,day1:1,day2:2,task:2,wheel:2,missed:3,day3:3,store:3,day4:4,finish:5}[scene]??2;
  const s=start(phase>=4);
  if(!phase)return s;
- record(s,'test');s.testResult='Синдром вечного старта';
+ record(s,'test');s.testResult='«Я знаю, чего хочу, но каждый раз начинаю сначала»';
  for(let i=1;i<phase;i++){
   s.phase=i;
   record(s,'air'+i);
