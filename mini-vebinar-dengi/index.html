@@ -3,11 +3,11 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Анна Саба · Мини-вебинар «Денежные блоки»</title>
+<title>Откуда берутся денежные блоки</title>
 <style>
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/roboto-cyr.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/roboto-lat.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-/* ===== Мини-вебинар «Денежные блоки» · вид из прежней презентации автора ===== */
+
 :root{
   --paper:#F1EFE7; --paper-2:#E9E6DA; --paper-3:#FBFAF4;
   --pine:#17322A; --pine-2:#0F231D; --pine-3:#1E3D33;
@@ -1517,12 +1517,16 @@ html.lpe-on [data-e]:focus{outline:2px solid var(--amber)}
 }
 
 </style>
+
+<style id="nostrip">
+.topbar,body.is-dark .topbar{background:none!important;border:0!important;pointer-events:none}.topbar .navbtn{pointer-events:auto}
+.topbar .progress{top:0!important;bottom:auto!important}
+</style>
 </head>
 <body>
-<div id="lpe-bar"><span>Правка текста: нажмите на любой текст на слайде</span><button type="button" id="lpe-save">Сохранить</button><button type="button" id="lpe-dl">Скачать index.html с правками</button><b id="lpe-status" hidden="">Сохранено</b></div>
+
 <div id="app">
 <header class="topbar">
-  <div class="brand">Анна Саба <b>·</b> Мини-вебинар «Денежные блоки»</div>
   <div class="tb-right">
     <div class="counter"><span id="cur">01</span><small>/ <span id="tot">64</span></small></div>
     <button type="button" class="navbtn" id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button>
@@ -1534,7 +1538,6 @@ html.lpe-on [data-e]:focus{outline:2px solid var(--amber)}
 <!-- ======================= 1 ======================= -->
 <section class="slide dark s1" data-n="1">
  <div class="stage">
-  <div class="eyebrow rv" data-e="s1-1"><span><span class="nw">Мини-вебинар</span> Анны&nbsp;Саба</span></div>
   <h1 class="rv" style="--d:.1" data-e="s1-2">Откуда берутся денежные&nbsp;блоки,</h1>
   <p class="lead s1-lead rv" style="--d:.2" data-e="s1-3"><span class="t">как их&nbsp;распознать и&nbsp;переработать,</span> <span class="t">чтобы деньги потекли рекой на&nbsp;ваш банковский&nbsp;счёт</span></p>
   <div class="s1-scene grow" data-scene="river" data-stones="3">
@@ -3144,7 +3147,7 @@ function start() {
   $('#tot').textContent = slides.length;
   Object.values(SCENES).forEach(() => 0);
   slides.forEach(sl => { const sc = SCENES[+sl.dataset.n]; if (sc && sc.init) { try { sc.init(sl); } catch (e) { console.error(e); } } });
-  initEditor();
+  /* the editor is the snippet at the end */
   initTaps();
   fit();
   const h = parseInt((location.hash || '').slice(1), 10);
@@ -4087,6 +4090,8 @@ SCENES[67] = { init: riverInit, enter: (sl, c) => riverEnter(sl, c, true) };
 SCENES[64] = { init(sl) { const p = sl.querySelector('.new-p'); p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 2); } };
 
 </script>
+
+
 <script id="ed">
 /* Text editing for the owner: ?edit=<token>. Only the pieces he changed are sent, over the newest copy from the server's disk (GitHub Pages lags). */
 (function(){
@@ -4106,9 +4111,12 @@ SCENES[64] = { init(sl) { const p = sl.querySelector('.new-p'); p.style.setPrope
  var inside=function(t){return t&&t.closest&&t.closest('[data-e]')};
  document.addEventListener('input',function(e){var x=inside(e.target);if(on&&x){x.dataset.dirty='1';note('Есть несохранённые правки')}},true);
  ['click','pointerdown','mousedown','touchstart'].forEach(function(k){document.addEventListener(k,function(e){if(on&&inside(e.target)){e.stopPropagation();if(k==='click')e.preventDefault()}},true)});
- document.addEventListener('keydown',function(e){if(on&&inside(e.target))e.stopPropagation()},true);
+ document.addEventListener('keydown',function(e){if(on&&inside(e.target)){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();document.execCommand('insertLineBreak')}}},true);
  document.addEventListener('paste',function(e){if(on&&inside(e.target)){e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))}},true);
  bar.addEventListener('click',function(e){var b=e.target.dataset.b;if(b==='edit')mode(!on);if(b==='save')save()});
+ /* pieces saved by the first version of the page in this browser only: bring them here once */
+ try{var K='deck-edits:'+location.pathname,old=JSON.parse(localStorage.getItem(K)||'{}'),flat=function(h){var t=document.createElement('p');t.innerHTML=h;return t.textContent.replace(/\s+/g,' ').trim()},n=0;
+  all.forEach(function(e){var h=old[e.dataset.e];if(h!=null&&flat(h)!==flat(e.innerHTML)){e.innerHTML=h;e.dataset.dirty='1';n++}});localStorage.removeItem(K);if(n)note('Нашлись ваши правки: '+n+'. Нажмите «Сохранить»')}catch(x){}
  window.addEventListener('beforeunload',function(e){if(changed().length){e.preventDefault();e.returnValue=''}});
  function save(){
   var ch=changed();if(busy)return;if(!ch.length){note('Правок пока нет');return}
@@ -4126,6 +4134,4 @@ SCENES[64] = { init(sl) { const p = sl.querySelector('.new-p'); p.style.setPrope
  /* location.reload() – the server takes this line as the sign of a whole file */
 })();
 </script>
-
-
 </body></html>
