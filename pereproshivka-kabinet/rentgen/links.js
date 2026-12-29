@@ -28,6 +28,7 @@
    }
    return result
  };
+ got.then(()=>fetch(API,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({key,cmd:'read'})})).catch(()=>0); // no reminder is needed any more
  window.Rentgen={read:()=>request('offer'),start:()=>request('offerStart'),pay:(useBonus,expected)=>request('offerPay',{useBonus,expected})};
  // Back to the cabinet: inside the frame it is the page next door, outside it is the school's address.
  const cabinet=()=>document.querySelectorAll('a[href="https://doctor-saba.com/teach/control/stream"]').forEach(a=>{a.href=framed?'../?gc=1&r=2':PARENT+'/pereproshivka-kabinet';a.removeAttribute('target')});

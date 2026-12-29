@@ -15,8 +15,9 @@ const School=(()=>{
  }
  function apply(d){
   noDate=!d.run;run=Course.schedule(d.run||{});
-  const changed=!ready||JSON.stringify([d.vip,d.phase,d.slot,d.log,d.f])!==JSON.stringify([s.vip,s.phase,s.slot,s.log,s.raw]);
-  s={vip:d.vip,phase:d.phase,slot:d.slot,log:d.log,read:true,reminders:[],notes:{},testResult:'',booking:'',support:'',grant:'',raw:d.f,
+  const changed=!ready||JSON.stringify([d.vip,d.sale||null,d.phase,d.slot,d.log,d.f])!==JSON.stringify([s.vip,s.sale,s.phase,s.slot,s.log,s.raw]);
+  shift=d.now-Date.now();
+  s={vip:d.vip,sale:d.sale||null,phase:d.phase,slot:d.slot,log:d.log,read:true,reminders:[],notes:{},testResult:'',booking:'',support:'',grant:'',raw:d.f,
    f:{...d.f,sample:false,view:'room',sent:true,read:true,opened:false}};
   return changed
  }
@@ -44,8 +45,39 @@ const School=(()=>{
   catch(e){if(e.message!=='key')toast('Не сохранилось. Проверьте интернет и нажмите ещё раз')}
   finally{sending=false;modal.removeAttribute('aria-busy')}
  }
+ // --- VIP: the label at the bottom left and the payment. 490 only while the student's own five minutes, started in the full reading, are running.
+ let shift=0,hid=false;
+ const left=()=>s.sale&&s.sale.deadline&&balance(s)>=500?Math.max(0,s.sale.deadline-Date.now()-shift):0;
+ const clockText=ms=>{const n=Math.ceil(ms/1000);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
+ const tag=document.createElement('div');tag.id='vipTag';tag.hidden=true;document.body.append(tag);
+ tag.innerHTML=button('vip','','vipGo')+button('vipHide',icon('close',16),'vipHide','aria-label="Скрыть"');
+ function pay(){
+  const cheap=left()>0;
+  return `<div class="vipPay" data-cheap="${cheap}"><p><span>Вы платите</span><b>${cheap?490:990}\u00a0₽</b></p>${cheap?`<p><span>С бонусного счёта</span><b>500\u00a0₽</b></p><p><span>Скидка действует ещё</span><b data-vipclock>${clockText(left())}</b></p>`:''}</div>`+
+   primary(cheap?'buy490':'buy990',`Перейти к оплате ${cheap?490:990}\u00a0₽`)+note(cheap?'500 бонусных рублей спишутся только после&nbsp;оплаты.':'Бонусные рубли останутся на&nbsp;вашем счёте.')
+ }
+ function tick(){
+  const on=ready&&!!s.sale&&!s.vip&&!hid&&!modal.open&&!spinning&&s.f.view==='room',ms=on||modal.open&&s.sale?left():0;
+  if(tag.hidden===on)tag.hidden=!on;document.body.classList.toggle('hasVipTag',on);
+  if(on){const text=ms?`<b>ПЕРЕЙТИ НА VIP-ТАРИФ</b><small>490\u00a0₽ · ещё\u00a0${clockText(ms)}</small>`:'<b>ПЕРЕЙТИ НА VIP-ТАРИФ</b>',go=tag.querySelector('.vipGo');if(go.innerHTML!==text)go.innerHTML=text}
+  const box=modal.querySelector('.vipPay');if(!box)return;
+  const c=box.querySelector('[data-vipclock]');if(c)c.textContent=clockText(ms);
+  if((box.dataset.cheap==='true')!==ms>0&&!sending)vip() // the price on the screen is always the price of the order
+ }
+ async function buy(sum){
+  if(sending)return;sending=true;modal.setAttribute('aria-busy','true');
+  try{
+   const d=await call({cmd:'offerPay',useBonus:sum===490,expected:sum});
+   if(d.vip){sending=false;closeModal();return load()}
+   if(d.checkout&&d.amount===sum&&d.checkout.startsWith(PARENT+'/sales/shop/dealPay/')){parent.postMessage({pk:'go',url:d.checkout},PARENT);return}
+   s.sale={deadline:d.deadline};sending=false;vip();toast('Цена изменилась. Проверьте сумму')
+  }catch(e){if(e.message!=='key')toast('Счёт не открылся. Нажмите ещё раз через минуту')}
+  finally{sending=false;modal.removeAttribute('aria-busy')}
+ }
  function actions(a){
   let m;
+  if(a==='vipHide'){hid=true;tick();return true}
+  if(a==='buy490'||a==='buy990'){buy(+a.slice(3));return true}
   if(a==='retry'){splash('Открываем ваш кабинет…');load();return true}
   if(!ready)return true;
   if(m=/^rotate([1-4])$/.exec(a)){const n=+m[1];send({cmd:'spin',n},ok=>ok?rotate(n,s.log.find(e=>e.id==='spin'+n)):wheels(n));return true}
@@ -62,8 +94,8 @@ const School=(()=>{
   addEventListener('message',e=>{if(e.origin===PARENT&&e.source===parent&&e.data&&typeof e.data.pkKey==='string'&&!key){key=e.data.pkKey;load()}});
   parent.postMessage({pk:'ready'},PARENT);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
-  setInterval(()=>{if(!document.hidden&&!modal.open)load()},60000);
+  setInterval(()=>{if(!document.hidden&&!modal.open)load()},60000);setInterval(tick,500);
   setTimeout(()=>{if(!key)splash('Откройте кабинет по&nbsp;ссылке из&nbsp;школы Анны&nbsp;Саба.')},12000)
  }
- return {act:actions}
+ return {act:actions,pay}
 })();
