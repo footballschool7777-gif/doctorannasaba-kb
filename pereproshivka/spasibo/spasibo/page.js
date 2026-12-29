@@ -42,7 +42,7 @@
     $('.choice').after(care);
     return;
   }
-  if (!['10:00','15:00','19:00'].includes(time) || !['free','vip'].includes(ticket) ||
+  if (time !== '18:00' || !['free','vip'].includes(ticket) ||
       !/^20\d{2}-\d\d-\d\d$/.test(start)) return;
   const date = new Date(start + 'T12:00:00Z');
   if (Number.isNaN(+date) || date.toISOString().slice(0,10) !== start) return;

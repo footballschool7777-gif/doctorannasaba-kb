@@ -342,7 +342,7 @@ const audios=['Деньги х2','Здоровый сон','Избавление
 function extras(action){
  if(action==='audio')return show('6 аудиопрактик',`<div class="win">${perk(3)}</div><div class="rows">${audios.map((a,i)=>row('sound'+i,'headphones',a,'',s.vip?icon('play'):lock)).join('')}</div>`+(s.vip?note(preview?'Это макет библиотеки. Аудиозаписи пока не загружены.':'Аудиозаписи скоро появятся в&nbsp;этом списке.'):primary('vip','Что входит в VIP')),'Библиотека · VIP');
  if(action==='consult')return show('Персональный разбор',lead('«Жизнь без ограничений» · 1 час с практикующим психологом. Выберите тему, которую хотите обсудить на встрече.')+
- (s.vip&&!preview?primary('support','Договориться о времени'):s.vip?block('Выберите время по Москве',`<div class="answers">${['11:00','15:00','18:00'].map((h,i)=>secondary('book'+i,(s.booking==='12 января, '+h?tick:'')+'12 января, '+h)).join('')}</div>`)+note((s.booking?'Выбрано '+s.booking+'. ':'')+'Демо расписания. Реальная запись не создаётся.'):primary('vip','Открыть с билетом VIP')),'Диагностика · VIP');
+ (s.vip&&!preview?primary('support','Договориться о времени'):s.vip?block('Выберите время по Москве',`<div class="answers">${['11:00','15:00','18:00'].map((h,i)=>secondary('book'+i,(s.booking==='13 января, '+h?tick:'')+'13 января, '+h)).join('')}</div>`)+note((s.booking?'Выбрано '+s.booking+'. ':'')+'Демо расписания. Реальная запись не создаётся.'):primary('vip','Открыть с билетом VIP')),'Диагностика · VIP');
  if(action==='grant'||action==='support'){
   const grant=action==='grant',title=grant?'Грант на обучение':'Служба заботы';
   return show(title,(grant?'<div class="grantAmount">'+grantCap+'</div>':'')+lead(grant?'Опишите, чему вы хотите научиться. Команда школы уточнит условия и возможную сумму поддержки.':'Укажите день практикума и опишите вопрос. Сюда можно обратиться, если не начислены баллы или не засчитан эфир.')+
@@ -411,7 +411,7 @@ function act(a){
  case 'remind':s.reminders=s.reminders.includes(n)?s.reminders.filter(t=>t!==n):s.reminders.concat(n);s.read=false;paint();return openDay(n);
  case 'test':return test();
  case 'consult':case 'audio':case 'support':case 'grant':return extras(a);
- case 'book':s.booking='12 января, '+['11:00','15:00','18:00'][n];paint();return extras('consult');
+ case 'book':s.booking='13 января, '+['11:00','15:00','18:00'][n];paint();return extras('consult');
  case 'sound':return s.vip?msg(audios[n],'Аудиопрактика входит в ваш билет. '+(preview?'В макете доступны названия, для прослушивания нужны записи школы.':'Запись скоро появится.'),'audio','К списку практик'):vip();
  case 'upgrade':s.vip=true;paint();return vip();
  case 'vipInfo':return msg('Эфиры и записи','В день эфира вы увидите кнопку входа в комнату. После завершения дня запись доступна в карточке этого дня участникам VIP.','vip','К билету');

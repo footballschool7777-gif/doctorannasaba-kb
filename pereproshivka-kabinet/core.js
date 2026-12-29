@@ -103,8 +103,8 @@ function period(now,starts,end){
  return now>=end?5:starts.filter(t=>now>=t).length;
 }
 // Один поток, четыре последовательных дня. Все расчёты и подписи в часовом поясе Москвы.
-const sessionTimes=['10:00','15:00','19:00'];
-const defaultRun={start:'2026-12-27',session_time:'19:00',ticket:'free'};
+const sessionTimes=['18:00']; // one hour for everybody (Evgeny, 29.12.2026, msg 24783); an old choice of 10, 15 or 19 falls back to it
+const defaultRun={start:'2027-01-13',session_time:'18:00',ticket:'free'};
 const DAY=86400000,HOUR=3600000;
 function validDate(iso){
  return typeof iso==='string'&&/^20\d\d-\d\d-\d\d$/.test(iso)&&Number.isFinite(Date.parse(iso))&&new Date(iso).toISOString().slice(0,10)===iso
