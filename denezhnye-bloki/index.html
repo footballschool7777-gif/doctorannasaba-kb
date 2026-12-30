@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="ru" data-th="dk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Откуда берутся денежные блоки</title>
+<style>/* Презентация «Откуда берутся денежные блоки». Система описана в SYSTEM.md.
+   Кадр 1920×1080 = 192×108 rem. Сетка 12 колонок: поле 12rem, колонка 11.8rem, промежуток 2.4rem.
+   Шаг отступов .8/1.6/2.4/3.2/4.8/6.4/9.6 rem. Пять кеглей --f1…--f5, три начертания 500/700/800. */
+@font-face{font-family:Manrope;font-weight:400 800;font-display:swap;src:url(fonts/manrope-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:400 800;font-display:swap;src:url(fonts/manrope-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215}
+:root{--f1:11.2rem;--f2:7.2rem;--f3:4rem;--f4:3rem;--f5:2.2rem;--c:11.8rem;--g:2.4rem;--ln:.2rem;--r:.8rem}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html[data-th=lt]{background:#f6f4fa;--bbg:#f6f4fa;--bink:#1b1630;--bmute:#5d5873;--bline:#d5cfe3}
+html[data-th=dk]{background:#1a0324;--bbg:#1a0324;--bink:#f8f4fc;--bmute:#b9accb;--bline:#46324f}
+body{margin:0;height:100%;overflow:hidden;font:500 var(--f4)/1.4 Manrope,Arial,sans-serif;letter-spacing:-.015em;-webkit-font-smoothing:antialiased;font-synthesis:none}
+.hv .big,#cnt,.di output,.fig .big.dyn{font-variant-numeric:tabular-nums}
+h1,h2,h3,h4,p,figure{margin:0;font:inherit}
+b{font-weight:inherit}
+img{display:block}
+button,input,textarea{font:inherit;letter-spacing:inherit;color:inherit}
+.lt{--bg:#f6f4fa;--ink:#1b1630;--mute:#5d5873;--acc:#6a3fd9;--line:#d5cfe3;--soft:#ece7fa;--weak:#cdc2f0;--hot:#6a3fd9;--on:#fff}
+.dk{--bg:#1a0324;--ink:#f8f4fc;--mute:#b9accb;--acc:#cdbdf5;--line:#46324f;--soft:#2a1238;--weak:#57436b;--hot:#e8b84a;--on:#1a0324}
+::selection{background:#6a3fd9;color:#fff}
+:focus-visible{outline:.3rem solid #8f6bf0;outline-offset:.3rem}
+
+/* ---------- слайд ---------- */
+main>section{position:absolute;inset:0;background:var(--bg);color:var(--ink);visibility:hidden;overflow:hidden}
+main>section.on{visibility:visible;z-index:1}
+[data-a]{opacity:0;transform:translateY(1.6rem)}
+.on [data-a]{animation:in .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes in{to{opacity:1;transform:none}}
+.still [data-a]{opacity:1;transform:none;animation:none}
+
+/* ---------- текст: 5 кеглей ---------- */
+.lab,.unit,.th,.rl{font-weight:700;font-size:var(--f5);line-height:3.2rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.h{font-weight:800;font-size:var(--f2);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+.d1{font-weight:800;font-size:var(--f1);line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
+.lead{font-weight:700;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.t{font-weight:700;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.p,.edu p,.dis,.cap,.fl span,.lbl .t{text-wrap:balance}
+.au{color:var(--hot)}
+.nw{white-space:nowrap}
+.rl{display:block;color:var(--acc)}
+.ask,.act{font-weight:700;letter-spacing:-.02em;text-wrap:balance;border-top:var(--ln) solid var(--line)}
+.act{display:flex;align-items:flex-start;gap:1.6rem}
+.act::before{content:"";flex:none;width:3.2rem;height:3.2rem;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M5 13l7 7 7-7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v16M5 13l7 7 7-7'/%3E%3C/svg%3E") center/contain no-repeat}
+.hint{font-weight:700;font-size:var(--f5);line-height:3.2rem;color:var(--acc)}
+
+/* ---------- кнопки ---------- */
+.btn{display:inline-flex;align-items:center;gap:1.6rem;height:8rem;padding:0 4rem;border:0;border-radius:var(--r);background:var(--ink);color:var(--bg);font-weight:800;font-size:var(--f4);line-height:1;letter-spacing:-.02em;cursor:pointer;white-space:nowrap}
+.lt .btn{background:var(--acc);color:#fff}
+.btn.sm{height:5.6rem;padding:0 2.4rem;font-weight:700;font-size:var(--f5)}
+.btn.ghost,.lt .btn.ghost{background:none;color:var(--ink);box-shadow:inset 0 0 0 var(--ln) var(--ink)}
+.play{width:0;height:0;border-left:1.8rem solid currentColor;border-top:1.1rem solid transparent;border-bottom:1.1rem solid transparent}
+
+/* ---------- отметки ---------- */
+.gh{font-weight:800;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em;padding-bottom:2.4rem}
+.ck{position:relative;display:grid;grid-template-columns:4rem 1fr;column-gap:2.4rem;align-items:center;min-height:9.6rem;padding:.8rem 2.4rem .8rem 0;border-top:var(--ln) solid var(--line);cursor:pointer}
+.list .ck:last-child{border-bottom:var(--ln) solid var(--line)}
+.ck input{position:absolute;left:0;top:50%;width:4rem;height:4rem;margin:-2rem 0 0;opacity:0;cursor:pointer}
+.ck i{display:block;width:4rem;height:4rem;border:var(--ln) solid var(--ink);border-radius:var(--r)}
+.ck input:checked+i{background:var(--hot);border-color:var(--hot)}
+.ck input:checked+i::after{content:"";display:block;width:28%;height:52%;margin:14% 0 0 34%;border:solid var(--on);border-width:0 .3rem .3rem 0;transform:rotate(45deg)}
+.ck input:focus-visible+i{outline:.3rem solid #8f6bf0;outline-offset:.3rem}
+.ck:has(input:checked){background:var(--soft);box-shadow:-2.4rem 0 0 var(--soft)}
+.ck span{line-height:1.3;text-wrap:balance}
+
+/* ---------- нумерованные вопросы ---------- */
+.nr{display:grid;align-items:center;border-top:var(--ln) solid var(--line)}
+.nr:last-child{border-bottom:var(--ln) solid var(--line)}
+.nr .num{font-weight:500;font-size:var(--f2);line-height:1;letter-spacing:-.04em;color:var(--acc)}
+
+/* ---------- таблицы ---------- */
+.th{border-bottom:var(--ln) solid var(--ink)}
+.tr{border-bottom:var(--ln) solid var(--line)}
+.tr[role=button]{cursor:pointer}
+.tr>p{line-height:1.25;text-wrap:balance}
+.tr .c1{font-weight:700}
+.big1 .c1{font-weight:800;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em;color:var(--ink)}
+.bigall .tr>p{font-size:var(--f3);line-height:1.2;letter-spacing:-.025em}
+.tr.sel{background:var(--weak)}
+.nohead .tr:first-child{border-top:var(--ln) solid var(--ink)}
+
+/* ---------- сравнения ---------- */
+.pc{border-top:var(--ln) solid var(--ink)}
+.pair .num{display:block;font-weight:500;font-size:var(--f2);line-height:1;letter-spacing:-.04em;color:var(--acc)}
+.pair .t{font-weight:800}
+.pair .p,.g22 .t,.fear .p,.ctx .p,.side .p{font-weight:500;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.four .p{font-size:var(--f4);line-height:1.4;letter-spacing:-.015em;color:var(--mute)}
+.cols3 .t{font-weight:500}
+.cols4 .t{font-weight:800}
+.g4q .t{font-weight:500;font-size:var(--f2);line-height:1.06;letter-spacing:-.035em;color:var(--acc)}
+.g22 .pc{border-top-color:var(--line)}
+.g22 .rl{font-weight:800;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em;text-transform:none}
+
+/* ---------- лента времени и цепочка ---------- */
+.yr{position:relative;font-weight:500;color:var(--acc);font-size:var(--f2);line-height:1.06;letter-spacing:-.04em;white-space:nowrap}
+.yr::after,.chain .pc::before{content:"";position:absolute;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--hot)}
+.chain .pc{position:relative;border-top:0}
+.ar{position:absolute;display:block;background:var(--hot)}
+.chain .t{font-weight:800}
+.chain .rl{font-weight:500;font-size:var(--f2);line-height:1.06;letter-spacing:-.035em;text-transform:none}
+.cols3 .rl{font-weight:800;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em;text-transform:none;color:var(--ink)}
+
+/* ---------- круг ---------- */
+.ring{fill:none;stroke:var(--hot);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.arw{fill:var(--hot)}
+.cn .num{display:grid;place-items:center;border:var(--ln) solid var(--ink);border-radius:50%;font-weight:700;font-size:var(--f5);line-height:1}
+.lbl .t{font-weight:700;font-size:var(--f4);line-height:1.25;letter-spacing:-.015em}
+.arc{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.on .arc{animation:draw .3s ease-out both;animation-delay:calc(.1s + var(--k)*.11s)}
+.arw{opacity:0}
+.on .arw{animation:fade .15s both;animation-delay:calc(.3s + var(--k)*.11s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+.still .arc{stroke-dashoffset:0;animation:none}
+.still .arw{opacity:1;animation:none}
+
+/* ---------- фраза-страх ---------- */
+.bq{font-weight:700;font-size:var(--f1);line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+.fear .p{border-top:var(--ln) solid var(--line)}
+
+/* ---------- поля и ползунки ---------- */
+.fl{display:flex;flex-direction:column;justify-content:center}
+.fl span{font-weight:700;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em}
+.fl input{width:100%;height:6.4rem;margin-top:.8rem;padding:0;border:0;border-bottom:var(--ln) solid var(--line);border-radius:0;background:none;outline:0}
+.fl input:focus{border-bottom-color:var(--hot);box-shadow:0 var(--ln) 0 var(--hot)}
+.fl input::placeholder{color:var(--mute);opacity:1}
+.sl{display:grid;align-items:center;border-top:var(--ln) solid var(--line)}
+.sl:last-child{border-bottom:var(--ln) solid var(--line)}
+.sl span{font-weight:700;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.sl output{font-weight:800;font-size:var(--f3);line-height:1;letter-spacing:-.025em;text-align:right;white-space:nowrap}
+.rg{-webkit-appearance:none;appearance:none;display:block;width:100%;height:4rem;margin:0;background:none;cursor:pointer}
+.rg::-webkit-slider-runnable-track{height:.4rem;border-radius:.2rem;background:linear-gradient(90deg,var(--hot) var(--f),var(--weak) var(--f))}
+.rg::-webkit-slider-thumb{-webkit-appearance:none;width:3.2rem;height:3.2rem;margin-top:-1.4rem;border:0;border-radius:50%;background:var(--hot)}
+.rg::-moz-range-track{height:.4rem;border-radius:.2rem;background:var(--weak)}
+.rg::-moz-range-progress{height:.4rem;border-radius:.2rem;background:var(--hot)}
+.rg::-moz-range-thumb{width:3.2rem;height:3.2rem;border:0;border-radius:50%;background:var(--hot)}
+
+/* ---------- неделя ---------- */
+.hv{display:flex;align-items:baseline;gap:2.4rem}
+.big{display:block;font-weight:800;font-size:var(--f1);line-height:1;letter-spacing:-.05em;white-space:nowrap}
+.hv .big{color:var(--hot)}
+.hv .p,.scl{color:var(--mute)}
+.week{display:grid;grid-template-columns:repeat(24,1fr)}
+.week i{aspect-ratio:1;background:var(--weak)}
+.week i.f{background:var(--hot)}
+.scl{display:flex;justify-content:space-between;font-size:var(--f5);line-height:3.2rem}
+.cap2{margin-left:auto;font-size:var(--f5);line-height:3.2rem;color:var(--mute);white-space:nowrap}
+
+/* ---------- графики ---------- */
+.plot{display:flex;flex-direction:column;min-height:0}
+.bars{display:flex;align-items:flex-end}
+.bar{display:grid;grid-template-rows:auto auto auto;align-content:end;justify-items:start;padding:0;border:0;background:none;text-align:left}
+button.bar{cursor:pointer}
+.bar .v{grid-row:1;font-weight:800;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em;white-space:nowrap}
+.bar .col{grid-row:2;display:block;background:var(--weak);transition:height .4s cubic-bezier(.2,.7,.2,1),width .4s cubic-bezier(.2,.7,.2,1)}
+.bar .c{grid-row:3;width:100%;border-top:var(--ln) solid var(--ink);color:var(--mute);white-space:nowrap}
+.bar.hot .col,.bar[aria-pressed=true] .col{background:var(--hot)}
+.dk .bar.hot .col{background:var(--acc)}
+button.bar[aria-pressed=false]:hover .col{background:var(--acc)}
+.dyn{display:none!important}
+.custom .stat{display:none!important}
+.custom .dyn{display:block!important}
+.fig .big.long{font-size:var(--f2)}
+.pill{display:inline-block;padding:.8rem 1.6rem;border:var(--ln) solid var(--line);border-radius:var(--r);font-weight:700;font-size:var(--f5);line-height:3.2rem}
+.custom .pill.dyn{display:inline-block!important}
+.hb{display:grid;align-items:center}
+.hb .t{text-align:right}
+.hb .t,.sv{font-weight:800;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em;white-space:nowrap}
+.trk{display:flex;align-items:center;border-left:var(--ln) solid var(--ink)}
+.trk .col{display:block;flex:none;min-width:.4rem;background:var(--weak)}
+.hb:last-child .col{background:var(--hot)}
+
+/* ---------- формула ---------- */
+.fh{display:flex;align-items:flex-start;gap:1.6rem}
+.fh .t,.fc .t{font-weight:800}
+.arr{flex:none;width:4rem;height:4.8rem;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.arr.dn{transform:rotate(180deg)}
+.fline{display:block;height:var(--ln);background:var(--hot)}
+
+/* ---------- истории ---------- */
+.pf{overflow:hidden;border-radius:var(--r);box-shadow:0 0 0 var(--ln) var(--line)}
+.pf img{width:100%;height:100%;object-fit:cover}
+.cap{font-weight:700;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em}
+.dis{font-size:var(--f5);line-height:3.2rem;color:var(--mute)}
+
+/* ---------- автор ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g)}
+.stats div{display:flex;flex-direction:column;border-top:var(--ln) solid var(--line)}
+.stats .num{font-weight:800;font-size:var(--f2);line-height:1.06;letter-spacing:-.04em;white-space:nowrap}
+.stats .cap{font-weight:500;font-size:var(--f4);line-height:1.3;letter-spacing:-.015em;color:var(--mute)}
+.edu p:not(.lab){border-top:var(--ln) solid var(--line)}
+.edu p:last-child{border-bottom:var(--ln) solid var(--line)}
+.atx .lead{font-weight:500}
+.seg{display:flex;gap:.8rem}
+.seg i{width:4.8rem;height:var(--ln);background:var(--weak)}
+.seg i.f{background:var(--ink)}
+.scene{margin:0}
+.cam{display:block}
+.k-scene .au{color:var(--ink)}
+.k-scene .cv .p{color:var(--mute)}
+.q .list .ck:last-child,.q .nr:last-child,.q .tr:last-child,.q .sl:last-child{border-bottom:0}
+
+/* ---------- нижняя панель ---------- */
+#bar{position:fixed;z-index:5;display:flex;align-items:center;color:var(--bmute);transition:opacity .4s}
+.idle #bar{opacity:0}
+#bar button{display:grid;place-items:center;padding:0;border:0;border-radius:var(--r);background:none;color:inherit;cursor:pointer}
+#bar button:hover{color:var(--bink)}
+#bar button:disabled{opacity:.3;cursor:default}
+#bar svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#bar #cnt{display:flex;align-items:center;gap:.4em;font-weight:700;line-height:1}
+#cnt b{color:var(--bink);font-weight:700}
+#cnt small{font-size:inherit;font-weight:500}
+#prog{position:relative;flex:1;cursor:pointer}
+#prog::before,#fill{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--bline)}
+#fill{background:var(--bink);transform-origin:0 50%;transform:scaleX(0);transition:transform .3s}
+#prog i{position:absolute;top:50%;width:2px;height:8px;margin-top:-4px;background:var(--bline)}
+
+/* ---------- окна ---------- */
+dialog{width:min(92vw,680px);max-height:86vh;padding:0;border:0;border-radius:8px;background:#fff;color:#1b1630;font:500 17px/1.45 Manrope,Arial,sans-serif;letter-spacing:-.01em;overflow:auto}
+dialog::backdrop{background:rgba(26,3,36,.62)}
+.dh{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:2px solid #d5cfe3;background:#fff}
+.dh h2{font:800 24px/1.2 Manrope,Arial,sans-serif;letter-spacing:-.03em}
+.dx{width:40px;height:40px;border:0;border-radius:8px;background:#ece7fa;color:#1b1630;font-size:24px;line-height:1;cursor:pointer}
+.di{padding:20px 24px 24px}
+.di p{margin:0 0 16px}
+.di h3{margin:24px 0 6px;font:700 14px/1.4 Manrope,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5d5873}
+.di ul{margin:0 0 8px;padding-left:20px}
+.go{display:flex;gap:16px;width:100%;padding:10px 0;border:0;border-bottom:2px solid #ece7fa;background:none;text-align:left;cursor:pointer}
+.go b{flex:none;width:28px;color:#6a3fd9;font-weight:700}
+.go[aria-current]{font-weight:700}
+.di label{display:block;margin-top:10px;font-weight:700}
+.di textarea,.di input{display:block;width:100%;margin-top:6px;padding:10px 12px;border:2px solid #d5cfe3;border-radius:8px;background:#fff;font-weight:500}
+.ut{margin:16px 0}
+.bt2{height:48px;padding:0 20px;border:0;border-radius:8px;background:#6a3fd9;color:#fff;font-weight:700;cursor:pointer}
+.bt2:disabled{opacity:.4;cursor:default}
+.bt2.gh{background:#ece7fa;color:#1b1630}
+.fs2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fs2 fieldset{min-width:0;margin:0;padding:12px 16px 16px;border:2px solid #d5cfe3;border-radius:8px}
+.fs2 legend{padding:0 6px;font-weight:700}
+.fs2 output{display:block;margin-top:12px;font-weight:800;font-size:20px}
+#diff{margin:16px 0 0;font-weight:700}
+
+/* ================= компьютер: кадр 192×108 rem ================= */
+@media (min-aspect-ratio:4/5){
+html{font-size:min(calc(100vw/192),calc(100vh/108))}
+.st{position:absolute;left:50%;top:50%;width:192rem;height:108rem;margin:-54rem 0 0 -96rem}
+.hd{position:absolute;left:12rem;right:12rem;top:6.4rem}
+.hd .h{margin-top:.8rem}
+.hd.narrow .h{max-width:68.6rem}
+.hint{position:absolute;left:0;top:17.6rem}
+.topbtn{position:absolute;right:0;top:84rem;height:4rem}
+.hasbtn .ask{padding-right:40rem}
+.bd{position:absolute;left:12rem;right:12rem;top:28.8rem;bottom:9.6rem}
+.q .bd{bottom:23.2rem}
+.ask,.act{position:absolute;left:12rem;right:12rem;top:88rem;padding-top:2.4rem;line-height:3.8rem}
+.act::before{margin-top:.4rem}
+
+/* сцены */
+.scene{position:absolute;inset:0}
+.cam{position:absolute;--sw:max(100vw,177.78vh);left:calc(96rem - var(--sw)/2);top:calc(54rem - var(--sw)*.28125);width:var(--sw);height:calc(var(--sw)*.5625)}
+.scene img{position:absolute;left:var(--l);top:var(--t);width:var(--w);height:auto}
+.cv{position:absolute;left:12rem;top:28.8rem;width:97rem}
+.cv>.lab,.chl{position:absolute;left:0;bottom:100%;margin-bottom:1.6rem;white-space:nowrap}
+.chl{display:flex;align-items:center;gap:2.4rem}
+.cv .d1 span{display:block}
+.cv .lead{margin-top:4.8rem;max-width:82.8rem}
+.cv .lead span{display:block}
+.cv .p{margin-top:2.4rem;max-width:82.8rem}
+.cv .btn{margin-top:6.4rem}
+.k-scene .act{right:97.2rem}
+
+/* автор */
+.ph{position:absolute;right:calc(96rem - 50vw);top:calc(54rem - 50vh);height:100vh;aspect-ratio:1122/1402;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.atx{position:absolute;left:12rem;top:6.4rem;bottom:9.6rem;width:97rem;display:flex;flex-direction:column}
+.atx .d1{margin-top:.8rem}
+.atx .lead{margin-top:3.2rem;max-width:82.8rem}
+.stats{margin-top:6.4rem}
+.stats div{padding-top:1.6rem}
+.stats .cap{margin-top:.8rem}
+.edu{margin-top:auto}
+.edu .lab{margin-bottom:1.6rem}
+.edu p:not(.lab){padding:1.6rem 0}
+
+/* отметки */
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--g);align-content:start}
+.grp .ck{min-height:12.8rem;column-gap:1.6rem;padding-right:0}
+.cols2.r5 .ck{min-height:11rem;padding-top:.4rem;padding-bottom:.4rem}
+.cols2.r6 .ck{min-height:9.2rem;padding-top:.4rem;padding-bottom:.4rem}
+.grp .ck span,.r5 .ck span{font-size:var(--f3);line-height:1.2;letter-spacing:-.025em}
+
+/* нумерованные */
+.nums{display:grid;grid-auto-rows:1fr}
+.nr{grid-template-columns:var(--c) 1fr;column-gap:var(--g)}
+
+/* таблицы */
+.tb{display:grid;grid-template-columns:var(--tc);align-content:start}
+.bd.tb{bottom:auto}
+.th,.tr{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
+.th{padding-bottom:1.6rem}
+.th span,.tr>p{padding-right:var(--g)}
+.tr{align-items:center;min-height:var(--rh)}
+.tr>p{padding-top:.4rem;padding-bottom:.4rem}
+.r6 .tr>p{line-height:1.2}
+.tint .th{padding-top:1.6rem}
+.tb.tint{background:linear-gradient(var(--soft),var(--soft)) right top/var(--lw) 100% no-repeat}
+.tint .th span:last-child,.tint .tr>p:last-child{padding-left:var(--g);font-weight:700}
+.tint .th span:last-child{color:var(--ink)}
+.r6{--rh:8.4rem}.r5{--rh:10rem}.r3{--rh:18.6rem}.r2{--rh:25.2rem}
+.nohead.r5{--rh:11.1rem}
+
+/* сравнения */
+.pair,.cols3,.cols4,.g22,.g4q,.tl,.chain{display:grid;column-gap:var(--g);align-content:start}
+.pair.a{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pc{padding-top:3.2rem}
+.pair .t{margin-top:4.8rem}
+.pair .p{margin-top:2.4rem;max-width:68.6rem}
+.pair.a .pc{padding-top:4.8rem}
+.pair.b{grid-auto-rows:1fr;align-content:stretch}
+.pair.b .pc{display:grid;grid-template-columns:var(--c) calc(4*var(--c) + 3*var(--g)) 1fr;column-gap:var(--g);align-items:baseline;align-content:start}
+.pair.b .t,.pair.b .p{margin-top:0}
+.pair.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.four .t{min-height:3.6em}
+.cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cols3 .pc,.cols4 .pc{padding-top:2.4rem}
+.cols3 .t,.cols4 .t{margin-top:2.4rem}
+.cols3 .pc{padding-top:4.8rem}
+.cols3 .t{margin-top:3.2rem}
+.g22,.g4q{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;align-content:stretch}
+.g4q .pc{padding-top:2.4rem}
+.g4q .t{margin-top:1.6rem}
+.g22 .pc{display:grid;grid-template-columns:calc(2*var(--c) + var(--g)) 1fr;column-gap:var(--g);align-items:baseline;align-content:start}
+
+/* лента времени */
+.tl{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0}
+.tli:last-child{padding-right:0}
+.tli:last-child .yr{margin-right:0}
+.tli{border-top:0;padding-right:var(--g)}
+.yr{margin-right:calc(-1*var(--g));padding-bottom:3.2rem;border-bottom:var(--ln) solid var(--ink)}
+.yr::after{left:0;bottom:-.9rem}
+.tli .p{margin-top:4rem}
+
+/* цепочка */
+.chain{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0}
+.chain .pc{padding:4.8rem var(--g) 0 0}
+.chain .pc::before{left:0;top:-.8rem}
+.ar{left:3.2rem;right:3.2rem;top:-.1rem;height:var(--ln)}
+.ar::after{content:"";position:absolute;right:-.2rem;top:-.6rem;border:.7rem solid transparent;border-left:1.4rem solid var(--hot);border-right:0}
+.chain .pc:last-child .ar{display:none}
+.chain .t{margin-top:3.2rem}
+
+/* круг */
+.cyc,.cn{position:absolute;inset:0}
+.ring,.lbl{position:absolute}
+.cn .num{position:absolute;left:var(--x);top:var(--y);width:6.4rem;height:6.4rem;margin:-3.2rem 0 0 -3.2rem}
+.cn.rt .lbl,.cn.lf .lbl{transform:translateY(-50%)}
+.cn.lf .lbl{text-align:right}
+.cn.top .lbl{text-align:center}
+
+/* фраза-страх */
+.fear{display:grid;grid-template-columns:calc(8*var(--c) + 7*var(--g)) 1fr;column-gap:var(--g);align-content:start}
+.fear .p{padding-top:2.4rem;margin-top:1.2rem}
+
+/* поля и ползунки */
+.sls{display:grid;grid-auto-rows:1fr}
+.flds{display:grid;align-content:start;row-gap:4.8rem}
+.sl{grid-template-columns:calc(7*var(--c) + 6*var(--g)) 1fr calc(2*var(--c) + var(--g));column-gap:var(--g)}
+
+/* неделя */
+.hrs{display:grid;grid-template-columns:calc(4*var(--c) + 3*var(--g)) 1fr;column-gap:var(--g)}
+.hl .p{margin-top:2.4rem}
+.hr{display:flex;flex-direction:column}
+.week{column-gap:.6rem;row-gap:1.4rem;margin-top:2.4rem}
+.week i{aspect-ratio:auto;height:3rem;border-radius:.4rem}
+.ctl{margin-top:1.6rem}
+
+/* графики */
+.ch{display:grid;grid-template-columns:calc(7*var(--c) + 6*var(--g)) 1fr;column-gap:calc(var(--c) + 2*var(--g))}
+
+.bars{flex:1;margin-top:1.6rem}
+.bar{width:33.1rem}
+.bar:last-child{width:30.7rem}
+.bar .v{padding-bottom:.8rem}
+.bar .col{width:30.7rem;height:calc(var(--v)*34rem)}
+.bars.n2{position:relative;display:grid;grid-auto-rows:1fr;align-items:center}
+.bars.n2::before{content:"";position:absolute;left:32.4rem;top:0;bottom:0;border-left:var(--ln) solid var(--ink)}
+.n2 .bar,.n2 .bar:last-child{width:auto;height:auto;grid-template-rows:auto;grid-template-columns:30rem auto 1fr;column-gap:2.4rem;align-items:center;align-content:center}
+.n2 .bar .c{grid-row:1;grid-column:1;border:0;padding:0;text-align:right;font-weight:800;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em;color:var(--ink)}
+.n2 .bar .col{grid-row:1;grid-column:2;width:calc(var(--v)*36rem);height:8rem;min-width:.4rem}
+.n2 .bar .v{grid-row:1;grid-column:3;padding:0}
+.bar .c{padding-top:1.6rem}
+.fig .p{margin-top:2.4rem;max-width:54.4rem}
+.fig .pill{margin-top:3.2rem}
+.fig .btn{margin-top:4.8rem}
+.hbs{flex:1;display:grid;grid-auto-rows:1fr;margin-top:1.6rem}
+.hb{grid-template-columns:30rem 1fr;column-gap:var(--g)}
+.trk{height:100%;gap:2.4rem}
+.trk .col{height:8rem;width:calc(var(--v)*36rem)}
+
+/* формула */
+.frm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;align-content:start;align-items:start;column-gap:var(--g)}
+.fline{grid-column:1/-1}
+.fh.up,.fc.up{padding-bottom:4.8rem}
+.fh.dn,.fc.dn{padding-top:4.8rem}
+.arr{width:4.8rem}
+.fc .p{margin-top:.8rem;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em}
+
+/* истории */
+.pf{position:absolute;left:12rem;top:28.8rem;width:30rem;height:30rem}
+.ctx{position:absolute;left:68.8rem;right:12rem;top:27.2rem}
+.ctx .cap{margin-top:1.6rem}
+.ctx .p{margin-top:2.4rem}
+.ctx .cap+.p{margin-top:4.8rem;padding-top:3.2rem;border-top:var(--ln) solid var(--line)}
+.dis{position:absolute;left:12rem;right:12rem;top:88rem;padding-top:2.4rem;border-top:var(--ln) solid var(--line)}
+
+/* предложения */
+.omain{position:absolute;left:12rem;right:12rem;top:6.4rem;bottom:23.2rem;display:grid;grid-template-columns:calc(7*var(--c) + 6*var(--g)) 1fr;column-gap:var(--g);align-content:center;align-items:start}
+.omain.mid{top:28.8rem;align-content:start;padding-top:1.6rem}
+.omain .lab{grid-column:1/-1;margin-bottom:.8rem}
+.omain .d1{grid-column:1}
+.omain .sum{white-space:nowrap}
+.side{grid-column:2;padding-top:1.2rem}
+.side .p{margin-top:2.4rem}
+.side>.p:first-child{margin-top:0}
+.side .lead+.p{padding-top:2.4rem;border-top:var(--ln) solid var(--line)}
+
+/* ---------- доводка 30.12: сила на слайдах с малым текстом (REPORT-2.md) ---------- */
+:root{--f0:28.6rem}
+/* вопрос зрителю 40 там, где он помещается в одну строку */
+.ask.a40{font-size:var(--f3);line-height:4.8rem;letter-spacing:-.025em;white-space:nowrap}
+/* 5, 34: цифра 112, название 72, блоки занимают высоту от 288 до линии вопроса */
+.pair.a.tall{grid-template-rows:auto auto 1fr;align-content:stretch}
+.pair.a.tall .pc{display:grid;grid-template-rows:subgrid;grid-row:span 3;align-content:start}
+.tall .num{font-size:var(--f1);letter-spacing:-.05em}
+.pair.tall .t{margin-top:4.8rem;align-self:end;font-size:var(--f2);line-height:1.06;letter-spacing:-.035em}
+.pair.tall .t.nar{max-width:7.2em}
+.pair.tall .p{margin-top:3.2rem}
+/* 21: три равные строки на всю высоту, название причины 72 */
+.cols3{grid-template-columns:none;grid-auto-rows:1fr;align-content:stretch}
+.cols3 .pc{display:grid;grid-template-columns:calc(5*var(--c) + 4*var(--g)) 1fr;column-gap:var(--g);align-items:center;padding-top:0}
+.cols3 .rl{font-weight:500;font-size:var(--f2);line-height:1.06;letter-spacing:-.035em;color:var(--acc)}
+.cols3 .t{margin-top:0}
+/* 27: цепочка сверху вниз на всю высоту, название шага 112 */
+.chain{grid-template-columns:none;grid-auto-rows:1fr;align-content:stretch}
+.chain .pc{display:grid;grid-template-columns:calc(5*var(--c) + 4*var(--g)) 1fr;column-gap:var(--g);align-items:center;padding:0 0 0 calc(var(--c) + var(--g))}
+.chain .pc::before{left:0;top:50%;margin-top:-.8rem}
+.ar{left:.7rem;right:auto;width:var(--ln);top:calc(50% + 2.4rem);height:calc(100% - 4.8rem)}
+.ar::after{right:auto;left:-.6rem;top:auto;bottom:-.2rem;border:.7rem solid transparent;border-top:1.4rem solid var(--hot);border-bottom:0}
+.chain .rl{font-size:var(--f1);line-height:1.02;letter-spacing:-.045em}
+.chain .t{margin-top:0}
+/* 40–45: фото 544 на 4 колонках, от линии 288 до 832; рассказ с 6-й колонки */
+.pf{width:54.4rem;height:54.4rem}
+.ctx{left:83rem}
+.ctx .cap{margin-top:2.4rem}
+.ctx .cap+.p{margin-top:3.2rem}
+/* 50, 53, 52: подпись и сумма над полосой, полосы от левого края сетки на всю ширину графика */
+.bars.n2{row-gap:9.6rem;align-items:stretch}
+.bars.n2::before{display:none}
+.n2 .bar,.n2 .bar:last-child{grid-template-columns:1fr auto;grid-template-rows:auto 1fr;row-gap:1.2rem;align-items:end;align-content:stretch}
+.n2 .bar .c{text-align:left}
+.n2 .bar .v{grid-row:1;grid-column:2;text-align:right}
+.n2 .bar .col{grid-row:2;grid-column:1/-1;align-self:stretch;width:calc(var(--v)*100%);height:auto}
+.hbs{row-gap:4rem}
+.hb{position:relative;grid-template-columns:1fr;grid-template-rows:auto 1fr;row-gap:1.2rem;align-items:stretch}
+.hb .t{text-align:left}
+.trk{display:block;height:auto;border-left:0}
+.trk .col{height:100%;width:calc(var(--v)*100%)}
+.sv{position:absolute;right:0;top:0}
+/* 56: ползунок на 5 колонок, дорожка 12 */
+.sl{grid-template-columns:calc(6*var(--c) + 5*var(--g)) calc(5*var(--c) + 4*var(--g)) 1fr}
+.sls .rg{height:5.6rem}
+.sls .rg::-webkit-slider-runnable-track{height:1.2rem;border-radius:.6rem}
+.sls .rg::-webkit-slider-thumb{width:4.8rem;height:4.8rem;margin-top:-1.8rem}
+.sls .rg::-moz-range-track{height:1.2rem;border-radius:.6rem}
+.sls .rg::-moz-range-progress{height:1.2rem;border-radius:.6rem}
+.sls .rg::-moz-range-thumb{width:4.8rem;height:4.8rem}
+/* 59, 61: название в две строки на всю ширину, вопрос 72, пояснение под ним */
+.omain:not(.mid){display:block;align-content:normal}
+.omain:not(.mid) .ln{display:block;white-space:nowrap}
+.omain:not(.mid) .side{margin-top:12.8rem;padding-top:7.2rem;border-top:var(--ln) solid var(--line)}
+.omain:not(.mid) .lead{font-weight:800;font-size:var(--f2);line-height:1.06;letter-spacing:-.035em}
+.omain:not(.mid) .side .lead+.p{margin-top:5.6rem;padding-top:0;border-top:0;max-width:calc(8*var(--c) + 7*var(--g))}
+/* 60: сумма 286 на всю ширину кадра (краска от 120 до 1800), пояснение под ней; левый сдвиг .9rem убирает боковой просвет буквы «Д» */
+.omain.mid{display:block;padding-top:0}
+.omain .sum{font-size:var(--f0);line-height:1;letter-spacing:-.055em;margin:-4.3rem 0 0 -.9rem}
+.omain.mid .side{margin-top:8rem;padding-top:5.6rem;border-top:var(--ln) solid var(--line)}
+.omain.mid .side .p{max-width:calc(8*var(--c) + 7*var(--g))}
+.omain.mid .side .ln{display:block}
+
+/* панель */
+#bar{left:50%;bottom:1.2rem;width:168rem;height:4.8rem;margin-left:-84rem;gap:1.6rem;font-size:2.2rem}
+#bar button{height:4.8rem;min-width:4.8rem}
+#bar svg{width:2.6rem;height:2.6rem}
+#bar #cnt{padding:0 .8rem}
+#prog{height:2.4rem}
+}
+
+/* ================= телефон: свой макет ================= */
+@media (max-aspect-ratio:4/5){
+html{font-size:10px}
+:root{--f1:40px;--f2:28px;--f3:22px;--f4:19px;--f5:17px}
+main>section{bottom:calc(56px + env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.more main>section.on{-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}
+.st{display:flex;flex-direction:column;min-height:100%;padding:20px 20px 28px}
+.lab,.unit,.rl{line-height:24px;letter-spacing:.06em}
+.hd{display:flex;flex-direction:column;align-items:flex-start}
+.hd .h{margin-top:8px}
+.hint{order:3;margin-top:12px;line-height:24px}
+.hd{margin-bottom:24px}
+.bd,.cyc,.omain{margin:auto 0}
+.ask,.act{margin-top:32px;padding-top:16px;line-height:1.35}
+.act{align-items:flex-start}
+.act::before{width:24px;height:26px}
+.hasbtn .hd{display:contents}
+.hasbtn .lab{order:1}
+.hasbtn .h{order:2;margin:8px 0 24px}
+.hasbtn .bd{order:3}
+.hasbtn .ask{order:4}
+.hasbtn .topbtn{order:5;align-self:flex-start;height:48px;margin-top:20px}
+.d1{line-height:1.05}
+.btn{height:56px;padding:0 24px}
+
+/* сцены: картинка сверху, текст под ней */
+.k-scene .st{padding:0}
+.scene{position:relative;flex:none;--sh:min(50vh,100vw);height:var(--sh);overflow:hidden;-webkit-mask-image:linear-gradient(#000 52%,transparent);mask-image:linear-gradient(#000 52%,transparent)}
+.cam{position:absolute;inset:0;--re:min(100%,calc(50vw + (1 - var(--cx))*var(--sh)*1.849 - 2px));-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 calc(var(--re) - 72px),transparent var(--re));mask-image:linear-gradient(90deg,transparent,#000 14%,#000 calc(var(--re) - 72px),transparent var(--re))}
+[data-n="46"] .scene{--sh:min(36vh,100vw)}
+.scene img{position:absolute;left:50%;top:50%;height:104%;width:auto;max-width:none;transform:translate(calc(-1*var(--ox)),calc(-1*var(--oy)))}
+.cv{padding:8px 20px 28px}
+.chl{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.cv>.lab{margin-bottom:8px}
+.seg i{width:20px}
+.cv .d1 span,.cv .lead span{display:block}
+.cv .lead{margin-top:16px}
+.cv .p{margin-top:12px}
+.cv .btn{margin-top:24px}
+.k-scene .cv{margin-bottom:auto}
+.k-scene .act{margin:0 20px 28px}
+
+/* автор */
+.k-author .st{padding-top:0}
+.ph{order:-1;position:relative;flex:none;height:min(44vh,360px);margin:0 -20px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.atx .d1{margin-top:8px}
+.atx .lead{margin-top:16px;font-size:var(--f4);line-height:1.4;letter-spacing:-.015em}
+.stats{margin-top:28px;grid-template-columns:1fr}
+.stats div{flex-direction:row;align-items:baseline;gap:16px;padding:10px 0}
+.stats .num{flex:none;width:112px;font-size:var(--f2)}
+.stats .cap{line-height:1.3}
+.edu{margin-top:32px}
+.edu .lab{margin-bottom:8px}
+.edu p:not(.lab){padding:12px 0;font-size:var(--f5);line-height:1.35}
+
+/* отметки */
+.gh{padding-bottom:12px}
+.grp .list+.list{margin-top:32px}
+.q .list:not(:last-child) .ck:last-child{border-bottom:0}
+.ck{grid-template-columns:32px 1fr;column-gap:16px;min-height:64px;padding:10px 0}
+.ck i,.ck input{width:32px;height:32px}
+.ck input{margin-top:-16px}
+.ck:has(input:checked){box-shadow:-20px 0 0 var(--soft),20px 0 0 var(--soft)}
+
+/* нумерованные */
+.nr{grid-template-columns:52px 1fr;column-gap:12px;align-items:baseline;padding:16px 0}
+.nr .num{font-size:var(--f2)}
+
+/* таблицы превращаются в блоки: подпись колонки стоит над каждой ячейкой */
+.th{display:block;padding-bottom:12px}
+.th span{display:block;line-height:24px;letter-spacing:.06em}
+.th span:nth-child(1){color:var(--ink)}
+.c3 .th span:nth-child(3),.c3 .tr>p:nth-child(3){color:var(--acc)}
+.c3 .tr>p:nth-child(3){font-weight:700}
+.tr{padding:16px 0 18px}
+.tr>p+p{margin-top:6px}
+.tr .c1,.big1 .c1{font-weight:800;font-size:var(--f3);line-height:1.25;letter-spacing:-.02em}
+.bigall .tr>p:not(.c1){font-size:var(--f4);line-height:1.35;letter-spacing:-.015em}
+
+/* сравнения */
+.pc{padding:16px 0 24px}
+.pair .num{font-size:var(--f1);line-height:1}
+.pair .t{margin-top:12px}
+.pair .p,.cols3 .t,.cols4 .t,.g4q .t{margin-top:8px}
+.g4q .t{font-size:var(--f2);line-height:1.15}
+.fc .p{font-size:var(--f4);line-height:1.4;letter-spacing:-.015em}
+.pc .rl{margin-bottom:0}
+.g22 .t{margin-top:6px}
+
+/* лента времени и цепочка: сверху вниз */
+.tli,.chain .pc{position:relative;margin-left:7px;padding:0 0 28px 28px;border-top:0;border-left:var(--ln) solid var(--ink)}
+.chain .pc{border-left-color:var(--hot)}
+.tli:last-child,.chain .pc:last-child{border-left-color:transparent;padding-bottom:0}
+.tli:last-child::before,.chain .pc:last-child::after{content:"";position:absolute;left:calc(-1*var(--ln));top:0;height:14px;border-left:var(--ln) solid var(--ink)}
+.chain .pc:last-child::after{height:10px;border-left-color:var(--hot)}
+.ar{display:none}
+.yr{position:static}
+.yr::after,.chain .pc::before{left:-9px;top:8px}
+.chain .pc::before{top:4px}
+.tli .p{margin-top:6px}
+.chain .t{margin-top:2px}
+
+/* круг: шаги сверху вниз */
+.ring{display:none}
+.cyc{position:relative;padding-left:28px}
+.cyc::before{content:"";position:absolute;left:0;top:32px;bottom:32px;width:28px;border:var(--ln) solid var(--hot);border-right:0;border-radius:var(--r) 0 0 var(--r)}
+.cyc::after{content:"";position:absolute;left:18px;top:27px;border:6px solid transparent;border-left:11px solid var(--hot);border-right:0}
+.cn{position:relative;display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-items:center;padding:10px 0}
+.cn .num{position:relative;background:var(--bg)}
+.cn:not(:last-child) .num::after{content:"";position:absolute;left:50%;top:100%;height:22px;margin:var(--ln) 0 0 -1px;border-left:var(--ln) solid var(--hot)}
+.cn .num{width:44px;height:44px}
+.lbl{position:static!important;width:auto!important}
+
+/* фраза-страх */
+.bq{line-height:1.08;letter-spacing:-.04em}
+.fear .p{margin-top:28px;padding-top:16px}
+
+/* поля и ползунки */
+.fl{padding-bottom:28px}
+.fl input{height:48px}
+.sl{grid-template-columns:1fr auto;column-gap:16px;row-gap:8px;padding:16px 0 12px}
+.sl span{grid-column:1/-1;font-size:var(--f4);line-height:1.35;letter-spacing:-.015em}
+.rg{height:36px}
+.rg::-webkit-slider-runnable-track{height:4px}
+.rg::-webkit-slider-thumb{width:28px;height:28px;margin-top:-12px}
+
+/* неделя */
+.hl .p{margin-top:12px}
+.hr{margin-top:28px}
+.hv{gap:12px;flex-wrap:wrap}
+.week{column-gap:3px;row-gap:6px;margin-top:16px}
+.week i{border-radius:2px}
+.ctl{margin-top:12px}
+.scl{flex-wrap:wrap;line-height:24px}
+.cap2{width:100%;margin:0;line-height:24px}
+
+/* графики */
+.bars{margin-top:12px}
+.bar .v{padding-bottom:6px;font-size:var(--f4)}
+.bars{column-gap:12px}
+.bar,.bar:last-child{flex:1 1 0;width:auto;min-width:0}
+.bar .col{width:100%;height:calc(var(--v)*180px)}
+.bar .col{position:relative}
+.bars.n2{display:block}
+.bars.n2::before{display:none}
+.n2 .bar,.n2 .bar:last-child{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px;padding:10px 0}
+.n2 .bar .c{grid-row:1;grid-column:1/-1;border:0;padding:0;text-align:left;font-weight:800;font-size:var(--f4);color:var(--ink)}
+.n2 .bar .col{grid-row:2;grid-column:1;width:calc(var(--v)*(100vw - 190px));height:32px}
+.n2 .bar .col::after{display:none}
+.n2 .bar .v{grid-row:2;grid-column:2;padding:0}
+.bar:not(:last-child) .col::after{content:"";position:absolute;left:100%;top:100%;width:12px;height:var(--ln);background:var(--ink)}
+.bar .c{padding-top:10px;font-size:var(--f5);white-space:normal}
+.fig{margin-top:32px}
+.fig .p{margin-top:12px}
+.fig .pill{margin-top:16px;line-height:24px}
+.fig .btn{margin-top:24px;height:48px}
+.hbs{margin-top:12px}
+.hb{padding:10px 0}
+.hb .t{font-size:var(--f4);text-align:left}
+.trk{gap:10px;margin-top:6px;border-left:0}
+.trk .col{height:32px;width:calc(var(--v)*(100% - 150px))}
+.sv{font-size:var(--f4)}
+
+/* формула */
+.fh{gap:10px;margin-bottom:4px}
+.arr{width:24px;height:28px}
+.fc{padding:12px 0 0 34px}
+.fc .p{margin-top:4px}
+.fline{margin:24px 0}
+
+/* истории */
+.pf{width:128px;height:128px}
+.ctx{margin-top:20px}
+.ctx .big{white-space:normal;line-height:1.05}
+.ctx .cap{margin-top:8px}
+.ctx .p{margin-top:12px}
+.ctx .cap+.p{margin-top:20px;padding-top:16px;border-top:var(--ln) solid var(--line)}
+.ctx{margin-bottom:auto}
+.dis{margin-top:32px;padding-top:16px;line-height:24px;border-top:var(--ln) solid var(--line)}
+
+/* предложения */
+.omain .lab{margin-bottom:8px}
+.side{margin-top:24px}
+.side .p{margin-top:12px}
+.side>.p:first-child{margin-top:0}
+
+/* панель: своя полоса под слайдом, на текст не ложится */
+#bar{left:0;right:0;bottom:0;background:var(--bbg);height:calc(56px + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom);gap:2px;font-size:17px}
+#bar button{height:44px;min-width:44px}
+#bar svg{width:22px;height:22px}
+#bar #cnt{padding:0 6px}
+#prog{height:24px;margin:0 6px}
+#sp{display:none!important}
+.fs2{grid-template-columns:1fr}
+}
+@media (max-aspect-ratio:4/5) and (max-width:374px){:root{--f1:36px;--f3:20px}}
+/* самый узкий телефон (320): кегли на шаг меньше, цифра списка над строкой */
+@media (max-aspect-ratio:4/5) and (max-width:339px){:root{--f1:32px;--f2:24px;--f3:19px;--f4:18px}
+.seg i{width:12px}
+.chl{gap:10px}
+.nr{grid-template-columns:1fr;row-gap:2px}
+.cn{grid-template-columns:36px 1fr;column-gap:10px}
+.cn .num{width:36px;height:36px}
+.lbl .t{font-size:var(--f5)}
+.btn.sm{height:auto;min-height:48px;padding:8px 16px;white-space:normal;text-align:left}
+.hint{letter-spacing:0}}
+@media (prefers-reduced-motion:reduce){[data-a],.arc,.arw{animation:none!important;opacity:1;transform:none;stroke-dashoffset:0}}
+
+/* ============================================================
+   Короткая версия, 33 слайда (30.12). Система та же: сетка, 5 кеглей, 3 начертания, два ровных фона.
+   Шестой кегль один – 176 (--f0): итог на 19 и фраза финала на 33 (в базе им была сумма гранта 286, того слайда здесь нет).
+   ============================================================ */
+:root{--f0:17.6rem}
+/* «Ваша схема»: 3, 12, 20, 25, 26. Один рисунок: цифра, слово, строка. */
+.sr{border-top:var(--ln) solid var(--line)}
+.sn{font-weight:500;line-height:1;letter-spacing:-.04em;color:var(--acc)}
+.sw{font-weight:800;line-height:1.06;letter-spacing:-.035em}
+.sx{font-weight:500;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+.aw{display:block;min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+.aw:empty::before{content:"";display:block;width:4.8rem;height:var(--ln);background:var(--weak)}
+.sr.cur{background:var(--soft)}
+.sf{display:flex;flex-direction:column;min-width:0}
+.sf span{font-weight:700;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em}
+.sf input{width:100%;padding:0;border:0;border-bottom:var(--ln) solid var(--ink);border-radius:0;background:none;outline:0;font-weight:700;font-size:var(--f3);letter-spacing:-.025em;color:var(--ink)}
+.sf input:focus{border-bottom-color:var(--hot);box-shadow:0 var(--ln) 0 var(--hot)}
+.sf input::placeholder{color:var(--mute);opacity:1;font-weight:500}
+.tag{font-style:normal;font-weight:700;font-size:var(--f5);line-height:3.2rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.full .sr.has .ex,.full .sr.has .tag,.full .sr:not(.has) .aw{display:none}
+.full .ex{color:var(--mute)}
+.full .aw{font-weight:700}
+.work .fut .sn,.work .fut .sw{color:var(--mute);font-weight:500}
+.work .done .sw{font-weight:700}
+.work .aw{font-weight:500}
+/* расчёт 19 */
+.op{font-weight:500;line-height:1;color:var(--mute)}
+.big0{position:relative;display:block;font-weight:800;font-size:var(--f0);line-height:1;letter-spacing:-.05em;white-space:nowrap}
+.big0:empty::before{content:"";position:absolute;left:0;bottom:.24em;width:1.4em;height:var(--ln);background:var(--mute)}
+.big0.long{font-size:var(--f1)}
+.tu{font-weight:800;line-height:1;letter-spacing:-.035em;white-space:nowrap}
+/* сравнения 5 и 7 */
+.duo .t{font-weight:800}
+.duo .hot .t{color:var(--acc)}
+.dl .pc:first-child .t,.dl .pc:first-child .li{color:var(--mute)}
+.dl .li{border-top:var(--ln) solid var(--line);font-weight:500;letter-spacing:-.025em;text-wrap:balance}
+.dl .hot .li{font-weight:700}
+.dq .qt{font-weight:500;color:var(--acc);text-wrap:balance}
+/* круг 18: линии сиреневые, пятая точка и её подпись – золото */
+.big5 .ring{stroke:var(--acc)}
+.big5 .arw{fill:var(--acc)}
+.cn.gold .num{background:var(--hot);border-color:var(--hot);color:var(--on)}
+.cn.gold .t{color:var(--hot)}
+/* метод 27 */
+.mth .tr:last-child .c1{color:var(--hot)}
+/* шаги 32 */
+.stp .num{font-weight:500}
+.stp .t{font-weight:800}
+.stp .p{color:var(--mute);font-weight:500;text-wrap:balance}
+/* финал 33 */
+.d0{font-weight:800;font-size:var(--f0);line-height:1;letter-spacing:-.05em}
+.d0 .ln{display:block;white-space:nowrap}
+/* конспект */
+.jrow{display:grid;grid-template-columns:24px 104px 1fr;column-gap:10px;align-items:baseline;padding:10px 0;border-bottom:2px solid #ece7fa}
+.jrow i{font-style:normal;font-weight:700;color:#6a3fd9}
+.jrow b{font-weight:800}
+.jrow span{overflow-wrap:anywhere}
+.jrow .no{color:#5d5873}
+.jsum{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;padding:14px 0 4px}
+.jsum b{font-weight:800;font-size:24px;color:#6a3fd9;white-space:nowrap}
+.ut{display:flex;flex-wrap:wrap;gap:12px}
+.bt2.alt{background:#ece7fa;color:#1b1630}
+
+@media (min-aspect-ratio:4/5){
+.cols2.fill{grid-template-rows:1fr}
+.fill .list{display:grid;grid-auto-rows:1fr}
+.fill .ck{min-height:0}
+.fill .ck span{font-weight:700;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em}
+/* схема: цифра в 1-й колонке, слово во 2–5-й, строка с 6-й */
+.sch{display:grid;grid-auto-rows:1fr}
+.sr{display:grid;grid-template-columns:var(--c) calc(4*var(--c) + 3*var(--g)) 1fr;column-gap:var(--g);align-items:center;min-height:0}
+.sn,.sw{font-size:var(--f2)}
+.sch.work{display:flex;flex-direction:column}
+.work .done,.work .fut{flex:none;height:6.4rem}
+.work .cur{flex:1;box-shadow:-2.4rem 0 0 var(--soft),2.4rem 0 0 var(--soft)}
+.work .done .sn,.work .done .sw,.work .fut .sn,.work .fut .sw{font-size:var(--f3)}
+.work .aw{font-size:var(--f4);line-height:1.2}
+.work .aw.long{font-size:var(--f5);line-height:3rem;letter-spacing:0}
+.sfs{display:flex;flex-direction:column;gap:3.2rem}
+.sf input{height:6.4rem;margin-top:.8rem}
+.sch.full{padding-right:calc(var(--c) + var(--g))}
+.full .sr{grid-template-columns:var(--c) calc(4*var(--c) + 3*var(--g)) 1fr var(--c)}
+.full .aw,.full .sx{grid-column:3}
+.full .tag{grid-column:4;justify-self:end}
+.full .aw{font-size:var(--f3);line-height:1.2;letter-spacing:-.025em}
+.full .aw.long{font-size:var(--f4);letter-spacing:-.015em}
+.loop{position:absolute;right:0;top:5.6rem;bottom:5.6rem;width:9.6rem;border:var(--ln) solid var(--hot);border-left:0;border-radius:0 var(--r) var(--r) 0}
+.loop::before{content:"";position:absolute;right:100%;top:-.8rem;border:.7rem solid transparent;border-right:1.4rem solid var(--hot);border-left:0}
+.loop::after{content:"";position:absolute;left:-.8rem;bottom:-.9rem;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--hot)}
+/* расчёт: поле × поле = на первой линии, итог под ними */
+.calc{display:grid;grid-template-columns:calc(5*var(--c) + 4*var(--g)) var(--c) calc(5*var(--c) + 4*var(--g)) var(--c);column-gap:var(--g);align-content:start}
+.calc .sf input{height:11.2rem;font-weight:800;font-size:var(--f2);letter-spacing:-.035em}
+.calc .sf input::placeholder{font-size:var(--f3);letter-spacing:-.025em}
+.op{align-self:end;display:grid;place-items:center;height:11.2rem;font-size:var(--f2)}
+.tot{grid-column:1/-1;display:flex;align-items:flex-end;gap:3.2rem;margin-top:6.4rem;padding-top:4.8rem;border-top:var(--ln) solid var(--line)}
+.big0{min-width:24.6rem;height:17.6rem}
+.big0.long{height:11.2rem}
+.tu{font-size:var(--f2);margin-bottom:1.2rem}
+.big0.long+.tu{margin-bottom:.4rem}
+/* 5 и 7 */
+.duo .pc{padding-top:4.8rem}
+.duo .t{margin-top:0;font-size:var(--f2);line-height:1.06;letter-spacing:-.035em}
+.dl .t{padding-bottom:4.8rem}
+.dl .li{padding:2rem 0;font-size:var(--f3);line-height:1.2}
+.dq .qt{margin-top:4.8rem;font-size:var(--f2);line-height:1.06;letter-spacing:-.035em}
+.dq .p{margin-top:3.2rem}
+/* таблицы на 4 и 3 строки */
+.r4{--rh:12rem}
+.nohead.r4{--rh:14rem}
+.mth .tr{min-height:0;align-items:start;padding:3.6rem 0}
+/* 17: пять строк, слово на шести колонках */
+.cols3.n5 .pc{grid-template-columns:calc(6*var(--c) + 5*var(--g)) 1fr;border-top-color:var(--line)}
+/* 22: пять шагов, название 72 */
+.chain.n5 .rl{font-size:var(--f2);line-height:1.06;letter-spacing:-.035em}
+/* 18: круг крупнее */
+.big5 .cn .num{width:8rem;height:8rem;margin:-4rem 0 0 -4rem;font-size:var(--f3)}
+.big5 .lbl .t{font-size:var(--f3);line-height:1.2;letter-spacing:-.025em}
+/* 32: три строки на всю высоту, цифра 112, шаг 72 */
+.stp .nr{grid-template-columns:var(--c) calc(7*var(--c) + 6*var(--g)) 1fr}
+.stp .num{font-size:var(--f1);letter-spacing:-.05em}
+.stp .t{font-size:var(--f2);line-height:1.06;letter-spacing:-.035em}
+.stp .p{font-size:var(--f3);line-height:1.2;letter-spacing:-.025em}
+/* 33: фраза 176 в четыре строки слева, призыв внизу, пояснение и сноска справа */
+.fin{position:absolute;left:12rem;top:6.4rem}
+.d0{margin-top:.8rem}
+.fside{position:absolute;left:calc(12rem + 8*(var(--c) + var(--g)));right:12rem;bottom:23.2rem}
+.fside .dis{position:static;margin-top:3.2rem}
+.cv .d1{max-width:97rem}
+}
+
+@media (max-aspect-ratio:4/5){
+:root{--f0:56px}
+.fill .ck span{font-weight:700}
+.sr{display:grid;grid-template-columns:36px 1fr;column-gap:12px;align-items:baseline;padding:14px 0}
+.sn,.sw{font-size:var(--f2)}
+.sx,.aw,.sfs,.tag{grid-column:2}
+.sx{margin-top:2px;font-size:var(--f4);line-height:1.35;letter-spacing:-.015em}
+.work .done .sn,.work .done .sw,.work .fut .sn,.work .fut .sw{font-size:var(--f3)}
+.work .done,.work .fut{padding:10px 0}
+.work .aw{margin-top:2px;font-size:var(--f4);line-height:1.35}
+.aw:empty::before{width:32px;margin:12px 0 10px}
+.sr.cur{box-shadow:-20px 0 0 var(--soft),20px 0 0 var(--soft)}
+.sfs{display:flex;flex-direction:column;gap:18px;margin-top:10px}
+.sf span{font-size:var(--f4);line-height:1.3;letter-spacing:-.015em}
+.sf input{height:52px;margin-top:2px;font-size:var(--f3)}
+.full .aw{margin-top:2px;font-size:var(--f3);line-height:1.3;letter-spacing:-.02em}
+.full .sx{margin-top:2px;font-size:var(--f3);line-height:1.3;letter-spacing:-.02em}
+.tag{line-height:24px;letter-spacing:.06em}
+.sch.full{position:relative;padding-left:28px}
+.sch.full::before{content:"";position:absolute;left:0;top:32px;bottom:44px;width:20px;border:var(--ln) solid var(--hot);border-right:0;border-radius:var(--r) 0 0 var(--r)}
+.sch.full::after{content:"";position:absolute;left:12px;top:27px;border:6px solid transparent;border-left:11px solid var(--hot);border-right:0}
+.loop{display:none}
+.calc .sf input{height:60px;font-weight:800;font-size:var(--f2)}
+.calc .sf input::placeholder{font-size:var(--f3)}
+.op{display:block;margin:14px 0;font-size:var(--f2)}
+.tot{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:4px;margin-top:4px}
+.big0{min-width:96px;min-height:1em;line-height:1.05}
+.big0.xl{font-size:var(--f2)}
+.tu{font-size:var(--f2)}
+.duo .t{font-size:var(--f2);line-height:1.15;letter-spacing:-.03em;margin-top:0}
+.dl .li{padding:12px 0;font-size:var(--f4);line-height:1.35}
+.dl .t{padding-bottom:14px}
+.dq .qt{margin-top:10px;font-size:var(--f3);line-height:1.25;letter-spacing:-.02em;font-weight:700}
+.dq .p{font-size:var(--f4);line-height:1.4;letter-spacing:-.015em}
+.mth .tr:last-child .c1{color:var(--hot)}
+.stp .nr{grid-template-columns:52px 1fr;column-gap:12px;align-items:baseline;padding:18px 0}
+.stp .num{font-size:var(--f1);line-height:1}
+.stp .t{font-size:var(--f3);line-height:1.25;letter-spacing:-.02em}
+.stp .p{grid-column:2;margin-top:4px;font-size:var(--f4);line-height:1.35}
+.cols3 .rl{color:var(--acc)}
+.cn.gold .num{background:var(--hot)}
+.big5.cyc::before{border-color:var(--acc)}
+.big5.cyc::after{border-left-color:var(--acc)}
+.big5 .cn:not(:last-child) .num::after{border-left-color:var(--acc)}
+.k-final .st{justify-content:flex-start}
+.fin{margin:auto 0 0}
+.d0{margin-top:10px;line-height:1.04}
+.fside{display:contents}
+.fside .lead{order:2;margin-top:24px}
+.k-final .act{order:3;margin-top:28px;margin-bottom:0}
+.fside .dis{order:4;margin:24px 0 auto}
+}
+@media (max-aspect-ratio:4/5) and (max-width:374px){:root{--f0:50px}}
+@media (max-aspect-ratio:4/5) and (max-width:339px){:root{--f0:44px}
+.sr{grid-template-columns:28px 1fr}
+.stp .nr{grid-template-columns:40px 1fr}}
+
+/* правки после первого просмотра листов */
+.cv .nw{display:inline!important}
+@media (min-aspect-ratio:4/5){
+.dq{grid-template-rows:auto auto auto}
+.dq .pc{display:grid;grid-template-rows:subgrid;grid-row:span 3;align-content:start}
+.tli .p{font-size:var(--f3);line-height:1.2;letter-spacing:-.025em;font-weight:500}
+}
+
+/* ---------- круг 1 критика (critics/ad-round1.md) ---------- */
+.sf textarea{display:block;width:100%;margin:0;border:0;border-bottom:var(--ln) solid var(--ink);border-radius:0;background:none;outline:0;resize:none;overflow:hidden;font-weight:700;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em;color:var(--ink)}
+.sf textarea:focus{border-bottom-color:var(--hot);box-shadow:0 var(--ln) 0 var(--hot)}
+.sf textarea::placeholder{color:var(--mute);opacity:1;font-weight:500}
+.work .sf span{font-weight:500;color:var(--mute)}
+.work .aw:empty::before{display:none}
+.big0:empty::before{bottom:.12em;background:var(--hot)}
+.dq .pc:not(.hot) .qt{color:var(--ink)}
+.g22 .rl{color:var(--acc)}
+@media (min-aspect-ratio:4/5){
+/* строки делят всю высоту от линии 288 до линии вопроса 880 поровну: последняя строка не выше остальных */
+.q .sch,.q .cols2.fill,.q .stp,.q .cols3.n5,.q .chain.n5,.q .g22{bottom:20rem}
+.nohead.r4{--rh:14.8rem}
+/* крупное слово и текст рядом стоят на одной базовой линии */
+.sr,.cols3.n5 .pc,.chain.n5 .pc,.stp .nr{align-items:baseline;align-content:center}
+/* 12, 20, 25: открытая строка – полоса на всю ширину кадра; подпись тише ответа */
+.work .cur{box-shadow:0 0 0 100vmax var(--soft);clip-path:inset(0 -100vmax)}
+.work .done:has(.aw.long){align-items:center}
+.work .cur{align-items:center}
+.work .sf span{font-size:var(--f4);line-height:1.2;letter-spacing:-.015em}
+.sf textarea{height:6.4rem;margin-top:.8rem;padding:.8rem 0}
+.sf textarea.long{font-size:var(--f4);letter-spacing:-.015em;padding:1.4rem 0}
+/* 26: ответ идёт на всю ширину до стрелки; концы стрелки на одной вертикали */
+.full .sr.has .aw{grid-column:3/5}
+.full .aw.xl{font-size:var(--f5);line-height:3rem;letter-spacing:0}
+.loop::after{left:-1.4rem}
+/* 19: без лишней линии; прочерк стоит на базовой линии «₽ в год»; знаки по центру строки ввода */
+.tot{margin-top:9.6rem;padding-top:0;border-top:0}
+.op{padding-top:1.6rem}
+/* 10: годы, ось и текст распределены по высоте */
+.tl .yr{padding-bottom:9.6rem}
+.tl .tli .p{margin-top:9.6rem}
+/* 16: фраза в три строки, как у соседних */
+[data-n="17"] .bq{max-width:84rem}
+/* 17: названия 700, цитаты 30 с 7-й колонки */
+.cols3.n5 .rl{font-weight:700}
+.cols3.n5 .t{font-weight:700;font-size:var(--f4);line-height:1.3;letter-spacing:-.015em}
+/* 22: фразы с 6-й колонки, как в схеме; линии строк от слова */
+.chain.n5 .pc{grid-template-columns:calc(4*var(--c) + 3*var(--g)) 1fr;background:linear-gradient(var(--line),var(--line)) calc(var(--c) + var(--g)) 0/100% var(--ln) no-repeat}
+/* 23: название чувства 72 над текстом */
+.g22.n4 .pc{display:block;padding-top:3.2rem}
+.g22.n4 .rl{font-size:var(--f2);line-height:1.06;letter-spacing:-.035em}
+.g22.n4 .t{margin-top:1.6rem;max-width:68.6rem}
+/* 27: заголовок в две строки – таблица начинается ниже, линия тихая */
+.hd.two~.bd{top:33.6rem}
+.mth .tr{padding:3.2rem 0}
+.mth.nohead .tr:first-child{border-top-color:var(--line)}
+/* 32: цифра 72, пояснение под шагом */
+.stp .nr{grid-template-columns:var(--c) 1fr}
+.stp .num{font-size:var(--f2);letter-spacing:-.04em}
+.stp .p{grid-column:2;margin-top:.8rem}
+/* 33: правая колонка привязана к строкам фразы: верх к «Теперь», низ к базовой «её узнаете» */
+.fside{top:47.4rem;bottom:auto}
+.fside .dis{margin-top:9.6rem;padding-top:0;border-top:0}
+}
+@media (max-aspect-ratio:4/5){
+.sf textarea{height:52px;margin-top:2px;padding:11px 0;font-size:var(--f3);line-height:30px;letter-spacing:-.02em}
+.work .sf span{font-weight:500}
+[data-n="36"] .scene{--sh:min(36vh,100vw)}
+/* 19: знаки по центру колонки */
+.op{margin:16px 0;text-align:center}
+/* 26: метка «пример» в строке слова; возврат от 5 к 1 идёт от цифры до цифры */
+.full .sr{position:relative;grid-template-columns:36px 1fr auto;padding:10px 0}
+.full .tag{grid-row:1;grid-column:3}
+.full .aw,.full .sx{grid-row:2;grid-column:2/4}
+.sch.full::before,.sch.full::after{display:none}
+.full .sr::before{content:"";position:absolute;left:-20px;top:calc(-1*var(--ln));bottom:0;border-left:var(--ln) solid var(--hot)}
+.full .sr:first-of-type::before{top:27px;width:12px;border-top:var(--ln) solid var(--hot);border-radius:var(--r) 0 0 0}
+.full .sr:first-of-type::after{content:"";position:absolute;left:-10px;top:22px;border:6px solid transparent;border-left:10px solid var(--hot);border-right:0}
+.full .sr:nth-of-type(5)::before{bottom:auto;height:30px;width:8px;border-bottom:var(--ln) solid var(--hot);border-radius:0 0 0 var(--r)}
+.full .sr:nth-of-type(5)::after{content:"";position:absolute;left:-12px;top:23px;width:10px;height:10px;border-radius:50%;background:var(--hot)}
+/* 18: шаги свободнее */
+.big5 .cn{padding:18px 0}
+.big5 .cn:not(:last-child) .num::after{height:38px}
+.big5.cyc::before{top:40px;bottom:40px}
+.big5.cyc::after{top:35px}
+}
+
+/* ---------- круг 2 критика (critics/ad-round2.md) ---------- */
+.cols3.n5 .pc,.mth.nohead .tr:first-child{border-top-color:var(--line)}
+.chain.n5 .rl{font-weight:800}
+.chain.n5 .t{font-weight:500}
+@media (min-aspect-ratio:4/5){
+/* 17: названия на одной отметке во всех строках; цитата в одну строку – на базовой линии названия, в две – по центру строки */
+.cols3.n5 .pc{align-items:center;align-content:normal}
+.cols3.n5 .t:not(.two){position:relative;top:1.6rem}
+/* 27: три строки делят высоту до линии вопроса, текст по центру своей строки */
+.bd.tb.mth{bottom:20rem;align-content:stretch}
+.mth .tr{align-items:center;padding:0}
+}
+@media (max-aspect-ratio:4/5){
+/* списки и схема крепятся под заголовком: при вводе ответа таблица не уезжает */
+.sch,.cols2.fill,.stp{margin:0 0 auto}
+/* 26: стрелка не касается цифр */
+.sch.full{padding-left:40px}
+.full .sr::before{left:-36px}
+.full .sr:first-of-type::after{left:-26px}
+.full .sr:nth-of-type(5)::after{left:-28px}
+/* плотнее строки там, где не хватало одной–трёх строк до вопроса */
+.cols3.n5 .pc,.g22 .pc{padding:10px 0 12px}
+.cols3 .t,.g22 .t{margin-top:4px}
+.fill .ck{min-height:56px;padding:6px 0}
+.mth .tr{padding:10px 0 12px}
+.dl .pc{padding:12px 0 8px}
+.dl .li{padding:8px 0}
+.dl .t{padding-bottom:10px}
+.q .ask{margin-top:16px}
+/* 32: цифра как в схеме */
+.stp .nr{grid-template-columns:36px 1fr}
+.stp .num{font-size:var(--f2)}
+/* 33: метка и фраза в общей точке, призыв и сноска внизу */
+.fin{margin:0}
+.k-final .act{margin-top:auto}
+.fside .dis{margin:20px 0 0}
+/* 10, 22: линия начинается от первой точки */
+.tli:first-child::before{content:"";position:absolute;left:calc(-1*var(--ln));top:0;height:10px;border-left:var(--ln) solid var(--bg)}
+.chain .pc:first-child::after{content:"";position:absolute;left:calc(-1*var(--ln));top:0;height:8px;border-left:var(--ln) solid var(--bg)}
+}
+
+/* ---------- круг 3 критика (critics/ad-round3.md) ---------- */
+@media (max-aspect-ratio:4/5){
+.chain .pc::before,.yr::after{z-index:1}
+/* списки, сравнения и таблицы начинаются на одном отступе под заголовком, свободное место остаётся внизу */
+.duo,.tl,.chain,.g22,.tb,.cols3,.calc{margin:0 0 auto}
+}
+
+/* ============================================================
+   Новая колода, 38 слайдов (30.12). Система та же, SYSTEM.md п. 47–60.
+   Новые макеты собраны из тех же частей: строка с линией, слово 72, текст 40, стрелка, точка 80.
+   ============================================================ */
+.rw,.fe{font-weight:800;line-height:1.06;letter-spacing:-.035em}
+.fe,.rq{color:var(--acc)}
+.rq{font-weight:700}
+.fd{font-weight:500;text-wrap:balance}
+.rc,.fr,.tn,.vr{border-top:var(--ln) solid var(--line)}
+.tn1{color:var(--mute)}
+.tn2{font-weight:700}
+.tn1,.tn2,.v2,.aft,.def .lead,.def .p{text-wrap:balance}
+.beam{position:relative;display:block;height:var(--ln);background:var(--acc)}
+.beam::after{content:"";position:absolute;left:50%;top:100%;border-style:solid;border-color:transparent transparent var(--acc)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wk i{display:block;background:var(--weak)}
+.wk i.e{background:none;border:var(--ln) solid var(--hot)}
+.sg{position:relative}
+.sg i{position:absolute;top:0;border-radius:50%}
+.pa{left:0;background:var(--ink)}
+.pb{right:0;border:var(--ln) solid var(--ink)}
+.sg .mid{height:0;border-radius:0;border-top:var(--ln) dashed var(--hot)}
+.def .p,.phr .lead{color:var(--mute);font-weight:500}
+.phr .bq b{color:var(--hot)}
+.mth .tr:last-child .c1{color:var(--ink)}
+.big1.qa .c1{font-weight:500;color:var(--mute)}
+.qa .tr>p:last-child{font-weight:700}
+.vr{color:var(--mute)}
+.vr.hot{color:var(--ink);background:var(--soft);border-top-color:var(--soft)}
+.vr.hot .v1{font-weight:800;color:var(--hot)}
+.vr.hot .v2{font-weight:700}
+.aft{font-weight:800}
+.eye{position:relative;display:block;height:var(--ln);background:var(--acc)}
+.eye::before,.eye::after{content:"";position:absolute;top:50%;border-style:solid;border-color:transparent}
+.eye b{position:absolute;left:50%;top:50%;border-radius:50%;background:var(--hot)}
+.cols3.n3 .rl{font-weight:800}
+.cols3.n3 .t{font-weight:700}
+.cols3.n3 .pc{border-top-color:var(--line)}
+
+@media (min-aspect-ratio:4/5){
+.hd.nolab .h{margin-top:4rem}
+.seg i{width:9.6rem}
+.q .rcp,.q .cols3.n3,.q .fes,.q .tns{bottom:20rem}
+.rcp,.fes,.tns{display:grid;grid-auto-rows:1fr}
+/* 8: покупка, отточие, мысль с 7-й колонки */
+.rc{display:grid;grid-template-columns:auto 1fr calc(6*var(--c) + 5*var(--g));column-gap:var(--g);align-items:baseline;align-content:center}
+.rw,.fe{font-size:var(--f2)}
+.dots{display:block;height:0;border-bottom:var(--ln) dashed var(--weak)}
+.rq,.fd{font-size:var(--f3);line-height:1.2;letter-spacing:-.025em}
+/* стрелка «приводит к»: одна на 10, 25 и 30 */
+.go2,.flow .tr>p:not(:last-child)::after,.tn1::after{content:"";display:block;height:var(--ln);background:var(--acc)}
+.go2{position:relative;top:-1.9rem;margin-right:2.4rem}
+.go2::after,.flow .tr>p:not(:last-child)::before,.tn1::before{content:"";position:absolute;border:.7rem solid transparent;border-left:1.4rem solid var(--acc);border-right:0}
+.go2::after{right:-.2rem;top:-.6rem}
+/* 10: три равные колонки по 4 колонки сетки, стрелка стоит перед следующей колонкой */
+.flow.r2{--rh:27.1rem}
+.flow .tr>p{position:relative}
+.flow .tr>p:not(:last-child){padding-right:12rem}
+.flow .tr>p:not(:last-child)::after,.tn1::after{position:absolute;right:3.4rem;width:6.2rem}
+.flow .tr>p:not(:last-child)::after{top:50%;margin-top:-.1rem}
+.flow .tr>p:not(:last-child)::before{right:2.2rem;top:50%;margin-top:-.7rem}
+.flow .tr .c1{font-weight:500;color:var(--mute)}
+.flow .tr>p:nth-child(2){font-weight:500}
+.flow .tr>p:last-child{font-weight:800;color:var(--acc)}
+.flow .th span:last-child{color:var(--acc)}
+/* 11: лента кончается пустой отметкой – нынешний день, о нём вопрос внизу */
+.tl::after{content:"";position:absolute;right:0;top:calc(7.2rem*1.06 + 9.6rem - .7rem);width:1.6rem;height:1.6rem;border-radius:50%;border:var(--ln) solid var(--hot);background:var(--bg)}
+/* 12: две половины фразы на 1-й и 7-й колонках, под ними ровное коромысло */
+.scl2 .bq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--g);align-items:end}
+.hf{display:block}
+.beam{margin-top:4.8rem}
+.beam::after{margin-left:-3.2rem;border-width:0 3.2rem 5.6rem}
+/* 15: фраза на 10 колонках, две сцены под ней */
+.fr2 .bq{max-width:calc(10*var(--c) + 9*var(--g))}
+.two2{position:absolute;left:0;right:0;top:44.8rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--g)}
+.two2 .p{margin-top:0;padding:2.4rem var(--g) 0 0;border-top:var(--ln) solid var(--ink)}
+/* 23: «Потом» приходит, когда слова уже сказаны – последний переход пунктиром */
+.chain.n5 .pc:nth-child(4) .ar{width:0;background:none;border-left:var(--ln) dashed var(--hot)}
+/* 24: неделя */
+.wk{column-gap:var(--g);row-gap:.8rem}
+.wk i{height:9.6rem;border-radius:var(--r)}
+.wkb .lead{margin-top:4.8rem}
+/* 25: чувство на 1–3-й колонках, стрелка на 4–5-й, текст с 6-й, как ответ схемы */
+.fr{display:grid;grid-template-columns:calc(3*var(--c) + 2*var(--g)) calc(2*var(--c) + var(--g)) 1fr;column-gap:var(--g);align-items:baseline;align-content:center}
+/* 29: заголовок стоит над концами отрезка */
+.hd.wide .h{display:flex;justify-content:space-between;text-wrap:nowrap}
+.hd.wide .h span{white-space:nowrap}
+.sg{height:8rem}
+.sg i{width:8rem;height:8rem}
+.sg .mid{left:10.4rem;right:10.4rem;top:3.9rem;width:auto}
+.def{margin:6.4rem 0 0 calc(2*(var(--c) + var(--g)));width:calc(8*var(--c) + 7*var(--g))}
+.def .p{margin-top:2.4rem;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em}
+/* 30: чувство, случай с 4-й колонки, «теперь» с 8-й */
+.tn{display:grid;grid-template-columns:calc(3*var(--c) + 2*var(--g)) 1fr;column-gap:var(--g);align-items:baseline;align-content:center}
+.tp{display:grid;grid-template-columns:calc(4*var(--c) + 3*var(--g)) 1fr;column-gap:var(--g);align-items:baseline;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em}
+.tn1{position:relative;padding-right:12rem}
+.tn1::after{top:2.3rem}
+.tn1::before{right:2.2rem;top:1.7rem}
+/* 31 */
+.phr .lead{padding-bottom:4.8rem;border-bottom:var(--ln) solid var(--line)}
+.phr .bq{margin-top:4.8rem}
+/* 32: схема движения взгляда на нижней линии */
+.eye{position:absolute;left:calc(12rem + 3*(var(--c) + var(--g)));right:12rem;top:93.1rem}
+.eye::before{left:-.2rem;margin-top:-.7rem;border-width:.7rem 1.4rem .7rem 0;border-right-color:var(--acc)}
+.eye::after{right:-.2rem;margin-top:-.7rem;border-width:.7rem 0 .7rem 1.4rem;border-left-color:var(--acc)}
+.eye b{width:2.4rem;height:2.4rem;margin:-1.2rem 0 0 -1.2rem}
+/* 33: пять строк до нижней линии кадра */
+.nohead.r3{--rh:19.73rem}
+.nohead.r5.qa{--rh:13.92rem}
+/* 34: три прежних способа по 112, строка метода – полоса до нижней линии */
+.vs{display:flex;flex-direction:column}
+.vr{flex:none;display:grid;grid-template-columns:calc(5*var(--c) + 5*var(--g)) 1fr;align-items:baseline;align-content:center;height:11.2rem;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em}
+.vr.hot{flex:1;box-shadow:0 0 0 100vmax var(--soft);clip-path:inset(0 -100vmax)}
+.vr.hot .v1{font-size:var(--f1);line-height:1.02;letter-spacing:-.045em}
+/* 35: «до» тихо, «после» 72 */
+.ctx.c2{top:28.8rem}
+.c2 .p{margin-top:0}
+.c2 .aft{margin-top:4.8rem;padding-top:4.8rem;border-top:var(--ln) solid var(--line);font-size:var(--f2);line-height:1.06;letter-spacing:-.035em}
+}
+
+@media (max-aspect-ratio:4/5){
+.hd.nolab .h{margin-top:32px}
+.seg i{width:32px}
+.rcp,.fes,.tns,.vs,.wkb,.spn{margin:0 0 auto}
+.rc,.fr,.tn,.vr{padding:12px 0 14px}
+.rw{font-size:var(--f3);line-height:1.25;letter-spacing:-.02em}
+.dots,.go2{display:none}
+.rq,.fd,.tp,.v2{margin-top:4px;font-size:var(--f4);line-height:1.35}
+.hf{display:block}
+.beam{margin:24px 0 44px}
+.beam::after{margin-left:-16px;border-width:0 16px 28px}
+.two2 .p{margin-top:20px;padding-top:14px;border-top:var(--ln) solid var(--line);font-size:var(--f4);line-height:1.4;letter-spacing:-.015em}
+.wk{column-gap:6px;row-gap:6px}
+.wk i{height:44px;border-radius:4px}
+.wkb .lead{margin-top:24px}
+.fe{font-size:var(--f2);line-height:1.15}
+.hd.wide .h span{display:block}
+.sg{height:44px}
+.sg i{width:44px;height:44px}
+.sg .mid{left:56px;right:56px;top:21px;width:auto}
+.def{margin-top:28px}
+.def .p{margin-top:12px}
+.tn1,.tn2{display:block}
+.tn2{margin-top:2px}
+.phr .lead{padding-bottom:20px;border-bottom:var(--ln) solid var(--line);font-size:var(--f4);line-height:1.4;letter-spacing:-.015em}
+.phr .bq{margin-top:20px}
+.eye{margin:28px 8px 0}
+.eye::before{left:-2px;margin-top:-6px;border-width:6px 11px 6px 0;border-right-color:var(--acc)}
+.eye::after{right:-2px;margin-top:-6px;border-width:6px 0 6px 11px;border-left-color:var(--acc)}
+.eye b{width:16px;height:16px;margin:-8px 0 0 -8px}
+.vr .v1{font-weight:700;font-size:var(--f3);line-height:1.25;letter-spacing:-.02em}
+.vr.hot{box-shadow:-20px 0 0 var(--soft),20px 0 0 var(--soft)}
+.vr.hot .v1{font-size:var(--f1);line-height:1.05}
+.c2 .aft{margin-top:16px;padding-top:16px;border-top:var(--ln) solid var(--line);font-size:var(--f2);line-height:1.15;letter-spacing:-.03em}
+}
+
+/* ---------- первый просмотр листов ---------- */
+.dfn{font-weight:500;text-wrap:balance}
+.dfn b{font-weight:800}
+@media (min-aspect-ratio:4/5){
+/* 10: то, что я делаю сейчас, – крупно */
+.flow .tr>p:last-child{font-size:var(--f2);line-height:1.06;letter-spacing:-.035em}
+.two2 .p{font-weight:500;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em;text-wrap:balance}
+/* 25, 30: слово стоит на одной отметке в каждой строке, текст в одну и в две строки начинается с той же линии */
+.fr{align-content:start;padding-top:2.6rem}
+.tn{align-content:start;padding-top:4.8rem}
+/* 29: определение 72 под серединой отрезка */
+.sg{margin-top:4.8rem}
+.def{margin:6.4rem 0 0 calc(2*(var(--c) + var(--g)));width:calc(9*var(--c) + 8*var(--g))}
+.dfn{font-size:var(--f2);line-height:1.06;letter-spacing:-.035em}
+.def .p{margin-top:3.2rem}
+.vr.hot{align-items:center}
+}
+@media (max-aspect-ratio:4/5){
+.dfn{font-size:var(--f2);line-height:1.2;letter-spacing:-.03em}
+}
+
+@media (min-aspect-ratio:4/5){
+/* 10: колонки 1, 5 и 8 сетки */
+.def{margin-left:calc(var(--c) + var(--g));width:calc(10*var(--c) + 9*var(--g))}
+}
+@media (max-aspect-ratio:4/5){
+.tb.mth{margin-bottom:0}
+.eye{margin:28px 8px auto}
+}
+
+@media (min-aspect-ratio:4/5){
+/* 25: слово, стрелка и текст стоят по центру своей строки – слово на одной отметке во всех четырёх */
+.fr{align-items:center;align-content:center;padding-top:0}
+.go2{top:0}
+}
+@media (min-aspect-ratio:4/5){
+.bd.tb.mth{grid-auto-rows:1fr}
+}
+@media (max-aspect-ratio:4/5){
+/* 31: фраза втрое длиннее цитат на 15–17, на телефоне она набрана кеглем заголовка */
+.phr .bq{font-size:var(--f2);line-height:1.15;letter-spacing:-.03em}
+}
+@media (min-aspect-ratio:4/5){
+/* 12: опора коромысла крупнее */
+.beam::after{margin-left:-4.8rem;border-width:0 4.8rem 8rem}
+}
+
+/* ============ круг 1 критиков (critics/ad-round1-a.md, ad-round1-b.md) ============ */
+.tw{font-weight:800;color:var(--acc)}
+.tq{font-weight:700;text-wrap:balance}
+.qt3{font-weight:500;text-wrap:balance}
+.p3,.vt,.wl{text-wrap:balance}
+.wl{font-weight:800}
+.wk{display:flex}
+.days{display:flex;flex:1}
+.days i{flex:1}
+.wk i{display:block;background:var(--weak)}
+.wk i.e{background:none;border:var(--ln) solid var(--hot)}
+.vl{color:var(--mute)}
+.vl .v1{font-weight:700}
+.vd{font-weight:800;color:var(--hot)}
+.vt{font-weight:700}
+.vl+.vl{border-top:var(--ln) solid var(--line)}
+.dots{border-bottom-color:var(--mute)}
+[data-n="36"] .cv .p{color:var(--ink)}
+@media (min-aspect-ratio:4/5){
+/* 8: мысль стоит у правого края, как цена в чеке; отточие тянется до неё */
+.rc{grid-template-columns:auto 1fr auto}
+/* 12: половины фразы стоят на концах коромысла */
+.hf+.hf{text-align:right}
+/* 18, 28: три колонки, вторые строки на одной линии */
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto;column-gap:var(--g);align-content:start}
+.tri .pc{display:grid;grid-template-rows:subgrid;grid-row:span 2;align-content:start;padding-top:4.8rem}
+.tw,.qt3{font-size:var(--f2);line-height:1.06;letter-spacing:-.035em}
+.tq,.p3{margin-top:4.8rem;padding-right:var(--g);font-size:var(--f3);line-height:1.2;letter-spacing:-.025em}
+.p3{font-weight:500}
+/* 24: неделя – полоса на 10 колонок, пустая клетка на 11–12-й */
+.wk{column-gap:var(--g);height:19.2rem}
+.days{column-gap:.8rem}
+.wk i{border-radius:var(--r)}
+.wk i.e{flex:none;width:calc(2*var(--c) + var(--g))}
+.wl{margin-top:6.4rem;font-size:var(--f2);line-height:1.06;letter-spacing:-.035em}
+/* 29: отрезок сразу под фразами, определение от левого поля */
+.sg{margin-top:0}
+.def{margin-left:0}
+/* 32: две строки до нижней линии кадра */
+.bd.tb.mth{bottom:9.6rem}
+/* 34: слева три способа, справа метод */
+.vl{padding:2.4rem 0;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em}
+.vl:first-child{padding-top:0}
+.vd{font-size:var(--f1);line-height:1.02;letter-spacing:-.045em}
+.vt{margin-top:4rem;font-size:var(--f3);line-height:1.2;letter-spacing:-.025em}
+.vs2 .pc{padding-top:4.8rem}
+/* 36, 38: призыв кеглем вопроса */
+.act{font-size:var(--f3);line-height:4.8rem;letter-spacing:-.025em}
+.act::before{margin-top:.8rem}
+}
+@media (max-aspect-ratio:4/5){
+/* 4: фото ниже, образование видно на первом экране */
+.ph{height:min(30vh,260px)}
+.stats{margin-top:20px}
+.stats div{padding:6px 0}
+.edu{margin-top:20px}
+.edu p:not(.lab){padding:8px 0}
+/* 10: подпись колонки стоит над каждым значением, цепочка читается сверху вниз */
+.flow .th{display:none}
+.flow .tr>p::before{content:attr(data-h);display:block;margin-bottom:2px;font-weight:700;font-size:var(--f5);line-height:24px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.flow .tr>p+p{margin-top:12px}
+.flow .tr .c1{font-weight:500}
+.flow .tr>p:last-child{font-weight:800;font-size:var(--f3);color:var(--acc)}
+.flow .tr:first-child{border-top:var(--ln) solid var(--ink)}
+/* 12 */
+.hf+.hf{margin-top:12px;text-align:right}
+.tw{font-size:var(--f2);line-height:1.15;letter-spacing:-.03em}
+.tq,.p3{margin-top:6px;font-size:var(--f4);line-height:1.35;letter-spacing:-.015em}
+.qt3{font-weight:700;font-size:var(--f3);line-height:1.25;letter-spacing:-.02em}
+.tri{margin:0}
+.wk{column-gap:8px;height:72px}
+.days{column-gap:3px}
+.wk i{border-radius:4px}
+.wk i.e{flex:none;width:44px}
+.wl{margin-top:24px;font-size:var(--f2);line-height:1.15;letter-spacing:-.03em}
+.vl{padding:10px 0 12px;font-size:var(--f4);line-height:1.35}
+.vd{font-size:var(--f1);line-height:1.05}
+.vt{margin-top:8px;font-size:var(--f3);line-height:1.3}
+/* 33: ответ крупнее вопроса */
+.big1.qa .c1{font-size:var(--f4);line-height:1.35;letter-spacing:-.015em}
+.bigall.qa .tr>p:not(.c1){font-size:var(--f3);line-height:1.3;letter-spacing:-.02em}
+/* 35: фото крупнее */
+.pf{width:200px;height:200px}
+}
+/* 24: клетки недели на всю высоту полосы */
+.wk i{height:auto}
+
+/* ============ круг 2 критика (critics/ad-round2.md) ============ */
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.wk i,.wk i.e{width:auto;border-radius:0}
+.mth .tr:last-child>p:last-child{font-weight:800;color:var(--hot)}
+[data-n="36"] .cv .p{font-weight:500}
+@media (min-aspect-ratio:4/5){
+/* 23: пунктир без сдвига наконечника */
+.chain.n5 .pc:nth-child(4) .ar{width:var(--ln);border-left:0;background:repeating-linear-gradient(var(--hot) 0 .8rem,transparent .8rem 1.6rem)}
+/* 24: восемь равных клеток с равным шагом, углы прямые, как у столбцов графиков */
+.wk{column-gap:.8rem;height:14.4rem}
+/* 29, 31: слайды без вопроса – текст стоит на нижней линии кадра */
+.spn,.phr{display:flex;flex-direction:column;justify-content:space-between}
+.def{margin-top:0}
+.phr .bq{margin-top:0}
+/* 32, 33: строки делят высоту до линии 880, как на остальных слайдах; назначение метода – 72 золотом */
+.bd.tb.mth{bottom:20rem}
+.mth .tr:last-child>p:last-child{font-size:var(--f2);line-height:1.06;letter-spacing:-.035em}
+.nohead.r5.qa{--rh:11.84rem}
+/* 34: левые строки делят высоту до линии 880, текст метода стоит на уровне третьей строки */
+.bd.vs2{bottom:20rem;align-content:stretch}
+.vs2 .pc{display:grid;grid-template-rows:repeat(3,1fr);padding-top:0}
+.vl,.vl:first-child{display:flex;flex-direction:column;justify-content:center;padding:0}
+.vd{align-self:center}
+.vt{grid-row:2/4;align-self:end;margin:0 0 3.2rem}
+/* 35: фото на трёх колонках (402): файл не увеличивается; текст с 5-й колонки */
+.pf{width:40.2rem;height:40.2rem}
+.ctx.c2{left:calc(12rem + 4*(var(--c) + var(--g)))}
+/* 36: линия призыва кончается до предмета; цена кеглем 40 */
+[data-n="36"] .cv .p{font-size:var(--f3);line-height:1.2;letter-spacing:-.025em;max-width:none;white-space:nowrap}
+}
+@media (max-aspect-ratio:4/5){
+/* вопрос стоит внизу экрана; списки делят высоту до него поровну, цитаты и схемы стоят по центру */
+[data-reg] .bd:is(.cols2,.sch.intro,.rcp,.tns,.stp,.tri,.g22,.tb,.vs2){flex:1;display:flex;flex-direction:column;margin:0}
+.cols2 .list{flex:1;display:flex;flex-direction:column}
+.cols2 .list+.list{margin-top:0}
+.cols2 .ck,.sch.intro .sr,.stp .nr{flex:1;align-content:center}
+.rc,.tn,.tri .pc,.g22 .pc,.tb .tr,.vl{flex:1;display:flex;flex-direction:column;justify-content:center}
+.vs2 .pc:first-child{flex:1;display:flex;flex-direction:column}
+[data-reg] .bd:is(.sch.work,.sch.full,.chain,.tl,.duo,.calc,.wkb,.spn,.phr,.fr2,.scl2,.fear),[data-reg] .cyc{margin:auto 0}
+.wk{column-gap:4px}
+.wk i.e{width:auto}
+.g22 .rl{font-weight:800;font-size:var(--f2);line-height:1.15;letter-spacing:-.03em;text-transform:none}
+.two2 .p{font-size:var(--f3);line-height:1.3;letter-spacing:-.02em}
+.mth .tr:last-child>p:last-child{font-size:var(--f3);line-height:1.3}
+.def{margin-top:28px}
+.phr .bq{margin-top:20px}
+}
+
+/* ============ круг 3 критика (critics/ad-round3.md) и находки check.cjs ============ */
+@media (min-aspect-ratio:4/5){
+/* 29: отрезок под фразами, определение сразу под ним; свободное место остаётся снизу, как на остальных слайдах */
+.spn{display:block}
+.def{margin-top:6.4rem}
+/* 31: посылка, линия и вывод стоят одним блоком у низа; базовая линия последней строки – на линии вопроса зрителю */
+.phr{justify-content:flex-end;padding-bottom:2.4rem}
+.phr .bq{margin-top:4.8rem}
+/* 33: у строк равные поля, а не равная высота: строка в две строки не сплющена */
+.nohead.r5.qa{--rh:0}
+.qa .tr{padding:2.5rem 0}
+/* 34: текст метода на базовых линиях третьей левой строки */
+.vt{margin-bottom:4.1rem}
+/* 35: верх фото на высоте прописных первой строки, «после» стоит на нижнем крае фото */
+.ctx.c2{top:27.8rem;height:41.2rem;display:flex;flex-direction:column;justify-content:space-between}
+.c2 .aft{margin-top:0}
+}
+@media (max-aspect-ratio:4/5){
+.mth .tr:last-child>p:last-child{font-size:var(--f2);line-height:1.15;letter-spacing:-.03em}
+/* схема с полями и фраза на 31 начинаются под заголовком: при вводе ответа строки не уезжают */
+[data-reg] .bd:is(.sch.work,.phr){margin:0 0 auto}
+}
+@media (max-aspect-ratio:4/5){
+/* 32: назначение метода в две ровные строки */
+.mth .tr:last-child>p:last-child{font-size:var(--f3);line-height:1.3;letter-spacing:-.02em}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="s dk k-scene" data-n="1" data-th="dk" data-k="scene" data-sec="Откуда берутся денежные блоки"><div class="st"><figure class="scene"><span class="cam" style="--cx:0.767"><img src="img/cover.webp" alt="" style="--w:100.0%;--l:0.0%;--t:0.0%;--ox:77%;--oy:57%;--cx:0.767"></span></figure><div class="cv"><h1 class="d1" data-e="h1-1" data-t data-a style="--i:0;">Откуда берутся денежные блоки</h1><p class="lead" data-e="h1-2" data-a style="--i:1;">Почему вы хотите попросить больше, а в последний момент молчите</p></div></div></section>
+<section class="s lt k-phrases q" data-n="2" data-th="lt" data-k="phrases" data-reg data-sec="Откуда берутся денежные блоки"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h2-1" data-t data-a style="--i:0;">Вспомните одну минуту</h2></header><div class="bd cols2 fill r3"><div class="list"><label class="ck" data-a style="--i:1;"><input type="checkbox"><i aria-hidden="true"></i><span data-e="h2-2">Хотела поднять цену и назвала старую</span></label><label class="ck" data-a style="--i:2;"><input type="checkbox"><i aria-hidden="true"></i><span data-e="h2-3">Шла просить прибавку и промолчала</span></label><label class="ck" data-a style="--i:3;"><input type="checkbox"><i aria-hidden="true"></i><span data-e="h2-4">Мне должны, а напомнить неловко</span></label></div><div class="list"><label class="ck" data-a style="--i:4;"><input type="checkbox"><i aria-hidden="true"></i><span data-e="h2-5">Дала в долг, а давать не хотела</span></label><label class="ck" data-a style="--i:5;"><input type="checkbox"><i aria-hidden="true"></i><span data-e="h2-6">Сделала скидку, о которой не просили</span></label><label class="ck" data-a style="--i:6;"><input type="checkbox"><i aria-hidden="true"></i><span data-e="h2-7">Хотела <span class="nw">что-то</span> себе купить и опять отложила</span></label></div></div><p class="ask a40" data-e="h2-8" data-a style="--i:7;">Выберите один случай.</p></div></section>
+<section class="s lt k-scheme q" data-n="3" data-th="lt" data-k="scheme" data-reg data-sec="Откуда берутся денежные блоки"><div class="st"><header class="hd "><p class="lab" data-e="h3-1" data-a style="--i:0;">С урока вы унесёте</p><h2 class="h" data-e="h3-2" data-t data-a style="--i:1;">Свою схему из 5 строк</h2></header><div class="bd sch intro"><div class="sr" data-a style="--i:2;"><span class="sn" data-e="h3-3">1</span><span class="sw" data-e="h3-4">Случай</span><p class="sx" data-e="h3-5">Что вы хотели сделать</p></div><div class="sr" data-a style="--i:3;"><span class="sn" data-e="h3-6">2</span><span class="sw" data-e="h3-7">Мысль</span><p class="sx" data-e="h3-8">Что вас остановило</p></div><div class="sr" data-a style="--i:4;"><span class="sn" data-e="h3-9">3</span><span class="sw" data-e="h3-10">Выгода</span><p class="sx" data-e="h3-11">Что вы берегли</p></div><div class="sr" data-a style="--i:5;"><span class="sn" data-e="h3-12">4</span><span class="sw" data-e="h3-13">Чувство</span><p class="sx" data-e="h3-14">Что было внутри</p></div><div class="sr" data-a style="--i:6;"><span class="sn" data-e="h3-15">5</span><span class="sw" data-e="h3-16">Поступок</span><p class="sx" data-e="h3-17">Что вы сделали вместо этого</p></div></div><p class="ask a40" data-e="h3-18" data-a style="--i:7;">В конце урока – сессия со специалистом в подарок. Схема пригодится и на ней.</p></div></section>
+<section class="s dk k-author" data-n="4" data-th="dk" data-k="author" data-sec="Откуда берутся денежные блоки"><div class="st"><figure class="ph"><img src="img/anna.webp" alt="Анна Саба"></figure><div class="atx"><p class="lab" data-e="h4-1" data-a style="--i:0;">Автор урока</p><h2 class="d1" data-e="h4-2" data-t data-a style="--i:1;">Анна Саба</h2><p class="lead" data-e="h4-3" data-a style="--i:2;"><span class="nw">Врач-психиатр</span> и психотерапевт. Основатель Института психического здоровья</p><div class="stats"><div data-a style="--i:3;"><b class="num" data-e="h4-4">10+</b><span class="cap" data-e="h4-5">лет опыта</span></div><div data-a style="--i:4;"><b class="num" data-e="h4-6">7 000+</b><span class="cap" data-e="h4-7">клиентов</span></div><div data-a style="--i:5;"><b class="num" data-e="h4-8">150+</b><span class="cap" data-e="h4-9">специалистов прошли обучение</span></div></div><div class="edu" data-a style="--i:6;"><p class="lab" data-e="h4-10">Образование</p><p data-e="h4-11">Московская медицинская академия им. И. М. Сеченова</p><p data-e="h4-12">НМИЦ психиатрии и наркологии им. В. П. Сербского</p><p data-e="h4-13">Факультет непрерывного медицинского образования РУДН</p></div></div></div></section>
+<section class="s lt k-duo q" data-n="5" data-th="lt" data-k="duo" data-reg data-sec="Откуда берутся денежные блоки"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h5-1" data-t data-a style="--i:0;">Что зависит от вас, а что нет</h2></header><div class="bd pair a duo dl"><div class="pc" data-a style="--i:1;"><h3 class="t" data-e="h5-2">Решаете не вы</h3><p class="li" data-e="h5-3">Цены в магазине</p><p class="li" data-e="h5-4">Спрос на вашу работу</p><p class="li" data-e="h5-5">Оклад, который установил начальник</p></div><div class="pc hot" data-a style="--i:2;"><h3 class="t" data-e="h5-6">Решаете вы</h3><p class="li" data-e="h5-7">Попросить больше</p><p class="li" data-e="h5-8">Напомнить о долге</p><p class="li" data-e="h5-9">Отказать</p><p class="li" data-e="h5-10">Попробовать новое</p></div></div><p class="ask a40" data-e="h5-11" data-a style="--i:3;">Этот урок о том, что решаете вы. По доходу нельзя судить, какой вы человек.</p></div></section>
+<section class="s dk k-scene" data-n="6" data-th="dk" data-k="scene" data-sec="Мысль"><div class="st"><figure class="scene"><span class="cam" style="--cx:0.732"><img src="img/s07-lock.webp" alt="" style="--w:105.1%;--l:0.0%;--t:-1.4%;--ox:73%;--oy:52%;--cx:0.732"></span></figure><div class="cv"><div class="chl" data-a style="--i:0;"><span class="seg" aria-hidden="true"><i class="f"></i><i class=""></i><i class=""></i></span></div><h2 class="d1" data-e="h6-1" data-t data-a style="--i:1;">Мысль</h2><p class="lead au" data-e="h6-2" data-a style="--i:2;">«Попрошу больше, и мне откажут»</p><p class="p" data-e="h6-3" data-a style="--i:3;">Вам ещё никто не отказал. А вы уже назвали прежнюю сумму. Такую привычную мысль мы называем денежным блоком.</p></div></div></section>
+<section class="s lt k-duo q" data-n="7" data-th="lt" data-k="duo" data-reg data-sec="Мысль"><div class="st"><header class="hd "><p class="lab" data-e="h7-1" data-a style="--i:0;">Проверьте свою мысль</p><h2 class="h" data-e="h7-2" data-t data-a style="--i:1;">Это расчёт или страх?</h2></header><div class="bd pair a duo dq"><div class="pc" data-a style="--i:2;"><h3 class="t" data-e="h7-3">Расчёт</h3><p class="qt" data-e="h7-4">«Начальник отказал мне в мае»</p><p class="p" data-e="h7-5">Это уже было. Можно обдумать и решить.</p></div><div class="pc hot" data-a style="--i:3;"><h3 class="t" data-e="h7-6">Страх</h3><p class="qt" data-e="h7-7">«Мне точно откажут»</p><p class="p" data-e="h7-8">Этого ещё не было. А решение вы уже приняли.</p></div></div><p class="ask a40" data-e="h7-9" data-a style="--i:4;">То, чего вы боитесь, уже случалось? Или вы пока только ждёте этого?</p></div></section>
+<section class="s lt k-receipt q" data-n="8" data-th="lt" data-k="receipt" data-reg data-sec="Мысль"><div class="st"><header class="hd "><p class="lab" data-e="h8-1" data-a style="--i:0;">Привычные мысли</p><h2 class="h" data-e="h8-2" data-t data-a style="--i:1;">О чём вы думаете, когда платите?</h2></header><div class="bd rcp"><div class="rc" data-a style="--i:2;"><h3 class="rw" data-e="h8-3">Продукты</h3><i class="dots" aria-hidden="true"></i><p class="rq" data-e="h8-4">«Опять всё подорожало»</p></div><div class="rc" data-a style="--i:3;"><h3 class="rw" data-e="h8-5">Бензин</h3><i class="dots" aria-hidden="true"></i><p class="rq" data-e="h8-6">«Опять платить»</p></div><div class="rc" data-a style="--i:4;"><h3 class="rw" data-e="h8-7">Секция ребёнка</h3><i class="dots" aria-hidden="true"></i><p class="rq" data-e="h8-8">«Сколько там на карте осталось?»</p></div><div class="rc" data-a style="--i:5;"><h3 class="rw" data-e="h8-9">Покупка для себя</h3><i class="dots" aria-hidden="true"></i><p class="rq" data-e="h8-10">«Как же надоело за всё платить»</p></div></div><p class="ask a40" data-e="h8-11" data-a style="--i:6;">Какую фразу вы повторяете чаще других?</p></div></section>
+<section class="s dk k-phrases q" data-n="9" data-th="dk" data-k="phrases" data-reg data-sec="Мысль"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h9-1" data-t data-a style="--i:0;">Что дома говорили о деньгах?</h2></header><div class="bd cols2 fill r3"><div class="list"><label class="ck" data-a style="--i:1;"><input type="checkbox"><i aria-hidden="true"></i><span data-e="h9-2">«Много хочешь, мало получишь»</span></label><label class="ck" data-a style="--i:2;"><input type="checkbox"><i aria-hidden="true"></i><span data-e="h9-3">«Не жили богато, нечего и начинать»</span></label><label class="ck" data-a style="--i:3;"><input type="checkbox"><i aria-hidden="true"></i><span data-e="h9-4">«Без труда не вытащишь и рыбку из пруда»</span></label></div><div class="list"><label class="ck" data-a style="--i:4;"><input type="checkbox"><i aria-hidden="true"></i><span data-e="h9-5">«Честным трудом столько не заработаешь»</span></label><label class="ck" data-a style="--i:5;"><input type="checkbox"><i aria-hidden="true"></i><span data-e="h9-6">«Не высовывайся, будь как все»</span></label><label class="ck" data-a style="--i:6;"><input type="checkbox"><i aria-hidden="true"></i><span data-e="h9-7">«Бедный, зато честный»</span></label></div></div><p class="ask a40" data-e="h9-8" data-a style="--i:7;">Какую из них вы слышите в ту самую минуту?</p></div></section>
+<section class="s lt k-table q" data-n="10" data-th="lt" data-k="table" data-reg data-sec="Мысль"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h10-1" data-t data-a style="--i:0;">Как фраза стала правилом</h2></header><div class="bd tb c3 r2 bigall flow" style="--tc:calc(4*var(--c) + 4*var(--g)) calc(3*var(--c) + 3*var(--g)) minmax(0,1fr)"><div class="th" data-a style="--i:1;"><span data-e="h10-2">Я услышала</span><span data-e="h10-3">Я поняла</span><span data-e="h10-4">Я делаю сейчас</span></div><div class="tr" role="button" tabindex="0" aria-pressed="false" data-a style="--i:2;"><p class="c1" data-e="h10-5" data-h="Я услышала">«Много хочешь, мало получишь»</p><p data-e="h10-6" data-h="Я поняла">Просить опасно</p><p data-e="h10-7" data-h="Я делаю сейчас">Молчу о прибавке</p></div><div class="tr" role="button" tabindex="0" aria-pressed="false" data-a style="--i:3;"><p class="c1" data-e="h10-8" data-h="Я услышала">«Не жили богато, нечего и начинать»</p><p data-e="h10-9" data-h="Я поняла">Мне много не положено</p><p data-e="h10-10" data-h="Я делаю сейчас">Соглашаюсь на низкую оплату</p></div></div><p class="ask a40" data-e="h10-11" data-a style="--i:4;">Подставьте свою фразу. Что вы поняли из неё в детстве?</p></div></section>
+<section class="s lt k-timeline q" data-n="11" data-th="lt" data-k="timeline" data-reg data-sec="Мысль"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h11-1" data-t data-a style="--i:0;"><span class="nw">Когда-то</span> так берегли семью</h2></header><div class="bd tl"><div class="tli" data-a style="--i:1;"><h3 class="yr" data-e="h11-2"><span class="nw">1930-е</span></h3><p class="p" data-e="h11-3">У зажиточных семей отбирали дома и скот.</p></div><div class="tli" data-a style="--i:2;"><h3 class="yr" data-e="h11-4">В СССР</h3><p class="p" data-e="h11-5">За перепродажу ради прибыли могли судить.</p></div><div class="tli" data-a style="--i:3;"><h3 class="yr" data-e="h11-6">1986</h3><p class="p" data-e="h11-7">Власти стали жёстче бороться с «нетрудовыми доходами».</p></div><div class="tli" data-a style="--i:4;"><h3 class="yr" data-e="h11-8"><span class="nw">1990-е</span></h3><p class="p" data-e="h11-9">Цены выросли во много раз, сбережения почти пропали.</p></div></div><p class="ask a40" data-e="h11-10" data-a style="--i:5;">А от чего такая фраза бережёт вас сегодня?</p></div></section>
+<section class="s dk k-scales q" data-n="12" data-th="dk" data-k="scales" data-reg data-sec="Мысль"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h12-1" data-t data-a style="--i:0;">У вас 2 желания сразу</h2></header><div class="bd scl2"><p class="bq au" data-e="h12-2" data-a style="--i:1;"><span class="hf">«Хочу много зарабатывать</span> <span class="hf">и остаться хорошей»</span></p><i class="beam" aria-hidden="true" data-a style="--i:2;"></i></div><p class="ask a40" data-e="h12-3" data-a style="--i:3;">Какой вы боитесь стать, если денег будет много?</p></div></section>
+<section class="s lt k-scheme q" data-n="13" data-th="lt" data-k="scheme" data-reg data-sec="Мысль"><div class="st"><header class="hd "><p class="lab" data-e="h13-1" data-a style="--i:0;">Ваша схема</p><h2 class="h" data-e="h13-2" data-t data-a style="--i:1;">Запишите строки 1 и 2</h2></header><div class="bd sch work a2"><div class="sr cur" data-a style="--i:2;"><span class="sn" data-e="h13-6" data-rep="h3-3">1</span><span class="sw" data-e="h13-7" data-rep="h3-4">Случай</span><div class="sfs"><label class="sf"><span data-e="h13-3">Мой случай</span><textarea rows="1" data-f="case" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" maxlength="100" placeholder="Ваш ответ"></textarea></label></div></div><div class="sr cur" data-a style="--i:3;"><span class="sn" data-e="h13-8" data-rep="h3-6">2</span><span class="sw" data-e="h13-9" data-rep="h3-7">Мысль</span><div class="sfs"><label class="sf"><span data-e="h13-4">Я подумала</span><textarea rows="1" data-f="thought" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" maxlength="100" placeholder="Ваш ответ"></textarea></label></div></div><div class="sr fut" data-a style="--i:4;"><span class="sn" data-e="h13-10" data-rep="h3-9">3</span><span class="sw" data-e="h13-11" data-rep="h3-10">Выгода</span></div><div class="sr fut" data-a style="--i:5;"><span class="sn" data-e="h13-12" data-rep="h3-12">4</span><span class="sw" data-e="h13-13" data-rep="h3-13">Чувство</span></div><div class="sr fut" data-a style="--i:6;"><span class="sn" data-e="h13-14" data-rep="h3-15">5</span><span class="sw" data-e="h13-15" data-rep="h3-16">Поступок</span></div></div><p class="ask a40" data-e="h13-5" data-a style="--i:7;">Пишите первое, что придёт в голову.</p></div></section>
+<section class="s dk k-scene" data-n="14" data-th="dk" data-k="scene" data-sec="Выгода"><div class="st"><figure class="scene"><span class="cam" style="--cx:0.742"><img src="img/s14-shield.webp" alt="" style="--w:103.7%;--l:0.0%;--t:-2.1%;--ox:74%;--oy:53%;--cx:0.742"></span></figure><div class="cv"><div class="chl" data-a style="--i:0;"><span class="seg" aria-hidden="true"><i class=""></i><i class="f"></i><i class=""></i></span></div><h2 class="d1" data-e="h14-1" data-t data-a style="--i:1;">Выгода</h2><p class="lead au" data-e="h14-2" data-a style="--i:2;">Что становится проще, когда вы оставляете всё как есть?</p><p class="p" data-e="h14-3" data-a style="--i:3;">Страх <span class="nw">что-то</span> бережёт. Пока вы не знаете, что именно, вы делаете <span class="nw">по-старому</span>.</p></div></div></section>
+<section class="s lt k-fear2" data-n="15" data-th="lt" data-k="fear2" data-reg data-sec="Выгода"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h15-1" data-t data-a style="--i:0;">Одобрение</h2></header><div class="bd fr2"><p class="bq au" data-e="h15-2" data-a style="--i:1;">«Кто я такая, чтобы о себе рассказывать?»</p><div class="two2"><p class="p" data-e="h15-3" data-a style="--i:2;">Пост о своих услугах лежит в черновиках – критиковать некому.</p><p class="p" data-e="h15-4" data-a style="--i:3;">Прибавку не попросили – никто не сказал: «Много хочешь».</p></div></div></div></section>
+<section class="s dk k-fear-a q" data-n="16" data-th="dk" data-k="fear-a" data-reg data-sec="Выгода"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h16-1" data-t data-a style="--i:0;">Мир с близкими</h2></header><div class="bd fear a"><p class="bq au" data-e="h16-2" data-a style="--i:1;">«Как я скажу, что не дам в долг, если деньги есть?»</p><p class="p" data-e="h16-3" data-a style="--i:2;">Пока денег мало, дать нечего.</p></div><p class="ask a40" data-e="h16-4" data-a style="--i:3;">Кому вы не говорите, сколько зарабатываете?</p></div></section>
+<section class="s lt k-fear-a q" data-n="17" data-th="lt" data-k="fear-a" data-reg data-sec="Выгода"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h17-1" data-t data-a style="--i:0;">Звание хорошей мамы и жены</h2></header><div class="bd fear a"><p class="bq au" data-e="h17-2" data-a style="--i:1;">«Вот дети вырастут, тогда и начну»</p><p class="p" data-e="h17-3" data-a style="--i:2;">Вам кажется, что хорошая мама всё успевает сама.</p></div><p class="ask a40" data-e="h17-4" data-a style="--i:3;">Кто первым назовёт вас эгоисткой?</p></div></section>
+<section class="s lt k-tri-w q" data-n="18" data-th="lt" data-k="tri-w" data-reg data-sec="Выгода"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h18-1" data-t data-a style="--i:0;">Что ещё вы можете беречь</h2></header><div class="bd tri tri-w"><div class="pc" data-a style="--i:1;"><h3 class="tw" data-e="h18-2">Безопасность</h3><p class="tq" data-e="h18-3">«Пока денег нет, у меня нечего отнять»</p></div><div class="pc" data-a style="--i:2;"><h3 class="tw" data-e="h18-4">Дружбу</h3><p class="tq" data-e="h18-5">«А если подруги начнут мне завидовать?»</p></div><div class="pc" data-a style="--i:3;"><h3 class="tw" data-e="h18-6">Надежду</h3><p class="tq" data-e="h18-7">«Пока я не попробовала, можно думать, что у меня бы получилось»</p></div></div><p class="ask a40" data-e="h18-8" data-a style="--i:4;">От какой фразы вам стало не по себе?</p></div></section>
+<section class="s dk k-cycle q" data-n="19" data-th="dk" data-k="cycle" data-reg data-sec="Выгода"><div class="st"><header class="hd "><p class="lab" data-e="h19-1" data-a style="--i:0;">Главное в этом уроке</p><h2 class="h" data-e="h19-2" data-t data-a style="--i:1;">Я назвала старую цену. Почему мне легче?</h2></header><div class="cyc big5"><svg class="ring" viewBox="0 0 560 560" aria-hidden="true" style="left:68.0rem;top:33.4rem;width:56.0rem;height:56.0rem"><path class="arc" style="--k:0;--len:181" d="M333.5 56.3A230 230 0 0 1 476.2 160.0"/><path class="arw" style="--k:0" d="M477.5 138.4L476.2 160.0L456.3 153.5Z"/><path class="arc" style="--k:1;--len:181" d="M509.3 261.8A230 230 0 0 1 454.8 429.5"/><path class="arw" style="--k:1" d="M475.7 424.0L454.8 429.5L454.8 408.6Z"/><path class="arc" style="--k:2;--len:181" d="M368.2 492.4A230 230 0 0 1 191.8 492.4"/><path class="arw" style="--k:2" d="M203.5 510.6L191.8 492.4L211.7 486.0Z"/><path class="arc" style="--k:3;--len:181" d="M105.2 429.5A230 230 0 0 1 50.7 261.8"/><path class="arw" style="--k:3" d="M37.0 278.5L50.7 261.8L63.0 278.7Z"/><path class="arc" style="--k:4;--len:181" d="M83.8 160.0A230 230 0 0 1 226.5 56.3"/><path class="arw" style="--k:4" d="M206.3 48.4L226.5 56.3L214.2 73.2Z"/></svg><div class="cn top" data-a style="--i:2;"><span class="num" data-e="h19-3" style="--x:96.0rem;--y:38.4rem">1</span><div class="lbl" style="left:56.0rem;width:80rem;bottom:75.2rem"><p class="t" data-e="h19-4">Хочу больше зарабатывать</p></div></div><div class="cn rt" data-a style="--i:3;"><span class="num" data-e="h19-5" style="--x:117.9rem;--y:54.3rem">2</span><div class="lbl" style="left:124.3rem;width:44.0rem;top:54.3rem"><p class="t" data-e="h19-6">Готовлюсь назвать новую цену</p></div></div><div class="cn rt" data-a style="--i:4;"><span class="num" data-e="h19-7" style="--x:109.5rem;--y:80.0rem">3</span><div class="lbl" style="left:116.7rem;width:44.0rem;top:80.0rem"><p class="t" data-e="h19-8">Думаю: «Мне откажут»</p></div></div><div class="cn lf" data-a style="--i:5;"><span class="num" data-e="h19-9" style="--x:82.5rem;--y:80.0rem">4</span><div class="lbl" style="right:116.7rem;width:44.0rem;top:80.0rem"><p class="t" data-e="h19-10">Называю прежнюю цену</p></div></div><div class="cn lf gold" data-a style="--i:6;"><span class="num" data-e="h19-11" style="--x:74.1rem;--y:54.3rem">5</span><div class="lbl" style="right:124.3rem;width:44.0rem;top:54.3rem"><p class="t" data-e="h19-12">Мне сразу становится легче</p></div></div></div><p class="ask a40" data-e="h19-13" data-a style="--i:7;">Страх прошёл. Но вы так и не узнали, заплатили бы вам или нет.</p></div></section>
+<section class="s dk k-calc q" data-n="20" data-th="dk" data-k="calc" data-reg data-sec="Выгода"><div class="st"><header class="hd "><p class="lab" data-e="h20-1" data-a style="--i:0;">Посчитайте на своём случае</p><h2 class="h" data-e="h20-2" data-t data-a style="--i:1;">Сколько вы даже не попросили</h2></header><div class="bd calc"><label class="sf nf" data-a style="--i:2;"><span data-e="h20-3">На сколько меньше, чем хотели, ₽</span><input type="text" data-f="less" data-num="9" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="13" placeholder="Ваш ответ"></label><span class="op" data-e="h20-4" data-a style="--i:3;">×</span><label class="sf nf" data-a style="--i:4;"><span data-e="h20-5">Сколько раз за год</span><input type="text" data-f="times" data-num="4" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="6" placeholder="Ваш ответ"></label><span class="op" data-e="h20-6" data-a style="--i:5;">=</span><p class="tot" data-a style="--i:6;"><output class="big0 au" data-dyn data-v="total"></output><span class="tu" data-e="h20-7">₽ в год</span></p></div><p class="ask a40" data-e="h20-8" data-a style="--i:7;">Заплатили бы вам эти деньги или нет, неизвестно. Вы ведь их не попросили.</p></div></section>
+<section class="s lt k-scheme q" data-n="21" data-th="lt" data-k="scheme" data-reg data-sec="Выгода"><div class="st"><header class="hd "><p class="lab" data-e="h21-1" data-a style="--i:0;">Ваша схема</p><h2 class="h" data-e="h21-2" data-t data-a style="--i:1;">Запишите строку 3</h2></header><div class="bd sch work a1"><div class="sr done" data-a style="--i:2;"><span class="sn" data-e="h21-6" data-rep="h3-3">1</span><span class="sw" data-e="h21-7" data-rep="h3-4">Случай</span><output class="aw" data-dyn data-v="case"></output></div><div class="sr done" data-a style="--i:3;"><span class="sn" data-e="h21-8" data-rep="h3-6">2</span><span class="sw" data-e="h21-9" data-rep="h3-7">Мысль</span><output class="aw" data-dyn data-v="thought"></output></div><div class="sr cur" data-a style="--i:4;"><span class="sn" data-e="h21-10" data-rep="h3-9">3</span><span class="sw" data-e="h21-11" data-rep="h3-10">Выгода</span><div class="sfs"><label class="sf"><span data-e="h21-3">Так я сберегла</span><textarea rows="1" data-f="gain" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" maxlength="100" placeholder="Ваш ответ"></textarea></label><label class="sf nf"><span data-e="h21-4">За год я не попросила, ₽</span><input type="text" data-f="year" data-num="13" inputmode="numeric" autocomplete="off" enterkeyhint="done" maxlength="19" placeholder="Ваш ответ"></label></div></div><div class="sr fut" data-a style="--i:5;"><span class="sn" data-e="h21-12" data-rep="h3-12">4</span><span class="sw" data-e="h21-13" data-rep="h3-13">Чувство</span></div><div class="sr fut" data-a style="--i:6;"><span class="sn" data-e="h21-14" data-rep="h3-15">5</span><span class="sw" data-e="h21-15" data-rep="h3-16">Поступок</span></div></div><p class="ask a40" data-e="h21-5" data-a style="--i:7;">Беречь это – нормально. Теперь вы видите, ради чего отступаете.</p></div></section>
+<section class="s dk k-scene" data-n="22" data-th="dk" data-k="scene" data-sec="Чувство"><div class="st"><figure class="scene"><span class="cam" style="--cx:0.730"><img src="img/s28-hourglass.webp" alt="" style="--w:105.5%;--l:0.0%;--t:-0.7%;--ox:73%;--oy:51%;--cx:0.730"></span></figure><div class="cv"><div class="chl" data-a style="--i:0;"><span class="seg" aria-hidden="true"><i class=""></i><i class=""></i><i class="f"></i></span></div><h2 class="d1" data-e="h22-1" data-t data-a style="--i:1;">Чувство</h2><p class="lead au" data-e="h22-2" data-a style="--i:2;">Почему вы всё понимаете, а делаете <span class="nw">по-старому</span>?</p><p class="p" data-e="h22-3" data-a style="--i:3;">Вы знаете, что хотите сказать. Приходит та самая минута, и вы говорите другое.</p></div></div></section>
+<section class="s lt k-chain q" data-n="23" data-th="lt" data-k="chain" data-reg data-sec="Чувство"><div class="st"><header class="hd "><p class="lab" data-e="h23-1" data-a style="--i:0;">Одна секунда разговора</p><h2 class="h" data-e="h23-2" data-t data-a style="--i:1;">Волнение приходит раньше расчёта</h2></header><div class="bd chain n5"><div class="pc" data-a style="--i:2;"><i class="ar" aria-hidden="true"></i><span class="rl" data-e="h23-3">Вопрос</span><p class="t" data-e="h23-4">«Сколько это стоит?»</p></div><div class="pc" data-a style="--i:3;"><i class="ar" aria-hidden="true"></i><span class="rl" data-e="h23-5">Тело</span><p class="t" data-e="h23-6">Внутри всё сжалось</p></div><div class="pc" data-a style="--i:4;"><i class="ar" aria-hidden="true"></i><span class="rl" data-e="h23-7">Мысль</span><p class="t" data-e="h23-8">«Откажут»</p></div><div class="pc" data-a style="--i:5;"><i class="ar" aria-hidden="true"></i><span class="rl" data-e="h23-9">Слова</span><p class="t" data-e="h23-10">«Как раньше»</p></div><div class="pc" data-a style="--i:6;"><i class="ar" aria-hidden="true"></i><span class="rl" data-e="h23-11">Потом</span><p class="t" data-e="h23-12">«Зачем я это сказала?»</p></div></div><p class="ask a40" data-e="h23-13" data-a style="--i:7;">Что вы почувствовали в своём случае первым?</p></div></section>
+<section class="s dk k-week q" data-n="24" data-th="dk" data-k="week" data-reg data-sec="Чувство"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h24-1" data-t data-a style="--i:0;">На что уходит время</h2></header><div class="bd wkb"><div class="wk" aria-hidden="true" data-a style="--i:1;"><i></i><i></i><i></i><i></i><i></i><i></i><i class="e"></i></div><p class="wl" data-e="h24-2" data-a style="--i:2;">Можно работать весь день и так и не дойти до разговора о деньгах.</p></div><p class="ask a40" data-e="h24-3" data-a style="--i:3;">Какой разговор вы давно откладываете?</p></div></section>
+<section class="s lt k-g22 q" data-n="25" data-th="lt" data-k="g22" data-reg data-sec="Чувство"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h25-1" data-t data-a style="--i:0;">Что чувство делает с вашим днём</h2></header><div class="bd g22 n4"><div class="pc" data-a style="--i:1;"><h3 class="rl" data-e="h25-2">Тревога</h3><p class="t" data-e="h25-3">Хватаюсь за несколько дел и ничего не заканчиваю</p></div><div class="pc" data-a style="--i:2;"><h3 class="rl" data-e="h25-4">Обида</h3><p class="t" data-e="h25-5">Снова прокручиваю разговор с начальником или клиентом</p></div><div class="pc" data-a style="--i:3;"><h3 class="rl" data-e="h25-6">Страх</h3><p class="t" data-e="h25-7">Хочу поднять цену или сменить работу, но откладываю</p></div><div class="pc" data-a style="--i:4;"><h3 class="rl" data-e="h25-8">Вина</h3><p class="t" data-e="h25-9">Делаю скидку, хотя меня о ней не просили</p></div></div><p class="ask a40" data-e="h25-10" data-a style="--i:5;">Узнаёте своё?</p></div></section>
+<section class="s lt k-scheme q" data-n="26" data-th="lt" data-k="scheme" data-reg data-sec="Чувство"><div class="st"><header class="hd "><p class="lab" data-e="h26-1" data-a style="--i:0;">Ваша схема</p><h2 class="h" data-e="h26-2" data-t data-a style="--i:1;">Запишите строки 4 и 5</h2></header><div class="bd sch work a2"><div class="sr done" data-a style="--i:2;"><span class="sn" data-e="h26-6" data-rep="h3-3">1</span><span class="sw" data-e="h26-7" data-rep="h3-4">Случай</span><output class="aw" data-dyn data-v="case"></output></div><div class="sr done" data-a style="--i:3;"><span class="sn" data-e="h26-8" data-rep="h3-6">2</span><span class="sw" data-e="h26-9" data-rep="h3-7">Мысль</span><output class="aw" data-dyn data-v="thought"></output></div><div class="sr done" data-a style="--i:4;"><span class="sn" data-e="h26-10" data-rep="h3-9">3</span><span class="sw" data-e="h26-11" data-rep="h3-10">Выгода</span><output class="aw" data-dyn data-v="gain"></output></div><div class="sr cur" data-a style="--i:5;"><span class="sn" data-e="h26-12" data-rep="h3-12">4</span><span class="sw" data-e="h26-13" data-rep="h3-13">Чувство</span><div class="sfs"><label class="sf"><span data-e="h26-3">Я почувствовала</span><textarea rows="1" data-f="feel" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" maxlength="100" placeholder="Ваш ответ"></textarea></label></div></div><div class="sr cur" data-a style="--i:6;"><span class="sn" data-e="h26-14" data-rep="h3-15">5</span><span class="sw" data-e="h26-15" data-rep="h3-16">Поступок</span><div class="sfs"><label class="sf"><span data-e="h26-4">Вместо того что хотела, я</span><textarea rows="1" data-f="act" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" maxlength="100" placeholder="Ваш ответ"></textarea></label></div></div></div><p class="ask a40" data-e="h26-5" data-a style="--i:7;">Осталось собрать схему целиком.</p></div></section>
+<section class="s dk k-scheme q" data-n="27" data-th="dk" data-k="scheme" data-reg data-sec="Чувство"><div class="st"><header class="hd "><p class="lab" data-e="h27-1" data-a style="--i:0;">Ваша схема целиком</p><h2 class="h" data-e="h27-2" data-t data-a style="--i:1;">Вот что происходит в ту минуту</h2></header><div class="bd sch full"><div class="sr" data-a style="--i:2;"><span class="sn" data-e="h27-14" data-rep="h3-3">1</span><span class="sw" data-e="h27-3">Случай</span><output class="aw" data-dyn data-v="case"></output><p class="sx ex" data-e="h27-4">Хотела поднять цену</p><i class="tag" data-ui>пример</i></div><div class="sr" data-a style="--i:3;"><span class="sn" data-e="h27-15" data-rep="h3-6">2</span><span class="sw" data-e="h27-5">Мысль</span><output class="aw" data-dyn data-v="thought"></output><p class="sx ex" data-e="h27-6">«Мне откажут»</p><i class="tag" data-ui>пример</i></div><div class="sr" data-a style="--i:4;"><span class="sn" data-e="h27-16" data-rep="h3-9">3</span><span class="sw" data-e="h27-7">Выгода</span><output class="aw" data-dyn data-v="gain"></output><p class="sx ex" data-e="h27-8">Сберегла одобрение</p><i class="tag" data-ui>пример</i></div><div class="sr" data-a style="--i:5;"><span class="sn" data-e="h27-17" data-rep="h3-12">4</span><span class="sw" data-e="h27-9">Чувство</span><output class="aw" data-dyn data-v="feel"></output><p class="sx ex" data-e="h27-10">Страх</p><i class="tag" data-ui>пример</i></div><div class="sr" data-a style="--i:6;"><span class="sn" data-e="h27-18" data-rep="h3-15">5</span><span class="sw" data-e="h27-11">Поступок</span><output class="aw" data-dyn data-v="act"></output><p class="sx ex" data-e="h27-12">Назвала старую цену</p><i class="tag" data-ui>пример</i></div><i class="loop" aria-hidden="true"></i></div><p class="ask a40" data-e="h27-13" data-a style="--i:7;">Мне стало легче. Поэтому в следующий раз я сделаю так же.</p></div></section>
+<section class="s lt k-tri-q q" data-n="28" data-th="lt" data-k="tri-q" data-reg data-sec="Чувство"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h28-1" data-t data-a style="--i:0;">Что вы уже пробовали</h2></header><div class="bd tri tri-q"><div class="pc" data-a style="--i:1;"><h3 class="qt3" data-e="h28-2">«Возьму себя в руки»</h3><p class="p3" data-e="h28-3">Решимости хватает до следующего разговора</p></div><div class="pc" data-a style="--i:2;"><h3 class="qt3" data-e="h28-4">«Пройду ещё один курс»</h3><p class="p3" data-e="h28-5">Знаете, что сказать, и снова молчите</p></div><div class="pc" data-a style="--i:3;"><h3 class="qt3" data-e="h28-6">«Разберусь, откуда это»</h3><p class="p3" data-e="h28-7">Причина ясна, а страх остался</p></div></div><p class="ask a40" data-e="h28-8" data-a style="--i:4;">Вы не знаете, что сказать? Или знаете, но не можете это сказать?</p></div></section>
+<section class="s dk k-span" data-n="29" data-th="dk" data-k="span" data-reg data-sec="Чувство"><div class="st"><header class="hd nolab wide"><h2 class="h" data-e="h29-1" data-t data-a style="--i:0;"><span class="s1">Вы назвали новую сумму.</span> <span class="s2">Ответа ещё нет.</span></h2></header><div class="bd spn"><div class="sg" aria-hidden="true" data-a style="--i:1;"><i class="pa"></i><i class="mid"></i><i class="pb"></i></div><div class="def"><p class="dfn" data-e="h29-2" data-a style="--i:2;"><b>Масштаб личности</b> – способность решать, когда волнуетесь и не знаете, чем всё закончится.</p><p class="p" data-e="h29-3" data-a style="--i:3;">Он не показывает, какой вы человек.</p></div></div></div></section>
+<section class="s lt k-thennow q" data-n="30" data-th="lt" data-k="thennow" data-reg data-sec="Чувство"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h30-1" data-t data-a style="--i:0;">Откуда могла взяться реакция</h2></header><div class="bd tns"><div class="tn" data-a style="--i:1;"><h3 class="fe" data-e="h30-2">Вина</h3><p class="tp" data-e="h30-3"><span class="tn1">«Мы на тебя всё тратим».</span> <span class="tn2">Теперь неловко брать деньги за работу.</span></p></div><div class="tn" data-a style="--i:2;"><h3 class="fe" data-e="h30-4">Страх</h3><p class="tp" data-e="h30-5"><span class="tn1">За потерянную сдачу отругали.</span> <span class="tn2">Теперь страшно тратить деньги.</span></p></div><div class="tn" data-a style="--i:3;"><h3 class="fe" data-e="h30-6">Тревога</h3><p class="tp" data-e="h30-7"><span class="tn1">Родители ссорились <span class="nw">из-за</span> денег.</span> <span class="tn2">Теперь тревожно от любого разговора о цене.</span></p></div></div><p class="ask a40" data-e="h30-8" data-a style="--i:4;">Что из детства вспомнили вы?</p></div></section>
+<section class="s dk k-phrase" data-n="31" data-th="dk" data-k="phrase" data-reg data-sec="Сессия ДПДГ в подарок"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h31-1" data-t data-a style="--i:0;">С давним случаем работают</h2></header><div class="bd phr"><p class="lead" data-e="h31-2" data-a style="--i:1;">Понять причину бывает мало: в разговоре страх возвращается.</p><p class="bq" data-e="h31-3" data-a style="--i:2;">Для воспоминаний, которые до сих пор задевают, у специалистов <b>есть способы.</b></p></div></div></section>
+<section class="s dk k-method" data-n="32" data-th="dk" data-k="method" data-reg data-sec="Сессия ДПДГ в подарок"><div class="st"><header class="hd  two"><p class="lab" data-e="h32-1" data-a style="--i:0;">Если за страхом стоит давний случай</p><h2 class="h" data-e="h32-2" data-t data-a style="--i:1;">ДПДГ: работа с воспоминанием через движения глаз</h2></header><div class="bd tb c2 r2 big1 bigall mth nohead" style="--tc:calc(3*var(--c) + 3*var(--g)) 1fr"><div class="tr" data-a style="--i:2;"><p class="c1" data-e="h32-3">Как проходит</p><p data-e="h32-4">Вы вспоминаете случай рядом со специалистом. Он может попросить вас следить глазами за движением руки.</p></div><div class="tr" data-a style="--i:3;"><p class="c1" data-e="h32-5">Для чего</p><p data-e="h32-6">Чтобы воспоминание перестало так сильно задевать.</p></div></div></div></section>
+<section class="s lt k-table" data-n="33" data-th="lt" data-k="table" data-reg data-sec="Сессия ДПДГ в подарок"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h33-1" data-t data-a style="--i:0;">Честно о методе</h2></header><div class="bd tb c2 r5 big1 bigall qa nohead" style="--tc:calc(5*var(--c) + 5*var(--g)) 1fr"><div class="tr" data-a style="--i:1;"><p class="c1" data-e="h33-2">Почему о нём речь</p><p data-e="h33-3">За страхом может стоять давний случай</p></div><div class="tr" data-a style="--i:2;"><p class="c1" data-e="h33-4">Подойдёт ли он вам</p><p data-e="h33-5">Решит специалист</p></div><div class="tr" data-a style="--i:3;"><p class="c1" data-e="h33-6">Тревога <span class="nw">из-за</span> денег</p><p data-e="h33-7">Сама по себе не означает расстройства</p></div><div class="tr" data-a style="--i:4;"><p class="c1" data-e="h33-8">Рост дохода</p><p data-e="h33-9">Метод не обещает</p></div><div class="tr" data-a style="--i:5;"><p class="c1" data-e="h33-10">Всемирная организация здравоохранения</p><p data-e="h33-11">Предлагает рассматривать метод для взрослых с посттравматическим расстройством</p></div></div></div></section>
+<section class="s dk k-versus" data-n="34" data-th="dk" data-k="versus" data-reg data-sec="Сессия ДПДГ в подарок"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h34-1" data-t data-a style="--i:0;">Чем это отличается от того, что вы пробовали</h2></header><div class="bd pair a vs2"><div class="pc" data-a style="--i:1;"><div class="vl"><p class="v1" data-e="h34-2">«Возьму себя в руки»</p><p class="v2" data-e="h34-3">Вы уговариваете себя</p></div><div class="vl"><p class="v1" data-e="h34-4">«Пройду ещё один курс»</p><p class="v2" data-e="h34-5">Вы учите новые слова</p></div><div class="vl"><p class="v1" data-e="h34-6">«Разберусь, откуда это»</p><p class="v2" data-e="h34-7">Вы находите причину</p></div></div><div class="pc hot" data-a style="--i:2;"><h3 class="vd" data-e="h34-8">ДПДГ</h3><p class="vt" data-e="h34-9">Вы вспоминаете давний случай рядом со специалистом. Он может попросить следить глазами за рукой.</p></div></div></div></section>
+<section class="s lt k-case" data-n="35" data-th="lt" data-k="case" data-reg data-sec="Сессия ДПДГ в подарок"><div class="st"><header class="hd  nolab"><h2 class="h" data-e="h35-1" data-t data-a style="--i:0;">Регина</h2></header><figure class="pf" data-a style="--i:1;"><img src="img/regina.webp" alt="Регина" width="402" height="402"></figure><div class="ctx c2"><p class="p" data-e="h35-2" data-a style="--i:2;">Заметила, что боится брать больше ответственности</p><p class="aft au" data-e="h35-3" data-a style="--i:3;">После сессии ДПДГ составила план на 6 месяцев</p></div><p class="dis" data-e="h35-4" data-a style="--i:4;">Из рассказа участницы программы «Результат». У каждого свой результат.</p></div></section>
+<section class="s dk k-scene" data-n="36" data-th="dk" data-k="scene" data-sec="Сессия ДПДГ в подарок"><div class="st"><figure class="scene"><span class="cam" style="--cx:0.718"><img src="img/s46-gift.webp" alt="" style="--w:105.6%;--l:0.0%;--t:-0.7%;--ox:72%;--oy:51%;--cx:0.718"></span></figure><div class="cv"><h2 class="d1 au" data-e="h36-1" data-t data-a style="--i:0;">Сессия ДПДГ в подарок</h2><p class="lead" data-e="h36-2" data-a style="--i:1;">Один случай из схемы разберёте со специалистом нашего института</p><p class="p" data-e="h36-3" data-a style="--i:2;">Такая сессия стоит 15 000 ₽. Для вас – 0 ₽.</p></div><p class="act" data-e="h36-4" data-a style="--i:3;">Оставьте заявку – кнопка под видео</p></div></section>
+<section class="s lt k-steps q" data-n="37" data-th="lt" data-k="steps" data-reg data-sec="Сессия ДПДГ в подарок"><div class="st"><header class="hd "><p class="lab" data-e="h37-1" data-a style="--i:0;">После урока</p><h2 class="h" data-e="h37-2" data-t data-a style="--i:1;">Всего 3 шага</h2></header><div class="bd nums stp"><div class="nr" data-a style="--i:2;"><span class="num" data-e="h37-3">1</span><h3 class="t" data-e="h37-4">Оставляете заявку</h3><p class="p" data-e="h37-5">Кнопка под видео</p></div><div class="nr" data-a style="--i:3;"><span class="num" data-e="h37-6">2</span><h3 class="t" data-e="h37-7">Договариваемся о времени</h3><p class="p" data-e="h37-8">Мы свяжемся с вами сами</p></div><div class="nr" data-a style="--i:4;"><span class="num" data-e="h37-9">3</span><h3 class="t" data-e="h37-10">Приходите со схемой</h3><p class="p" data-e="h37-11">Начать можно с одной фразы</p></div></div><p class="ask a40" data-e="h37-12" data-a style="--i:5;">Рассказывать обо всей своей жизни не придётся. Чтобы начать, хватит одного случая.</p></div></section>
+<section class="s dk k-final" data-n="38" data-th="dk" data-k="final" data-sec="Сессия ДПДГ в подарок"><div class="st"><div class="fin"><p class="lab" data-e="h38-1" data-a style="--i:0;">Последнее</p><h2 class="d0" data-e="h38-2" data-t data-a style="--i:1;"><span class="ln">Та минута </span><span class="ln">ещё придёт. </span><span class="ln au">Теперь вы </span><span class="ln au">её узнаете </span></h2></div><div class="fside"><p class="lead" data-e="h38-3" data-a style="--i:2;">Начните с одного случая. Сессия ДПДГ – в подарок</p></div><p class="act" data-e="h38-4" data-a style="--i:3;">Оставьте заявку на сессию – кнопка под видео</p></div></section>
+</main>
+<nav id="bar" aria-label="Управление">
+<button class="ib" id="pv" type="button" aria-label="Назад" title="Назад"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button id="cnt" type="button" aria-label="Содержание" title="Содержание"><b id="cn">01</b><small>/ 38</small></button>
+<div id="prog" role="presentation"><div id="fill"></div><i style="left:13.514%"></i><i style="left:35.135%"></i><i style="left:56.757%"></i><i style="left:81.081%"></i></div>
+<button class="ib" id="jb" type="button" aria-label="Мой конспект" title="Мой конспект (N)"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.4 9 4.6 12 6c3-1.4 5.5-1.6 8-.5v13c-2.5-1.1-5-.9-8 .5-3-1.4-5.5-1.6-8-.5z"/><path d="M12 6v13"/></svg></button>
+<button class="ib" id="sp" type="button" aria-label="Окно спикера" title="Окно спикера (S)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg></button>
+<button class="ib" id="fs" type="button" aria-label="На весь экран" title="На весь экран (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<button class="ib" id="nx" type="button" aria-label="Дальше" title="Дальше"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+<dialog id="toc" aria-label="Содержание"><div class="dh"><h2>Содержание</h2><button class="dx" type="button" data-x aria-label="Закрыть">×</button></div><div class="di" id="tocl"></div></dialog>
+<dialog id="jr" aria-label="Мой конспект"><div class="dh"><h2>Мой конспект</h2><button class="dx" type="button" data-x aria-label="Закрыть">×</button></div><div class="di">
+<p>Здесь собраны ваши ответы. Они остаются только у вас.</p>
+<div id="ans"></div>
+<div class="ut"><button class="bt2" id="svi" type="button">Скачать картинкой</button><button class="bt2 alt" id="svt" type="button">Скачать текстом</button></div>
+</div></dialog>
+<dialog id="msg"><div class="dh"><h2>Окно спикера</h2><button class="dx" type="button" data-x aria-label="Закрыть">×</button></div><div class="di"><p>Браузер заблокировал отдельное окно. Разрешите всплывающие окна для этой презентации.</p></div></dialog>
+<script type="application/json" id="notes">[["Бывало ли у вас так? Вы решили поднять цену за свою работу или попросить прибавку. Вас спрашивают: «Сколько?» И вы вдруг называете прежнюю сумму. Меня зовут Анна Саба. Давайте разберём эту минуту по секундам."], ["Прочитайте и найдите своё. Важна одна минута: вы хотели сказать или сделать одно, а вышло по-старому. Когда это было в последний раз? Кто был рядом? Запомните этот случай. С ним вы пройдёте весь урок."], ["Возьмите лист бумаги и напишите в столбик цифры от 1 до 5. К концу урока вы заполните каждую строку своими словами. И сразу скажу: в конце я подарю вам сессию со специалистом. Других предложений в этом уроке нет."], ["Я врач-психиатр и психотерапевт. В этом уроке я покажу, как страх, стыд и вина вмешиваются в разговор о деньгах. Но сначала честно скажу о том, что от вас не зависит."], ["Было бы несправедливо объяснять все денежные трудности одной психологией. Есть цены, есть спрос, есть оклад. В этом уроке возьмём только то, что решаете вы сами. Часто дело в одной фразе, которую вы так и не сказали."], ["Это 1-я из 3-х частей урока. Для первой строки схемы у вас уже есть случай. Теперь вторая строка. Между вопросом «Сколько?» и вашим ответом успела проскочить мысль. Она короткая и звучит как факт. Давайте её поймаем."], ["Осторожность бывает разумной. Клиенты иногда уходят, начальники отказывают, сбережения пропадали. Поэтому не спешите ругать себя за страх. Задайте себе один вопрос: это уже случалось со мной или я только этого жду? Когда вы считаете, у вас есть случай и число. Когда боитесь, на ум приходят слова «всегда» и «точно». Бывает и так: один клиент когда-то ушёл, а мысль говорит: «Все клиенты уйдут». Она звучит так, будто все уже ответили."], ["Мысль «Мне откажут» приходит редко: в разговоре о цене или о прибавке. А есть мысли о деньгах, которые звучат каждый день. Вспомните последнюю покупку. Что вы сказали себе, когда платили? Мысль, которая возвращается чаще других, иногда называют доминирующей. Экономить бывает разумно: цены растут, и денег до конца месяца может не хватить. И всё же спросите себя: какая мысль придёт первой, когда вас спросят «Сколько?»"], ["Эти фразы нужны нам для одного: понять, что звучит у вас за секунду до старой цены. Потом покажу, почему эта секунда повторяется. Возможно, свою мысль вы впервые услышали дома. Такие фразы слышали многие, и большинство из них вам совсем не мешает. Найдите одну: ту, от которой вам становится не по себе. Чьим голосом она звучит? Маминым, папиным, бабушкиным?"], ["Взрослые говорили одно, а ребёнок понимал своё. Мама устала и сказала: «Много хочешь, мало получишь». А девочка решила: просить опасно. Прошло 30 лет. Девочка выросла, а правило осталось. Прочитайте таблицу слева направо и подставьте свою фразу."], ["Бабушка могла учить маму быть незаметной. Мама могла научить этому вас. И тогда в этом был смысл: кто не высовывался, у того меньше отнимали. Это память о настоящей потере, и смеяться над ней незачем. Но спросите себя: от чего этот страх бережёт меня сегодня, когда я просто называю цену?"], ["Здесь стоит остановиться. Одна часть вас хочет зарабатывать. Другая хочет остаться своей: для мамы, для подруг, для семьи. Если в семье ругали богатых, вы боитесь, что с деньгами станете плохой. И выбираете остаться хорошей для своих. Другим кажется, что вы ленитесь. А вы стараетесь не обидеть своих."], ["Поставьте видео на паузу. Первая строка – ваш случай, одной фразой. Вторая – мысль, которая вас остановила. Красиво писать не нужно, показывать схему никому не обязательно."], ["Это 2-я часть урока и третья строка схемы. Слово «выгода» звучит обидно. Какая выгода, если денег не хватает? Но мы редко держимся за то, что нам совсем ничего не даёт. Давайте честно посмотрим, что вы сберегли, когда промолчали."], ["Бывает так: пост о своих услугах переписан 10 раз и лежит в черновиках. Обидно? Да. Зато никто не написал: «Кто она такая?» Возможно, так вы сберегли одобрение людей. А те, кому нужна ваша помощь, так о вас и не узнали. С прибавкой бывает так же. Вы шли её просить и промолчали. Зато никто не сказал вам: «Много хочешь»."], ["Пока денег в обрез, всё просто: «Извини, у меня нет». А если есть? Придётся говорить «нет» маме, брату, подруге. Отказать будет стыдно, а дать жалко. Если вы этого не умеете, проще зарабатывать столько, чтобы хватало только на себя. Вопрос на экране непростой, ответьте на него честно."], ["Иногда времени правда нет, и с этим надо считаться. А иногда трудно попросить о помощи, потому что страшно показаться эгоисткой. Подумайте, кто скажет это первым. Бывает, что вы сами. А близких вы об этом ещё и не спрашивали."], ["В этом трудно признаться. Прочитайте медленно. Обычно одна из этих строк неприятно задевает, и хочется быстрее перейти к следующей. Отметьте её для себя. Последнюю, про надежду, заметить труднее всего. Пока вы не пробуете, проиграть невозможно."], ["Вот самое главное. Вы назвали старую цену и сразу выдохнули. Это облегчение настоящее, и вы его запомнили. А ответа вы так и не услышали. А может, вам бы и заплатили. Поэтому страх никуда не девается, и в следующий раз захочется выдохнуть ещё раньше. Бывает так: сначала вы замолкаете в разговоре, а потом и начинать его не хочется. Слабость тут ни при чём: вы нашли самый быстрый способ снять страх."], ["Возьмите свой случай. Сколько вы хотели назвать и сколько назвали? Запишите разницу. Умножьте разницу на число таких случаев за год. Если это прибавка к окладу за месяц, умножьте разницу на 12. Если в вашем случае деньги посчитать нельзя, пропустите этот подсчёт. И будем честны: дали бы вам эту сумму или нет, мы не знаем. Мы знаем только, что вы её не попросили."], ["Одобрение, мир с близкими, звание хорошей мамы, дружба – это дорогие вещи, и беречь их нормально. Просто раньше вы не видели, ради чего отступаете. Запишите, что вы сберегли. И рядом поставьте число, если оно есть."], ["Это 3-я часть урока. Допустим, вы всё это уже поняли. Знаете свою мысль, знаете, что бережёте. Вот вас спрашивают: «Сколько это стоит?» И что вы скажете? Скорее всего, то же, что и раньше. Давайте посмотрим почему."], ["Всё это занимает секунду. Мысль мелькает так быстро, что вы замечаете только свои старые слова. В мозге есть участки, которые замечают угрозу раньше, чем вы успеваете всё обдумать. Один из них называется амигдала, он размером с миндальный орех. Денежных решений он за вас не принимает. Но волнение включается быстро, и из-за него легко ответить по-старому."], ["Круг забирает больше одной минуты. Сначала вы замолкаете в разговоре, потом и начинать его не хочется. Так проходит неделя: дел много, вы устали, а до разговора с клиентом или с начальником так и не дошло. То, чему мы на деле уделяем время и силы, я называю фокусом. Иногда времени правда нет. Здесь нет нормы, с которой нужно себя сравнивать."], ["Посмотрите, как чувство подсказывает, чем заняться. Одно и то же решение может иметь разные причины. Скидка может быть частью ваших условий. А бывает, что вы предлагаете её только потому, что стало неловко. Какое чувство появилось у вас прямо перед решением? Оно понадобится для четвёртой строки схемы."], ["Четвёртая строка – чувство. Одно слово: страх, стыд, вина, тревога, обида. Пятая – что вы сделали вместо того, что хотели. Промолчали, сделали скидку, отложили."], ["Прочитайте свою схему сверху вниз, вслух. Строки стоят в том порядке, в каком мы их разбирали. В жизни всё это умещается в одну секунду. Посмотрите, что вы сберегли этим поступком. Возможно, вы берегли что-то важное так, как умели. Стало легче, и поэтому это повторяется. Сохраните этот лист, он пригодится на сессии. Остаётся вопрос: почему одной так трудно выйти из этого круга?"], ["Все эти способы полезные. Кто-то ещё решает больше работать: сил меньше, а цена прежняя. Но приходит та самая минута, и волнение возвращается. После нескольких попыток легко решить, что у вас нет силы воли. Не спешите с этим выводом. Ответьте на вопрос на экране. Если вы не знаете, что сказать, этому можно научиться. А если знаете, но не можете сказать?"], ["Если слов вам хватает, трудность в другом месте. Нужно назвать сумму и остаться в этой минуте, пока ответа ещё нет. Способность принимать решения, когда вы волнуетесь и не можете заранее узнать результат, я называю масштабом личности. Здесь нет оценки того, насколько вы хороший или успешный человек. Старая цена убирает неизвестность за одну секунду: отказа уже не будет. Поэтому её так хочется назвать."], ["Откуда такая сильная реакция именно в эту минуту? Иногда за ней стоит давний случай. Это примеры, а у вас своя история. По одному сегодняшнему страху нельзя угадать, что было в детстве. Иногда человек вспоминает сразу, иногда нет, и это тоже нормально. Вспоминать прямо сейчас не обязательно. И разбирать такой случай в одиночку не нужно."], ["Понять, откуда пришёл страх, бывает очень полезно. И всё же в самом разговоре он может вернуться. Тогда дело может быть в давнем случае: он был давно, а задевает до сих пор. С такими воспоминаниями специалисты работают, и способов несколько. Один из них – когнитивно-поведенческая терапия. В ней специалист помогает разобраться, как пережитое влияет на мысли и поступки сейчас. Другой способ – ДПДГ. О нём расскажу подробнее: с ним работают специалисты нашего института."], ["ДПДГ расшифровывается сложно: десенсибилизация и переработка движениями глаз. Проще говоря, вы возвращаетесь к случаю, который до сих пор вас задевает, и делаете это рядом со специалистом. Случай останется в памяти. Цель в том, чтобы он задевал слабее. Получится ли это с вашим случаем, заранее сказать нельзя. Случай не обязан быть большим. Бывает, что задевает как раз то, что мы считали мелочью."], ["Скажу как врач. Я рассказываю об этом методе, потому что за страхом иногда стоит давний случай. Есть ли он у вас и подойдёт ли метод, решит специалист. Тревога при разговоре о деньгах сама по себе не означает, что у вас есть расстройство, и диагнозов в этом уроке нет. Всемирная организация здравоохранения предлагает рассматривать этот метод для взрослых с посттравматическим расстройством. О страхе назвать цену в её рекомендациях речи нет. Роста дохода метод не обещает."], ["Прежние способы полезны. Отличие в том, с чем идёт работа. Там это решимость, слова и причина. Здесь это само воспоминание, и рядом специалист. А волнение, как вы видели, приходит раньше расчёта. Обещать результат я не могу. Какой способ подойдёт вам, решает специалист."], ["Расскажу, что говорила участница нашей программы «Результат». В этом уроке я эту программу не предлагаю. Регина хотела зарабатывать больше. За 4 недели она заметила, что боится брать на себя больше ответственности. Она рассказала, что на сессии разобралась с этим страхом и составила план. Это рассказ участницы программы: до сессии у неё были эти 4 недели. Про сам доход в её отзыве ничего нет."], ["Схема у вас есть. Следующий шаг – разобрать этот случай со специалистом. На встрече вы разберёте, что вы чувствуете в этот момент и как обычно поступаете. Стоит ли за этим давний случай и подойдёт ли вам ДПДГ, решит специалист. В нашем Институте психического здоровья такая сессия стоит 15 000 рублей. Для вас она в подарок. Нажмите кнопку под видео и оставьте заявку, пока лист со схемой у вас под рукой."], ["Дальше всё просто. Вы оставляете заявку. Мы связываемся с вами и договариваемся о времени. Вы приходите со своим листом и говорите: «Вот мой случай». Этого достаточно, чтобы начать. Платить за заявку и за сессию не нужно: для вас она стоит 0 ₽."], ["Вас снова спросят: «Сколько стоит?» Снова захочется назвать старую цену и выдохнуть. Но теперь вы заметите, что происходит внутри: вот мысль, вот что я берегу, вот страх. Узнать минуту и поступить в ней иначе – разные вещи, вы это уже видели. Поэтому начните с одного случая. Оставьте заявку на сессию, пока лист со схемой перед вами. Спасибо, что уделили это время себе."]]</script>
+<script>(()=>{'use strict';
+const R=document.documentElement,$=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>Array.from(p.querySelectorAll(s));
+const S=$$('main>section'),N=S.length,Q=new URLSearchParams(location.search);
+const still=Q.get('p')==='end'||matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(still)R.classList.add('still');
+const NB='\u00a0',pad=n=>String(n).padStart(2,'0');
+const money=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,NB);
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const plural=(n,a,b,c)=>{const d=n%10,h=n%100;return d===1&&h!==11?a:d>=2&&d<=4&&(h<12||h>14)?b:c};
+const title=i=>(($('[data-t]',S[i])||{}).textContent||'').replace(/\s+/g,' ').trim();
+const NOTES=JSON.parse($('#notes').textContent);
+const anyDialog=()=>!!$('dialog[open]');
+let cur=-1,win=null,t0=Date.now();
+
+/* ---------- слайды ---------- */
+function go(i,keepHash){i=Math.max(0,Math.min(N-1,i));if(i===cur||isNaN(i))return;
+ const p=S[cur],n=S[i];
+ if(p){p.classList.remove('on');if(p.contains(document.activeElement))document.activeElement.blur()}
+ n.classList.add('on');n.scrollTop=0;cur=i;R.dataset.th=n.dataset.th;
+ $('#cn').textContent=pad(i+1);$('#fill').style.transform='scaleX('+(i/(N-1)).toFixed(4)+')';
+ $('#pv').disabled=i===0;$('#nx').disabled=i===N-1;
+ if(!keepHash&&location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1));
+ speak();more()}
+/* длинный слайд на телефоне: нижний край мягко растворяется, пока есть что листать */
+function more(){const s=S[cur];if(s)R.classList.toggle('more',s.scrollHeight-s.clientHeight-s.scrollTop>12)}
+document.addEventListener('scroll',more,{capture:true,passive:true});addEventListener('resize',more);addEventListener('load',()=>setTimeout(more,300));
+function fromHash(){const n=parseInt(location.hash.slice(1),10);go(n>=1&&n<=N?n-1:0,true)}
+addEventListener('hashchange',fromHash);
+
+/* ---------- клавиши, щелчки, смахивание ---------- */
+const typing=t=>t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(anyDialog()||typing(e.target)||typing(document.activeElement))return;
+ const k=e.key,btn=e.target.closest&&e.target.closest('button,[role=button],a');
+ if(btn&&(k===' '||k==='Enter')){if(btn.matches('[role=button]')){e.preventDefault();btn.click()}return}
+ if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();go(cur+1)}
+ else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(cur-1)}
+ else if(k==='Home'){e.preventDefault();go(0)}else if(k==='End'){e.preventDefault();go(N-1)}
+ else if(/^[fFаА]$/.test(k))full();else if(/^[sSыЫ]$/.test(k))speaker();else if(/^[nNтТ]$/.test(k))journal()});
+document.addEventListener('click',e=>{
+ if(document.activeElement&&document.activeElement.isContentEditable)return;
+ const t=e.target;if(t.closest('[contenteditable=""],[contenteditable="true"]'))return;
+ const x=t.closest('[data-x]');if(x){x.closest('dialog').close();return}
+ if(t.tagName==='DIALOG'){const r=t.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)t.close();return}
+ const to=t.closest('[data-to]');if(to){const d=to.closest('dialog');d&&d.close();go(+to.dataset.to);return}
+ const g=t.closest('[data-go]');if(g){go(+g.dataset.go-1);return}
+ const tr=t.closest('.tr[role=button]');if(tr){const on=tr.classList.contains('sel');$$('.tr',tr.parentNode).forEach(r=>{r.classList.remove('sel');r.setAttribute('aria-pressed','false')});if(!on){tr.classList.add('sel');tr.setAttribute('aria-pressed','true')}return}});
+$('#pv').onclick=()=>go(cur-1);$('#nx').onclick=()=>go(cur+1);$('#cnt').onclick=toc;$('#jb').onclick=journal;$('#sp').onclick=speaker;$('#fs').onclick=full;
+$('#prog').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();go(Math.round((e.clientX-r.left)/r.width*(N-1)))};
+let o=null;const M=$('main');
+M.addEventListener('touchstart',e=>{o=e.touches.length===1&&!e.target.closest('input,textarea,button,[contenteditable]')?e.touches[0]:null},{passive:true});
+M.addEventListener('touchend',e=>{if(!o)return;const t=e.changedTouches[0],dx=t.clientX-o.clientX,dy=t.clientY-o.clientY;o=null;if(Math.abs(dx)>56&&Math.abs(dx)>1.8*Math.abs(dy))go(cur+(dx<0?1:-1))},{passive:true});
+function full(){if(document.fullscreenElement)document.exitFullscreen();else if(R.requestFullscreen)R.requestFullscreen().catch(()=>{})}
+document.addEventListener('fullscreenchange',()=>{const f=!!document.fullscreenElement,b=$('#fs');b.title=f?'Выйти из полноэкранного режима (F)':'На весь экран (F)';b.setAttribute('aria-label',f?'Выйти из полноэкранного режима':'На весь экран')});
+
+/* ---------- панель прячется через 2,5 с ---------- */
+let idle;function wake(){R.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>{if(!anyDialog()&&!$('#bar').matches(':hover')&&!$('#bar').contains(document.activeElement))R.classList.add('idle')},2500)}
+addEventListener('mousemove',wake,{passive:true});addEventListener('touchstart',wake,{passive:true});addEventListener('keydown',wake);wake();
+
+/* ---------- содержание ---------- */
+function toc(){const box=$('#tocl');let h='',sec=null;
+ S.forEach((s,i)=>{if(s.dataset.sec!==sec){sec=s.dataset.sec;h+='<h3>'+esc(sec)+'</h3>'}
+  h+='<button class="go" type="button" data-to="'+i+'"'+(i===cur?' aria-current="page"':'')+'><b>'+pad(i+1)+'</b><span>'+esc(title(i))+'</span></button>'});
+ box.innerHTML=h;$('#toc').showModal();const c=$('[aria-current]',box);if(c)c.scrollIntoView({block:'center'})}
+
+/* ---------- «Ваша схема»: ответы живут только в этом браузере (localStorage) ---------- */
+const KEY='dengi-bloki-urok38-shema-v1',KEYS=['case','thought','gain','feel','act'];
+let ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ST={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const phone=()=>matchMedia('(max-aspect-ratio:4/5)').matches;
+const num=s=>{s=String(s==null?'':s);const d=s.replace(/\D/g,'');return d?(/^\s*[-−–]/.test(s)?-1:1)*Number(d):null};
+const fmt=n=>(n<0?'−':'')+money(Math.abs(n));
+const total=()=>{const a=num(ST.less),b=num(ST.times);return a===null||b===null?null:a*b};
+const yearVal=()=>ST.year!=null&&ST.year!==''?ST.year:(total()===null?'':fmt(total()));
+/* число в поле: только цифры и минус, разряды через неразрывный пробел, курсор остаётся на месте */
+function clean(i){const max=+i.dataset.num,s=i.value,neg=/^\s*[-−–]/.test(s),pos=i.selectionStart==null?s.length:i.selectionStart,before=s.slice(0,pos).replace(/\D/g,'').length;
+ let d=s.replace(/\D/g,'').slice(0,max).replace(/^0+(?=\d)/,'');const v=(neg?'−':'')+(d?money(+d):'');
+ if(v!==s){i.value=v;let k=neg?1:0,c=0;while(k<v.length&&c<Math.min(before,d.length)){if(/\d/.test(v[k]))c++;k++}try{i.setSelectionRange(k,k)}catch(e){}}return v}
+const lines=o=>Math.round(o.getBoundingClientRect().height/parseFloat(getComputedStyle(o).lineHeight));
+function fit(o){o.classList.remove('long','xl');const v=o.textContent;
+ if(o.dataset.v==='total'){o.classList.toggle('long',v.length>(phone()?9:11));o.classList.toggle('xl',v.length>13);return}
+ if(phone()||!v)return;if(lines(o)>1)o.classList.add('long');if(o.closest('.full')&&lines(o)>2)o.classList.add('xl')}
+/* поле ответа растёт вместе с текстом: длинный ответ виден целиком */
+function grow(a){if(a.tagName!=='TEXTAREA')return;const rem=parseFloat(getComputedStyle(R).fontSize),set=()=>{a.style.height='';if(a.scrollHeight>a.clientHeight+2)a.style.height=phone()?a.scrollHeight+2+'px':((a.scrollHeight+2)/rem).toFixed(2)+'rem'};
+ a.classList.remove('long');set();if(!phone()&&a.scrollHeight>a.clientHeight+2||(!phone()&&parseFloat(a.style.height)>12)){a.classList.add('long');set()}}
+const nb=t=>t.replace(/(^|[\s\u00a0«(])(в|на|и|а|с|к|о|у|за|из|от|по|до|не|но|во|со|я|что|как|для|без)\s+(?=\S)/giu,'$1$2\u00a0');
+function paint(src){const t=total(),vals={total:t===null?'':fmt(t),year:yearVal()};KEYS.forEach(k=>vals[k]=(ST[k]||'').trim());
+ $$('[data-f]').forEach(i=>{if(i!==src){const k=i.dataset.f,v=k==='year'?yearVal():(ST[k]||'');if(i.value!==v)i.value=v}grow(i)});
+ $$('[data-v]').forEach(o=>{const raw=vals[o.dataset.v]||'',v=KEYS.includes(o.dataset.v)?nb(raw):raw;if(o.textContent!==v)o.textContent=v;const r=o.closest('.sr');if(r)r.classList.toggle('has',!!v);fit(o)})}
+document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches('[data-f]'))return;const k=t.dataset.f;
+ if(!t.dataset.num&&/[\r\n]/.test(t.value))t.value=t.value.replace(/\s*[\r\n]+\s*/g,' ');const v=t.dataset.num?clean(t):t.value;if(v==='')delete ST[k];else ST[k]=v;save();paint(t)});
+document.addEventListener('focusout',e=>{if(e.target.matches&&e.target.matches('[data-f]'))paint()});
+document.addEventListener('change',e=>{const t=e.target;if(t.type==='checkbox')t.blur()});
+addEventListener('keydown',e=>{if(typing(e.target)&&e.target.closest('main')&&(e.key==='Enter'||e.key==='Escape')){e.preventDefault();e.target.blur()}},true);
+addEventListener('storage',e=>{if(e.key===KEY){try{ST=JSON.parse(e.newValue||'{}')||{}}catch(x){ST={}}paint()}});
+/* телефон: поле под пальцем остаётся видно над клавиатурой */
+const seen=()=>{const a=document.activeElement;if(a&&a.matches('main [data-f]')&&phone())a.scrollIntoView({block:'center'})};
+document.addEventListener('focusin',()=>setTimeout(seen,350));if(window.visualViewport)visualViewport.addEventListener('resize',seen);
+addEventListener('resize',()=>paint());if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>paint());
+
+/* ---------- мой конспект: схема из 5 строк и сумма; скачать картинкой или текстом ---------- */
+const clip=t=>t.replace(/\s+/g,' ').trim();
+function sheet(){const rows=$$('.sch.full .sr').map((r,i)=>[String(i+1),clip($('.sw',r).textContent),(ST[KEYS[i]]||'').trim()]);
+ const y=yearVal(),sum=y?[clip($('[data-f=year]').closest('.sf').querySelector('span').textContent),y]:null;
+ const marks=[2,9].map(n=>[n,title(n-1),$$('input:checked',S[n-1]).map(x=>clip(x.parentElement.textContent))]).filter(x=>x[2].length);
+ return {rows,sum,marks,any:rows.some(r=>r[2])||!!sum||marks.length>0}}
+function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(u),1e4)}
+function asText(d){const L=[title(0),$('#jr h2').textContent,''];d.rows.forEach(r=>L.push(r[0]+'. '+r[1]+': '+(r[2]||'–')));if(d.sum)L.push('',d.sum[0]+': '+d.sum[1]);
+ d.marks.forEach(m=>{L.push('',m[1]);m[2].forEach(v=>L.push('– '+v))});return L.join('\n').replace(/\u00a0/g,' ')}
+async function asImage(d){const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),F=(w,s)=>{g.font=w+' '+s+'px Manrope, Arial, sans-serif'};
+ try{await Promise.all(['500 30px Manrope','700 22px Manrope','800 72px Manrope'].map(f=>document.fonts.load(f,'Схема 123')))}catch(e){}
+ const wrap=(t,w,max)=>{const out=[];let ln='';for(let word of t.split(/\s+/)){while(g.measureText(word).width>w){let k=word.length;while(k>1&&g.measureText(word.slice(0,k)).width>w)k--;if(ln){out.push(ln);ln=''}out.push(word.slice(0,k));word=word.slice(k)}
+   const tr=ln?ln+' '+word:word;if(g.measureText(tr).width>w&&ln){out.push(ln);ln=word}else ln=tr}if(ln)out.push(ln);return out.slice(0,max)};
+ g.fillStyle='#f6f4fa';g.fillRect(0,0,W,H);g.textBaseline='alphabetic';
+ F(700,22);g.fillStyle='#5d5873';try{g.letterSpacing='2.6px'}catch(e){}g.fillText(title(0).toUpperCase(),80,112);try{g.letterSpacing='0px'}catch(e){}
+ F(800,72);g.fillStyle='#1b1630';g.fillText($('#jr h2').textContent,80,200);
+ let y=270;const rh=d.sum?168:190;
+ for(const r of d.rows){g.fillStyle='#d5cfe3';g.fillRect(80,y,W-160,2);F(500,48);g.fillStyle='#6a3fd9';g.fillText(r[0],80,y+66);F(800,48);g.fillStyle='#1b1630';g.fillText(r[1],150,y+66);
+  if(r[2]){F(500,30);g.fillStyle='#1b1630';wrap(r[2],480,4).forEach((l,i)=>g.fillText(l,520,y+52+i*38))}else{g.fillStyle='#cdc2f0';g.fillRect(520,y+50,48,2)}y+=rh}
+ g.fillStyle='#d5cfe3';g.fillRect(80,y,W-160,2);
+ if(d.sum){F(700,22);g.fillStyle='#5d5873';g.fillText(d.sum[0],80,y+64);F(800,72);g.fillStyle='#6a3fd9';g.fillText(d.sum[1],80,y+150)}
+ return new Promise(r=>c.toBlob(r,'image/png'))}
+function journal(){const d=sheet(),box=$('#ans');
+ box.innerHTML=d.rows.map(r=>'<div class="jrow"><i>'+esc(r[0])+'</i><b>'+esc(r[1])+'</b><span'+(r[2]?'':' class="no"')+'>'+esc(r[2]||'–')+'</span></div>').join('')
+  +(d.sum?'<div class="jsum"><span>'+esc(d.sum[0])+'</span><b>'+esc(d.sum[1])+'</b></div>':'')
+  +d.marks.map(m=>'<h3>'+esc(m[1])+'</h3><ul>'+m[2].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>').join('');
+ $('#svi').disabled=$('#svt').disabled=!d.any;
+ $('#svt').onclick=()=>download(new Blob(['\ufeff',asText(sheet())],{type:'text/plain;charset=utf-8'}),'Мой конспект – Денежные блоки.txt');
+ $('#svi').onclick=async()=>{const b=await asImage(sheet());if(b)download(b,'Мой конспект – Денежные блоки.png')};
+ if(!$('#jr').open)$('#jr').showModal()}
+window.__sheet={asText:()=>asText(sheet()),asImage:()=>asImage(sheet())};
+
+/* ---------- окно спикера ---------- */
+function speak(){if(!win||win.closed)return;const d=win.document,i=cur;
+ d.querySelector('small').textContent='Слайд '+(i+1)+' из '+N;d.querySelector('h1').textContent=title(i);
+ d.querySelector('article').innerHTML=(NOTES[i]||[]).map(t=>'<p>'+esc(t)+'</p>').join('');
+ d.querySelector('aside').textContent=i<N-1?'Далее · '+title(i+1):'Конец презентации';
+ d.querySelector('#prev').disabled=!i;d.querySelector('#next').disabled=i===N-1;win.scrollTo(0,0)}
+function speaker(){if(win&&!win.closed){win.focus();speak();return}
+ win=open('','_blank','popup,width=780,height=860,resizable=yes,scrollbars=yes');
+ if(!win){$('#msg').showModal();return}
+ const f=new URL('fonts/',location.href).href,d=win.document;d.open();
+ d.write('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Окно спикера</title><style>@font-face{font-family:Manrope;font-weight:400 800;src:url('+f+'manrope-cyr.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:Manrope;font-weight:400 800;src:url('+f+'manrope-lat.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20BD}*{box-sizing:border-box}body{margin:0;background:#f6f4fa;color:#1b1630;font:500 22px/1.5 Manrope,Arial,sans-serif;letter-spacing:-.015em}header{display:flex;align-items:center;position:sticky;top:0;background:#1a0324;color:#fff;padding:14px 5%;gap:14px}header small{margin-right:auto;font-size:16px;font-weight:700}time{font-variant-numeric:tabular-nums;font-weight:800;font-size:18px;color:#e8b84a}button{border:0;border-radius:8px;padding:10px 20px;color:#1a0324;background:#f6f4fa;font:800 16px Manrope,Arial,sans-serif;cursor:pointer}button:disabled{opacity:.3}main{padding:5%}h1{font-size:1.45em;line-height:1.16;margin:0 0 24px;letter-spacing:-.03em}p{margin:0 0 20px}aside{padding:22px 0;font-size:20px;border-top:2px solid #d9d4e6;font-weight:700;color:#6a3fd9}</style><body><header><small></small><time id="c1"></time><time id="c2"></time><button id="prev">Назад</button><button id="next">Дальше</button></header><main><h1></h1><article></article><aside></aside></main>');
+ d.close();d.querySelector('#prev').onclick=()=>go(cur-1);d.querySelector('#next').onclick=()=>go(cur+1);
+ d.onkeydown=e=>{const k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}};
+ const z=n=>String(n).padStart(2,'0');t0=Date.now();
+ const tick=()=>{if(!win||win.closed)return;const n=new Date(),s=Math.floor((Date.now()-t0)/1000);
+  d.querySelector('#c1').textContent=z(n.getHours())+':'+z(n.getMinutes());d.querySelector('#c2').textContent=z(Math.floor(s/3600))+':'+z(Math.floor(s/60)%60)+':'+z(s%60);setTimeout(tick,500)};
+ tick();speak()}
+addEventListener('beforeunload',()=>{if(win&&!win.closed)win.close()});
+
+paint();fromHash();
+})();
+</script>
+<script id="ed">
+/* Text editing for the owner: ?edit=<token>. Only the pieces he changed are sent, over the newest copy from the server's disk (GitHub Pages lags). */
+(function(){
+ var PAGE='denezhnye-bloki',LIVE='https://baza.serenkov.com/pkt-edit/api/live/'+PAGE+'/',SAVE='https://baza.serenkov.com/pkt-edit/api/save';
+ var tok=(location.search.match(/[?&]edit=([\w-]+)/)||[])[1];if(!tok)return;
+ if(location.host==='doctorannasaba.ru'){location.replace(LIVE+location.search+location.hash);return}
+ var on=false,busy=false,orig={},all=[].slice.call(document.querySelectorAll('[data-e]'));
+ all.forEach(function(e){orig[e.dataset.e]=e.innerHTML});
+ var bar=document.createElement('div');bar.id='ebar';
+ bar.innerHTML='<button type="button" data-b="edit">Править текст</button><button type="button" data-b="save">Сохранить</button><span role="status"></span>';
+ var st=document.createElement('style');st.id='edcss';
+ st.textContent='#ebar{position:fixed;z-index:99999;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;max-width:94vw;padding:10px 14px;border-radius:16px;background:#17322A;color:#fff;box-shadow:0 10px 34px #0006;font:600 16px/1.3 Roboto,Arial,sans-serif}#ebar button{min-height:44px;padding:0 18px;border:0;border-radius:11px;background:#E2A54E;color:#141D17;font:inherit;cursor:pointer;white-space:nowrap}#ebar button[data-b=save]{background:#fff}#ebar button:disabled{opacity:.45}#ebar span:empty{display:none}html.editing [data-e]{outline:2px dashed #E2A54E;outline-offset:4px;cursor:text;user-select:text;-webkit-user-select:text}html.editing [data-e]:focus{outline-style:solid}@media(max-width:600px){#ebar{flex-wrap:wrap;justify-content:center;font-size:15px}}';
+ document.head.append(st);document.body.append(bar);
+ var B=function(n){return bar.querySelector('[data-b='+n+']')},note=function(t){bar.querySelector('span').textContent=t};
+ var changed=function(){return all.filter(function(e){return e.dataset.dirty})};
+ function mode(v){on=v;document.documentElement.classList.toggle('editing',v);all.forEach(function(e){v?e.setAttribute('contenteditable','true'):e.removeAttribute('contenteditable')});B('edit').textContent=v?'Закончить правку':'Править текст';note(v?'Нажмите на любой текст и правьте':changed().length?'Есть несохранённые правки':'')}
+ var inside=function(t){return t&&t.closest&&t.closest('[data-e]')};
+ document.addEventListener('input',function(e){var x=inside(e.target);if(on&&x){x.dataset.dirty='1';note('Есть несохранённые правки')}},true);
+ ['click','pointerdown','mousedown','touchstart'].forEach(function(k){document.addEventListener(k,function(e){if(on&&inside(e.target)){e.stopPropagation();if(k==='click')e.preventDefault()}},true)});
+ document.addEventListener('keydown',function(e){if(on&&inside(e.target)){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();document.execCommand('insertLineBreak')}}},true);
+ document.addEventListener('paste',function(e){if(on&&inside(e.target)){e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))}},true);
+ bar.addEventListener('click',function(e){var b=e.target.dataset.b;if(b==='edit')mode(!on);if(b==='save')save()});
+ /* pieces saved by the first version of the page in this browser only: bring them here once */
+ try{var K='deck-edits:'+location.pathname,old=JSON.parse(localStorage.getItem(K)||'{}'),flat=function(h){var t=document.createElement('p');t.innerHTML=h;return t.textContent.replace(/\s+/g,' ').trim()},n=0;
+  all.forEach(function(e){var h=old[e.dataset.e];if(h!=null&&flat(h)!==flat(e.innerHTML)){e.innerHTML=h;e.dataset.dirty='1';n++}});localStorage.removeItem(K);if(n)note('Нашлись ваши правки: '+n+'. Нажмите «Сохранить»')}catch(x){}
+ window.addEventListener('beforeunload',function(e){if(changed().length){e.preventDefault();e.returnValue=''}});
+ function save(){
+  var ch=changed();if(busy)return;if(!ch.length){note('Правок пока нет');return}
+  if(on)mode(false);busy=true;B('save').disabled=true;note('Сохраняю…');
+  fetch(LIVE+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+   var d=new DOMParser().parseFromString(t,'text/html'),lost=0;
+   ch.forEach(function(e){var x=d.querySelector('[data-e="'+e.dataset.e+'"]');if(!x){lost++;return}
+    var c=e.cloneNode(true);[].forEach.call(c.querySelectorAll('[style],[contenteditable]'),function(n){n.removeAttribute('contenteditable');n.removeAttribute('style')});
+    x.innerHTML=c.innerHTML.replace(/<div>/g,'<br>').replace(/<\/div>/g,'')});
+   if(lost)throw 0;
+   return fetch(SAVE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:PAGE,token:tok,html:'<!DOCTYPE html>\n'+d.documentElement.outerHTML})})
+  }).then(function(r){if(!r.ok)throw 0;ch.forEach(function(e){delete e.dataset.dirty});note('Сохранено. На сайте появится через несколько минут')})
+  .catch(function(){note('Не сохранилось. Нажмите «Сохранить» ещё раз')}).then(function(){busy=false;B('save').disabled=false})
+ }
+ /* location.reload() – the server takes this line as the sign of a whole file */
+})();
+</script>
+</body>
+</html>
