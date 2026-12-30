@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a0324">
+<title>Почему вы хотите попросить больше денег, а в последний момент молчите</title>
+<meta name="description" content="За 10 минут чтения вы увидите, что происходит между вопросом «Сколько?» и вашим ответом. И соберёте схему своего случая из 5 строк.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<script>document.documentElement.className='js'+(/[?&]p=end/.test(location.search)?' end':'')</script>
+<style>
+@font-face{font-family:Manrope;src:url(fonts/manrope-cyr.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;src:url(fonts/manrope-lat.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20A0-20C0,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--bg:#f6f4fa;--ink:#1b1630;--ink2:#5d5873;--line:#d5cfe3;--fill:#ece7fa;--acc:#6a3fd9;--dbg:#1a0324;--dink:#f8f4fc;--dink2:#b9accb;--dline:#46324f;--lil:#cdbdf5;--gold:#e8b84a;
+--f1:min(36px,8.7vw);--fz:var(--f1);--f2:26px;--f3:22px;--f4:19px;--f5:17px;--ff:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 var(--f4)/1.6 var(--ff);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+p,li{text-wrap:pretty}
+h1,h2,h3,label,.vis p,.v8 span,.row p,.rep,.fin p,.what,.by,.lead,.bal{text-wrap:balance}
+p{margin:0 0 20px}
+b{font-weight:700}
+.col{width:min(680px,100% - 40px);margin-inline:auto}
+.bar{position:fixed;left:0;top:0;right:0;height:3px;z-index:5;pointer-events:none}
+.bar i{display:block;height:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0)}
+
+/* первый экран */
+.hero{display:grid;grid-template-columns:20px minmax(0,1fr) 20px}
+.hero>*{grid-column:2;position:relative;min-width:0}
+.hero::before{content:"";grid-column:1/-1;grid-row:1/5;background:var(--dbg)}
+h1{grid-row:1;margin:0;padding-top:40px;font:800 var(--f1)/1.08 var(--ff);letter-spacing:-.035em;color:var(--dink)}
+.sig{grid-row:2;display:block;width:100%;height:48px;margin:20px 0 18px}
+.sig path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.sig .wv path{stroke:var(--lil)}.sig .sil{stroke:var(--gold)}
+.by{grid-row:3;margin:0 0 14px;font-size:var(--f5);line-height:1.5;color:var(--dink2)}
+.by b{color:var(--dink)}
+.lead{grid-row:4;margin:0;padding-bottom:32px;color:var(--dink)}
+.lead b{font-weight:800}
+.sc1{grid-row:5;margin-top:28px;margin-bottom:14px;font:700 var(--f3)/1.3 var(--ff);letter-spacing:-.02em}
+.sc2{grid-row:6}.sc3{grid-row:7}
+
+/* текст */
+h2{margin:64px 0 26px;padding-top:26px;border-top:2px solid var(--line);font:800 var(--f2)/1.15 var(--ff);letter-spacing:-.025em}
+h3{margin:0 0 12px;font:800 var(--f3)/1.2 var(--ff);letter-spacing:-.02em}
+ul,ol{margin:0 0 20px;padding:0;list-style:none}
+li{position:relative;padding-left:30px;margin-bottom:10px}
+ul li::before{content:"";position:absolute;left:0;top:.8em;width:16px;height:2px;background:var(--acc)}
+ol{counter-reset:n}
+ol li{counter-increment:n;padding:12px 0 12px 40px;margin:0;border-top:2px solid var(--line)}
+ol li:last-child{border-bottom:2px solid var(--line)}
+ol li::before{content:counter(n);position:absolute;left:0;top:8px;font:800 var(--f3)/1.6 var(--ff);color:var(--acc)}
+.lim li{margin:0;padding:14px 0 14px 30px;border-top:2px solid var(--line)}.lim li:last-child{border-bottom:2px solid var(--line)}.lim li::before{top:calc(14px + .8em)}
+.bf{margin-top:26px;padding-top:20px;border-top:2px solid var(--line)}
+.bf b{display:block;margin-bottom:6px;font:800 var(--f3)/1.2 var(--ff);letter-spacing:-.02em;color:var(--acc)}
+
+/* поля схемы */
+textarea{display:block;width:100%;margin:0;padding:6px 0 8px;border:0;border-bottom:2px solid currentColor;border-radius:0;background:transparent;color:inherit;font:700 var(--f3)/1.3 var(--ff);letter-spacing:-.01em;resize:none;overflow:hidden;outline:0;-webkit-appearance:none;appearance:none}
+.fld{margin:28px 0 36px;padding:18px 20px 22px;background:var(--fill);border-radius:8px}
+.fld label{display:block;margin-bottom:10px;font-size:var(--f5);font-weight:700;color:var(--acc)}
+.fld .in{position:relative}
+.fld textarea{padding:11px 14px 12px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.fld textarea:focus{border-color:var(--acc)}
+.ph{position:absolute;left:16px;top:13px;right:16px;font:500 var(--f3)/1.3 var(--ff);letter-spacing:-.01em;color:#a29cb8;pointer-events:none}
+.fld textarea:not(:placeholder-shown)~.ph{visibility:hidden}
+
+/* визуалы */
+.vis{margin:36px auto 40px}
+.vis p{margin:0}
+.ar,.go{flex:none}
+.ar path{fill:none;stroke:var(--ink);stroke-width:2}.ar .hd{fill:var(--ink);stroke:none}
+.go{fill:none;stroke:currentColor;stroke-width:2}
+
+.v1{display:grid}
+.v1 p{height:100%;padding:16px 0 22px;border-top:2px solid var(--line)}
+.v1 b{display:block;margin-bottom:6px;font:800 var(--f3)/1.2 var(--ff);letter-spacing:-.02em}
+.v1 span{display:block}
+.v1a p{color:var(--ink2)}
+.v1b{margin:0 -20px}.v1b p{padding-left:20px;padding-right:20px;border-top-color:var(--acc);background:var(--fill)}
+.v1b b{color:var(--acc)}.v1b span{font-weight:700}
+
+.v2 p{position:relative;padding:0 0 34px 38px}
+.v2 p::before{content:"";position:absolute;left:6px;top:14px;bottom:-6px;width:2px;background:var(--line)}
+.v2 p::after{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.v2 p:last-child{padding-bottom:0}.v2 p:last-child::before{display:none}
+.v2 p+p b::before{content:"";position:absolute;left:1px;top:-24px;border-top:10px solid var(--ink2);border-left:6px solid transparent;border-right:6px solid transparent}
+.v2 b{display:block;font-size:var(--f5);font-weight:500;color:var(--ink2)}
+.v2 span{display:block;font:800 var(--f3)/1.2 var(--ff);letter-spacing:-.02em}
+.v2 .now::after{background:var(--acc)}.v2 .now span{color:var(--acc)}
+
+.v3{margin:0 auto;padding:48px 0}
+.v3 p{display:grid;grid-template-columns:104px 32px minmax(0,1fr);position:relative}
+.v3 b{white-space:nowrap;grid-column:1;grid-row:1;text-align:right;font:500 var(--f3)/1.3 var(--ff);letter-spacing:-.02em;color:var(--lil)}
+.v3 span{grid-column:3;grid-row:1;padding-top:1px;font-weight:700}
+.v3 p::before{content:"";grid-column:2;grid-row:1;justify-self:center;width:2px;margin:14px 0 -14px;background:var(--dline)}
+.v3 p::after{content:"";position:absolute;left:113px;top:7px;width:14px;height:14px;border-radius:50%;border:2px solid var(--lil);background:var(--dbg)}
+.v3 .t1{min-height:98px}.v3 .t2{min-height:66px}
+.v3 .t3::before{display:none}.v3 .t3::after{background:var(--gold);border-color:var(--gold)}.v3 .t3 b{font-weight:800;color:var(--gold)}
+
+.v4{max-width:520px}
+.v4 svg{display:block;width:100%;height:auto}
+.v4 svg path{fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke}
+.v4 svg .hd{fill:var(--acc);stroke:none}
+.v4 .pans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.v4 .pans p{text-align:center;font:700 var(--f4)/1.3 var(--ff)}
+
+.band{margin:44px 0}
+.dark{background:var(--dbg);color:var(--dink)}
+.v5{position:relative;width:min(440px,100% - 40px);margin:0 auto;padding:44px 0}.nw{white-space:nowrap}
+.v5::before{content:"";display:block;padding-top:100%}
+.v5 svg{position:absolute;left:0;top:56px;width:100%;height:calc(100% - 88px)}
+.v5 .rg{fill:none;stroke:var(--lil);stroke-width:2}.v5 .hd{fill:var(--lil)}
+.v5 .tk path{stroke:var(--lil);stroke-width:2;stroke-linecap:round}
+.v5 .nd{fill:var(--dbg);stroke:var(--lil);stroke-width:2}
+.v5 .n1{fill:var(--lil)}.v5 .n3{fill:var(--gold);stroke:var(--gold)}
+.v5 .c{position:absolute;font:800 var(--f3)/1.15 var(--ff);letter-spacing:-.02em}
+.v5 .c1,.v5 .c3{left:0;right:0;text-align:center}
+.v5 .c1{top:calc(56px + (100% - 88px)*.2)}.v5 .c3{bottom:calc(32px + (100% - 88px)*.2);color:var(--gold)}
+.v5 .c2,.v5 .c4{top:calc(50% + 12px);transform:translateY(-50%)}
+.v5 .c2{right:21%;text-align:right}.v5 .c4{left:21%}
+
+.v6 p{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr);align-items:baseline;padding:26px 0 26px 38px;border-top:2px solid var(--line)}
+.v6 .sec p:last-child{border-bottom:2px solid var(--line)}
+.v6 p::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--acc)}
+.v6 .sec p:first-child::before{top:50%}.v6 .sec p:last-child::before{bottom:50%}
+.v6 p::after{content:"";position:absolute;left:0;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--acc)}
+.v6 b{white-space:nowrap;font:800 var(--f3)/1.2 var(--ff);letter-spacing:-.02em;color:var(--acc)}
+.v6 .aft{margin-top:28px;border-top:0;border-bottom:2px solid var(--line)}
+.v6 .aft::before{display:none}.v6 .aft::after{background:var(--bg);border:2px solid var(--ink2)}
+.v6 .aft b{color:var(--ink2)}
+
+.v7{display:grid}
+.v7>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:20px;align-items:center;padding:20px 0 22px;border-top:2px solid var(--line)}
+.v7 .g{display:block;width:84px;height:auto}
+.v7 .g path{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:2 5;stroke-linecap:round}
+.v7 .g circle{fill:var(--bg);stroke:var(--line);stroke-width:2}
+.v7 .g .rail{stroke-dasharray:none}
+.v7 .g.was .r5,.v7 .g.now path{stroke:var(--ink2);stroke-width:4;stroke-dasharray:none}
+.v7 .g.was .d5{fill:var(--ink2);stroke:var(--ink2)}
+.v7 .g.now .rail{stroke:var(--line);stroke-width:2}
+.v7 .g.now .r1,.v7 .g.now .r5{stroke:var(--ink)}.v7 .g.now .d1,.v7 .g.now .d5{fill:var(--ink);stroke:var(--ink)}
+.v7 .g.now .r2,.v7 .g.now .r3,.v7 .g.now .r4{stroke:var(--acc)}.v7 .g.now .d2,.v7 .g.now .d3,.v7 .g.now .d4{fill:var(--acc);stroke:var(--acc)}
+.v7 b{display:block;margin-bottom:4px;font:800 var(--f3)/1.2 var(--ff);letter-spacing:-.02em}
+.v7 span{display:block}
+.v7 .was{color:var(--ink2)}
+.v7 .now{border-top-color:var(--acc)}.v7 .now b{color:var(--acc)}.v7 .now span{font-weight:700}
+
+.v8{display:grid}
+.v8 a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:14px 0;border-top:2px solid var(--line);color:var(--ink);text-decoration:none;font:700 var(--f4)/1.25 var(--ff)}
+.v8 a:last-child{border-bottom:2px solid var(--line)}
+.v8 a.big{margin:0 -20px;padding:16px 20px;min-height:92px;border-top-color:var(--acc);background:var(--fill);color:var(--acc);font:800 var(--f3)/1.2 var(--ff);letter-spacing:-.02em}
+
+/* схема целиком */
+.sch{padding:44px 0 52px}
+.rows{padding-left:38px;counter-reset:r}
+.row{position:relative;padding:0 0 16px 28px;counter-increment:r}
+.row p::before{content:counter(r);position:absolute;left:0;top:0;font:500 var(--f3)/1.3 var(--ff);color:var(--lil)}
+.row p{margin:0}
+.row b{font:800 var(--f3)/1.3 var(--ff);letter-spacing:-.02em;color:var(--dink)}
+.row span{font-size:var(--f5);color:var(--lil)}
+.row textarea{border-bottom-color:var(--dline);color:var(--dink)}
+.row textarea:focus{border-bottom-color:var(--lil)}
+.row::before{content:"";position:absolute;left:-38px;top:0;bottom:0;width:20px;border-left:2px solid var(--gold)}
+.row:first-of-type::before{top:14px;border-top:2px solid var(--gold);border-top-left-radius:8px}
+.row:last-of-type::before{bottom:auto;height:15px;border-bottom:2px solid var(--gold);border-bottom-left-radius:8px}
+.row:first-of-type::after{content:"";position:absolute;left:-23px;top:8px;border-left:11px solid var(--gold);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.row:last-of-type::after{content:"";position:absolute;left:-21px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.rep{margin:10px 0 0;padding-left:66px;font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;min-height:60px;margin-top:28px;padding:14px 24px;border:2px solid var(--acc);border-radius:8px;background:var(--acc);color:#fff;font:700 var(--f4)/1.2 var(--ff);text-align:center;text-decoration:none;cursor:pointer}
+.btn.line{background:transparent;color:var(--acc)}
+.btn.ghost{width:calc(100% - 38px);margin-left:38px;background:transparent;border-color:var(--lil);color:var(--dink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* три предложения */
+.offer{scroll-margin-top:12px}
+.o1{margin-top:36px;padding:44px 0 52px;background:var(--fill)}
+.o1>*{width:min(680px,100% - 40px);margin-left:auto;margin-right:auto}
+.o1 h3{font-size:var(--f2);letter-spacing:-.025em}
+.what{font-weight:700;line-height:1.35}
+.o2,.o3{width:min(680px,100% - 40px);margin:0 auto;padding:44px 0 0}
+.o3{margin-top:44px;padding-top:40px;border-top:2px solid var(--line)}
+.band.fin{margin:64px 0 0;padding:64px 0 104px}
+.calm{display:block;width:100%;height:40px;margin-bottom:48px}
+.calm path{fill:none;stroke:var(--lil);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.fin p{margin:0;font:800 var(--fz)/1.12 var(--ff);letter-spacing:-.03em}
+.fin span{display:block;margin-top:.6em;color:var(--gold)}
+
+/* проявление по шагам */
+html.js .rv .st{transition:opacity .7s ease,translate .7s ease}
+html.js:not(.end) .rv .st{opacity:0;translate:0 12px}
+html.js .rv.in .st{opacity:1;translate:none}
+.rv .s2{transition-delay:.25s}.rv .s3{transition-delay:.5s}.rv .s4{transition-delay:.75s}.rv .s5{transition-delay:1s}
+html.end .rv .st{transition:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}html.js .rv .st{opacity:1!important;translate:none!important;transition:none!important}}
+
+@media (max-width:374px){.v6 p{grid-template-columns:98px minmax(0,1fr);padding-left:32px}.v3 p{grid-template-columns:92px 28px minmax(0,1fr)}.v3 p::after{left:99px}.v3 b{font-size:var(--f4);line-height:1.5}.v5 .c{font-size:var(--f4)}}
+@media (min-width:760px){
+:root{--f1:56px;--f2:36px;--f3:24px;--f4:20px;--fz:56px}
+p{margin-bottom:22px}
+h1{padding-top:80px}
+.hero{grid-template-columns:minmax(20px,1fr) minmax(0,680px) minmax(20px,1fr)}
+.sig{height:64px;margin:36px 0 32px}
+.lead{padding-bottom:64px;font-size:var(--f3);line-height:1.45}
+.sc1{margin-top:64px}
+h2{margin:88px 0 32px;padding-top:32px}
+.vis{margin:48px auto 56px}
+.band{margin:64px 0}
+.v1{grid-template-columns:1fr 1fr;gap:36px}.v1b{margin:0}
+.v3{margin:0 auto;padding:72px 0}
+.v3 p{grid-template-columns:140px 40px minmax(0,1fr)}.v3 p::after{left:153px}
+.v4 .pans p{font-size:var(--f3)}
+.v5{width:min(600px,100% - 40px);padding:72px 0}.v5 svg{top:84px;height:calc(100% - 144px)}
+.v5 .c{font-size:var(--f2)}
+.v5 .c1{top:calc(84px + (100% - 144px)*.2)}.v5 .c3{bottom:calc(60px + (100% - 144px)*.2)}
+.v6 p{grid-template-columns:200px minmax(0,1fr);padding:24px 0 24px 44px}
+.v6 span{font-size:var(--f3)}
+.v7{grid-template-columns:1fr 1fr;gap:16px}
+.sch{padding:80px 0 88px}
+.btn{width:max-content;max-width:100%;min-width:320px}
+.btn.ghost{width:max-content}
+.offer .btn{width:380px}
+.o1{margin-top:56px;padding:72px 0 80px}
+.o1>.btn{margin-left:max(20px,calc(50% - 340px))}
+.o2,.o3{padding-top:64px}.o3{margin-top:64px;padding-top:56px}
+.band.fin{margin-top:96px;padding:96px 0 176px}
+.calm{height:56px;margin-bottom:72px}
+}
+@media (min-width:1100px){
+:root{--f1:60px}
+.hero h1{padding-top:96px}
+.hero .sig{height:72px;margin:44px 0 40px}
+.hero .lead{padding-bottom:72px}
+.hero .sc1{margin-top:72px}
+}
+@media (min-width:1100px) and (max-height:880px){
+.hero h1{padding-top:48px}
+.hero .sig{height:48px;margin:24px 0 20px}
+.hero .lead{padding-bottom:40px}
+.hero .sc1{margin-top:40px}
+}
+</style>
+</head>
+<body>
+<div class="bar" aria-hidden="true"><i></i></div>
+<main>
+<header class="hero">
+<h1 data-e="l1">Почему вы хотите попросить больше денег, а в последний момент молчите</h1>
+<svg class="sig" viewBox="0 0 340 56" preserveAspectRatio="none" aria-hidden="true"><g class="wv"><path d="M3.0 26.5V29.5"/><path d="M8.0 26.5V29.5"/><path d="M13.0 26.3V29.7"/><path d="M18.0 26.2V29.8"/><path d="M23.0 26.1V29.9"/><path d="M28.0 25.9V30.1"/><path d="M33.0 25.5V30.5"/><path d="M38.0 25.2V30.8"/><path d="M43.0 25.5V30.5"/><path d="M48.0 24.8V31.2"/><path d="M53.0 24.1V31.9"/><path d="M58.0 24.1V31.9"/><path d="M63.0 24.6V31.4"/><path d="M68.0 23.2V32.8"/><path d="M73.0 22.4V33.6"/><path d="M78.0 22.9V33.1"/><path d="M83.0 23.0V33.0"/><path d="M88.0 21.1V34.9"/><path d="M93.0 20.6V35.4"/><path d="M98.0 21.9V34.1"/><path d="M103.0 20.8V35.2"/><path d="M108.0 18.7V37.3"/><path d="M113.0 18.8V37.2"/><path d="M118.0 21.1V34.9"/><path d="M123.0 18.1V37.9"/><path d="M128.0 16.1V39.9"/><path d="M133.0 17.1V38.9"/><path d="M138.0 19.3V36.7"/><path d="M143.0 15.0V41.0"/><path d="M148.0 13.5V42.5"/><path d="M153.0 15.9V40.1"/><path d="M158.0 16.1V39.9"/><path d="M163.0 11.5V44.5"/><path d="M168.0 11.0V45.0"/><path d="M173.0 15.2V40.8"/><path d="M178.0 12.3V43.7"/><path d="M183.0 7.9V48.1"/><path d="M188.0 9.0V47.0"/><path d="M193.0 15.0V41.0"/><path d="M198.0 7.9V48.1"/><path d="M203.0 4.4V51.6"/><path d="M208.0 7.6V48.4"/></g><path class="sil" d="M212 28H340"/></svg>
+<p class="sc sc1" data-e="l2">Вас спрашивают: «Сколько?»</p>
+<p class="sc sc2" data-e="l3">Вы собирались назвать новую сумму. Внутри всё сжалось, и вы назвали прежнюю. О новой вы промолчали.</p>
+<p class="sc sc3" data-e="l4">Денег не прибавилось. Но вы выдохнули. А вечером, возможно, снова прокручивали этот разговор.</p>
+<p class="lead" data-e="l5">За <b>10 минут чтения</b> вы увидите, что происходит между вопросом «Сколько?» и вашим ответом. И соберёте схему своего случая из 5 строк.</p>
+<p class="by" data-e="l6">Автор: <b>Анна Саба</b>, врач-психиатр и психотерапевт, основатель Института психического здоровья.</p>
+</header>
+<div class="col">
+<p data-e="l7">Бывает и <span class="nw">по-другому</span>. Вы:</p>
+<ul><li data-e="l8">шли просить прибавку и промолчали;</li><li data-e="l9">сделали скидку, о которой вас не просили;</li><li data-e="l10">дали в долг, а давать не хотели;</li><li data-e="l11">ждёте, когда вам вернут долг, а напомнить неловко.</li></ul>
+<p data-e="l12">Иногда вопроса никто и не задаёт. Разговор нужно начать самой, а вы его откладываете.</p>
+<p class="q" data-e="l13">Выберите один свой случай, самый недавний. <b>Что вы хотели сделать?</b></p>
+<div class="fld"><label for="f1" data-e="l14">Мой случай: я хотела</label><div class="in"><textarea id="f1" data-k="1" rows="1" maxlength="100" placeholder=" " autocomplete="off" enterkeyhint="done"></textarea><span class="ph" aria-hidden="true" data-e="l15">поднять цену</span></div></div>
+<p data-e="l16">Это первая строка схемы. Всего их 5: случай, мысль, выгода, чувство, поступок. Показывать схему никому не обязательно.</p>
+<p data-e="l17">Но прежде честный вопрос: всё ли здесь зависит от вас?</p>
+<h2 data-e="l18">Сначала о том, что от вас не зависит</h2>
+<p data-e="l19">Когда много работаешь, а денег больше не становится, первое объяснение такое: время тяжёлое, платят мало. В нём есть правда. Цены в магазине, спрос на вашу работу и оклад, который установил начальник, решаете не вы.</p>
+<p data-e="l20">Поэтому по доходу нельзя судить, какой вы человек. И объяснять все денежные трудности одной психологией было бы несправедливо.</p>
+<p class="q" data-e="l21">Но посмотрите на свой случай. <b>Вам тогда отказали? Или до отказа дело не дошло?</b></p>
+<figure class="vis v1 rv"><div class="v1a st s1"><p data-e="l22"><b>Решаете не вы:</b> <span>цены, спрос, оклад</span></p></div><div class="v1b st s2"><p data-e="l23"><b>Решаете вы:</b> <span>попросить, напомнить, отказать</span></p></div></figure>
+<p class="q" data-e="l24">Попросить больше, напомнить о долге, отказать, попробовать новое – это решаете вы. Вспомните ещё один похожий случай, с другим человеком и в другой день. <b>Что у них общего?</b></p>
+<p data-e="l25">Часто общее у них – сама минута. Нужно сказать о деньгах, а вы говорите меньше, чем хотели, или молчите.</p>
+<p class="q" data-e="l26"><b>Что вы успели подумать в эту минуту?</b></p>
+<h2 data-e="l27">Мысль, которую легко не заметить</h2>
+<p data-e="l28">Она короткая и звучит как факт.</p>
+<p data-e="l29">Например: «Попрошу больше, и мне откажут». Или: «Кто я такая, чтобы о себе рассказывать?» У вас она может быть другой.</p>
+<p class="q" data-e="l30"><b>То, чего вы боитесь, уже случалось? Или вы только ждёте этого?</b></p>
+<p data-e="l31">«Начальник отказал мне в мае» – это уже было. Такой отказ можно обдумать и решить, что делать. Осторожность бывает разумной: клиенты иногда уходят, начальники отказывают.</p>
+<p data-e="l32">«Мне точно откажут» – этого ещё не было. Вам пока никто не отказал. А прежнюю сумму вы уже назвали.</p>
+<p data-e="l33">Бывает и так: один клиент <span class="nw">когда-то</span> ушёл, а мысль говорит: «Все клиенты уйдут». Страх легко узнать по словам «все», «всегда» и «точно».</p>
+<p data-e="l34">Страх срабатывает как сигнализация машины под окном. Мимо проехал грузовик, и она воет на весь двор. Вора никто не видел, но сигнал уже есть.</p>
+<p class="q" data-e="l35"><b>Какая мысль остановила вас?</b></p>
+<div class="fld"><label for="f2" data-e="l36">Я подумала</label><div class="in"><textarea id="f2" data-k="2" rows="1" maxlength="100" placeholder=" " autocomplete="off" enterkeyhint="done"></textarea><span class="ph" aria-hidden="true" data-e="l37">мне откажут</span></div></div>
+<p data-e="l38">Откуда она? Возможно, вы впервые услышали её дома: «Много хочешь, мало получишь», «Не высовывайся, будь как все», «Бедный, зато честный».</p>
+<p class="q" data-e="l39">Такие фразы слышали многие, и большинство из них вам не мешает. <b>Есть ли среди них та, от которой становится не по себе?</b> Если вспоминать тяжело, пропустите этот вопрос: для схемы он не нужен.</p>
+<p data-e="l40">Взрослые говорили одно, а ребёнок понимал своё. Мама устала и сказала: «Много хочешь, мало получишь». Девочка решила: просить опасно.</p>
+<p data-e="l41">Прошло 30 лет. Девочка выросла, а правило осталось, и теперь она молчит о прибавке.</p>
+<figure class="vis v2 rv"><p class="st s1" data-e="l42"><b>Услышала:</b> <span>много хочешь, мало получишь</span></p><p class="st s2" data-e="l43"><b>Поняла:</b> <span>просить опасно</span></p><p class="now st s3" data-e="l44"><b>Делаю:</b> <span>молчу о прибавке</span></p></figure>
+<p data-e="l45">У семьи могла быть причина так говорить. В <span class="nw">1930-е</span> у зажиточных семей отбирали дома и скот. В <span class="nw">1990-е</span> цены выросли во много раз, сбережения почти пропали.</p>
+<p data-e="l46">Бабушка могла учить маму быть незаметной: кто не высовывался, у того меньше отнимали. Это память о настоящей потере, и смеяться над ней незачем.</p>
+</div><div class="band dark"><figure class="vis v3 col rv"><p class="t1 st s1" data-e="l47"><b><span class="nw">1930-е</span>:</b> <span>отбирали дома и скот</span></p><p class="t2 st s2" data-e="l48"><b><span class="nw">1990-е</span>:</b> <span>пропали сбережения</span></p><p class="t3 st s3" data-e="l49"><b>Сегодня:</b> <span>меня спросили о сумме</span></p></figure></div><div class="col">
+<p data-e="l50">Но те потери были давно. Почему правило держится до сих пор?</p>
+<h2 data-e="l51">Что стало проще, когда вы промолчали</h2>
+<p class="q" data-e="l52">Ответ можно найти в вашем случае. <b>Что стало проще, когда вы промолчали?</b></p>
+<p data-e="l53">Вопрос звучит обидно: что тут может стать проще, если денег не хватает? Нехватка денег вам не нравится, это понятно. Но люди редко держатся за то, что им совсем ничего не даёт.</p>
+<p data-e="l54">Посмотрите, нет ли вашего ответа в этом списке.</p>
+<p class="bf" data-e="l55"><b>Одобрение.</b> Пост о своих услугах переписан 10 раз и лежит в черновиках. Зато никто не написал: «Кто она такая?» Прибавку не попросили – никто не сказал: «Много хочешь».</p>
+<p class="bf" data-e="l56"><b>Мир с близкими.</b> Пока денег в обрез, можно ответить: «Извини, у меня нет».</p>
+<p class="bfc" data-e="l57">А если деньги есть, придётся говорить «нет» маме, брату, подруге. Сказать «У меня сейчас нет денег» бывает легче, чем просто отказать.</p>
+<p class="bf" data-e="l58"><b>Уверенность, что вы хорошая мама.</b> «Вот дети вырастут, тогда и начну». Иногда времени правда нет, а иногда страшно показаться эгоисткой. Бывает, что первой так называете себя вы сами, хотя близких об этом ещё не спрашивали.</p>
+<p class="bf" data-e="l59"><b>Дружба.</b> «А если подруги начнут мне завидовать?»</p>
+<p class="bf" data-e="l60"><b>Безопасность.</b> «Пока денег нет, у меня нечего отнять».</p>
+<p class="bf" data-e="l61"><b>Надежда.</b> «Пока я не попробовала, можно думать, что у меня бы получилось». Этот пункт заметить труднее всего: пока вы не попробовали, неудачи нет.</p>
+<p data-e="l62">Бывает, что один из этих пунктов задевает сильнее других. Отметьте его для себя.</p>
+<div class="fld"><label for="f3" data-e="l63">Мне было важно сберечь вот что</label><div class="in"><textarea id="f3" data-k="3" rows="1" maxlength="100" placeholder=" " autocomplete="off" enterkeyhint="done"></textarea><span class="ph" aria-hidden="true" data-e="l64">одобрение людей</span></div></div>
+<p data-e="l65">В схеме это третья строка, «выгода»: так я называю то, что вы сберегли. Одобрение, мир в семье, надежда – дорогие вещи, и беречь их нормально. Теперь видно, ради чего вы отступали.</p>
+<p data-e="l66">Бывает, что желаний сразу 2: зарабатывать больше и остаться хорошей для своих. Другим может казаться, что вы ленитесь. А вы стараетесь не обидеть близких.</p>
+<figure class="vis v4 rv"><div class="st s1"><svg viewBox="0 0 350 132" aria-hidden="true"><path d="M175 22V112M135 112H215M87.5 22H262.5"/><path d="M87.5 22V58M262.5 22V58"/><path d="M43.5 58H131.5M218.5 58H306.5"/><path d="M43.5 58a44 24 0 0 0 88 0M218.5 58a44 24 0 0 0 88 0"/></svg></div><div class="pans"><p class="st s2" data-e="l67">Хочу<br>зарабатывать<br>больше</p><p class="st s3" data-e="l68">Хочу остаться<br>хорошей<br>для своих</p></div></figure>
+<p data-e="l69">Но почему в следующий раз заговорить о деньгах бывает ещё труднее?</p>
+<h2 data-e="l70">Почему в следующий раз ещё труднее</h2>
+<p data-e="l71">Вспомните первые секунды после того, как вы промолчали: вам стало легче. Об этом облегчении обычно никому не рассказывают. А дело как раз в нём.</p>
+<ol><li data-e="l72">Хочу больше зарабатывать.</li><li data-e="l73">Готовлюсь сказать новую сумму.</li><li data-e="l74">Думаю: «Мне откажут».</li><li data-e="l75">Говорю прежнюю.</li><li data-e="l76">Мне сразу становится легче.</li></ol>
+<p data-e="l77">Если ваш случай не о цене, на месте прежней суммы стоит ваш поступок: промолчала, дала в долг, сделала скидку.</p>
+<p data-e="l78">Облегчение настоящее, поэтому вы его запомнили. Получить отказ уже не страшно, потому что новую цену вы и не предложили. Но и ответа вы так и не услышали: может быть, вам бы и заплатили.</p>
+<p data-e="l79">Это как выключить сигнализацию кнопкой на брелоке, не выглянув в окно. Стало тихо, а что там было, вы так и не узнали.</p>
+</div><div class="band dark"><figure class="vis v5 rv"><svg viewBox="-175 -175 350 350" aria-hidden="true"><g class="st s1"><path class="rg" d="M13.4 -127.3A128 128 0 0 1 127.3 -13.4"/><path class="hd" d="M0 -7L11 0L0 7z" transform="translate(93.6 -87.3) rotate(47)"/><g class="tk"><path d="M21.1 -133.3L25.7 -162.5"/><path d="M28.1 -132.0L34.5 -162.2"/><path d="M34.9 -130.4L41.8 -155.9"/><path d="M41.7 -128.4L51.9 -159.6"/><path d="M48.4 -126.0L56.5 -147.3"/><path d="M54.9 -123.3L68.7 -154.3"/><path d="M61.3 -120.3L69.8 -137.1"/><path d="M67.5 -116.9L84.4 -146.3"/><path d="M73.5 -113.2L85.8 -132.1"/><path d="M79.4 -109.2L98.7 -135.8"/><path d="M85.0 -104.9L101.4 -125.2"/><path d="M90.3 -100.3L111.1 -123.4"/><path d="M95.5 -95.5L116.2 -116.2"/><path d="M100.3 -90.3L121.3 -109.2"/><path d="M104.9 -85.0L129.6 -105.0"/><path d="M109.2 -79.4L129.3 -94.0"/><path d="M113.2 -73.5L141.2 -91.7"/><path d="M116.9 -67.5L135.2 -78.1"/><path d="M120.3 -61.3L150.6 -76.7"/><path d="M123.3 -54.9L141.8 -63.1"/><path d="M126.0 -48.4L152.2 -58.4"/><path d="M128.4 -41.7L143.7 -46.7"/><path d="M130.4 -34.9L146.0 -39.1"/><path d="M132.0 -28.1L141.0 -30.0"/><path d="M133.3 -21.1L138.3 -21.9"/></g></g><g class="st s2"><path class="rg" d="M127.3 13.4A128 128 0 0 1 13.4 127.3"/><path class="hd" d="M0 -7L11 0L0 7z" transform="translate(87.3 93.6) rotate(137)"/><g class="tk"></g></g><g class="st s3"><path class="rg" d="M-13.4 127.3A128 128 0 0 1 -127.3 13.4"/><path class="hd" d="M0 -7L11 0L0 7z" transform="translate(-93.6 87.3) rotate(227)"/><g class="tk"></g></g><g class="st s4"><path class="rg" d="M-127.3 -13.4A128 128 0 0 1 -13.4 -127.3"/><path class="hd" d="M0 -7L11 0L0 7z" transform="translate(-87.3 -93.6) rotate(317)"/><g class="tk"><path d="M-133.3 -21.1L-140.2 -22.2"/><path d="M-132.0 -28.1L-136.4 -29.0"/><path d="M-130.4 -34.9L-139.1 -37.3"/><path d="M-128.4 -41.7L-134.6 -43.7"/><path d="M-126.0 -48.4L-136.0 -52.2"/><path d="M-123.3 -54.9L-131.7 -58.6"/><path d="M-120.3 -61.3L-130.9 -66.7"/><path d="M-116.9 -67.5L-127.3 -73.5"/><path d="M-113.2 -73.5L-123.7 -80.4"/><path d="M-109.2 -79.4L-121.3 -88.1"/><path d="M-104.9 -85.0L-114.7 -92.8"/><path d="M-100.3 -90.3L-113.4 -102.1"/><path d="M-95.5 -95.5L-103.9 -103.9"/><path d="M-90.3 -100.3L-103.7 -115.2"/><path d="M-85.0 -104.9L-92.7 -114.5"/><path d="M-79.4 -109.2L-92.1 -126.8"/><path d="M-73.5 -113.2L-82.3 -126.8"/><path d="M-67.5 -116.9L-78.9 -136.7"/><path d="M-61.3 -120.3L-70.4 -138.2"/><path d="M-54.9 -123.3L-64.3 -144.3"/><path d="M-48.4 -126.0L-57.0 -148.5"/><path d="M-41.7 -128.4L-48.6 -149.6"/><path d="M-34.9 -130.4L-42.1 -157.2"/><path d="M-28.1 -132.0L-32.4 -152.3"/><path d="M-21.1 -133.3L-25.9 -163.7"/></g></g><circle class="nd n1" cx="0.0" cy="-128.0" r="9"/><circle class="nd n2" cx="128.0" cy="0.0" r="9"/><circle class="nd n3" cx="0.0" cy="128.0" r="9"/><circle class="nd n4" cx="-128.0" cy="0.0" r="9"/></svg><p class="c c1 st s1" data-e="l80">Страх</p><p class="c c2 st s2" data-e="l81">Прежняя<br>сумма</p><p class="c c3 st s3" data-e="l82">Облегчение</p><p class="c c4 st s4" data-e="l83">Снова<br>страх</p></figure></div><div class="col">
+<p data-e="l84">Получается круг. Бывает так: сначала вы замолкаете в разговоре, а потом и начинать его не хочется. Можно проработать весь день, но так и не дойти до разговора о деньгах.</p>
+<p data-e="l85">Слабость тут ни при чём. Вы нашли самый быстрый способ снять страх.</p>
+<p class="q" data-e="l86">У круга есть цена. <b>На сколько меньше, чем хотели, вы сказали в своём случае? И сколько таких случаев набирается за год?</b></p>
+<p data-e="l87">Если деньги в вашем случае посчитать нельзя, пропустите этот вопрос. Скажу честно: заплатили бы вам эту сумму или нет, неизвестно. Известно только, что вы её не попросили.</p>
+<p class="q" data-e="l88">Допустим, теперь вы всё это знаете. Вас снова спрашивают: «Сколько?» <b>Что вы скажете?</b></p>
+<h2 data-e="l89">Почему вы всё понимаете, а говорите <span class="nw">по-старому</span></h2>
+<p data-e="l90">Скорее всего, вы скажете то же, что и раньше. Посмотрите, что идёт за чем.</p>
+<figure class="vis v6 rv"><div class="sec"><p class="st s1" data-e="l91"><b>Вопрос:</b> <span>сколько?</span></p><p class="st s2" data-e="l92"><b>Тело:</b> <span>сжалось</span></p><p class="st s3" data-e="l93"><b>Мысль:</b> <span>откажут</span></p><p class="st s4" data-e="l94"><b>Слова:</b> <span>как раньше</span></p></div><p class="aft st s5" data-e="l95"><b>Потом:</b> <span>зачем?</span></p></figure>
+<p data-e="l96">Всё это занимает секунду, и мысль мелькает так быстро, что вы замечаете только свои прежние слова. «Зачем я это сказала?» приходит, когда всё уже сказано.</p>
+<p data-e="l97">Волнение приходит раньше, чем вы успеваете всё обдумать. Можно понимать, что клиент всего лишь задал вопрос, и всё равно волноваться. <span class="nw">Из-за</span> волнения и легко ответить <span class="nw">по-старому</span>.</p>
+<p class="q" data-e="l98"><b>Что вы почувствовали первым в своём случае?</b> Хватит одного слова: страх, стыд, вина, тревога, обида.</p>
+<div class="fld"><label for="f4" data-e="l99">Моё первое чувство</label><div class="in"><textarea id="f4" data-k="4" rows="1" maxlength="100" placeholder=" " autocomplete="off" enterkeyhint="done"></textarea><span class="ph" aria-hidden="true" data-e="l100">страх</span></div></div>
+<p class="q" data-e="l101"><b>И что вы сделали вместо того, что хотели?</b></p>
+<div class="fld"><label for="f5" data-e="l102">Вместо этого я</label><div class="in"><textarea id="f5" data-k="5" rows="1" maxlength="100" placeholder=" " autocomplete="off" enterkeyhint="done"></textarea><span class="ph" aria-hidden="true" data-e="l103">назвала старую цену</span></div></div>
+<p class="q" data-e="l104">Если вы готовились к тому разговору, вспомните и это. Слова были подобраны, вы сказали себе: «Возьму себя в руки». <b>Куда делась решимость, когда дошло до дела?</b></p>
+<p data-e="l105">Вы уговаривали себя заранее. А волнение пришло в ту самую секунду, раньше слов.</p>
+<p class="q" data-e="l106">Отсюда главный вопрос. <b>Вы не знаете, что сказать? Или знаете, но не можете это сказать?</b></p>
+<p data-e="l107">Если не знаете, этому можно научиться. Если знаете, слов вам хватает. Трудность в другом месте: сказать новую сумму и молча дождаться ответа.</p>
+<p data-e="l108">После нескольких попыток легко решить, что у вас нет силы воли. Не спешите с этим выводом.</p>
+<p data-e="l109">Прежняя сумма убирает неизвестность сразу: отказа уже не будет. Поэтому её так хочется сказать.</p>
+<p data-e="l110">Что делают специалисты, когда человек знает, что сказать, но не может?</p>
+<h2 data-e="l111">С чем работает специалист</h2>
+<p data-e="l112">Иногда за таким волнением стоит давнее воспоминание. «Мы на тебя всё тратим» – и теперь неловко брать деньги за работу. Родители ссорились <span class="nw">из-за</span> денег – и теперь тревожно от любого разговора о цене.</p>
+<p data-e="l113">Это примеры, а у вас своя история. По одному сегодняшнему страху нельзя угадать, что было в детстве. Вспоминать прямо сейчас не обязательно, и разбирать такое в одиночку не нужно.</p>
+<p data-e="l114">Воспоминание не обязано быть большим. Бывает, что задевает как раз то, что мы считали мелочью.</p>
+<p data-e="l115">С воспоминаниями, которые до сих пор задевают, специалисты работают, и способов несколько. Один из них – когнитивно-поведенческая терапия. В ней специалист помогает разобраться, как пережитое влияет на мысли и поступки сейчас.</p>
+<p data-e="l116">Другой способ – ДПДГ, работа с воспоминанием через движения глаз. О нём скажу подробнее: с ним работают специалисты нашего института.</p>
+<p data-e="l117">Вы вспоминаете то, что до сих пор задевает, рядом со специалистом. Он может попросить вас следить глазами за движением руки. Воспоминание останется, цель в том, чтобы оно задевало слабее.</p>
+<p data-e="l118">Как врач назову границы метода.</p>
+<ul class="lim"><li data-e="l119">Всемирная организация здравоохранения предлагает рассматривать его для взрослых с посттравматическим расстройством. О страхе перед разговором о цене в её рекомендациях речи нет.</li><li data-e="l120">Тревога при разговоре о деньгах сама по себе не означает, что у вас есть расстройство. Диагнозов я здесь не ставлю.</li><li data-e="l121">Роста дохода метод не обещает.</li><li data-e="l122">Станет ли воспоминание задевать слабее, заранее сказать нельзя.</li></ul>
+<p data-e="l123">Почему тогда я о нём рассказываю? Потому что за страхом иногда стоит давнее воспоминание. Подойдёт ли вам метод, решит специалист.</p>
+<p class="q" data-e="l124"><b>Что вы теперь заметите, когда вас снова спросят: «Сколько?»</b></p>
+<h2 data-e="l125">Та же минута</h2>
+<p data-e="l126">Внутри может снова всё сжаться. Так может завыть сигнализация, когда мимо едет грузовик: сигнал есть, а вора никто не видел.</p>
+<p data-e="l127">Но теперь вы видите эту минуту целиком. Прочитайте свою схему сверху вниз.</p>
+</div><section class="band dark sch" id="schema"><div class="col"><div class="rows"><div class="row"><p id="r1" data-e="l128"><b>Случай:</b> <span>я хотела</span></p><textarea data-k="1" rows="1" maxlength="100" aria-labelledby="r1" autocomplete="off" enterkeyhint="done"></textarea></div><div class="row"><p id="r2" data-e="l129"><b>Мысль:</b> <span>но подумала</span></p><textarea data-k="2" rows="1" maxlength="100" aria-labelledby="r2" autocomplete="off" enterkeyhint="done"></textarea></div><div class="row"><p id="r3" data-e="l130"><b>Выгода:</b> <span>мне было важно сберечь вот что:</span></p><textarea data-k="3" rows="1" maxlength="100" aria-labelledby="r3" autocomplete="off" enterkeyhint="done"></textarea></div><div class="row"><p id="r4" data-e="l131"><b>Чувство:</b> <span>первое, что пришло:</span></p><textarea data-k="4" rows="1" maxlength="100" aria-labelledby="r4" autocomplete="off" enterkeyhint="done"></textarea></div><div class="row"><p id="r5" data-e="l132"><b>Поступок:</b> <span>и вместо этого</span></p><textarea data-k="5" rows="1" maxlength="100" aria-labelledby="r5" autocomplete="off" enterkeyhint="done"></textarea></div></div><p class="rep" data-e="l133">Мне стало легче. Поэтому это повторяется</p><button type="button" class="btn ghost" id="save"><span data-e="l134">Сохранить картинкой</span></button></div></section><div class="col">
+<p data-e="l135">В жизни всё это умещается в одну секунду. В схеме строки стоят так, как вы их находили.</p>
+<p data-e="l136">Посмотрите на первую и третью строки рядом. Вы хотели одного и берегли другое. Оба желания настоящие, поэтому и было так трудно.</p>
+<p data-e="l137">Лени и слабого характера в этой схеме нет ни в одной строке. Сохраните её: с ней можно прийти на сессию.</p>
+<figure class="vis v7 rv"><div class="was st s1"><svg class="g was" viewBox="0 0 110 108" width="110" height="108" aria-hidden="true"><path class="rail" d="M10 10V98"/><path class="r1" d="M26 10H106"/><circle class="d1" cx="10" cy="10" r="5"/><path class="r2" d="M26 32H106"/><circle class="d2" cx="10" cy="32" r="5"/><path class="r3" d="M26 54H106"/><circle class="d3" cx="10" cy="54" r="5"/><path class="r4" d="M26 76H106"/><circle class="d4" cx="10" cy="76" r="5"/><path class="r5" d="M26 98H106"/><circle class="d5" cx="10" cy="98" r="5"/></svg><p data-e="l138"><b>Раньше:</b> <span>слышу только свою прежнюю сумму</span></p></div><div class="now st s2"><svg class="g now" viewBox="0 0 110 108" width="110" height="108" aria-hidden="true"><path class="rail" d="M10 10V98"/><path class="r1" d="M26 10H106"/><circle class="d1" cx="10" cy="10" r="5"/><path class="r2" d="M26 32H106"/><circle class="d2" cx="10" cy="32" r="5"/><path class="r3" d="M26 54H106"/><circle class="d3" cx="10" cy="54" r="5"/><path class="r4" d="M26 76H106"/><circle class="d4" cx="10" cy="76" r="5"/><path class="r5" d="M26 98H106"/><circle class="d5" cx="10" cy="98" r="5"/></svg><p data-e="l139"><b>Теперь:</b> <span>вижу мысль, чувство и что берегу</span></p></div></figure>
+<p class="q" data-e="l140">Одно вы можете сделать сами. Если в разговоре стало страшно, сделайте паузу и спросите себя: <b>мне уже отказали или я только этого жду?</b></p>
+<p data-e="l141">Бывает, что волнение всё равно приходит раньше слов. Оставаться с ним одной не обязательно.</p>
+<h2 data-e="l142">Что вам сейчас ближе</h2>
+<p data-e="l143">Ниже 3 возможности для <span class="nw">3-х</span> разных желаний. Первая – для схемы, которую вы только что собрали.</p>
+<nav class="vis v8 rv"><a href="#o1" class="st s1 big"><span data-e="l144">Разобрать этот случай</span><svg class="go" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v15M5 12l7 7 7-7"/></svg></a><a href="#o2" class="st s2"><span data-e="l145">Понять себя целиком</span><svg class="go" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v15M5 12l7 7 7-7"/></svg></a><a href="#o3" class="st s3"><span data-e="l146">Учиться профессии</span><svg class="go" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3v15M5 12l7 7 7-7"/></svg></a></nav>
+</div><div class="offers">
+<section class="offer o1" id="o1">
+<h3 data-e="l147">1. «Хочу разобрать этот случай»</h3>
+<p class="what" data-e="l148"><b>Сессия ДПДГ в подарок: 15 000 ₽, для вас – 0 ₽</b></p>
+<p data-e="l149">Схему вы собрали сами. Дальше разбираться в одиночку не нужно. На сессии вы разберёте этот же случай вместе со специалистом нашего института: что вы чувствуете в ту минуту и как обычно поступаете.</p>
+<p data-e="l150">Для сессии выберите одну ситуацию, в которой вам трудно говорить о деньгах. Например, хотели поднять цену и назвали старую. Подойдёт ли вам сам метод ДПДГ, на встрече решит специалист.</p>
+<p data-e="l151">Что будет после кнопки:</p>
+<ol><li data-e="l152">Вы оставляете заявку. Платить за неё и за сессию не нужно.</li><li data-e="l153">Вам звонят из института и подбирают время.</li><li data-e="l154">На сессии вы начинаете с одной фразы: «Вот мой случай».</li></ol>
+<p data-e="l155">Рассказывать обо всей своей жизни не придётся. Чтобы начать, хватит одного случая.</p>
+<a class="btn" href="https://ipzdas.ru/sessia-dpdg-podarok?utm_source=longrid&amp;utm_medium=site&amp;utm_campaign=dengi&amp;utm_content=sessia"><span data-e="l156">Оставить заявку на сессию</span></a>
+</section>
+<section class="offer o2" id="o2">
+<h3 data-e="l157">2. «Хочу понять себя целиком»</h3>
+<p class="what" data-e="l158"><b>Анкета предзаписи на курс «Новая реальность»</b></p>
+<p data-e="l159">Этот шаг для тех, кому хочется посмотреть шире одного разговора о деньгах. Курс работает с текущей жизнью: ребёнок, муж, одиночество, работа, деньги. Он идёт 5 недель, встреча раз в неделю.</p>
+<p data-e="l160">В начале вы проходите короткий тест из 10 вопросов о детском опыте и выбираете одну сферу своей жизни. На <span class="nw">2-й</span> неделе проходите групповую сессию ДПДГ как клиентка. На <span class="nw">3-й</span> и <span class="nw">4-й</span> работаете в паре с другой участницей по базовому протоколу ДПДГ, потом разбираете трудные моменты.</p>
+<p data-e="l161">Анкета ни к чему не обязывает. После неё вам расскажут о датах и условиях.</p>
+<a class="btn line" href="https://ipzdas.ru/anketa-novaya-realnost?utm_source=longrid&amp;utm_medium=site&amp;utm_campaign=dengi&amp;utm_content=kurs"><span data-e="l162">Заполнить анкету предзаписи</span></a>
+</section>
+<section class="offer o3" id="o3">
+<h3 data-e="l163">3. «Хочу учиться этой профессии, но останавливает цена»</h3>
+<p class="what" data-e="l164"><b>Заявка на грант до 200 000 ₽</b></p>
+<p data-e="l165">Если учиться хочется, а цена останавливает, начать можно с этой заявки. Грант – это часть оплаты учёбы по программе института «Психолог краткосрочной терапии и здоровый человек». Институт платит сумму гранта за участницу, на руки деньги не выдают.</p>
+<p data-e="l166">Размер гранта заранее не гарантирован. На курс «Новая реальность» грант не распространяется. По кнопке откроется страница заявки.</p>
+<a class="btn line" href="https://ipzdas.ru/pkt_grand?utm_source=longrid&amp;utm_medium=site&amp;utm_campaign=dengi&amp;utm_content=grant"><span data-e="l167">Подать заявку на грант</span></a>
+</section></div>
+<footer class="band dark fin"><div class="col"><svg class="calm" viewBox="0 0 340 40" preserveAspectRatio="none" aria-hidden="true"><g><path d="M3.0 5.3V34.7"/><path d="M8.0 9.0V31.0"/><path d="M13.0 6.1V33.9"/><path d="M18.0 7.3V32.7"/><path d="M23.0 11.5V28.5"/><path d="M28.0 12.2V27.8"/><path d="M33.0 11.4V28.6"/><path d="M38.0 12.9V27.1"/><path d="M43.0 15.7V24.3"/><path d="M48.0 15.3V24.7"/><path d="M53.0 15.6V24.4"/><path d="M58.0 16.8V23.2"/><path d="M63.0 17.9V22.1"/><path d="M68.0 17.9V22.1"/><path d="M73.0 18.3V21.7"/><path d="M78.0 18.7V21.3"/><path d="M83.0 18.9V21.1"/><path d="M88.0 19.0V21.0"/></g><path d="M96 20H340"/></svg><p data-e="l168">Нажмёте вы кнопку или нет, ту минуту вы теперь узнаете. <span>И ругать себя в ней не за что.</span></p></div></footer>
+</main>
+<script>
+(function(){
+var d=document,root=d.documentElement,KEY='longrid-dengi-schema';
+var end=root.classList.contains('end')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+var rv=[].slice.call(d.querySelectorAll('.rv'));
+if(end||!('IntersectionObserver' in window)){rv.forEach(function(x){x.classList.add('in')})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.3});rv.forEach(function(x){io.observe(x)})}
+
+var bar=d.querySelector('.bar i'),tick=0;
+function prog(){tick=0;var h=root.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,scrollY/h)):0)+')'}
+addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(prog)},{passive:true});prog();
+
+var tas=[].slice.call(d.querySelectorAll('textarea[data-k]')),data={};
+try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){data={}}
+function fit(t){t.style.height='auto';t.style.height=(t.scrollHeight+t.offsetHeight-t.clientHeight)+'px'}
+function clean(v){return String(v).replace(/\s*[\r\n]+\s*/g,' ').slice(0,100)}
+function put(k,v,src){data[k]=v;tas.forEach(function(t){if(t.dataset.k===k){if(t!==src&&t.value!==v)t.value=v;fit(t)}});try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}}
+tas.forEach(function(t){var k=t.dataset.k;if(data[k])t.value=clean(data[k]);fit(t);
+ t.addEventListener('input',function(){var v=clean(t.value);if(v!==t.value)t.value=v;put(k,v,t)});
+ t.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();t.blur()}})});
+function tails(){var els=[].slice.call(d.querySelectorAll('main p,main li')).filter(function(e){return !e.closest('.vis,.sch,.fin')&&!/\b(what|by|lead)\b/.test(e.className)});
+ function lines(e){var r=d.createRange();r.selectNodeContents(e);var rc=r.getClientRects(),ls=[],j,q,x,l;
+  for(j=0;j<rc.length;j++){x=rc[j];if(x.width<1||x.height<4)continue;l=null;for(q=0;q<ls.length;q++)if(Math.abs(ls[q].t-x.top)<x.height*.5){l=ls[q];break}
+   if(l){l.l=Math.min(l.l,x.left);l.r=Math.max(l.r,x.right)}else ls.push({t:x.top,l:x.left,r:x.right})}
+  ls.sort(function(a,b){return a.t-b.t});return ls.map(function(L){return L.r-L.l})}
+ function cost(e,w,k){var ls=lines(e),n=ls.length;if(n<2)return k/10;var mx=Math.max.apply(null,ls),c=k*.25,i;
+  for(i=0;i<n-1;i++){var h=1-ls[i]/mx;c+=h*h*160;if(h>.38)c+=30}
+  if(ls[n-1]<mx*.45)c+=n>6?6:45;return c}
+ els.forEach(function(e){e.style.paddingRight='';e.classList.remove('bal')});
+ els.forEach(function(e){var w=e.clientWidth,best=0,c0=cost(e,w,0),bc=c0,k,c;if(c0<14)return;
+  for(k=3;k<=24;k+=3){e.style.paddingRight=Math.round(w*k/100)+'px';c=cost(e,w,k);if(c<bc-1){bc=c;best=k}}
+  e.style.paddingRight='';e.classList.add('bal');c=cost(e,w,2);if(c<bc-1){return}
+  e.classList.remove('bal');if(best)e.style.paddingRight=Math.round(w*best/100)+'px'})}
+var tt=0;function fitAll(){tas.forEach(fit);tails()}
+tails();
+addEventListener('resize',function(){clearTimeout(tt);tt=setTimeout(fitAll,120)});if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fitAll);
+
+function txt(el){return el?el.textContent.replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim():''}
+function wrap(x,s,maxw){var ws=s.split(' '),ls=[],cur='';ws.forEach(function(w){var t=cur?cur+' '+w:w;if(x.measureText(t).width<=maxw){cur=t;return}if(cur)ls.push(cur);while(x.measureText(w).width>maxw){var n=w.length;while(n>1&&x.measureText(w.slice(0,n)).width>maxw)n--;ls.push(w.slice(0,n));w=w.slice(n)}cur=w});if(cur)ls.push(cur);return ls}
+function bal(x,s,maxw){var ls=wrap(x,s,maxw),n=ls.length,w=maxw,t;if(n<2)return ls;while(w>200){t=wrap(x,s,w-16);if(t.length>n)break;ls=t;w-=16}return ls}
+function draw(){
+ var W=1080,HH=1350,c=d.createElement('canvas');c.width=W;c.height=HH;var x=c.getContext('2d'),F=' Manrope, system-ui, sans-serif';
+ var L=168,DX=46,R=W-96,MW=R-L-DX,TOP=108;
+ x.fillStyle='#1a0324';x.fillRect(0,0,W,HH);x.textBaseline='alphabetic';
+ var rows=[].map.call(d.querySelectorAll('#schema .row'),function(r){return{k:txt(r.querySelector('b')),l:txt(r.querySelector('span')),v:r.querySelector('textarea').value.replace(/\s+/g,' ').trim()}});
+ var rep=txt(d.querySelector('#schema .rep')),title=txt(d.querySelector('h1')),who=txt(d.querySelector('.by b'));
+ x.font='500 30px'+F;var tl=bal(x,title,R-96);
+ var footH=tl.length*40+40+48, footY=HH-96-footH;
+ x.font='700 38px'+F;var rl=[];rep.split(/(?<=[.!?])\s+/).forEach(function(s){rl=rl.concat(bal(x,s,MW))});var repH=rl.length*50;
+ var avail=footY-56-repH-48-TOP,sizes=[52,46,40,34,30,26],A,lay,total,i;
+ for(i=0;i<sizes.length;i++){A=sizes[i];x.font='700 '+A+'px'+F;total=0;
+  lay=rows.map(function(r){var ls=r.v?bal(x,r.v,MW):[''];var h=50+ls.length*Math.round(A*1.22)+20;total+=h;return{ls:ls,h:h}});
+  if(total+4*24<=avail)break}
+ var gap=Math.max(24,Math.min(56,(avail-total)/4)),y=TOP,mids=[];
+ rows.forEach(function(r,j){var o=lay[j];
+  x.font='500 34px'+F;x.fillStyle='#cdbdf5';var nw=x.measureText(String(j+1)).width;x.fillText(String(j+1),L,y+34);
+  x.font='800 34px'+F;x.fillStyle='#f8f4fc';x.fillText(r.k,L+DX,y+34);var kw=DX+x.measureText(r.k).width;
+  x.font='500 28px'+F;x.fillStyle='#b9accb';x.fillText(r.l,L+kw+14,y+34);
+  mids.push(y+22);
+  x.font='700 '+A+'px'+F;x.fillStyle='#f8f4fc';var lh=Math.round(A*1.22);
+  o.ls.forEach(function(s,n){if(s)x.fillText(s,L+DX,y+50+lh*(n+1)-Math.round(A*.28))});
+  x.fillStyle='#46324f';x.fillRect(L+DX,y+o.h-4,MW,3);
+  y+=o.h+gap});
+ y-=gap;
+ // золотая линия возврата от 5-й строки к 1-й
+ var gx=96,r0=18,y1=mids[0],y2=mids[4];
+ x.strokeStyle='#e8b84a';x.fillStyle='#e8b84a';x.lineWidth=4;x.lineJoin='round';
+ x.beginPath();x.moveTo(L-28,y2);x.lineTo(gx+r0,y2);x.arcTo(gx,y2,gx,y2-r0,r0);x.lineTo(gx,y1+r0);x.arcTo(gx,y1,gx+r0,y1,r0);x.lineTo(L-40,y1);x.stroke();
+ x.beginPath();x.arc(L-28,y2,8,0,Math.PI*2);x.fill();
+ x.beginPath();x.moveTo(L-22,y1);x.lineTo(L-44,y1-12);x.lineTo(L-44,y1+12);x.closePath();x.fill();
+ x.font='700 38px'+F;x.fillStyle='#f8f4fc';var ry=y+56;rl.forEach(function(s,n){x.fillText(s,L+DX,ry+38+n*50)});
+ x.fillStyle='#46324f';x.fillRect(96,footY,W-192,3);
+ x.font='500 30px'+F;x.fillStyle='#b9accb';tl.forEach(function(s,n){x.fillText(s,96,footY+40+30+n*40)});
+ x.font='700 30px'+F;x.fillStyle='#f8f4fc';x.fillText(who,96,footY+40+30+tl.length*40+10);
+ return c}
+function dl(b,name){var u=URL.createObjectURL(b),a=d.createElement('a');a.href=u;a.download=name;a.style.display='none';d.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000)}
+var sv=d.getElementById('save');
+if(sv)sv.addEventListener('click',function(){
+ function go(){draw().toBlob(function(b){if(!b)return;var name='moya-shema.png',f=null;
+  try{f=new File([b],name,{type:'image/png'})}catch(e){}
+  if(f&&window.matchMedia&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(er){if(!er||er.name!=='AbortError')dl(b,name)});return}
+  dl(b,name)},'image/png')}
+ if(d.fonts&&d.fonts.load){Promise.all(['800 42px','700 46px','500 30px'].map(function(s){return d.fonts.load(s+' Manrope','Случай Aa 1')})).then(go,go)}else go()});
+})();
+</script>
+<script id="ed">
+/* Text editing for the owner: ?edit=<token>. Only the pieces he changed are sent, over the newest copy from the server's disk (GitHub Pages lags). */
+(function(){
+ var PAGE='longrid-dengi',LIVE='https://baza.serenkov.com/pkt-edit/api/live/'+PAGE+'/',SAVE='https://baza.serenkov.com/pkt-edit/api/save';
+ var tok=(location.search.match(/[?&]edit=([\w-]+)/)||[])[1];if(!tok)return;
+ if(location.host==='doctorannasaba.ru'){location.replace(LIVE+location.search+location.hash);return}
+ var on=false,busy=false,orig={},all=[].slice.call(document.querySelectorAll('[data-e]'));
+ all.forEach(function(e){orig[e.dataset.e]=e.innerHTML});
+ var bar=document.createElement('div');bar.id='ebar';
+ bar.innerHTML='<button type="button" data-b="edit">Править текст</button><button type="button" data-b="save">Сохранить</button><span role="status"></span>';
+ var st=document.createElement('style');st.id='edcss';
+ st.textContent='#ebar{position:fixed;z-index:99999;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;max-width:94vw;padding:10px 14px;border-radius:16px;background:#17322A;color:#fff;box-shadow:0 10px 34px #0006;font:600 16px/1.3 Roboto,Arial,sans-serif}#ebar button{min-height:44px;padding:0 18px;border:0;border-radius:11px;background:#E2A54E;color:#141D17;font:inherit;cursor:pointer;white-space:nowrap}#ebar button[data-b=save]{background:#fff}#ebar button:disabled{opacity:.45}#ebar span:empty{display:none}html.editing [data-e]{outline:2px dashed #E2A54E;outline-offset:4px;cursor:text;user-select:text;-webkit-user-select:text}html.editing [data-e]:focus{outline-style:solid}@media(max-width:600px){#ebar{flex-wrap:wrap;justify-content:center;font-size:15px}}';
+ document.head.append(st);document.body.append(bar);
+ var B=function(n){return bar.querySelector('[data-b='+n+']')},note=function(t){bar.querySelector('span').textContent=t};
+ var changed=function(){return all.filter(function(e){return e.dataset.dirty})};
+ function mode(v){on=v;document.documentElement.classList.toggle('editing',v);all.forEach(function(e){v?e.setAttribute('contenteditable','true'):e.removeAttribute('contenteditable')});B('edit').textContent=v?'Закончить правку':'Править текст';note(v?'Нажмите на любой текст и правьте':changed().length?'Есть несохранённые правки':'')}
+ var inside=function(t){return t&&t.closest&&t.closest('[data-e]')};
+ document.addEventListener('input',function(e){var x=inside(e.target);if(on&&x){x.dataset.dirty='1';note('Есть несохранённые правки')}},true);
+ ['click','pointerdown','mousedown','touchstart'].forEach(function(k){document.addEventListener(k,function(e){if(on&&inside(e.target)){e.stopPropagation();if(k==='click')e.preventDefault()}},true)});
+ document.addEventListener('keydown',function(e){if(on&&inside(e.target)){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();document.execCommand('insertLineBreak')}}},true);
+ document.addEventListener('paste',function(e){if(on&&inside(e.target)){e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))}},true);
+ bar.addEventListener('click',function(e){var b=e.target.dataset.b;if(b==='edit')mode(!on);if(b==='save')save()});
+ /* pieces saved by the first version of the page in this browser only: bring them here once */
+ try{var K='deck-edits:'+location.pathname,old=JSON.parse(localStorage.getItem(K)||'{}'),flat=function(h){var t=document.createElement('p');t.innerHTML=h;return t.textContent.replace(/\s+/g,' ').trim()},n=0;
+  all.forEach(function(e){var h=old[e.dataset.e];if(h!=null&&flat(h)!==flat(e.innerHTML)){e.innerHTML=h;e.dataset.dirty='1';n++}});localStorage.removeItem(K);if(n)note('Нашлись ваши правки: '+n+'. Нажмите «Сохранить»')}catch(x){}
+ window.addEventListener('beforeunload',function(e){if(changed().length){e.preventDefault();e.returnValue=''}});
+ function save(){
+  var ch=changed();if(busy)return;if(!ch.length){note('Правок пока нет');return}
+  if(on)mode(false);busy=true;B('save').disabled=true;note('Сохраняю…');
+  fetch(LIVE+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+   var d=new DOMParser().parseFromString(t,'text/html'),lost=0;
+   ch.forEach(function(e){var x=d.querySelector('[data-e="'+e.dataset.e+'"]');if(!x){lost++;return}
+    var c=e.cloneNode(true);[].forEach.call(c.querySelectorAll('[style],[contenteditable]'),function(n){n.removeAttribute('contenteditable');n.removeAttribute('style')});
+    x.innerHTML=c.innerHTML.replace(/<div>/g,'<br>').replace(/<\/div>/g,'')});
+   if(lost)throw 0;
+   return fetch(SAVE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page:PAGE,token:tok,html:'<!DOCTYPE html>\n'+d.documentElement.outerHTML})})
+  }).then(function(r){if(!r.ok)throw 0;ch.forEach(function(e){delete e.dataset.dirty});note('Сохранено. На сайте появится через несколько минут')})
+  .catch(function(){note('Не сохранилось. Нажмите «Сохранить» ещё раз')}).then(function(){busy=false;B('save').disabled=false})
+ }
+ /* location.reload() – the server takes this line as the sign of a whole file */
+})();
+</script>
+</body>
+</html>
