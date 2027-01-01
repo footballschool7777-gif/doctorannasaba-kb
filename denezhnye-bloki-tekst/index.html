@@ -8,9 +8,6 @@ button.go,button.show,button.cta{display:block;width:100%;margin:14px 0 20px;pad
 .q{font-weight:700;margin:24px 0 8px}label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:0 0 8px;border:1px solid #d9d2ec;border-radius:12px}input{margin:5px 0 0;flex:none;width:18px;height:18px}
 .res{border:2px solid #d9d2ec}.res.mine{border-color:#5a35c8}.hab.mine::after{content:" – отмечено по вашим ответам";color:#5a35c8;font-weight:400}.fr.mine{font-weight:700;color:#5a35c8}.yours{padding:12px 14px;border-radius:12px;background:#efeaff;font-weight:700}.src{font-size:14px;overflow-wrap:anywhere}#msg{color:#b3261e;min-height:1.5em}</style></head><body><main><p class="note">Черновик текста. Оформления пока нет. Здесь видны все 3 расшифровки, в готовой странице человек увидит одну, свою.</p>
 <section><h1 data-e="t1">Откуда берутся денежные блоки, как их распознать и переработать, чтобы деньги потекли рекой на ваш банковский счёт</h1>
-<p data-e="t2">Вы пройдёте это за несколько минут и узнаете свои денежные блоки. Узнаете, как их переработать, чтобы деньги давались вам легко и текли рекой на ваш банковский счёт. Вы пробьёте свой финансовый потолок, разберётесь с финансами и станете свободнее.</p>
-<button class="go" data-e="t3">УЗНАТЬ СВОЙ ДЕНЕЖНЫЙ СЦЕНАРИЙ</button>
-<p data-e="t4">Анна Саба, врач-психиатр и психотерапевт, основатель Института психического здоровья</p>
 </section><section><h2 data-e="t5">Это для вас, если вы узнали себя хотя бы в одной строке</h2>
 <ul>
 <li data-e="t6">Финансовый потолок</li>
@@ -270,7 +267,7 @@ button.go,button.show,button.cta{display:block;width:100%;margin:14px 0 20px;pad
 </ol>
 <p data-e="t202">Исследования показывают, что бывает чаще. Ваш случай может отличаться. Этот материал не заменяет консультацию врача.</p>
 </section>
-</main><script>(function(){var Q=document.getElementById('quiz');document.querySelector('.go').onclick=function(){Q.scrollIntoView({behavior:'smooth'})};
+</main><script>(function(){var Q=document.getElementById('quiz');
 var m=document.createElement('p');m.id='msg';m.setAttribute('role','status');Q.appendChild(m);
 document.querySelector('.show').onclick=function(){var miss=0;for(var i=1;i<=10;i++){var c=Q.querySelector('input[name=q'+i+']:checked');if(!c)miss=miss||i}
 if(miss){m.textContent='Ответьте на вопрос '+miss;return}m.textContent='';var v=function(i){return +Q.querySelector('input[name=q'+i+']:checked').dataset.p},r=v(1)===0||v(2)+v(3)===0?'minus':v(1)===2&&v(2)+v(3)>=3?'plus':'nol';
