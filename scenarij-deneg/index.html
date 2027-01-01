@@ -968,17 +968,12 @@ html.vip .sticky .timer{display:none}
 .q-long .q-hint{margin-top:-4px}
 .q-long .qbody>.btn{min-height:50px;flex-shrink:0}
 @media (max-height:700px){.q-long .opt{min-height:36px;font-size:14.5px;line-height:1.2}.q-long .opt .x-ic{flex-basis:32px;width:32px;height:32px}.q-long .qtext{font-size:20px}}
-.open-t{width:100%;min-height:120px;padding:14px 16px;border:0;border-radius:16px;resize:none;background:#fffdf8;color:var(--ink);font:500 16px/1.45 var(--fb);
-  box-shadow:inset 0 0 0 1.5px rgba(185,131,46,.55)}
-.open-t::placeholder{color:#8a7658}
-.open-t:focus{outline:3px solid var(--goldt);outline-offset:2px}
-.open-t.need{box-shadow:inset 0 0 0 2px #b4472e}
-.open-skip{min-height:44px;border:0;background:none;color:#6b4a14;font:700 16px/1.3 var(--fb);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.open-n{text-align:center;font:500 14px/1.45 var(--fb);color:#6b573c;text-wrap:balance}
+@media (max-height:920px){.q-xl .opt{min-height:44px}.q-xl .opt .x-ic{flex-basis:38px;width:38px;height:38px}.q-xl .opts{gap:6px}.q-xl .qtext{font-size:24px}}
+@media (max-height:780px){.q-xl .opt{min-height:36px;font-size:15px;line-height:1.2;padding-top:2px;padding-bottom:2px}.q-xl .opt .x-ic{flex-basis:30px;width:30px;height:30px}.q-xl .opts{gap:5px}.q-xl .qtext{font-size:20px}}
 .ab{margin-top:26px;padding:20px 18px;border-radius:22px;background:#fffdf8;border:1px solid rgba(214,162,74,.45);box-shadow:0 18px 40px -28px rgba(90,60,20,.6)}
 .ab-h{font:700 var(--t-body)/1.3 var(--fb);color:#23190d}
 .ab dl{margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
-.ab dt{font:500 var(--t-small)/1.35 var(--fb);color:#6b573c}
+.ab dt{font:500 var(--t-small)/1.35 var(--fb);color:#6b573c;text-wrap:balance}
 .ab dd{margin:3px 0 0;font:700 var(--t-body)/1.35 var(--fb);color:#8a5714;overflow-wrap:anywhere}
 .ab-o{grid-column:1/-1;padding-top:14px;border-top:1px solid rgba(214,162,74,.35)}
 .ab-o dd{color:#23190d;font-weight:600;text-wrap:balance}
@@ -1437,12 +1432,52 @@ const CONFIG = {
     },
     {
       "id": "open",
-      "type": "open",
-      "text": "Как думаешь, что именно мешает тебе прийти к такому доходу? Что мешало раньше?",
-      "placeholder": "Напиши своими словами, хватит 1–2 фраз",
+      "text": "Как думаешь, что мешает тебе прийти к такому доходу?",
+      "hint": "Можно выбрать более 1 ответа",
+      "max": 9,
       "button": "Узнать свой сценарий",
-      "skip": "Не знаю, хочу понять",
-      "note": "Ответы сохраняются без имени, телефона и почты"
+      "options": [
+        [
+          "len",
+          "Лень и прокрастинация, всё откладываю"
+        ],
+        [
+          "neznayu",
+          "Не знаю, что делать"
+        ],
+        [
+          "vremya",
+          "Нет времени"
+        ],
+        [
+          "sily",
+          "Нет сил, устаю"
+        ],
+        [
+          "strah",
+          "Страшно рисковать и ошибиться"
+        ],
+        [
+          "dolgi",
+          "Долги: всё уходит на них"
+        ],
+        [
+          "platyat",
+          "На моей работе больше не платят"
+        ],
+        [
+          "neveryu",
+          "Не верю, что у меня получится"
+        ],
+        [
+          "blizkie",
+          "Близкие не поддерживают"
+        ],
+        [
+          "none",
+          "Сложно сказать, хочу понять"
+        ]
+      ]
     }
   ],
   "loaders": {
@@ -1720,6 +1755,7 @@ const CONFIG = {
       "probuesh": "Почему то, что ты делаешь, пока не помогло",
       "prof": "Если хочется сменить профессию",
       "nesil": "Почему пока не получается начать",
+      "open": "Что тебе мешает",
       "step": "Что сделать на этой неделе",
       "priceA": "Твоя точка А: сейчас {A} в месяц.",
       "priceNone": "Твоя точка А: сейчас своего дохода нет.",
@@ -1877,10 +1913,45 @@ const CONFIG = {
     "probueshP": {
       "rabota": "<b>Ты берёшь больше работы.</b> Это помогает, пока есть силы. Но в сутках 24 часа, и однажды брать больше уже некуда."
     },
-    "open": [
-      "<b>Ты пишешь, что тебе мешает: «{open}».</b>",
-      "Вспомни, когда это впервые помешало тебе заработать больше, и запиши этот случай. С него хорошо начать разговор с психологом."
-    ],
+    "open": {
+      "len": [
+        "лень и прокрастинация",
+        "Прокрастинация – это когда дело важное, а ты его всё время откладываешь. Часто так бывает, когда за дело страшно браться: вдруг не получится. Пока откладываешь, тебе спокойно. Но и доход остаётся прежним."
+      ],
+      "neznayu": [
+        "не знаю, что делать",
+        "Советов о деньгах много, и все говорят разное. Выбрать трудно, и ты не выбираешь ничего. Для начала хватит одного шага. Какой шаг подойдёт тебе, можно решить вместе с психологом."
+      ],
+      "vremya": [
+        "нет времени",
+        "День уходит на работу, дом и чужие просьбы. На то, что могло бы принести больше денег, времени не остаётся. Вспомни прошлую неделю: на какую чужую просьбу ушло больше всего времени?"
+      ],
+      "sily": [
+        "нет сил",
+        "После работы и домашних дел сил ни на что не остаётся. Начинать новое в таком состоянии трудно, и ругать себя за это не нужно. Если усталость не проходит и после отдыха, сходи к врачу."
+      ],
+      "strah": [
+        "страшно рисковать и ошибиться",
+        "Если в детстве за ошибки ругали, рисковать страшно и взрослому. Ты долго думаешь и остаёшься там, где привычно. А на новое, где платят больше, решиться трудно."
+      ],
+      "dolgi": [
+        "всё уходит на долги",
+        "Деньги приходят и сразу уходят на платежи. На учёбу или своё дело ничего не остаётся. А пока доход прежний, и долг закрывать трудно."
+      ],
+      "platyat": [
+        "на моей работе больше не платят",
+        "Бывает, что на этой работе больше правда не заплатят. Тогда есть два пути: искать другую работу или добавить второй доход. Если ты давно об этом думаешь и ничего не меняешь, важно понять, чего ты боишься."
+      ],
+      "neveryu": [
+        "не верю, что у меня получится",
+        "Когда заранее ждёшь неудачи, стараешься меньше и бросаешь раньше. Потом думаешь: «Ну вот, опять не вышло». И веришь в себя ещё меньше."
+      ],
+      "blizkie": [
+        "близкие не поддерживают",
+        "Ты рассказываешь о своих планах, а в ответ слышишь: «Зачем тебе это?» Спорить с родными тяжело. И ты откладываешь планы, чтобы дома было спокойно."
+      ]
+    },
+    "openEnd": "Вспомни, когда что-то из этого впервые помешало тебе заработать больше, и запиши этот случай. С него хорошо начать разговор с психологом.",
     "openSkip": [
       "<b>Ты пока не знаешь, что тебе мешает.</b> Это честный ответ. Свой сценарий трудно заметить: он кажется обычной жизнью."
     ],
@@ -1926,7 +1997,7 @@ const CONFIG = {
     "button": "Взять VIP-билет за 990 ₽",
     "sticky": "Разобрать с психологом",
     "note": "На следующей странице этот билет называется «Всё и сразу». Цена та же.",
-    "legal": "Тест помогает разобраться в себе и не заменяет помощь врача.",
+    "legal": "Ответы сохраняются без имени, телефона и почты. Тест помогает разобраться в себе и не заменяет помощь врача.",
     "url": "https://doctorannasaba.ru/pereproshivka/#vip"
   },
   "ui": {
@@ -1968,7 +2039,7 @@ const CONFIG = {
   const DEBUG = params.get('debug') === '1';
   // ?r=<key> opens that decoding directly (owner preview links)
   const PREVIEW = CONFIG.results[params.get('r')] ? params.get('r') : null;
-  const SS_KEY = 'td_scen_v1';
+  const SS_KEY = 'td_scen_v2';
   const TIMER_KEY = 'kl_timer_start_v2';   // sessionStorage: когда таймер впервые увидели
 
   // ---------- state + sessionStorage ----------
@@ -2278,7 +2349,7 @@ const CONFIG = {
   }
 
   // ---------- rendering: вопрос ----------
-  // ---------- rendering: a question (one answer, several answers, own words) ----------
+  // ---------- rendering: a question (one answer or several) ----------
   let lock = false;
   const qById = {};
   CONFIG.questions.forEach((q, i) => { qById[q.id] = i + 1; });
@@ -2289,21 +2360,16 @@ const CONFIG = {
     const pct = Math.round(CONFIG.ui.progressStart + (n - 1) * (CONFIG.ui.progressEnd - CONFIG.ui.progressStart) / (TOTAL - 1));
     const counter = CONFIG.ui.counter.replace('{n}', n).replace('{total}', TOTAL);
     const saved = state.answers[n];
-    const multi = q.max > 1, open = q.type === 'open';
+    const multi = q.max > 1;
     const on = (k) => multi ? (saved || []).includes(k) : saved === k;
-    const body = open
-      ? `<textarea id="openText" class="open-t" rows="4" maxlength="300" placeholder="${esc(q.placeholder)}" aria-label="${esc(q.text)}">${esc(saved && saved !== '-' ? saved : '')}</textarea>
-      <button type="button" class="btn btn-primary" id="nextBtn"><span class="bt">${typo(esc(q.button))}</span>${ARROW}</button>
-      <button type="button" class="open-skip" id="skipBtn">${typo(esc(q.skip))}</button>
-      <p class="open-n">${tp(esc(q.note))}</p>`
-      : `<div class="opts" role="${multi ? 'group' : 'radiogroup'}" aria-label="${esc(q.text)}">
+    const body = `<div class="opts" role="${multi ? 'group' : 'radiogroup'}" aria-label="${esc(q.text)}">
       ${q.options.map(([k, t]) => `
       <button type="button" class="opt${on(k) ? ' sel' : ''}" role="${multi ? 'checkbox' : 'radio'}" aria-checked="${on(k)}" data-k="${k}">
         <span class="radio x-ic" aria-hidden="true"></span><span class="opt-text">${tp(esc(t))}</span>
       </button>`).join('')}
-    </div>${multi ? `<button type="button" class="btn btn-primary" id="nextBtn"${(saved || []).length ? '' : ' disabled'}><span class="bt">${esc(CONFIG.ui.next)}</span>${ARROW}</button>` : ''}`;
+    </div>${multi ? `<button type="button" class="btn btn-primary" id="nextBtn"${(saved || []).length ? '' : ' disabled'}><span class="bt">${typo(esc(q.button || CONFIG.ui.next))}</span>${ARROW}</button>` : ''}`;
     app.innerHTML = `
-<section class="screen s-q x-bg${multi ? ' q-multi' : ''}${open ? ' q-open' : ''}${!open && q.options.length > 6 ? ' q-long' : ''}" data-label="Экран ${n + 1} (вопрос ${n})">
+<section class="screen s-q x-bg${multi ? ' q-multi' : ''}${q.options.length > 6 ? ' q-long' : ''}${q.options.length > 8 ? ' q-xl' : ''}" data-label="Экран ${n + 1} (вопрос ${n})">
   <div class="qbar">
     <button type="button" class="back${n === 1 ? ' ghost' : ''}" id="backBtn" aria-label="${esc(CONFIG.ui.back)}"${n === 1 ? ' tabindex="-1"' : ''}>${ICON.back}</button>
     <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div class="prog-fill" style="width:${pct}%"></div></div>
@@ -2317,13 +2383,7 @@ const CONFIG = {
 </section>`;
     if (n > 1) document.getElementById('backBtn').addEventListener('click', () => go('q' + (n - 1)));
     const next = document.getElementById('nextBtn');
-    if (open) {
-      const t = document.getElementById('openText');
-      const done = (v) => { if (lock) return; lock = true; document.activeElement && document.activeElement.blur(); save(n, v); };
-      next.addEventListener('click', () => { const v = t.value.replace(/\s+/g, ' ').trim(); if (v.length < 2) { t.focus(); t.classList.add('need'); return; } done(v); });
-      document.getElementById('skipBtn').addEventListener('click', () => done('-'));
-      t.addEventListener('input', () => t.classList.remove('need'));
-    } else app.querySelectorAll('.opt').forEach(btn => {
+    app.querySelectorAll('.opt').forEach(btn => {
       btn.addEventListener('click', () => multi ? toggle(n, q, btn, next) : select(n, btn));
     });
     if (multi) next.addEventListener('click', () => { if (!lock && (state.answers[n] || []).length) { lock = true; save(n, state.answers[n]); } });
@@ -2372,7 +2432,7 @@ const CONFIG = {
 
   const answer = (id) => state.answers[qById[id]];
 
-  // The choices and the open answer go to our counter without any contacts; the owner reads them on his page.
+  // The choices go to our counter without any contacts; the owner reads them on his page.
   function sendAnswers() {
     if (PREVIEW || DEBUG) return;
     const a = {};
@@ -2446,9 +2506,9 @@ const CONFIG = {
   function wantsMore(a, b) { return b >= [0, 0, 1, 2, 3, 4][a]; }
 
   const SAMPLE = {
-    M: { plachu: 'potom', ostatok: 'zaem', dolgi: 'rastet', zapas: 'net', lishnie: 'dolgi', dom: ['ssory', 'to'], trudno: 'priznat', trevoga: 'prosit', probuesh: 'rabota', prof: 'strashno', finish: 'chasto', A: '2', B: '3', open: 'Долги, всё уходит на них' },
-    Z: { plachu: 'dorogo', ostatok: 'nol', dolgi: 'platit', zapas: 'mesyac', lishnie: 'srochno', dom: ['obeshali'], trudno: 'otkazat', trevoga: 'svoi', probuesh: 'ponedelnik', prof: 'neznayu', finish: 'ne_nachinayu', A: '1', B: '2', open: '-' },
-    P: { plachu: 'zrya', ostatok: 'kopit', dolgi: 'net', zapas: 'bolshe', lishnie: 'zhalko', dom: ['bereg', 'mnogo'], trudno: 'oshibka', trevoga: 'trebovat', probuesh: 'uchus', prof: 'ryadom', finish: 'dovozhu', A: '3', B: '4', open: 'Боюсь уйти с постоянной работы' }
+    M: { plachu: 'potom', ostatok: 'zaem', dolgi: 'rastet', zapas: 'net', lishnie: 'dolgi', dom: ['ssory', 'to'], trudno: 'priznat', trevoga: 'prosit', probuesh: 'rabota', prof: 'strashno', finish: 'chasto', A: '2', B: '3', open: ['len', 'dolgi'] },
+    Z: { plachu: 'dorogo', ostatok: 'nol', dolgi: 'platit', zapas: 'mesyac', lishnie: 'srochno', dom: ['obeshali'], trudno: 'otkazat', trevoga: 'svoi', probuesh: 'ponedelnik', prof: 'neznayu', finish: 'ne_nachinayu', A: '1', B: '2', open: ['neznayu', 'vremya', 'len'] },
+    P: { plachu: 'zrya', ostatok: 'kopit', dolgi: 'net', zapas: 'bolshe', lishnie: 'zhalko', dom: ['bereg', 'mnogo'], trudno: 'oshibka', trevoga: 'trebovat', probuesh: 'uchus', prof: 'ryadom', finish: 'dovozhu', A: '3', B: '4', open: ['strah'] }
   };
 
   function optionText(id, k) { const o = CONFIG.questions[qById[id] - 1].options.find(x => x[0] === k); return o ? o[1] : ''; }
@@ -2474,8 +2534,9 @@ const CONFIG = {
 
     const a = Number(answer('A')), b = Number(answer('B')), more = wantsMore(a, b);
     const A = optionText('A', answer('A')), B = optionText('B', answer('B'));
+    const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
     const low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
-    const own = answer('open') === '-' ? '' : String(answer('open'));
+    const own = answer('open').filter(k => k !== 'none');   // what gets in the way; empty: the person does not know yet
     const fill = (s) => s.replace('{A}', () => low(A)).replace('{B}', () => low(B));
     const goal = fill(!more ? U.same : a === 0 ? U.none : U.more);
     const heads = U.heads.slice();
@@ -2487,9 +2548,8 @@ const CONFIG = {
     const picked = answer('dom'), nothing = picked[0] === 'none';
     const sit = R.sit.filter(x => !picked.includes(x[0])).slice(0, 3).map(x => x[1]);   // what the person has marked is not told twice
     const first = R.lead[variant(key)];
-    const quoted = own.replace(/[«»"]/g, '').replace(/[.\s]+$/, '');
-    const openHtml = own
-      ? `<p>${tp(esc(X.open[0]).replace(/&lt;(\/?b)&gt;/g, '<$1>')).replace('{open}', () => esc(quoted))}</p>${p(X.open[1])}`
+    const openHtml = own.length
+      ? lead(U.open) + own.map(k => `<div class="dm blk"><p class="dm-a">${tx(cap(X.open[k][0]))}</p>${p(X.open[k][1])}</div>`).join('') + p(X.openEnd)
       : ps(X.openSkip);
 
     const thinks = answer('prof') !== 'net';   // thinks about another profession: the diagnosis helps to choose it (owner msg 25130)
@@ -2504,7 +2564,7 @@ const CONFIG = {
       [callout(goal) + ps(more ? R.more : R.same) + lead(U.trevoga) + p(X.trevoga[answer('trevoga')]) + openHtml + lead(answer('probuesh') === 'nesil' ? U.nesil : U.probuesh) + p(probuesh) + (thinks ? lead(U.prof) : '') + p(X.prof[answer('prof')]) + (thinks ? callout(X.profDiag) : ''), 'b-beige'],
       [lead(U.step) + ps(R.step) + `<div class="pair blk"><div class="pc bad">${tx(R.pair[0])}</div><div class="pc good">${tx(R.pair[1])}</div></div>`, 'b-page'],
       [`<div class="pr-ab blk"><p>${tp(esc(a === 0 ? U.priceNone : fill(U.priceA)))}</p><p>${tp(esc(more ? fill(U.priceB) : U.priceCalm))}</p></div>`
-        + `<p>${tp(esc(own ? U.priceOpen : U.priceSkip)).replace('{open}', () => esc(quoted))}</p>` + `<blockquote class="pull">${tx(U.priceQ)}</blockquote>` + p(U.priceWhat)
+        + p(own.length ? U.priceOpen.replace('{open}', own.map(k => X.open[k][0]).join('», «')) : U.priceSkip) + `<blockquote class="pull">${tx(U.priceQ)}</blockquote>` + p(U.priceWhat)
         + lead(U.finish) + ps(X.finish[answer('finish')]) + p(U.bridge), 'b-dark']
     ];
     const partsHtml = P.map(([html, band], i) => `<section class="part band ${band}" data-part="s${i + 1}"><div class="band-in"><p class="kick"><span>Часть <b class="num">${i + 1}</b></span></p><h2>${hd(esc(heads[i]))}</h2>${html}</div></section>`).join('');
@@ -2514,7 +2574,7 @@ const CONFIG = {
     const card = `<div class="ab" id="abCard"><p class="ab-h">${esc(U.card[0])}</p><dl>
       <div><dt>${esc(U.card[1])}</dt><dd>${esc(A).replace(/ /g, NBSP)}</dd></div>
       <div><dt>${esc(U.card[2])}</dt><dd>${esc(B).replace(/ /g, NBSP)}</dd></div>
-      <div class="ab-o"><dt>${esc(U.card[3])}</dt><dd>${own ? tp(esc(own)) : esc(U.card[4])}</dd></div></dl></div>`;
+      <div class="ab-o"><dt>${esc(U.card[3])}</dt><dd>${own.length ? tp(esc(cap(own.map(k => X.open[k][0]).join('; ')))) : esc(U.card[4])}</dd></div></dl></div>`;
 
     // ranges and «точка Б» never break between lines
     const keep = (h) => h.replace(/(\d)–(\d)/g, '$1\u2060–\u2060$2').replace(/(точ[а-яё]+) ([АБ])(?![а-яё])/gi, '$1\u00a0$2').replace(/ – (\d)/g, '\u00a0– $1');
