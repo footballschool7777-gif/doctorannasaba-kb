@@ -1195,8 +1195,8 @@ const CONFIG = {
     {
       "id": "dom",
       "text": "Что из этого было у тебя в детстве?",
-      "hint": "Можно выбрать 1 или 2 ответа",
-      "max": 2,
+      "hint": "Можно выбрать более 1 ответа",
+      "max": 6,
       "options": [
         [
           "mnogo",
@@ -2336,7 +2336,7 @@ const CONFIG = {
     let a = (state.answers[n] || []).slice();
     if (a.includes(k)) a = a.filter(x => x !== k);
     else if (k === 'none') a = ['none'];
-    else { a = a.filter(x => x !== 'none').concat(k); if (a.length > q.max) a.shift(); }   // the third choice replaces the first one
+    else { a = a.filter(x => x !== 'none').concat(k); if (a.length > q.max) a.shift(); }
     state.answers[n] = a;
     saveState();
     app.querySelectorAll('.opt').forEach(b => { const s = a.includes(b.dataset.k); b.classList.toggle('sel', s); b.setAttribute('aria-checked', s); });
