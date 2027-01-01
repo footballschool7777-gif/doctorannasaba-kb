@@ -1718,6 +1718,7 @@ const CONFIG = {
       "same": "Сейчас у тебя {A} в месяц, а хочется {B}. Значит, денег тебе уже хватает, и хочется другого: не тревожиться о них.",
       "trevoga": "Твой денежный блок",
       "probuesh": "Почему то, что ты делаешь, пока не помогло",
+      "prof": "Твоя новая профессия",
       "nesil": "Почему пока не получается начать",
       "step": "Что сделать на этой неделе",
       "priceA": "Твоя точка А: сейчас {A} в месяц.",
@@ -1831,11 +1832,12 @@ const CONFIG = {
     },
     "prof": {
       "strashno": "<b>Ты думаешь сменить профессию, но страшно начинать заново.</b> Страх появляется раньше, чем ты успеваешь узнать, сколько там платят и чему нужно учиться. И всё остаётся как есть.",
-      "neznayu": "<b>Ты думаешь сменить профессию, но не знаешь, на какую.</b> Так бывает, когда долго работаешь только ради денег и перестаёшь спрашивать себя, чего хочется. Об этом тоже можно поговорить с психологом.",
+      "neznayu": "<b>Ты думаешь сменить профессию, но не знаешь, на какую.</b> Так бывает, когда долго работаешь только ради денег и перестаёшь спрашивать себя, чего хочется.",
       "menyayu": "<b>Ты уже меняешь профессию.</b> Вначале доход может снизиться, и старая тревога за деньги станет сильнее. Лучше разобраться с ней до этого.",
       "ryadom": "<b>Ты хочешь сохранить свою работу и добавить новое дело.</b> Так спокойнее: есть на что жить. Но и в новом деле придётся просить деньги, рисковать и решать. Привычки будут те же.",
       "net": "<b>Профессию менять ты не хочешь.</b> Значит, больше зарабатывать хочется там, где ты уже всё умеешь. Тогда важно заметить, что ты чувствуешь, когда речь заходит о деньгах."
     },
+    "profDiag": "<b>На диагностике психолог проведёт анализ сильных и слабых сторон твоей личности.</b> Он поможет выбрать сферу, которая подходит тебе больше всего: чтобы на работу было много энергии и чтобы она хорошо оплачивалась.",
     "finish": {
       "chasto": [
         "<b>Ты отвечаешь, что часто начинаешь и бросаешь.</b> Почему же в этот раз должно быть по-другому? Цель новая, а человек прежний: с теми же страхами и привычками.",
@@ -1907,6 +1909,7 @@ const CONFIG = {
       ],
       "Время выберешь удобное."
     ],
+    "prof": "Психолог разбирает твои сильные и слабые стороны и помогает выбрать подходящую сферу деятельности.",
     "vip": [
       "VIP-эфир «Магнит для денег, любви и возможностей»",
       "Закрытый эфир, только для тех, у кого есть VIP-билет. На нём мы переходим в состояние, где возможности сами находят тебя."
@@ -2489,13 +2492,16 @@ const CONFIG = {
       ? `<p>${tp(esc(X.open[0]).replace(/&lt;(\/?b)&gt;/g, '<$1>')).replace('{open}', () => esc(quoted))}</p>${p(X.open[1])}`
       : ps(X.openSkip);
 
+    const thinks = answer('prof') !== 'net';   // thinks about another profession: the diagnosis helps to choose it (owner msg 25130)
+    const plan = O.main[2].slice();
+    if (thinks) plan.splice(2, 0, O.prof);
     const P = [
       [p('<b>' + first[0] + '</b> ' + first[1]) + `<p class="an-h">${tp(esc(U.answers))}</p>` + cards(['ostatok', 'dolgi', 'zapas', 'lishnie'].map(k => X.lines[k][answer(k)])) + callout(R.size), 'b-beige'],
       [`<p class="an-h">${tp(esc(U.scenes))}</p>` + cards(R.scenes) + callout(X.plachu[answer('plachu')]), 'b-page'],
       [ps(X.kids) + `<p class="an-h">${tp(esc(nothing ? U.domNone : U.dom))}</p>` + dom + (nothing ? '' : `<p class="an-h">${tp(esc(U.sit2))}</p>` + quotes(sit) + `<p class="an-h">${tp(esc(U.pull))}</p><blockquote class="pull">${tx(R.pull)}</blockquote>` + p(U.forgive)), 'b-beige'],
       [ps(R.nauka), 'b-dark'],
       [`<p class="an-h">${tp(esc(U.krug))}</p>` + steps(R.krug) + p(trudno), 'b-page'],
-      [callout(goal) + ps(more ? R.more : R.same) + lead(U.trevoga) + p(X.trevoga[answer('trevoga')]) + openHtml + lead(answer('probuesh') === 'nesil' ? U.nesil : U.probuesh) + p(probuesh) + p(X.prof[answer('prof')]), 'b-beige'],
+      [callout(goal) + ps(more ? R.more : R.same) + lead(U.trevoga) + p(X.trevoga[answer('trevoga')]) + openHtml + lead(answer('probuesh') === 'nesil' ? U.nesil : U.probuesh) + p(probuesh) + (thinks ? lead(U.prof) : '') + p(X.prof[answer('prof')]) + (thinks ? callout(X.profDiag) : ''), 'b-beige'],
       [lead(U.step) + ps(R.step) + `<div class="pair blk"><div class="pc bad">${tx(R.pair[0])}</div><div class="pc good">${tx(R.pair[1])}</div></div>`, 'b-page'],
       [`<div class="pr-ab blk"><p>${tp(esc(a === 0 ? U.priceNone : fill(U.priceA)))}</p><p>${tp(esc(more ? fill(U.priceB) : U.priceCalm))}</p></div>`
         + `<p>${tp(esc(own ? U.priceOpen : U.priceSkip)).replace('{open}', () => esc(quoted))}</p>` + `<blockquote class="pull">${tx(U.priceQ)}</blockquote>` + p(U.priceWhat)
@@ -2531,7 +2537,7 @@ const CONFIG = {
       <article class="vt in" id="vipTicket">
         <div class="vt-h"><span class="vt-star" aria-hidden="true">✦</span><p class="vt-nm">${esc(O.ticket).replace('-', '&#8209;')}</p><p class="vt-s">${tp(esc(O.sub))}</p><p class="vt-d">${D.all}</p></div>
         <div class="vt-b">
-          <div class="vt-g vt-main">${GIFT}<b>1 час с психологом</b><p><strong>${tp(esc(O.main[0]))}</strong><small>${tp(esc(O.main[1]))}</small></p><ol class="vt-steps">${O.main[2].map(t => `<li>${tp(esc(t))}</li>`).join('')}</ol><p><small>${tp(esc(O.main[3]))}</small></p></div>
+          <div class="vt-g vt-main">${GIFT}<b>1 час с психологом</b><p><strong>${tp(esc(O.main[0]))}</strong><small>${tp(esc(O.main[1]))}</small></p><ol class="vt-steps">${plan.map(t => `<li>${tp(esc(t))}</li>`).join('')}</ol><p><small>${tp(esc(O.main[3]))}</small></p></div>
           <div class="vt-g">${GIFT}<b>${D.vip}, 18:00 МСК</b><p><strong>${tp(esc(O.vip[0])).replace('VIP-', 'VIP&#8209;')}</strong><small>${tp(esc(O.vip[1])).replace('VIP-', 'VIP&#8209;')}</small></p></div>
           <p class="vt-k vt-k-vip"><span>${esc(O.moreTitle)}</span></p>
           <ul class="vt-l">${O.more.map(t => `<li><span>${tp(esc(t.replace('{range}', D.three)))}</span></li>`).join('')}</ul>
