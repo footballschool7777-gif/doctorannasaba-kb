@@ -183,7 +183,7 @@ function cabinetList(){
  return `<section id="materials" aria-label="Материалы и дни практикума">
   <div class="opening${material?' pair':''}">${rentgenEntry(main==='test')}${material}</div>
   ${practiceEntry()?`<div class="rows practiceRow">${practiceEntry()}</div>`:''}
-  <div class="route"><div class="path">${numbers.map(n=>dayStep(n,main)).join('')}</div>
+  <div class="rows practiceRow">${row('moretests','book','Три теста с разбором','Код денег · Код любви · Найти себя',arrow)}</div><div class="route"><div class="path">${numbers.map(n=>dayStep(n,main)).join('')}</div>
    <div class="extras">${extraCard('consult',1,'Персональный разбор-диагностика вашей ситуации',s.vip?(s.booking||'Выбрать время встречи'):'')}${extraCard('audio',2,'6 аудиопрактик на&nbsp;все случаи жизни','')}</div></div>
   ${giftFinale(main)}</section>`
 }
@@ -420,6 +420,7 @@ function act(a){
  case 'test':return test();
  case 'consult':case 'audio':case 'support':case 'grant':return extras(a);
  case 'book':s.booking='13 января, '+['11:00','15:00','18:00'][n];paint();return extras('consult');
+ case 'moretests':window.open('https://doctor-saba.com/teach/control/lesson/view/id/351562591','_top');return;
  case 'sound':return extras('audio');
  case 'upgrade':s.vip=true;paint();return vip();
  case 'vipInfo':return msg('Эфиры и записи','В день эфира вы увидите кнопку входа в комнату. После завершения дня запись доступна в карточке этого дня участникам VIP.','vip','К билету');
