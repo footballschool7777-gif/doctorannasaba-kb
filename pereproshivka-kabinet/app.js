@@ -333,7 +333,18 @@ function rules(){
 }
 
 function test(){return showTest()} 
+// The offer for a free ticket: the words of the ticket on the site (pereproshivka/main.js), nothing of it is shown to VIP.
+const practices=[['Деньги х2','на пробитие финансового потолка и&nbsp;выход на&nbsp;новый уровень дохода'],['Здоровый сон',''],['Избавление от&nbsp;лишнего веса',''],['Улучшение отношений в&nbsp;паре',''],['Построение счастливых отношений','чтобы мужчина заботился, дарил подарки и&nbsp;носил на&nbsp;руках'],['Дела в&nbsp;гору','на&nbsp;реализацию задуманного без саботажа, лени и&nbsp;откатов']];
+function vipOffer(){
+ const part=(slot,tag,title,old,text,more='')=>`<section class="offerPart"><div class="offerHead"><span class="thumb tile${slot}" aria-hidden="true"></span><div><small>${tag}</small><h3>${title}</h3></div></div>${text?'<p>'+text+'</p>':''}${more}${old?`<div class="offerOld"><s>${old}</s><b>Входит в&nbsp;VIP</b></div>`:''}</section>`;
+ show('Билет «Всё и сразу»',`<div class="offerPrice"><b>990\u00a0₽</b><s>33\u00a0000\u00a0₽</s></div>`+
+  part(6,'4-й закрытый эфир · '+date(4),days[3],'','Переходим в&nbsp;состояние, где всё в&nbsp;жизни даётся легко и&nbsp;без усилий, возможности сами находят вас, чудеса случаются с&nbsp;вами каждый&nbsp;день.')+
+  part(1,'1&nbsp;час, в&nbsp;удобное время','Персональный разбор-диагностика вашей ситуации','15\u00a0000\u00a0₽','От&nbsp;практикующих психологов по&nbsp;методу Анны&nbsp;Саба: деньги, отношения, реализация, предназначение, здоровье.')+
+  part(2,'Доступ не&nbsp;ограничен','6&nbsp;аудиопрактик на&nbsp;все случаи жизни','18\u00a0000\u00a0₽','','<ul class="offerList">'+practices.map(([n,t])=>`<li><b>«${n}»</b>${t?' '+t:''}</li>`).join('')+'</ul>')+
+  `<p class="offerAlso">${tick}Записи и&nbsp;презентации всех 4&nbsp;эфиров</p><div class="offerPay">${s.sale?School.pay():primary('support','Написать в школу о VIP')+note('Накопленные баллы после перехода на&nbsp;VIP сохранятся.')}</div>`,'VIP-билет','offer')
+}
 function vip(){
+ if(!s.vip&&!preview)return vipOffer();
  show('Билет «Всё и сразу»',lead('Всё, что входит в свободный билет, и материалы для самостоятельной практики.')+
  `<div class="rows">${row(s.vip?'day4':'vipInfo','crown','Четвёртый эфир',days[3])}${row('vipInfo','video','Записи и презентации','Для всех четырёх эфиров')}${row('consult','person','Персональная диагностика','«Жизнь без ограничений» · 1 час')}${row('audio','headphones','6 аудиопрактик','Для занятий в удобное время')}</div>`+
  (s.vip?primary('day4','Открыть день 4'):preview?primary('upgrade','Демо · выбрать VIP за 990 ₽')+note('Это пример перехода на VIP. Деньги не списываются, накопленные баллы сохраняются.'):s.sale?School.pay():primary('support','Написать в школу о VIP')+note('Накопленные баллы после перехода на&nbsp;VIP сохранятся.')),s.vip?'Ваш билет · VIP':'VIP · 990 ₽')

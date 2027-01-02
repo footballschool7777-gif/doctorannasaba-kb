@@ -253,3 +253,27 @@ body.hasVipTag{padding-bottom:76px}
 .vipPay p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0;font-size:16px}
 .vipPay b{white-space:nowrap;font-variant-numeric:tabular-nums}.vipPay p:first-child b{font-size:26px;color:#5422b8}
 .vipTicket{display:flex;align-items:center;gap:6px;width:max-content;margin:0 0 10px;padding:6px 12px;border-radius:999px;background:linear-gradient(100deg,#ffe3a1,#f3b755);color:#3b2204;font-size:14px;font-weight:800;line-height:1.2}
+
+/* personal diagnostics: the call and the ways to write */
+.callCard{margin-top:20px;padding:22px 20px;border-radius:20px;color:#fff;text-align:center;background:radial-gradient(ellipse at 90% 110%,#7444d0,transparent 65%),linear-gradient(120deg,#1d1137,#402479)}
+.callCard p,.callCard small{display:block;color:#e9e0ff;font-size:1rem;line-height:1.45;text-wrap:balance}.callCard small{font-size:.9rem}
+.callCard a{display:inline-block;margin:10px 0 12px;color:#ffdb8e;font-size:clamp(1.4rem,6.6vw,1.9rem);font-weight:800;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.callDone{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin-top:16px;border-radius:14px;background:#eaf7ef;color:#1d6b3f;font-weight:750;text-align:center}
+.writeUs{margin:26px 0 12px;font-size:1.12rem}
+.contacts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.contacts a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:96px;padding:12px 4px;border-radius:16px;background:#f6f4fc;color:#2d2546;text-decoration:none;font-size:.86rem;line-height:1.2}
+.contacts a:hover{background:#ece5fb}.contacts a:focus-visible,.callCard a:focus-visible{outline:3px solid #bb87ff;outline-offset:2px}
+.contacts span{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--accent);color:#fff}.contacts b{font-weight:700}
+@media(max-width:430px){.contacts{grid-template-columns:repeat(2,1fr)}.contacts a{flex-direction:row;min-height:64px;justify-content:flex-start;padding:10px 14px}}
+
+/* the VIP offer in a window */
+.offerPrice{display:flex;align-items:baseline;gap:14px;margin:12px 0 18px}.offerPrice b{font-size:2.3rem;font-weight:800;letter-spacing:-.05em;color:var(--accent);line-height:1}.offerPrice s{color:#756d8a;font-size:1.15rem;font-weight:600}
+.offerPart{padding:18px;border-radius:18px;background:#f6f4fc;margin-top:12px}.offerPart:first-of-type{color:#fff;background:radial-gradient(ellipse at 92% 110%,#7444d0,transparent 62%),linear-gradient(120deg,#1d1137,#402479)}
+.offerHead{display:flex;align-items:center;gap:14px}.offerHead .thumb{flex:none;width:64px;height:64px;border-radius:16px}.offerHead h3{font-size:1.12rem;line-height:1.25;text-wrap:balance}.offerHead small{display:block;color:#6a5f86;font-size:.86rem;font-weight:650;margin-bottom:4px;line-height:1.35}
+.offerPart:first-of-type small{color:#ffdb8e}.offerPart p{margin-top:12px;line-height:1.5;font-size:.97rem;text-wrap:pretty}.offerPart:first-of-type p{color:#efe8ff}
+.offerList{list-style:none;margin:12px 0 0;padding:0}.offerList li{position:relative;padding:6px 0 6px 22px;line-height:1.42;font-size:.97rem;text-wrap:pretty}.offerList li:before{content:"";position:absolute;left:4px;top:14px;width:8px;height:8px;border-radius:50%;background:#e0a93a}
+.offerOld{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:.95rem}.offerOld s{color:#6a5f86}.offerOld b{padding:5px 11px;border-radius:10px;background:#fff;color:var(--accent);font-weight:750}
+.offerAlso{display:flex;align-items:center;gap:10px;margin:16px 4px 4px;font-weight:700;line-height:1.4}.offerAlso svg{flex:none;color:var(--accent)}
+.offerPay{position:sticky;bottom:-1px;margin:14px -32px -32px;padding:4px 32px 24px;background:#fff;box-shadow:0 -12px 24px -16px #2b194f40}.offerPay .vipPay{margin-top:12px}.offerPay .notice{display:none}
+@media(max-width:540px){.offerPay{margin:14px -18px -24px;padding:4px 18px 18px}}@media(max-width:355px){.offerPay{margin-inline:-13px;padding-inline:13px}}
+.offerPay .vipPay[data-cheap=false]{display:none}

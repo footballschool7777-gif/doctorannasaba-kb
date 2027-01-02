@@ -15,9 +15,9 @@ const School=(()=>{
  }
  function apply(d){
   noDate=!d.run;run=Course.schedule(d.run||{});
-  const changed=!ready||JSON.stringify([d.vip,d.sale||null,d.phase,d.slot,d.log,d.f])!==JSON.stringify([s.vip,s.sale,s.phase,s.slot,s.log,s.raw]);
+  const changed=!ready||JSON.stringify([d.vip,d.consult||null,d.sale||null,d.phase,d.slot,d.log,d.f])!==JSON.stringify([s.vip,s.consult||null,s.sale,s.phase,s.slot,s.log,s.raw]);
   shift=d.now-Date.now();
-  s={vip:d.vip,sale:d.sale||null,phase:d.phase,slot:d.slot,log:d.log,read:true,reminders:[],notes:{},testResult:'',booking:'',support:'',grant:'',raw:d.f,
+  s={vip:d.vip,sale:d.sale||null,phase:d.phase,slot:d.slot,log:d.log,read:true,consult:d.consult||null,reminders:[],notes:{},testResult:'',booking:'',support:'',grant:'',raw:d.f,
    f:{...d.f,sample:false,view:'room',sent:true,read:true,opened:false}};
   return changed
  }
@@ -35,7 +35,7 @@ const School=(()=>{
    const first=!ready,changed=apply(d);ready=true;if(first)parent.postMessage({pk:'ok'},PARENT);
    if(changed)paint();
    greet();
-   const o=params.get('open');if(first&&['audio','moretests','gifts','wallet','test','practice','personal','day1','day2','day3','day4','vip','rules','guide'].includes(o))act(o)
+   const o=params.get('open');if(first&&['audio','consult','moretests','gifts','wallet','test','practice','personal','day1','day2','day3','day4','vip','rules','guide'].includes(o))act(o)
   }catch(e){if(!ready&&e.message!=='key')splash('Кабинет не&nbsp;загрузился. Проверьте интернет и&nbsp;попробуйте ещё&nbsp;раз.','<button type="button" class="primary" data-act="retry">Попробовать ещё раз</button>')}
   finally{loading=false}
  }
@@ -74,6 +74,17 @@ const School=(()=>{
   }catch(e){if(e.message!=='key')toast('Счёт не открылся. Нажмите ещё раз через минуту')}
   finally{sending=false;modal.removeAttribute('aria-busy')}
  }
+ // --- personal diagnostics for VIP: «Жду звонка» reaches the care department, the contacts are for those who prefer to write
+ const CARE={tel:'+7 (938) 096-73-39',links:[['telegram','Telegram','https://t.me/team_dr_saba'],['max','MAX','https://max.ru/u/f9LHodD0cOKrK085inXFBD9Oj7g4S9MPt2WDEEnZ8Ke2BHpofPPxgshPR2I'],['vk','ВКонтакте','https://vk.me/club211269869'],['mail','Почта','mailto:dr.annasaba@yandex.ru?subject='+encodeURIComponent('VIP «Перепрошивка личности»: запись на разбор')]]};
+ const soft=t=>t.replace(/ /g,'\u00a0').replace(/-/g,'\u2011');
+ function consult(){
+  const sent=!!s.consult;
+  show('Персональный разбор-диагностика вашей ситуации',
+   lead('Это встреча с&nbsp;психологом, который работает по&nbsp;методу Анны&nbsp;Саба. Она длится 1&nbsp;час. Время выберете вместе с&nbsp;нами по&nbsp;телефону.')+
+   `<div class="callCard${sent?' isSent':''}"><p>${sent?'Ваша просьба у нас. Мы позвоним с&nbsp;номера':'Вам позвонит отдел заботы с&nbsp;номера'}</p><a href="tel:${CARE.tel.replace(/[^+\d]/g,'')}">${soft(CARE.tel)}</a><small>Сохраните номер в&nbsp;телефоне, чтобы не&nbsp;пропустить звонок.</small></div>`+
+   (sent?`<p class="callDone" role="status">${icon('check',18)}Просьба о&nbsp;звонке отправлена</p>`:primary('callMe','Жду звонка'))+
+   `<h3 class="writeUs">Хотите написать нам сами?</h3><div class="contacts">${CARE.links.map(([k,t,u])=>`<a href="${u}" target="_blank" rel="noopener">${k==='mail'?`<span>${icon('message',24)}</span>`:`<img src="assets/contact/${k}.webp" width="40" height="40" alt="">`}<b>${t}</b></a>`).join('')}</div>`,'Диагностика · VIP')
+ }
  function actions(a){
   let m;
   if(a==='vipHide'){hid=true;tick();return true}
@@ -85,6 +96,8 @@ const School=(()=>{
   if(m=/^pick-([0-4])$/.exec(a)){if(!s.f.answers.length)send({cmd:'topic',topic:+m[1],revision:s.f.revision},showTest);return true}
   if(m=/^choose-([0-5])-([123])$/.exec(a)){const step=+m[1];if(step===s.f.answers.length)send({cmd:'answer',step,question:Funnel.order(s.f.topic)[step],answer:+m[2],revision:s.f.revision},showTest);return true}
   if(a==='prevStep'){send({cmd:'back',revision:s.f.revision},showTest);return true}
+  if(a==='consult'&&s.vip){consult();return true}
+  if(a==='callMe'){send({cmd:'consult'},ok=>{consult();if(!ok)toast('Просьба не отправилась. Нажмите ещё раз или напишите нам')});return true}
   if(a==='support'){window.open(PARENT+'/cms/system/contact','_top');return true}
   if(a==='grant'){show('Грант на обучение',`<div class="grantAmount">${grantCap}</div>`+lead('Напишите, чему вы хотите научиться. Школа уточнит условия и&nbsp;возможную сумму поддержки.')+primary('support','Написать в школу'),'Обращение в школу');return true}
   return /^(bot|email|room|claim|restart|storyNew|demo|advance|reset|resetYes|upgrade)$|^(scene|hour)-|^(attend|remind|book)\d$/.test(a)
