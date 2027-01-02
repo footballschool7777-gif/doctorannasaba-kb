@@ -35,7 +35,7 @@ const School=(()=>{
    const first=!ready,changed=apply(d);ready=true;if(first)parent.postMessage({pk:'ok'},PARENT);
    if(changed)paint();
    greet();
-   const o=params.get('open');if(first&&['gifts','wallet','test','practice','personal','day1','day2','day3','day4','vip','rules','guide'].includes(o))act(o)
+   const o=params.get('open');if(first&&['audio','gifts','wallet','test','practice','personal','day1','day2','day3','day4','vip','rules','guide'].includes(o))act(o)
   }catch(e){if(!ready&&e.message!=='key')splash('Кабинет не&nbsp;загрузился. Проверьте интернет и&nbsp;попробуйте ещё&nbsp;раз.','<button type="button" class="primary" data-act="retry">Попробовать ещё раз</button>')}
   finally{loading=false}
  }

@@ -339,8 +339,16 @@ function vip(){
  (s.vip?primary('day4','Открыть день 4'):preview?primary('upgrade','Демо · выбрать VIP за 990 ₽')+note('Это пример перехода на VIP. Деньги не списываются, накопленные баллы сохраняются.'):s.sale?School.pay():primary('support','Написать в школу о VIP')+note('Накопленные баллы после перехода на&nbsp;VIP сохранятся.')),s.vip?'Ваш билет · VIP':'VIP · 990 ₽')
 }
 const audios=['Деньги х2','Здоровый сон','Избавление от лишнего веса','Улучшение отношений в паре','Построение счастливых отношений','Дела в гору'];
+function lockedPractices(){
+ show('Откройте 6 аудиопрактик',lead('С билетом «Всё и сразу» можно слушать практики Анны Саба в удобное время. Доступ без ограничения по времени.')+
+  primary('vip','Перейти на VIP')+'<div class="rows" style="margin-top:16px">'+audios.map((name,i)=>row('vip','headphones',name,['Про доход','Перед сном','Идеальный вес','Как справляться с конфликтами','Забота и подарки','От замысла к действию'][i],lock)).join('')+'</div>'+
+  secondary('close','Вернуться в кабинет'),'Библиотека · VIP')
+}
 function extras(action){
- if(action==='audio')return show('6 аудиопрактик',`<div class="win">${perk(3)}</div><div class="rows">${audios.map((a,i)=>row('sound'+i,'headphones',a,'',s.vip?icon('play'):lock)).join('')}</div>`+(s.vip?note(preview?'Это макет библиотеки. Аудиозаписи пока не загружены.':'Аудиозаписи скоро появятся в&nbsp;этом списке.'):primary('vip','Что входит в VIP')),'Библиотека · VIP');
+ if(action==='audio'){
+  if(s.vip){window.open('https://doctor-saba.com/teach/control/lesson/view/id/351562585','_top');return}
+  return lockedPractices()
+ }
  if(action==='consult')return show('Персональный разбор',lead('«Жизнь без ограничений» · 1 час с практикующим психологом. Выберите тему, которую хотите обсудить на встрече.')+
  (s.vip&&!preview?primary('support','Договориться о времени'):s.vip?block('Выберите время по Москве',`<div class="answers">${['11:00','15:00','18:00'].map((h,i)=>secondary('book'+i,(s.booking==='13 января, '+h?tick:'')+'13 января, '+h)).join('')}</div>`)+note((s.booking?'Выбрано '+s.booking+'. ':'')+'Демо расписания. Реальная запись не создаётся.'):primary('vip','Открыть с билетом VIP')),'Диагностика · VIP');
  if(action==='grant'||action==='support'){
@@ -412,7 +420,7 @@ function act(a){
  case 'test':return test();
  case 'consult':case 'audio':case 'support':case 'grant':return extras(a);
  case 'book':s.booking='13 января, '+['11:00','15:00','18:00'][n];paint();return extras('consult');
- case 'sound':return s.vip?msg(audios[n],'Аудиопрактика входит в ваш билет. '+(preview?'В макете доступны названия, для прослушивания нужны записи школы.':'Запись скоро появится.'),'audio','К списку практик'):vip();
+ case 'sound':return extras('audio');
  case 'upgrade':s.vip=true;paint();return vip();
  case 'vipInfo':return msg('Эфиры и записи','В день эфира вы увидите кнопку входа в комнату. После завершения дня запись доступна в карточке этого дня участникам VIP.','vip','К билету');
  case 'advance':if(scene==='calendar')return;s.manual=true;delete s.slot;s.phase=Math.min(5,s.phase+1);s.read=false;closeModal();paint();window.scrollTo(0,0);return;
