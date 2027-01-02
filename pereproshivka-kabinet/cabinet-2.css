@@ -20,7 +20,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #8c
 .thumb.quizMask{background-image:url(assets/rentgen.webp);background-size:cover;background-position:center}
 .thumb.topicArt{background-image:url(assets/topics.webp);background-size:200% 300%}
 .thumb.tile2{background-position:100% 0}.thumb.tile3{background-position:0 33.3333%}.thumb.tile4{background-position:100% 33.3333%}.thumb.tile5{background-position:0 66.6667%}.thumb.tile6{background-position:100% 66.6667%}.thumb.tile7{background-position:0 100%}
-.thumb.topic-1{background-position:100% 0}.thumb.topic-2{background-position:0 50%}.thumb.topic-3{background-position:100% 50%}.thumb.topic-4{background-position:0 100%}
+.thumb.topic-1{background-position:100% 0}.thumb.topic-2{background-position:0 50%}.thumb.topic-3{background-position:100% 50%}.thumb.topic-4{background-position:0 100%}.thumb.topic-5{background-position:100% 100%}
 .vipFlag,.thisDay{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:24px;padding:0 9px;border-radius:8px;font-size:var(--f1);font-weight:750;line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .vipFlag{background:#ffe9b8;color:#673909}.thisDay{margin:0;background:var(--violet);color:#fff}
 .arrow{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--lav);color:var(--violet);transition:background .2s,color .2s,transform .3s var(--out)}
@@ -277,3 +277,5 @@ body.hasVipTag{padding-bottom:76px}
 .offerPay{position:sticky;bottom:-1px;margin:14px -32px -32px;padding:4px 32px 24px;background:#fff;box-shadow:0 -12px 24px -16px #2b194f40}.offerPay .vipPay{margin-top:12px}.offerPay .notice{display:none}
 @media(max-width:540px){.offerPay{margin:14px -18px -24px;padding:4px 18px 18px}}@media(max-width:355px){.offerPay{margin-inline:-13px;padding-inline:13px}}
 .offerPay .vipPay[data-cheap=false]{display:none}
+.awardParts small{text-wrap:balance}.audioRows .row small{font-size:.93rem;line-height:1.42;text-wrap:pretty}
+#personal-topic strong{display:block;text-wrap:balance}

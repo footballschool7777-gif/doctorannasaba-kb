@@ -55,7 +55,7 @@ if(!preview)scene='first';
 loadScene();
 initStory();
 activateStory();
-const money=x=>x.toLocaleString('ru-RU').replace(/\s/g,' ')+' ₽';
+const money=x=>x.toLocaleString('ru-RU').replace(/\s/g,'\u00a0')+'\u00a0₽';
 const esc=str=>String(str).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
 const button=(a,t,c='primary',ex='')=>`<button type="button" class="${c}" data-act="${a}" ${ex}>${t}</button>`;
 let noDate=false; // school mode: the start date is not set yet
@@ -179,11 +179,11 @@ function giftFinale(main){
   ${open?go('Выбрать подарок'):arrow}`,'finale'+(open?' isOpen':'')+(main==='gifts'?' isMain':''))
 }
 function cabinetList(){
- const main=mainAct(),material=personalEntry();
+ const main=mainAct(),material=personalRow();
  return `<section id="materials" aria-label="Материалы и дни практикума">
-  <div class="opening${material?' pair':''}">${rentgenEntry(main==='test')}${material}</div>
-  ${practiceEntry()?`<div class="rows practiceRow">${practiceEntry()}</div>`:''}
-  <div class="rows practiceRow">${row('moretests','book','Алгоритм из 6 шагов,','который поможет выйти на новый уровень в любой сфере: деньги, реализация, отношения',arrow)}</div><div class="route"><div class="path">${numbers.map(n=>dayStep(n,main)).join('')}</div>
+  <div class="opening pair">${rentgenEntry(main==='test')}${guideEntry()}</div>
+  ${material?`<div class="rows practiceRow">${material}</div>`:''}
+  <div class="route"><div class="path">${numbers.map(n=>dayStep(n,main)).join('')}</div>
    <div class="extras">${extraCard('consult',1,'Персональный разбор-диагностика вашей ситуации',s.vip?(s.booking||'Выбрать время встречи'):'')}${extraCard('audio',2,'6 аудиопрактик на&nbsp;все случаи жизни','')}</div></div>
   ${giftFinale(main)}</section>`
 }
@@ -238,12 +238,12 @@ function openDay(n){
  const {paid,left}=Course.dayScore(s,n),awards=Course.dayAwards(n);
  let html=`<div class="bigCover">${art(n)}</div>${lead(previewLines[n-1])}
   <section class="dayRewards">${rewardLine(paid,left)}
-  <div class="awardParts">${[['Эфир',awards.air,att],['Задание',awards.work,hw],['Колесо',awards.spin,won]].map(([name,value,scored])=>`<span class="${scored?'collected':''}"><small>${name}</small><b>${scored?icon('check',14):''}${pointsText(value).split(' баллов')[0]}</b></span>`).join('')}</div></section>`;
- if(!ok)html+=note('Четвёртый день входит в VIP. Для открытия витрины достаточно первых трёх дней.')+primary('vip','Посмотреть VIP-билет');
- else if(!open)html+=!preview?note(noDate?'Дата первого эфира скоро появится в&nbsp;кабинете.':'Эфир и&nbsp;задание откроются '+date(n)+'.'):note('Эфир и задание откроются '+date(n)+'.')+secondary('remind'+n,icon('bell')+(s.reminders.includes(n)?'Напоминание включено · отменить':'Напомнить об эфире'));
+  <div class="awardParts">${[['Эфир',awards.air,att],['Задание',awards.work,hw],['Колесо фортуны',awards.spin,won]].map(([name,value,scored])=>`<span class="${scored?'collected':''}"><small>${name}</small><b>${scored?icon('check',14):''}${pointsText(value).split(' баллов')[0]}</b></span>`).join('')}</div></section>`;
+ if(!ok)html+=note('4-й эфир будет доступен только участникам VIP-тарифа.')+primary('vip','Перейти на VIP-тариф');
+ else if(!open)html+=!preview?note(noDate?'Дата первого эфира скоро появится в&nbsp;кабинете.':'Эфир пройдёт в&nbsp;18:00 по&nbsp;мск, а&nbsp;задание откроется после&nbsp;эфира.'):note('Эфир и задание откроются '+date(n)+'.')+secondary('remind'+n,icon('bell')+(s.reminders.includes(n)?'Напоминание включено · отменить':'Напомнить об эфире'));
  if(open&&!att&&!cur)html+=note('Посещение не отмечено. Если вы были в эфире, напишите в службу заботы.')+back('support','Проверить посещение');
  html+='<div class="rows day-options">'+row('live'+n,cur?'live':'video',cur?'Прямой эфир':'Запись эфира',!ok?'Только с VIP':!open?'Ещё не начался':cur?(att?'Посещение засчитано':'Идёт сейчас'):s.vip?'Доступна с VIP':'Записи входят в VIP',cur?(att?got:add(n*1000)):s.vip&&open?icon('play'):lock,cur?'accentRow':'')
- +row('work'+n,'edit','Домашнее задание',hw?'Засчитано':open?'Можно выполнить сейчас':'Откроется в день эфира',hw?got:open?add(n*1000):lock)
+ +row('work'+n,'edit','Домашнее задание',hw?'Засчитано':open?'Можно выполнить сейчас':'Откроется после эфира',hw?got:open?add(n*1000):lock)
  +row('bonus'+n,'gift','Бонусы эфира',open?tips[n-1][0]:'Откроются в день эфира',open?'':lock)
  +row('spin'+n,'wheel','Колесо фортуны',won?'Начислено '+money(prizes[n-1]):w?'Доступно одно вращение':'Эфир и задание за день '+n,won?got:w?icon('stars'):lock)+'</div>';
  html+=`<details class="daySummary"><summary>Подробнее о дне</summary>${summaries[n-1]}</details>`;
@@ -279,7 +279,7 @@ function wheels(n){
  const rows=`<div class="rows">${row('live'+n,'live','Посетить эфир',attended(s,n)?'Засчитано':ready(s,n)&&!liveNow(s,n)?'Нет отметки о посещении':date(n),attended(s,n)?got:lock)}${row('work'+n,'edit','Выполнить задание',done(s,n)?'Засчитано':'За этот же день',done(s,n)?got:lock)}</div>`;
  show('Колесо фортуны',`<div class="choices">${picks}</div>`+
  (won?`<div class="win">${perk(1)}<strong>+${money(prizes[n-1])}</strong><small>Награда за день ${n} уже начислена</small></div>`+primary('wallet','История баллов'):
- !ok?lead('Колесо четвёртого дня доступно участникам VIP после эфира и домашнего задания.')+primary('vip','Посмотреть VIP-билет'):
+ !ok?lead('Колесо фортуны 4-го дня доступно участникам VIP-тарифа после эфира и&nbsp;домашнего задания.')+primary('vip','Перейти на VIP-тариф'):
  w?`<div class="spinner"><div class="disc">${Array.from({length:8},(_,j)=>`<i style="transform:rotate(${45*j}deg)">${icon('star',21)}</i>`).join('')}</div></div>`+lead('Оба условия выполнены. За день '+n+' доступно одно вращение с гарантированным бонусом.')+primary('rotate'+n,'Крутить колесо'):
  `<div class="win">${perk(1)}</div>`+lead('Выполните оба условия за день '+n+'. Для каждого дня своё колесо.')+rows+(ready(s,n)&&!liveNow(s,n)&&!attended(s,n)?back('support','Проверить посещение'):'')
  )+back('day'+n,'К дню '+n),'День '+n)
@@ -304,7 +304,7 @@ function gifts(){
   const link=a?(a.what==='work'?'work':'live')+a.n:'day'+Math.min(upcoming,3);
   const title=a?(a.what==='work'?'Выполнить задание':'Смотреть эфир')+' · день '+a.n:missing?'Проверить посещение':'К программе дня '+upcoming;
   return show('Витрина подарков',`<div class="progress-box">${perk(2)}<strong>${steps(s)} из 6</strong><progress max="6" value="${steps(s)}"></progress></div>`+
-  lead('Посетите первые три эфира и выполните три задания. Тест, колесо и VIP для открытия витрины не нужны.')+checks+
+  lead('Посетите первые три эфира и&nbsp;выполните три домашних&nbsp;задания.')+checks+
   (missing?note('За день '+missing.n+' нет отметки об эфире. Если это ошибка, обратитесь в службу заботы.'):'')+primary(!a&&missing?'support':link,title)+(missing&&a?back('support','Проверить посещение'):'')+back('rules','Как зарабатывать и тратить баллы'),'Пока закрыта')
  }
  show('Витрина подарков',lead('Выполнены все 6 действий. Подарки можно получить за бонусные рубли.')+
@@ -326,8 +326,8 @@ function wallet(){
 }
 function rules(){
  show('Как работают баллы',lead('За регистрацию и прохождение теста начисляется по 1 000 ₽. За каждое действие бонус приходит один раз.')+
- `<table><thead><tr><th>День</th><th>Эфир</th><th>Задание</th><th>Колесо</th></tr></thead><tbody>${numbers.map(i=>`<tr><th>${i}${i===4?' VIP':''}</th><td>${money(i*1000)}</td><td>${money(i*1000)}</td><td>${money(prizes[i-1])}</td></tr>`).join('')}</tbody></table>`+
- block('До 16 400 ₽ за три дня','С VIP можно собрать до 24 900 ₽. В обе суммы входят регистрация, тест и все вращения.')+
+ `<table><thead><tr><th>День</th><th>Эфир</th><th>Задание</th><th>Колесо фортуны</th></tr></thead><tbody>${numbers.map(i=>`<tr><th>${i}${i===4?' VIP':''}</th><td>${money(i*1000)}</td><td>${money(i*1000)}</td><td>${money(prizes[i-1])}</td></tr>`).join('')}</tbody></table>`+
+ block('До 16 400 ₽ за три дня','С VIP можно собрать до&nbsp;24&nbsp;900&nbsp;₽. В обе суммы входят регистрация, тест и все вращения.')+
  lead('Для одного вращения нужны посещение прямого эфира и задание за тот же день. Запись не заменяет посещение. Бонус за вращение фиксирован.')+
  lead('Потратьте баллы на витрине после первых трёх эфиров и трёх заданий. Это внутренние бонусы практикума.')+primary('wallet','Ваш баланс · '+money(balance(s)))+back('support','Баллы не пришли?'),'Правила практикума')
 }
@@ -349,10 +349,10 @@ function vip(){
  `<div class="rows">${row(s.vip?'day4':'vipInfo','crown','Четвёртый эфир',days[3])}${row('vipInfo','video','Записи и презентации','Для всех четырёх эфиров')}${row('consult','person','Персональная диагностика','«Жизнь без ограничений» · 1 час')}${row('audio','headphones','6 аудиопрактик','Для занятий в удобное время')}</div>`+
  (s.vip?primary('day4','Открыть день 4'):preview?primary('upgrade','Демо · выбрать VIP за 990 ₽')+note('Это пример перехода на VIP. Деньги не списываются, накопленные баллы сохраняются.'):s.sale?School.pay():primary('support','Написать в школу о VIP')+note('Накопленные баллы после перехода на&nbsp;VIP сохранятся.')),s.vip?'Ваш билет · VIP':'VIP · 990 ₽')
 }
-const audios=['Деньги х2','Здоровый сон','Избавление от лишнего веса','Улучшение отношений в паре','Построение счастливых отношений','Дела в гору'];
+const audios=[['Деньги х2','Помогает пробить финансовый потолок и&nbsp;выйти на&nbsp;новый уровень дохода'],['Здоровый сон','Помогает легко засыпать, глубоко спать и&nbsp;просыпаться отдохнувшей'],['Избавление от&nbsp;лишнего веса','Помогает есть столько, сколько нужно телу, и&nbsp;не&nbsp;переедать'],['Улучшение отношений в&nbsp;паре','Помогает построить отношения, в&nbsp;которых вы&nbsp;отдыхаете, а&nbsp;не&nbsp;воюете'],['Построение счастливых отношений','Помогает стать женщиной, о&nbsp;которой мужчина заботится, дарит подарки и&nbsp;носит на&nbsp;руках'],['Дела в&nbsp;гору','Помогает реализовать задуманное без саботажа, лени и&nbsp;откатов']];
 function lockedPractices(){
- show('Откройте 6 аудиопрактик',lead('С билетом «Всё и сразу» можно слушать практики Анны Саба в удобное время. Доступ без ограничения по времени.')+
-  primary('vip','Перейти на VIP')+'<div class="rows" style="margin-top:16px">'+audios.map((name,i)=>row('vip','headphones',name,['Про доход','Перед сном','Идеальный вес','Как справляться с конфликтами','Забота и подарки','От замысла к действию'][i],lock)).join('')+'</div>'+
+ show('Откройте 6 аудиопрактик',lead('На VIP-тарифе вы&nbsp;слушаете практики Анны&nbsp;Саба в&nbsp;удобное время.')+
+  primary('vip','Перейти на VIP-тариф')+'<div class="rows audioRows" style="margin-top:16px">'+audios.map(([name,text])=>row('vip','headphones',name,text,lock)).join('')+'</div>'+
   secondary('close','Вернуться в кабинет'),'Библиотека · VIP')
 }
 function extras(action){
@@ -361,7 +361,7 @@ function extras(action){
   return lockedPractices()
  }
  if(action==='consult')return show('Персональный разбор',lead('«Жизнь без ограничений» · 1 час с практикующим психологом. Выберите тему, которую хотите обсудить на встрече.')+
- (s.vip&&!preview?primary('support','Договориться о времени'):s.vip?block('Выберите время по Москве',`<div class="answers">${['11:00','15:00','18:00'].map((h,i)=>secondary('book'+i,(s.booking==='13 января, '+h?tick:'')+'13 января, '+h)).join('')}</div>`)+note((s.booking?'Выбрано '+s.booking+'. ':'')+'Демо расписания. Реальная запись не создаётся.'):primary('vip','Открыть с билетом VIP')),'Диагностика · VIP');
+ (s.vip&&!preview?primary('support','Договориться о времени'):s.vip?block('Выберите время по Москве',`<div class="answers">${['11:00','15:00','18:00'].map((h,i)=>secondary('book'+i,(s.booking==='13 января, '+h?tick:'')+'13 января, '+h)).join('')}</div>`)+note((s.booking?'Выбрано '+s.booking+'. ':'')+'Демо расписания. Реальная запись не создаётся.'):primary('vip','Перейти на VIP-тариф')),'Диагностика · VIP');
  if(action==='grant'||action==='support'){
   const grant=action==='grant',title=grant?'Грант на обучение':'Служба заботы';
   return show(title,(grant?'<div class="grantAmount">'+grantCap+'</div>':'')+lead(grant?'Опишите, чему вы хотите научиться. Команда школы уточнит условия и возможную сумму поддержки.':'Укажите день практикума и опишите вопрос. Сюда можно обратиться, если не начислены баллы или не засчитан эфир.')+
